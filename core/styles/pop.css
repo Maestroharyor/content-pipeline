@@ -1,0 +1,225 @@
+/* Neo-brutalist pop (core/layouts/pop.js + the pop-* styles in core/style.js), built for resilience-braandly.
+   Everything is scoped to .deco-pop so no other style changes. The ground is one saturated colour per card;
+   the per-style variables below are the whole palette:
+     --pg ground · --pi ink on the ground · --hl the highlighter block behind <em> · --hi ink on it
+     --a2 the second accent (<b>, tags) · cards are always cream with ink #111, whatever the ground. */
+.deco-pop{--ink:#111111;--cream:#FFF7E8;--pline:4px;--psh:9px}
+.style-pop-blue{--pg:#2F5BFF;--pi:#FFFFFF;--pi2:#DCE4FF;--hl:#FFD23F;--hi:#111;--a2:#FFD23F}
+.style-pop-yellow{--pg:#FFD23F;--pi:#111111;--pi2:#3A3000;--hl:#FF5C8A;--hi:#fff;--a2:#2F5BFF}
+.style-pop-mint{--pg:#3DDC97;--pi:#111111;--pi2:#0C3D27;--hl:#111111;--hi:#3DDC97;--a2:#2F5BFF}
+.style-pop-orange{--pg:#FF8A3D;--pi:#111111;--pi2:#3D1A05;--hl:#111111;--hi:#FFD23F;--a2:#2F5BFF}
+.style-pop-coral{--pg:#FF6B57;--pi:#111111;--pi2:#3D0F08;--hl:#FFF7E8;--hi:#111;--a2:#FFD23F}
+
+/* ground: flat colour, a halftone dot field and one big soft disc */
+#stage.deco-pop{background:var(--pg)}
+.deco-pop .deco{background:var(--pg)}
+.deco-pop .deco .vig{background:
+  radial-gradient(circle at 1.5px 1.5px,rgba(0,0,0,.13) 1.6px,transparent 2px) 0 0/22px 22px,
+  radial-gradient(46% 34% at 92% 8%,rgba(255,255,255,.22),transparent 70%)}
+
+/* chrome on the pop ground */
+.deco-pop .hdr .name,.deco-pop .hdr .chip b{color:var(--pi)}
+.deco-pop .hdr .tag{color:var(--pi2)}
+.deco-pop .hdr .chip{background:var(--ink);border:var(--pline) solid var(--ink);border-radius:999px}
+.deco-pop .hdr .chip b{color:#fff}
+.deco-pop .hdr .chip i{background:var(--hl)}
+.deco-pop .ftr{background:var(--ink) !important;border-top:var(--pline) solid var(--ink)}
+
+/* the column */
+.pop{flex:1;display:flex;flex-direction:column;gap:calc(26px * var(--fit));position:relative}
+.pop-head{display:flex;flex-direction:column;gap:calc(14px * var(--fit))}
+.deco-pop .pop-h{font-family:var(--f-display);font-weight:900;color:var(--pi);font-size:calc(86px * var(--fit));
+  line-height:.98;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.deco-pop .pop-h em{font-style:normal;color:var(--hi);background:var(--hl);padding:0 .14em;margin:0 -.04em;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:.08em;
+  box-shadow:calc(var(--psh) * .6) calc(var(--psh) * .6) 0 var(--ink)}
+.deco-pop .pop-h b{color:var(--a2)}
+.pop-k{font-family:var(--f-body);font-weight:600;color:var(--pi);font-size:calc(31px * var(--fit));line-height:1.3;max-width:94%}
+.pop-k em,.pop-k b{font-style:normal;font-weight:800;background:var(--ink);color:#fff;padding:.02em .28em;border-radius:.2em;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* the card: cream, thick outline, hard shadow */
+.pop-card{position:relative;background:var(--cream);color:var(--ink);border:var(--pline) solid var(--ink);
+  border-radius:calc(22px * var(--fit));box-shadow:var(--psh) var(--psh) 0 var(--ink)}
+.pop-t{font-family:var(--f-display);font-weight:900;font-size:calc(36px * var(--fit));letter-spacing:-.02em;line-height:1.05}
+.pop-d{font-family:var(--f-body);font-weight:500;font-size:calc(25px * var(--fit));line-height:1.32;color:#2A2A2A}
+.pop-d em{font-style:normal;font-weight:800;color:var(--ink);background:var(--hl);padding:0 .15em}
+.pop-tag{display:inline-block;align-self:flex-start;font-family:var(--f-mono);font-weight:700;font-size:calc(20px * var(--fit));
+  letter-spacing:.1em;text-transform:uppercase;padding:calc(7px * var(--fit)) calc(14px * var(--fit));
+  border:3px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff}
+.pop-ic{flex:none;display:grid;place-items:center;width:calc(70px * var(--fit));height:calc(70px * var(--fit));
+  border:var(--pline) solid var(--ink);border-radius:calc(16px * var(--fit));background:var(--hl);color:var(--ink)}
+.pop-ic svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2.4}
+.pop-ic img{width:62%;height:62%}
+
+/* versus */
+.pop-versus{display:grid;grid-template-columns:1fr 1fr;gap:calc(30px * var(--fit));align-items:start;margin-top:calc(10px * var(--fit))}
+.pop-vs{padding:calc(28px * var(--fit)) calc(26px * var(--fit));display:flex;flex-direction:column;gap:calc(16px * var(--fit))}
+.pop-vs.bad{transform:rotate(-2.2deg);background:#FFE3E8}
+.pop-vs.bad .pop-tag{background:#FF3D6E;border-color:var(--ink)}
+.pop-vs.bad .pop-row span{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#FF3D6E}
+.pop-vs.good{transform:rotate(1.6deg) translateY(calc(26px * var(--fit)));background:#E6FFF2}
+.pop-vs.good .pop-tag{background:#16B86F}
+.pop-row{display:flex;gap:calc(14px * var(--fit));align-items:center;font-family:var(--f-body);font-weight:700;
+  font-size:calc(26px * var(--fit));line-height:1.25}
+.pop-row em{font-style:normal}
+.pop-row b{font-weight:900}
+.pop-mk{flex:none;display:grid;place-items:center;width:calc(40px * var(--fit));height:calc(40px * var(--fit));
+  border:3px solid var(--ink);border-radius:50%;color:#fff}
+.pop-vs.bad .pop-mk{background:#FF3D6E} .pop-vs.good .pop-mk{background:#16B86F}
+.pop-mk svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:3.4}
+
+/* grid */
+.pop-grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(28px * var(--fit))}
+.pop-cell{padding:calc(24px * var(--fit));display:flex;flex-direction:column;gap:calc(12px * var(--fit))}
+.pop-cell.c0{transform:rotate(-1.2deg)} .pop-cell.c1{transform:rotate(1deg)} .pop-cell.c2{transform:rotate(.8deg)} .pop-cell.c3{transform:rotate(-1deg)}
+.pop-cell.c1 .pop-ic{background:#FF5C8A} .pop-cell.c2 .pop-ic{background:#3DDC97} .pop-cell.c3 .pop-ic{background:#7FA2FF}
+.pop-top{display:flex;align-items:center;gap:calc(16px * var(--fit))}
+.pop-do{margin-top:auto;font-family:var(--f-body);font-weight:800;font-size:calc(22px * var(--fit));line-height:1.25;
+  background:var(--ink);color:#fff;border-radius:calc(12px * var(--fit));padding:calc(10px * var(--fit)) calc(14px * var(--fit))}
+.pop-do::before{content:'→ ';color:var(--hl)}
+.style-pop-yellow .pop-do::before{color:#FFD23F}
+
+/* steps: a zig-zag down the card */
+.pop-steps{display:flex;flex-direction:column;gap:calc(22px * var(--fit))}
+.pop-step{display:flex;gap:calc(22px * var(--fit));align-items:center;padding:calc(20px * var(--fit)) calc(26px * var(--fit));width:88%}
+.pop-step.s1{margin-left:12%}
+.pop-n{flex:none;display:grid;place-items:center;width:calc(76px * var(--fit));height:calc(76px * var(--fit));border-radius:50%;
+  background:var(--ink);color:#fff;font-family:var(--f-display);font-weight:900;font-size:calc(42px * var(--fit))}
+.pop-step:last-child .pop-n{background:#FFD23F;color:var(--ink);border:var(--pline) solid var(--ink)}
+
+/* chain: an architecture drawn as chunky boxes, the last one missing */
+.pop-chain{display:flex;flex-direction:column;align-items:flex-start}
+.pop-node{display:flex;align-items:center;gap:calc(20px * var(--fit));padding:calc(18px * var(--fit)) calc(24px * var(--fit));width:76%}
+.pop-node .pop-nx{display:flex;flex-direction:column;gap:calc(4px * var(--fit))}
+.pop-node.miss{background:transparent;border-style:dashed;box-shadow:none;width:92%;color:var(--pi);border-color:var(--pi);
+  outline:calc(6px * var(--fit)) solid rgba(255,255,255,.0)}
+.pop-node.miss .pop-d{color:var(--pi)}
+.pop-node.miss .pop-tag{position:absolute;right:calc(-14px * var(--fit));top:calc(-22px * var(--fit));transform:rotate(6deg);
+  background:#FFD23F;color:var(--ink);font-size:calc(22px * var(--fit))}
+.pop-q{flex:none;display:grid;place-items:center;width:calc(70px * var(--fit));height:calc(70px * var(--fit));border-radius:50%;
+  background:var(--ink);color:#FFD23F;font-family:var(--f-display);font-weight:900;font-size:calc(50px * var(--fit))}
+.pop-arw{width:var(--pline);height:calc(30px * var(--fit));background:var(--ink);margin-left:calc(58px * var(--fit));position:relative}
+.pop-arw::after{content:'';position:absolute;left:50%;bottom:calc(-4px * var(--fit));transform:translateX(-50%);
+  border:calc(10px * var(--fit)) solid transparent;border-top-color:var(--ink);border-bottom:0}
+.pop-arw.miss{background:repeating-linear-gradient(180deg,var(--pi) 0 6px,transparent 6px 12px)}
+.pop-arw.miss::after{border-top-color:var(--pi)}
+
+/* foot: the character and the closing line */
+.pop-foot{margin-top:auto;display:flex;align-items:center;gap:calc(22px * var(--fit))}
+.pop-cast{flex:none;display:flex;align-items:center;gap:calc(14px * var(--fit))}
+.pop-av{position:relative;width:calc(128px * var(--fit));height:calc(128px * var(--fit));border:var(--pline) solid var(--ink);
+  border-radius:50%;background:var(--cream);box-shadow:calc(var(--psh) * .7) calc(var(--psh) * .7) 0 var(--ink);overflow:visible}
+.pop-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.pop-av b{position:absolute;left:50%;bottom:calc(-14px * var(--fit));transform:translateX(-50%);background:var(--hl);color:var(--hi);
+  border:3px solid var(--ink);border-radius:999px;font-family:var(--f-mono);font-weight:700;font-size:calc(17px * var(--fit));
+  padding:calc(3px * var(--fit)) calc(10px * var(--fit));white-space:nowrap}
+.pop-bub{position:relative;background:#fff;color:var(--ink);border:var(--pline) solid var(--ink);border-radius:calc(20px * var(--fit));
+  padding:calc(14px * var(--fit)) calc(18px * var(--fit));font-family:var(--f-display);font-weight:900;font-size:calc(26px * var(--fit));
+  line-height:1.1;max-width:calc(260px * var(--fit));box-shadow:calc(var(--psh) * .6) calc(var(--psh) * .6) 0 var(--ink)}
+.pop-bub::before{content:'';position:absolute;left:calc(-17px * var(--fit));top:50%;transform:translateY(-50%);
+  border:calc(12px * var(--fit)) solid transparent;border-right-color:var(--ink);border-left:0}
+.pop-bub em{font-style:normal;background:var(--hl);color:var(--hi);padding:0 .12em}
+.pop-call{flex:1;background:var(--ink);color:#fff;border-radius:calc(18px * var(--fit));padding:calc(20px * var(--fit)) calc(24px * var(--fit));
+  font-family:var(--f-body);font-weight:700;font-size:calc(26px * var(--fit));line-height:1.3;transform:rotate(-1deg)}
+.pop-call em{font-style:normal;color:#FFD23F} .pop-call b{color:#7FA2FF}
+.deco-pop .stk-i{filter:drop-shadow(5px 6px 0 rgba(0,0,0,.85))}
+
+/* rotated cards and the hard shadow reach past their grid cell; the gutter keeps them inside the column
+   (the probe measures scrollWidth, and an overhang there reads as clipped copy) */
+.pop-versus,.pop-grid{padding:calc(8px * var(--fit)) calc(22px * var(--fit)) calc(14px * var(--fit)) calc(10px * var(--fit));box-sizing:border-box}
+
+/* the kicker stops short of the right edge so a sticker can sit beside the heading without covering words */
+.pop-k{max-width:78%}
+/* a highlighted word inside a card is always sun yellow: the ground's own highlighter is black on mint */
+.pop-d em{background:#FFD23F;color:var(--ink)}
+/* versus carries the least text, so it runs bigger and takes the free height */
+.pop-versus{flex:1;align-content:center}
+.pop-versus .pop-t{font-size:calc(44px * var(--fit))}
+.pop-versus .pop-row{font-size:calc(30px * var(--fit))}
+.pop-versus .pop-mk{width:calc(46px * var(--fit));height:calc(46px * var(--fit))}
+.pop-versus .pop-vs{gap:calc(22px * var(--fit));padding:calc(34px * var(--fit)) calc(30px * var(--fit))}
+
+/* a highlighted line sat on the descenders of the line above it ("missing" lost its g) */
+.deco-pop .pop-h{line-height:1.07}
+
+/* ---- added for mcp-server-tutorial: cover pair, code, shot, cta, logo badges, the N / M tag ---- */
+.pop-no{align-self:flex-start;font-family:var(--f-mono);font-weight:700;font-size:calc(22px * var(--fit));letter-spacing:.08em;
+  background:var(--ink);color:#fff;border-radius:999px;padding:calc(6px * var(--fit)) calc(16px * var(--fit));transform:rotate(-2deg)}
+
+/* a logo on a cream badge, outlined like everything else */
+.pop-lgs{display:flex;flex-wrap:wrap;gap:calc(14px * var(--fit))}
+.pop-lg{flex:none;display:grid;place-items:center;width:calc(66px * var(--fit));height:calc(66px * var(--fit));background:#fff;color:var(--ink);
+  border:3px solid var(--ink);border-radius:calc(16px * var(--fit));box-shadow:calc(var(--psh) * .45) calc(var(--psh) * .45) 0 var(--ink)}
+.pop-lg svg,.pop-lg img{width:60%;height:60%;display:block}
+.pop-lg svg{fill:currentColor}
+.pop-node .pop-lgs,.pop-step>.pop-lg{margin-left:auto}
+.pop-node{width:88%}
+.pop-vs .pop-lgs .pop-lg{width:calc(56px * var(--fit));height:calc(56px * var(--fit))}
+
+/* the editor: the dark console, given the pop outline and a hard shadow, tilted a touch */
+.pop-code{transform:rotate(-.8deg);margin:0 calc(10px * var(--fit))}
+.deco-pop .pop-code .console{border:var(--pline) solid var(--ink);border-radius:calc(20px * var(--fit));overflow:hidden;
+  box-shadow:var(--psh) var(--psh) 0 var(--ink)}
+.deco-pop .pop-code .ln.on{background:rgba(255,210,63,.16);box-shadow:inset 6px 0 0 #FFD23F}
+
+/* pills: one per part of the snippet, each its own colour */
+.pop-pills{display:flex;flex-direction:column;gap:calc(14px * var(--fit));padding:0 calc(22px * var(--fit)) 0 calc(10px * var(--fit))}
+.pop-pill{display:flex;align-items:baseline;gap:calc(14px * var(--fit));padding:calc(14px * var(--fit)) calc(20px * var(--fit));
+  font-family:var(--f-body);font-weight:600;font-size:calc(26px * var(--fit));line-height:1.25}
+.pop-pill b{flex:none;font-family:var(--f-display);font-weight:900;padding:calc(2px * var(--fit)) calc(12px * var(--fit));
+  border:3px solid var(--ink);border-radius:999px;background:#FFD23F}
+.pop-pill.c1 b{background:#FF5C8A;color:#fff} .pop-pill.c2 b{background:#3DDC97} .pop-pill.c3 b{background:#7FA2FF}
+.pop-pill:nth-child(odd){transform:rotate(-.6deg)} .pop-pill:nth-child(even){transform:rotate(.6deg);margin-left:4%}
+.pop-pill em{font-style:normal;background:#FFD23F;padding:0 .12em}
+.pop-pill code{font-family:var(--f-mono);font-size:.9em}
+
+/* a screenshot in a browser frame */
+.pop-shot{overflow:visible;padding:0;margin:0 calc(14px * var(--fit)) 0 calc(6px * var(--fit));transform:rotate(1deg)}
+.pop-shot img{display:block;width:100%;border-radius:0 0 calc(18px * var(--fit)) calc(18px * var(--fit))}
+.pop-sbar{display:flex;gap:calc(10px * var(--fit));padding:calc(12px * var(--fit)) calc(16px * var(--fit));border-bottom:var(--pline) solid var(--ink)}
+.pop-sbar u{width:calc(16px * var(--fit));height:calc(16px * var(--fit));border-radius:50%;border:3px solid var(--ink);background:#FF5C8A}
+.pop-sbar u+u{background:#FFD23F} .pop-sbar u+u+u{background:#3DDC97}
+.pop-cap{position:absolute;right:calc(-12px * var(--fit));top:calc(-20px * var(--fit));transform:rotate(4deg);background:#FFD23F;color:var(--ink);
+  font-size:calc(20px * var(--fit))}
+.pop-shot.sm{width:72%;align-self:flex-end;transform:rotate(2deg)}
+
+/* cover: the endpoint, an arrow, the tool */
+.pop-pair{display:flex;flex-direction:column;gap:0;padding:0 calc(22px * var(--fit)) 0 calc(10px * var(--fit))}
+.pop-pc{display:flex;align-items:center;gap:calc(24px * var(--fit));padding:calc(26px * var(--fit)) calc(28px * var(--fit))}
+.pop-pc .pop-lg{width:calc(84px * var(--fit));height:calc(84px * var(--fit))}
+.pop-pc:first-child{transform:rotate(-1.4deg);width:86%}
+.pop-pc.hot{background:var(--ink);color:#fff;transform:rotate(1.2deg);margin-left:8%}
+.pop-pc.hot .pop-d{color:#E8E2D6}
+.pop-pc.hot .pop-d em{background:#FFD23F;color:var(--ink)}
+.pop-mono{font-family:var(--f-mono);font-weight:700;font-size:calc(58px * var(--fit));letter-spacing:-.02em;line-height:1.1}
+.pop-pc.hot .pop-mono{color:#FFD23F}
+.pop-pair .pop-arw{margin-left:calc(150px * var(--fit));height:calc(46px * var(--fit))}
+
+/* cta: the thumbnail as a card, the link as a fat pill */
+.pop-vid{padding:0;overflow:hidden;transform:rotate(-1deg);margin:0 calc(14px * var(--fit)) 0 calc(6px * var(--fit))}
+.pop-vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pop-play{position:absolute;right:4%;bottom:7%;width:calc(118px * var(--fit));height:calc(82px * var(--fit));border-radius:calc(22px * var(--fit));
+  background:#FF0033;border:var(--pline) solid var(--ink);box-shadow:calc(var(--psh) * .6) calc(var(--psh) * .6) 0 var(--ink)}
+.pop-play::after{content:'';position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;
+  border-width:calc(18px * var(--fit)) 0 calc(18px * var(--fit)) calc(30px * var(--fit));border-color:transparent transparent transparent #fff}
+.pop-link{align-self:flex-start;display:flex;align-items:center;gap:calc(14px * var(--fit));background:var(--ink);color:#fff;border-radius:999px;
+  padding:calc(16px * var(--fit)) calc(30px * var(--fit));font-family:var(--f-mono);font-weight:700;font-size:calc(40px * var(--fit));transform:rotate(1.2deg)}
+.pop-link i{width:0;height:0;border-style:solid;border-width:calc(12px * var(--fit)) 0 calc(12px * var(--fit)) calc(20px * var(--fit));
+  border-color:transparent transparent transparent #FF0033}
+.pop-list{display:flex;flex-direction:column;gap:calc(14px * var(--fit));padding:calc(22px * var(--fit)) calc(26px * var(--fit));margin-right:calc(22px * var(--fit))}
+.pop-mk.ok{background:#16B86F}
+.pop-list code{font-family:var(--f-mono)}
+.pop-swipe{flex:none;align-self:center;font-family:var(--f-display);font-weight:900;font-size:calc(32px * var(--fit))}
+.pop-d code,.pop-call code{font-family:var(--f-mono);font-size:.9em;background:rgba(0,0,0,.08);padding:0 .2em;border-radius:.2em}
+.pop-call code{background:rgba(255,255,255,.14)}
+/* a mark follows the row's own verdict, so a "good" side can carry a cross and a struck side a tick */
+.pop-vs .pop-row.no .pop-mk{background:#FF3D6E} .pop-vs .pop-row.yes .pop-mk{background:#16B86F}
+/* the node tile keeps a light well on every ground: the mint and orange highlighter is ink, and an ink glyph vanished on it */
+.pop-node .pop-ic{background:#FFD23F;color:var(--ink)}
+.pop-ic.brand svg{fill:currentColor;stroke:none}
+/* the topic lockup: the soft well and the brand-tinted mark vanished on a saturated ground (grey MCP on blue),
+   so on pop it is a white badge with the ink outline, the mark in ink, the word in the ground's own ink */
+.deco-pop .hdr .topic{background:#fff;border:3px solid var(--ink);box-shadow:calc(var(--psh) * .45) calc(var(--psh) * .45) 0 var(--ink)}
+.deco-pop .hdr .topic svg,.deco-pop .hdr .topic img{fill:var(--ink);color:var(--ink);opacity:1}
+.deco-pop .hdr.slim > b{color:var(--pi);font-weight:900}

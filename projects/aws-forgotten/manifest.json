@@ -1,0 +1,108 @@
+{
+  "project": "aws-forgotten",
+  "brand": "lifetechfacts",
+  "scale": 2,
+  "generated": "2026-09-21",
+  "renders": [
+    {
+      "idea": "find-them",
+      "layout": "code",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/aws-forgotten/out/design/find-them--code--4x5.png",
+      "html": "projects/aws-forgotten/out/design/find-them--code--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.92,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 3,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "forgotten-resources",
+      "layout": "console-hero",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/aws-forgotten/out/design/forgotten-resources--console-hero--4x5.png",
+      "html": "projects/aws-forgotten/out/design/forgotten-resources--console-hero--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.78,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 3,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "forgotten-resources",
+      "layout": "dense-list",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/aws-forgotten/out/design/forgotten-resources--dense-list--4x5.png",
+      "html": "projects/aws-forgotten/out/design/forgotten-resources--dense-list--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 3,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "forgotten-resources",
+      "layout": "list-blocks",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/aws-forgotten/out/design/forgotten-resources--list-blocks--4x5.png",
+      "html": "projects/aws-forgotten/out/design/forgotten-resources--list-blocks--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.9,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 3,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "forgotten-resources",
+      "layout": "quad-grid",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/aws-forgotten/out/design/forgotten-resources--quad-grid--4x5.png",
+      "html": "projects/aws-forgotten/out/design/forgotten-resources--quad-grid--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.9,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 3,
+      "dropped": 0,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "image-content-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Transcript, text or URL in, branded social-media graphics out. HTML/CSS layouts rendered with Puppeteer.",
+  "scripts": {
+    "image": "node scripts/image.js",
+    "new": "node scripts/new-project.js",
+    "new-brand": "node scripts/new-brand.js",
+    "ingest": "node scripts/ingest.js",
+    "transcribe": "node scripts/transcribe.js",
+    "assets": "node scripts/fetch-assets.js",
+    "render": "node renderer/cli.js",
+    "render:all": "node renderer/cli.js --all",
+    "probe": "node scripts/probe.js",
+    "check-standalone": "node scripts/check-standalone.js",
+    "check-leads": "node scripts/check-leads.js",
+    "review": "node scripts/review.js",
+    "sheet": "node scripts/contact-sheet.js",
+    "preview": "node scripts/preview.js",
+    "copy": "node scripts/copy.js",
+    "social": "node scripts/social.js",
+    "export-post": "node scripts/export-post.js",
+    "setup": "node scripts/setup.js",
+    "doctor": "node scripts/setup.js --check",
+    "test": "node --test test/spec.test.js test/canvas.test.js test/console.test.js test/copy.test.js test/highlight.test.js test/icons.test.js test/fit.test.js test/style.test.js test/render.test.js test/social.test.js",
+    "post": "node scripts/post.js"
+  },
+  "devDependencies": {
+    "puppeteer": "^25.11.0",
+    "simple-icons": "^16.31.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

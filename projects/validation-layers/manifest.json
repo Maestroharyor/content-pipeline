@@ -1,0 +1,108 @@
+{
+  "project": "validation-layers",
+  "brand": "lifetechfacts",
+  "scale": 2,
+  "generated": "2026-09-21",
+  "renders": [
+    {
+      "idea": "frameworks",
+      "layout": "sheet",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/validation-layers/out/design/frameworks--sheet--4x5.png",
+      "html": "projects/validation-layers/out/design/frameworks--sheet--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 6,
+      "total": 6,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "gatekeeper",
+      "layout": "statement",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/validation-layers/out/design/gatekeeper--statement--4x5.png",
+      "html": "projects/validation-layers/out/design/gatekeeper--statement--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 3,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "lifecycle",
+      "layout": "steps",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/validation-layers/out/design/lifecycle--steps--4x5.png",
+      "html": "projects/validation-layers/out/design/lifecycle--steps--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 4,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "middleware-code",
+      "layout": "bento",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/validation-layers/out/design/middleware-code--bento--4x5.png",
+      "html": "projects/validation-layers/out/design/middleware-code--bento--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.8,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 4,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "validators",
+      "layout": "dense-list",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/validation-layers/out/design/validators--dense-list--4x5.png",
+      "html": "projects/validation-layers/out/design/validators--dense-list--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.95,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 6,
+      "total": 6,
+      "dropped": 0,
+      "ok": true
+    }
+  ]
+}

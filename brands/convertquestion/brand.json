@@ -1,0 +1,47 @@
+{
+  "slug": "convertquestion",
+  "name": "ConvertQuestion",
+  "tagline": "Short-form tech, answered",
+  "footerTagline": "",
+  "tokens": {
+    "brand": "#1266F1",
+    "page": "#F4F6FA",
+    "card": "#FFFFFF",
+    "ink": "#121826",
+    "ink2": "#5A6780",
+    "ink3": "#98A2B8",
+    "accent": "#1266F1",
+    "ok": "#00B74A",
+    "bad": "#DC2626",
+    "line": "#E5E9F0",
+    "band": "#121826",
+    "bandInk": "#FFFFFF",
+    "warnInk": "#8C5C00",
+    "warnBg": "#FFF6E6",
+    "warnDot": "#FFA900"
+  },
+  "fonts": {
+    "display": "ID",
+    "body": "Inter",
+    "mono": "JB"
+  },
+  "handles": [],
+  "links": {},
+  "chrome": {
+    "footerTitle": "Follow for more"
+  },
+  "defaults": {
+    "ratios": [
+      "4:5"
+    ],
+    "variants": 1,
+    "style": "terminal"
+  },
+  "platforms": [],
+  "voice": "",
+  "socialpilot": {
+    "accounts": [],
+    "note": "No ConvertQuestion account is connected to SocialPilot."
+  },
+  "TODO": "PLACEHOLDER \u2014 every value here is invented. Short-form tech video channel with no accounts, handles, palette, mark or domain on record. Ratios default to 9:16 first since it is a short-form channel. Do not use for real output until the palette and handles are set."
+}

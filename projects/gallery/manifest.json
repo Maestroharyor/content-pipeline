@@ -1,0 +1,1258 @@
+{
+  "project": "gallery",
+  "brand": "lifetechfacts",
+  "scale": 1,
+  "generated": "2026-10-10",
+  "renders": [
+    {
+      "idea": "bento",
+      "layout": "bento",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/design/bento--bento--1x1.png",
+      "html": "projects/gallery/out/design/bento--bento--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.8,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 5,
+      "dropped": 2,
+      "warning": "2 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "bento",
+      "layout": "bento",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/design/bento--bento--16x9.png",
+      "html": "projects/gallery/out/design/bento--bento--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 5,
+      "dropped": 1,
+      "warning": "1 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "bento",
+      "layout": "bento",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/design/bento--bento--4x5.png",
+      "html": "projects/gallery/out/design/bento--bento--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.85,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 5,
+      "dropped": 1,
+      "warning": "1 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "bento",
+      "layout": "bento",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/design/bento--bento--9x16.png",
+      "html": "projects/gallery/out/design/bento--bento--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 5,
+      "total": 5,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "carousel",
+      "layout": "carousel",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/carousel/02--carousel--1x1.png",
+      "html": "projects/gallery/out/carousel/02--carousel--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 7,
+      "warning": "7 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "carousel",
+      "layout": "carousel",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/carousel/02--carousel--16x9.png",
+      "html": "projects/gallery/out/carousel/02--carousel--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 10,
+      "dropped": 6,
+      "warning": "6 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "carousel",
+      "layout": "carousel",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/carousel/02--carousel--4x5.png",
+      "html": "projects/gallery/out/carousel/02--carousel--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 10,
+      "dropped": 6,
+      "warning": "6 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "carousel",
+      "layout": "carousel",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/carousel/02--carousel--9x16.png",
+      "html": "projects/gallery/out/carousel/02--carousel--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 5,
+      "total": 10,
+      "dropped": 5,
+      "warning": "5 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "code",
+      "layout": "code",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/design/code--code--1x1.png",
+      "html": "projects/gallery/out/design/code--code--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 7,
+      "warning": "7 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "code",
+      "layout": "code",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/design/code--code--16x9.png",
+      "html": "projects/gallery/out/design/code--code--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 7,
+      "warning": "7 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "code",
+      "layout": "code",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/design/code--code--4x5.png",
+      "html": "projects/gallery/out/design/code--code--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.92,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 10,
+      "dropped": 6,
+      "warning": "6 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "code",
+      "layout": "code",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/design/code--code--9x16.png",
+      "html": "projects/gallery/out/design/code--code--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 5,
+      "total": 10,
+      "dropped": 5,
+      "warning": "5 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "comparison",
+      "layout": "comparison",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/design/comparison--comparison--1x1.png",
+      "html": "projects/gallery/out/design/comparison--comparison--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.94,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 3,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "comparison",
+      "layout": "comparison",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/design/comparison--comparison--16x9.png",
+      "html": "projects/gallery/out/design/comparison--comparison--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 3,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "comparison",
+      "layout": "comparison",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/design/comparison--comparison--4x5.png",
+      "html": "projects/gallery/out/design/comparison--comparison--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 3,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "comparison",
+      "layout": "comparison",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/design/comparison--comparison--9x16.png",
+      "html": "projects/gallery/out/design/comparison--comparison--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 3,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "console-hero",
+      "layout": "console-hero",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/design/console-hero--console-hero--1x1.png",
+      "html": "projects/gallery/out/design/console-hero--console-hero--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.88,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 2,
+      "total": 10,
+      "dropped": 8,
+      "warning": "8 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "console-hero",
+      "layout": "console-hero",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/design/console-hero--console-hero--16x9.png",
+      "html": "projects/gallery/out/design/console-hero--console-hero--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 7,
+      "warning": "7 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "console-hero",
+      "layout": "console-hero",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/design/console-hero--console-hero--4x5.png",
+      "html": "projects/gallery/out/design/console-hero--console-hero--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.82,
+        "degraded": [
+          "dropSub",
+          "tighten",
+          "trim"
+        ],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 8,
+      "warning": "8 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "console-hero",
+      "layout": "console-hero",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/design/console-hero--console-hero--9x16.png",
+      "html": "projects/gallery/out/design/console-hero--console-hero--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.88,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 10,
+      "dropped": 6,
+      "warning": "6 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "counted",
+      "layout": "sheet",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/design/counted--sheet--1x1.png",
+      "html": "projects/gallery/out/design/counted--sheet--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 6,
+      "total": 6,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "counted",
+      "layout": "sheet",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/design/counted--sheet--16x9.png",
+      "html": "projects/gallery/out/design/counted--sheet--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 6,
+      "total": 6,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "counted",
+      "layout": "sheet",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/design/counted--sheet--4x5.png",
+      "html": "projects/gallery/out/design/counted--sheet--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 6,
+      "total": 6,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "counted",
+      "layout": "sheet",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/design/counted--sheet--9x16.png",
+      "html": "projects/gallery/out/design/counted--sheet--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 6,
+      "total": 6,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "dense-list",
+      "layout": "dense-list",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/design/dense-list--dense-list--1x1.png",
+      "html": "projects/gallery/out/design/dense-list--dense-list--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 6,
+      "total": 10,
+      "dropped": 4,
+      "warning": "4 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "dense-list",
+      "layout": "dense-list",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/design/dense-list--dense-list--16x9.png",
+      "html": "projects/gallery/out/design/dense-list--dense-list--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 9,
+      "total": 10,
+      "dropped": 1,
+      "warning": "1 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "dense-list",
+      "layout": "dense-list",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/design/dense-list--dense-list--4x5.png",
+      "html": "projects/gallery/out/design/dense-list--dense-list--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.85,
+        "degraded": [
+          "dropSub"
+        ],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 10,
+      "total": 10,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "dense-list",
+      "layout": "dense-list",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/design/dense-list--dense-list--9x16.png",
+      "html": "projects/gallery/out/design/dense-list--dense-list--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.76,
+        "degraded": [
+          "dropSub"
+        ],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 10,
+      "total": 10,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "diagram",
+      "layout": "diagram",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/design/diagram--diagram--1x1.png",
+      "html": "projects/gallery/out/design/diagram--diagram--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 7,
+      "warning": "7 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "diagram",
+      "layout": "diagram",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/design/diagram--diagram--16x9.png",
+      "html": "projects/gallery/out/design/diagram--diagram--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 10,
+      "dropped": 6,
+      "warning": "6 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "diagram",
+      "layout": "diagram",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/design/diagram--diagram--4x5.png",
+      "html": "projects/gallery/out/design/diagram--diagram--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 10,
+      "dropped": 6,
+      "warning": "6 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "diagram",
+      "layout": "diagram",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/design/diagram--diagram--9x16.png",
+      "html": "projects/gallery/out/design/diagram--diagram--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 5,
+      "total": 10,
+      "dropped": 5,
+      "warning": "5 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "list-blocks",
+      "layout": "list-blocks",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/design/list-blocks--list-blocks--1x1.png",
+      "html": "projects/gallery/out/design/list-blocks--list-blocks--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 7,
+      "warning": "7 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "list-blocks",
+      "layout": "list-blocks",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/design/list-blocks--list-blocks--16x9.png",
+      "html": "projects/gallery/out/design/list-blocks--list-blocks--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 7,
+      "warning": "7 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "list-blocks",
+      "layout": "list-blocks",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/design/list-blocks--list-blocks--4x5.png",
+      "html": "projects/gallery/out/design/list-blocks--list-blocks--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.9,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 7,
+      "warning": "7 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "list-blocks",
+      "layout": "list-blocks",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/design/list-blocks--list-blocks--9x16.png",
+      "html": "projects/gallery/out/design/list-blocks--list-blocks--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 10,
+      "dropped": 6,
+      "warning": "6 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "quad-grid",
+      "layout": "quad-grid",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/design/quad-grid--quad-grid--1x1.png",
+      "html": "projects/gallery/out/design/quad-grid--quad-grid--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.85,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 10,
+      "dropped": 6,
+      "warning": "6 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "quad-grid",
+      "layout": "quad-grid",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/design/quad-grid--quad-grid--16x9.png",
+      "html": "projects/gallery/out/design/quad-grid--quad-grid--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 10,
+      "dropped": 6,
+      "warning": "6 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "quad-grid",
+      "layout": "quad-grid",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/design/quad-grid--quad-grid--4x5.png",
+      "html": "projects/gallery/out/design/quad-grid--quad-grid--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.85,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 10,
+      "dropped": 6,
+      "warning": "6 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "quad-grid",
+      "layout": "quad-grid",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/design/quad-grid--quad-grid--9x16.png",
+      "html": "projects/gallery/out/design/quad-grid--quad-grid--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.9,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 10,
+      "dropped": 6,
+      "warning": "6 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "quote",
+      "layout": "quote",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/design/quote--quote--1x1.png",
+      "html": "projects/gallery/out/design/quote--quote--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 10,
+      "total": 10,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "quote",
+      "layout": "quote",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/design/quote--quote--16x9.png",
+      "html": "projects/gallery/out/design/quote--quote--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 10,
+      "total": 10,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "quote",
+      "layout": "quote",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/design/quote--quote--4x5.png",
+      "html": "projects/gallery/out/design/quote--quote--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 10,
+      "total": 10,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "quote",
+      "layout": "quote",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/design/quote--quote--9x16.png",
+      "html": "projects/gallery/out/design/quote--quote--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 10,
+      "total": 10,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "sheet",
+      "layout": "sheet",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/design/sheet--sheet--1x1.png",
+      "html": "projects/gallery/out/design/sheet--sheet--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 9,
+      "total": 10,
+      "dropped": 1,
+      "warning": "1 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "sheet",
+      "layout": "sheet",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/design/sheet--sheet--16x9.png",
+      "html": "projects/gallery/out/design/sheet--sheet--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 10,
+      "total": 10,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "sheet",
+      "layout": "sheet",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/design/sheet--sheet--4x5.png",
+      "html": "projects/gallery/out/design/sheet--sheet--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.9,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 10,
+      "total": 10,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "sheet",
+      "layout": "sheet",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/design/sheet--sheet--9x16.png",
+      "html": "projects/gallery/out/design/sheet--sheet--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 10,
+      "total": 10,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "stat-hero",
+      "layout": "stat-hero",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/design/stat-hero--stat-hero--1x1.png",
+      "html": "projects/gallery/out/design/stat-hero--stat-hero--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 2,
+      "total": 10,
+      "dropped": 8,
+      "warning": "8 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "stat-hero",
+      "layout": "stat-hero",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/design/stat-hero--stat-hero--16x9.png",
+      "html": "projects/gallery/out/design/stat-hero--stat-hero--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 7,
+      "warning": "7 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "stat-hero",
+      "layout": "stat-hero",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/design/stat-hero--stat-hero--4x5.png",
+      "html": "projects/gallery/out/design/stat-hero--stat-hero--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 7,
+      "warning": "7 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "stat-hero",
+      "layout": "stat-hero",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/design/stat-hero--stat-hero--9x16.png",
+      "html": "projects/gallery/out/design/stat-hero--stat-hero--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 10,
+      "dropped": 6,
+      "warning": "6 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "statement",
+      "layout": "statement",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/design/statement--statement--1x1.png",
+      "html": "projects/gallery/out/design/statement--statement--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 7,
+      "warning": "7 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "statement",
+      "layout": "statement",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/design/statement--statement--16x9.png",
+      "html": "projects/gallery/out/design/statement--statement--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 7,
+      "warning": "7 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "statement",
+      "layout": "statement",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/design/statement--statement--4x5.png",
+      "html": "projects/gallery/out/design/statement--statement--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 7,
+      "warning": "7 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "statement",
+      "layout": "statement",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/design/statement--statement--9x16.png",
+      "html": "projects/gallery/out/design/statement--statement--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 10,
+      "dropped": 7,
+      "warning": "7 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "steps",
+      "layout": "steps",
+      "ratio": "1:1",
+      "w": 1080,
+      "h": 1080,
+      "png": "projects/gallery/out/design/steps--steps--1x1.png",
+      "html": "projects/gallery/out/design/steps--steps--1x1.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 10,
+      "dropped": 6,
+      "warning": "6 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "steps",
+      "layout": "steps",
+      "ratio": "16:9",
+      "w": 1920,
+      "h": 1080,
+      "png": "projects/gallery/out/design/steps--steps--16x9.png",
+      "html": "projects/gallery/out/design/steps--steps--16x9.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 10,
+      "dropped": 6,
+      "warning": "6 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "steps",
+      "layout": "steps",
+      "ratio": "4:5",
+      "w": 1080,
+      "h": 1350,
+      "png": "projects/gallery/out/design/steps--steps--4x5.png",
+      "html": "projects/gallery/out/design/steps--steps--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.9,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 5,
+      "total": 10,
+      "dropped": 5,
+      "warning": "5 item(s) not shown",
+      "ok": true
+    },
+    {
+      "idea": "steps",
+      "layout": "steps",
+      "ratio": "9:16",
+      "w": 1080,
+      "h": 1920,
+      "png": "projects/gallery/out/design/steps--steps--9x16.png",
+      "html": "projects/gallery/out/design/steps--steps--9x16.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 7,
+      "total": 10,
+      "dropped": 3,
+      "warning": "3 item(s) not shown",
+      "ok": true
+    }
+  ]
+}

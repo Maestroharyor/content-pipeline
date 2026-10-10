@@ -1,0 +1,582 @@
+/* Stage, brand chrome and the shared card vocabulary. Geometry only from the CSS vars core/canvas.js writes.
+   --fit is the auto-fit scalar (core/fit.js): every type size and gap is multiplied by it. */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#0B0E14}
+body{display:flex;align-items:center;justify-content:center;min-height:100vh}
+
+#stage{
+  position:relative;width:var(--sw);height:var(--sh);overflow:hidden;
+  background:var(--c-page);color:var(--c-ink);
+  font-family:var(--f-body),system-ui,sans-serif;font-synthesis:none;
+  -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;
+}
+/* The corner wash moved into core/styles/deco.css as the `wash` device, where it follows
+   var(--c-brand) instead of a hardcoded rgba that was the wrong hue on every brand but one. */
+
+/* ---------- brand header ---------- */
+/* The header starts at the safe line, not at the top of the page: its contents are not exempt from
+   the safe area the way the full-bleed footer band is, so centring them in the whole band put the
+   topic tile above it. */
+.hdr{position:absolute;left:var(--gx);top:var(--safe-t);width:calc(var(--sw) - var(--gx)*2);
+  height:calc(var(--hdr) - var(--safe-t));display:flex;align-items:center;gap:calc(20px * var(--fit))}
+.hdr .mark{width:calc((var(--hdr) - var(--safe-t)) * .62);height:calc((var(--hdr) - var(--safe-t)) * .62);flex:none}
+.hdr .mark svg,.hdr .mark img{width:100%;height:100%;display:block}
+.hdr .who{display:flex;flex-direction:column;gap:calc(3px * var(--fit));min-width:0}
+.hdr .name{font-family:var(--f-display);font-weight:800;color:var(--c-brand);
+  font-size:calc(31px * var(--tsc) * var(--fit));letter-spacing:-.015em;line-height:1.1}
+.hdr .tag{font-weight:500;color:var(--c-ink2);font-size:calc(19px * var(--tsc) * var(--fit));line-height:1.2}
+.hdr .chip{margin-left:auto;flex:none;display:flex;align-items:center;gap:calc(10px * var(--fit));
+  background:var(--c-card);border-radius:999px;padding:calc(11px * var(--fit)) calc(22px * var(--fit));
+  box-shadow:0 2px 10px rgba(18,24,38,.07)}
+/* the topic dot follows the style's accent; it was pinned to AWS orange, which fought every style */
+.hdr .chip i{width:calc(11px * var(--fit));height:calc(11px * var(--fit));border-radius:50%;background:var(--c-chip,var(--c-accent));flex:none}
+.hdr .chip b{font-family:var(--f-display);font-weight:700;color:var(--c-ink);font-size:calc(23px * var(--tsc) * var(--fit));letter-spacing:-.01em}
+
+/* the slim lockup: topic mark + topic word on the left, our mark small on the right */
+.hdr.slim{gap:calc(16px * var(--fit))}
+.hdr.slim > b{font-family:var(--f-display);font-weight:800;color:var(--c-ink2);
+  font-size:calc(25px * var(--tsc) * var(--fit));letter-spacing:-.01em;line-height:1}
+.hdr.slim .mark{margin-left:auto;width:calc((var(--hdr) - var(--safe-t)) * .74);height:calc((var(--hdr) - var(--safe-t)) * .74);opacity:.9}
+.hdr .topic{flex:none;width:calc((var(--hdr) - var(--safe-t)) * .82);height:calc((var(--hdr) - var(--safe-t)) * .82);
+  border-radius:calc(13px * var(--fit));display:grid;place-items:center;
+  background:color-mix(in srgb,var(--tint,var(--c-accent)) 16%,transparent)}
+.hdr .topic svg,.hdr .topic img{width:62%;height:62%;display:block;
+  fill:var(--tint,var(--c-accent));color:var(--tint,var(--c-accent))}
+.hdr .topic.bleed{background:none;overflow:hidden}
+.hdr .topic.bleed svg{width:100%;height:100%}
+
+/* ---------- brand footer ---------- */
+.ftr{position:absolute;left:0;bottom:0;width:var(--sw);height:var(--ftr);background:var(--c-band);
+  display:flex;align-items:center;gap:calc(14px * var(--fit));padding:0 var(--gx);color:var(--c-bandInk)}
+.ftr .mark{width:calc(var(--ftr) * .48);height:calc(var(--ftr) * .48);flex:none;opacity:.95}
+.ftr .mark svg,.ftr .mark img{width:100%;height:100%;display:block}
+.ftr .who{display:flex;flex-direction:column;gap:calc(2px * var(--fit))}
+.ftr .t1{font-family:var(--f-display);font-weight:800;font-size:calc(26px * var(--tsc) * var(--fit));
+  letter-spacing:-.015em;white-space:nowrap}
+/* one line, always: the band is a fixed height and a wrap pushes it through the safe area */
+.ftr .t2{font-weight:500;font-size:calc(17px * var(--tsc) * var(--fit));opacity:.82;white-space:nowrap}
+.ftr .nets{margin-left:auto;display:flex;align-items:center;gap:calc(10px * var(--fit));flex:none}
+.ftr .net{display:flex;align-items:center;gap:calc(7px * var(--fit));background:rgba(255,255,255,.13);
+  border-radius:999px;padding:calc(9px * var(--fit)) calc(13px * var(--fit))}
+/* glyph-only pills (4+ handles) should be round, not stretched pill shapes */
+.ftr .net:not(:has(b)){padding:calc(11px * var(--fit));border-radius:50%}
+.ftr .net svg{width:calc(21px * var(--fit));height:calc(21px * var(--fit));fill:#fff;display:block;flex:none}
+.ftr .net .in{width:calc(21px * var(--fit));height:calc(21px * var(--fit));border-radius:4px;background:#0A66C2;color:#fff;
+  font-family:var(--f-display);font-weight:800;font-size:calc(13px * var(--fit));display:grid;place-items:center;flex:none}
+.ftr .net b{font-weight:600;font-size:calc(19px * var(--tsc) * var(--fit));white-space:nowrap}
+/* Three labelled pills is the widest this band ever gets, and a handle is not always short:
+   `@lifetechfactsofficial`, which lifetechfacts used on two of three networks, overflowed the safe
+   area at 19px. The pills stay sized for a handle that long, not for the shortest one on file. */
+.ftr .net b{font-size:calc(16px * var(--tsc) * var(--fit))}
+/* narrow families drop the handle text and keep the glyphs */
+.family-portrait-tall .ftr .nets{gap:calc(10px * var(--fit))}
+.family-landscape .ftr .net b{font-size:calc(16px * var(--tsc) * var(--fit))}
+
+/* ---------- body ---------- */
+/* --ch runs from the header straight to the footer band, so the last block on a card (a swipe prompt, a
+   callout, the video card) sat flush on the footer. The bottom padding is that clearance, for every layout. */
+#body{position:absolute;left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch);
+  display:flex;flex-direction:column;gap:calc(var(--gap) * var(--fit));justify-content:space-between;
+  padding-bottom:calc(var(--gap) * 1.6)}
+
+/* headline block */
+.head{display:flex;align-items:flex-start;gap:calc(22px * var(--fit));flex:none}
+.head .n{font-family:var(--f-display);font-weight:900;color:var(--c-brand);line-height:.84;
+  font-size:calc(var(--h-size) * 1.18 * var(--hfit,var(--fit)));letter-spacing:-.04em;flex:none}
+.head .txt{display:flex;flex-direction:column;gap:calc(9px * var(--fit));min-width:0}
+/* A card whose entry point is a hero (a snippet, a console, a number) sizes its headline back to the
+   pre-hook 62px: the hero is what the eye lands on, and the headline is the second thing read. */
+.head.hero .h1{font-size:calc(var(--h-size) * .82 * var(--hfit,var(--fit)))}
+.head.hero .n{font-size:calc(var(--h-size) * .97 * var(--hfit,var(--fit)))}
+
+/* --hfit, not --fit: the entry point is the last thing allowed to shrink. See core/fit.js. */
+.h1{font-family:var(--f-display);font-weight:800;color:var(--c-ink);line-height:1.04;
+  font-size:calc(var(--h-size) * var(--hfit,var(--fit)));letter-spacing:-.028em;text-wrap:balance}
+/* the style's accent, not the brand's: this is the one place a reader sees which style they are in */
+.h1 em,.kicker em{font-style:normal;color:var(--c-accent)}
+/* The kicker carries the emphasis now. Headlines became a plain promise ("How to make your app feel
+   faster") with the count and the turn on the second line, so the phrase worth colouring moved down
+   with them — and `.kicker em` was never styled, which rendered it as flat grey body copy. */
+/* <b> is the style's SECOND accent. Every reference headline that reads well segments two or three
+   phrases by colour; one <em> can only ever mark one idea. font-weight is inherited on purpose —
+   this is a colour role, not a bolder word inside an already-800 headline. */
+.h1 b,.kicker b{color:var(--c-accent2,var(--c-accent));font-weight:600}
+/* The series marker above a headline. Same treatment statement.js uses for its own eyebrow, so an
+   episode label looks identical whichever layout the card wears. */
+.eyebrow{font-weight:700;color:var(--c-accent);line-height:1.2;text-transform:uppercase;
+  letter-spacing:.08em;font-size:calc(var(--k-size) * .78 * var(--hfit,var(--fit)))}
+.kicker{font-weight:500;color:var(--c-ink2);line-height:1.3;font-size:calc(var(--k-size) * var(--hfit,var(--fit)));text-wrap:pretty}
+
+/* cards */
+.stack{display:flex;flex-direction:column;gap:calc(var(--gap) * var(--fit));flex:1 0 auto;
+  justify-content:space-between}
+/* stacked field labels: the narrow columns of a landscape card have no room for a label gutter */
+.row.stacked{flex-direction:column;align-items:stretch;gap:calc(3px * var(--fit))}
+.row.stacked .lbl{width:auto}
+.grid{display:grid;gap:calc(var(--gap) * var(--fit));min-height:0;flex:0 1 auto;
+  grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));align-content:start}
+.card{background:var(--c-card);border-radius:calc(20px * var(--fit));padding:calc(var(--pad) * var(--fit));
+  position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(18,24,38,.05);min-width:0}
+.card.invert{background:var(--c-brand);color:var(--c-bandInk)}
+.card.invert .t,.card.invert .d{color:inherit}
+/* On a brand-filled card the key phrase cannot also be the brand colour: it vanishes into the
+   background. Invert the relationship instead — the em stays full strength and the rest steps back. */
+.card.invert .h1{color:color-mix(in srgb, var(--c-bandInk) 66%, transparent)}
+.card.invert .h1 em,.card.invert .sub{color:var(--c-bandInk)}
+.card .ghost{position:absolute;right:calc(20px * var(--fit));top:calc(14px * var(--fit));
+  font-family:var(--f-display);font-weight:900;font-size:calc(46px * var(--fit));color:var(--c-ink);opacity:.07;letter-spacing:-.03em}
+.card .idx{font-family:var(--f-display);font-weight:800;color:var(--c-ink3);opacity:.5;
+  font-size:calc(22px * var(--fit));letter-spacing:.02em}
+
+/* icon tile */
+.tile{border-radius:calc(13px * var(--fit));display:grid;place-items:center;flex:none;
+  width:calc(56px * var(--fit));height:calc(56px * var(--fit));background:var(--tint,var(--c-brand))}
+.tile svg,.tile img{width:62%;height:62%;display:block;color:#fff;fill:#fff}
+/* an AWS Architecture icon already is a coloured square: let it fill the tile, just round the corners */
+.tile.bleed{background:none;overflow:hidden}
+/* a soft tile carries a brand-coloured glyph rather than a white one */
+.tile.soft{background:color-mix(in srgb,var(--c-brand) 12%,transparent)}
+.tile.soft svg{fill:var(--c-brand);color:var(--c-brand)}
+/* `own` = the mark is drawn in its own brand colour on a wash of the same colour. A solid tile with a
+   white glyph would also work, but twelve saturated squares on one card fight each other and the
+   reference cards that read best (Python libraries, Tailwind) put the logo's colour in the glyph and
+   keep the tile quiet. Works on either ground because the wash is a percentage of the same hue. */
+.tile.own{background:color-mix(in srgb,var(--tint) 16%,transparent)}
+/* Lucide ships `fill="none" stroke="currentColor"`, and a CSS `fill` beats a presentation attribute:
+   every rule that paints a tile glyph (`.tile svg`, `.tile.soft svg`, `.hdr .topic svg`) was therefore
+   flooding outline icons into solid blobs. It went unnoticed while they were white on brand blue and
+   became obvious the moment the glyph took the mark's own colour. The attribute is the contract, so
+   honour it: stroke-based icons are coloured through `color`, which drives `currentColor`. */
+svg[fill="none"]{fill:none !important}
+.tile.own svg,.tile.own img{fill:var(--tint);color:var(--tint)}
+.tile.bleed svg{width:100%;height:100%}
+.tile.sm{width:calc(42px * var(--fit));height:calc(42px * var(--fit));border-radius:calc(10px * var(--fit))}
+
+/* numbered pill */
+.pill{flex:none;display:grid;place-items:center;background:var(--c-brand);color:#fff;border-radius:calc(11px * var(--fit));
+  width:calc(46px * var(--fit));height:calc(46px * var(--fit));
+  font-family:var(--f-display);font-weight:800;font-size:calc(24px * var(--fit))}
+
+/* text inside cards */
+.t{font-family:var(--f-display);font-weight:800;color:var(--c-ink);line-height:1.06;
+  font-size:calc(38px * var(--ts) * var(--fit));letter-spacing:-.022em}
+.t.sm{font-size:calc(28px * var(--ts) * var(--fit))}
+.sub{font-weight:600;color:var(--c-ink3);font-size:calc(21px * var(--ts) * var(--fit));line-height:1.2}
+.d{font-weight:500;color:var(--c-ink);font-size:calc(23px * var(--ts) * var(--fit));line-height:1.34;text-wrap:pretty}
+/* same rule as .h1 em: emphasis is the style's accent, so a card and its headline agree */
+.d em{font-style:normal;font-weight:700;color:var(--c-accent)}
+.d b,.sub b{color:var(--c-accent2,var(--c-accent));font-weight:700}
+.row{display:flex;align-items:baseline;gap:calc(16px * var(--fit))}
+.row .lbl{flex:none;font-weight:700;font-size:calc(20px * var(--ts) * var(--fit));color:var(--c-brand);
+  width:calc(150px * var(--fit))}
+.row .lbl.ok{color:var(--c-ok)}
+
+/* inset note */
+.note{display:flex;align-items:flex-start;gap:calc(14px * var(--fit));background:var(--c-page);
+  border-left:calc(4px * var(--fit)) solid var(--c-brand);border-radius:calc(10px * var(--fit));
+  padding:calc(16px * var(--fit)) calc(18px * var(--fit))}
+.note .d{font-size:calc(21px * var(--ts) * var(--fit));font-weight:600}
+
+/* callout */
+.callout{flex:none;display:flex;align-items:center;gap:calc(20px * var(--fit));border-radius:calc(18px * var(--fit));
+  padding:calc(22px * var(--fit)) calc(26px * var(--fit));background:var(--c-warnBg);
+  border:calc(1.5px * var(--fit)) solid color-mix(in srgb,var(--c-warnDot) 34%,transparent)}
+.callout .dot{flex:none;width:calc(52px * var(--fit));height:calc(52px * var(--fit));border-radius:50%;
+  background:var(--c-warnDot);display:grid;place-items:center}
+.callout .dot svg{width:56%;height:56%;fill:#fff}
+.callout .d{font-weight:700;color:var(--c-ink);font-size:calc(25px * var(--ts) * var(--fit))}
+.callout .d em{color:var(--c-warnInk)}
+.callout .d b{color:var(--c-warnInk)}
+.callout.tip{background:var(--c-card);border-color:var(--c-line)}
+.callout.tip .dot{background:color-mix(in srgb,var(--c-brand) 12%,transparent)}
+.callout.tip .dot svg{fill:var(--c-brand)}
+
+/* checklist */
+.checks{display:grid;gap:calc(13px * var(--fit));grid-template-columns:repeat(var(--ccols,1),minmax(0,1fr))}
+.check{display:flex;align-items:flex-start;gap:calc(13px * var(--fit))}
+.check i{flex:none;width:calc(27px * var(--fit));height:calc(27px * var(--fit));border-radius:calc(7px * var(--fit));
+  background:var(--c-brand);display:grid;place-items:center;margin-top:calc(2px * var(--fit))}
+.check i svg{width:64%;height:64%;fill:#fff}
+/* a tick means yes and a cross means no, so they must not be the same colour */
+.check.good i{background:var(--c-ok)}
+.check.bad i{background:var(--c-bad,var(--c-warnDot))}
+.check .d{font-weight:600;font-size:calc(22px * var(--ts) * var(--fit))}
+.card.invert .check i{background:rgba(255,255,255,.22)}
+/* `statement` has one sentence and a whole frame to spend, so its support rows are set larger than
+   the same rows inside a card, where they sit under a title and must stay subordinate to it. */
+.checks.lg{gap:calc(20px * var(--fit))}
+.checks.lg .check{gap:calc(18px * var(--fit))}
+.checks.lg .check i{width:calc(34px * var(--fit));height:calc(34px * var(--fit));border-radius:calc(9px * var(--fit))}
+.checks.lg .check .d{font-size:calc(29px * var(--ts) * var(--fit))}
+
+code{font-family:var(--f-mono);font-size:.88em;background:var(--c-page);border-radius:5px;padding:.08em .34em}
+.card.invert code{background:rgba(255,255,255,.16)}
+
+/* ---------- auto-fit degradations (core/fit.js) ---------- */
+.deg-dropsub .sub,.deg-dropsub .card .ghost{display:none}
+.deg-tighten{--gap:14px;--pad:22px}
+.deg-tighten .card{border-radius:calc(16px * var(--fit))}
+
+/* ---------- diagram flow ---------- */
+/* Grow into the space, never shrink out of it. Shrinking squeezed each stretched node 6px under its
+   own content height, so the card clipped its last line and the fit pass walked all the way down to
+   0.82 to relieve a box that was only short because it had been allowed to shrink. Growing fills the
+   frame and costs nothing, because a flow that is genuinely too tall now overflows #body and fails. */
+.flow{display:flex;gap:calc(14px * var(--fit));align-items:stretch;flex:1 0 auto}
+.flow.col{flex-direction:column}
+.flow.row{flex-direction:row}
+.flow .node{flex:1;display:flex;flex-direction:column;gap:calc(9px * var(--fit))}
+.flow.col .node{flex-direction:row;align-items:center;gap:calc(16px * var(--fit))}
+.flow.col .node .t,.flow.col .node .sub{flex:none}
+.arrow{flex:none;display:grid;place-items:center;color:var(--c-ink3)}
+.arrow svg{width:calc(30px * var(--fit));height:calc(30px * var(--fit));fill:currentColor}
+/* Rotate the glyph, not the box. In a column flow the arrow container is a full-width block,
+   so rotating IT sweeps a 960px-tall bounding box that inflates #body's scrollHeight and makes
+   the fit gate trim real content to chase an overflow that is not there. */
+.arrow.down svg{transform:rotate(90deg)}
+
+/* ---------- sheet: the dense cheat-sheet grid ---------- */
+.sheet{flex:1 0 auto;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));
+  gap:calc(var(--gap) * var(--fit));align-content:stretch;counter-reset:cell}
+.sheet .cell{background:var(--c-card);border:1px solid var(--c-line);border-radius:calc(16px * var(--fit));
+  padding:calc(var(--pad) * .62 * var(--fit));display:flex;flex-direction:column;
+  gap:calc(9px * var(--fit));min-width:0}
+.sheet .ch{display:flex;align-items:center;gap:calc(11px * var(--fit));min-width:0}
+.sheet .cn{min-width:0;display:flex;flex-direction:column;gap:calc(2px * var(--fit))}
+/* a cell title is a name, and a name must not be hyphenated across two lines */
+.sheet .cn .t{font-size:calc(24px * var(--ts) * var(--fit));line-height:1.1;overflow-wrap:break-word}
+.sheet .cn .sub{font-size:calc(17px * var(--ts) * var(--fit));line-height:1.15}
+.sheet .pts{list-style:none;display:flex;flex-direction:column;gap:calc(5px * var(--fit))}
+.sheet .pts li{position:relative;padding-left:calc(15px * var(--fit));font-weight:500;color:var(--c-ink2);
+  font-size:calc(19px * var(--ts) * var(--fit));line-height:1.28;text-wrap:pretty}
+.sheet .pts li::before{content:"";position:absolute;left:0;top:calc(9px * var(--ts) * var(--fit));
+  width:calc(5px * var(--fit));height:calc(5px * var(--fit));border-radius:50%;background:var(--c-accent);opacity:.85}
+.sheet .pts li em{font-style:normal;font-weight:700;color:var(--c-ink)}
+/* the count made visible: each cell carries its own index, small and out of the way */
+.sheet.num .cell{counter-increment:cell}
+.sheet.num .ch::after{content:counter(cell);margin-left:auto;flex:none;align-self:flex-start;
+  font-family:var(--f-display);font-weight:800;font-size:calc(17px * var(--fit));
+  color:var(--c-ink3);opacity:.7;line-height:1}
+/* four across is tight: drop to a single line of copy and a smaller name */
+.family-landscape .sheet .cn .t{font-size:calc(21px * var(--ts) * var(--fit))}
+.family-landscape .sheet .pts li{font-size:calc(17px * var(--ts) * var(--fit))}
+
+/* ---------- bento: mixed blocks on one card ---------- */
+.bento{flex:1 0 auto;display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));
+  gap:calc(var(--gap) * var(--fit));align-content:stretch}
+.bento .bk{background:var(--c-card);border:1px solid var(--c-line);border-radius:calc(18px * var(--fit));
+  padding:calc(var(--pad) * .7 * var(--fit));min-width:0;display:flex;flex-direction:column;
+  gap:calc(12px * var(--fit))}
+.bento .bk.wide{grid-column:1 / -1}
+/* a code block brings its own window chrome, so the block around it is only a gap */
+.bento .bk-code{background:none;border:0;padding:0;gap:calc(10px * var(--fit))}
+.bento .bk-code .console{flex:1;min-height:0}
+.bento .bh{display:flex;align-items:center;gap:calc(11px * var(--fit));min-width:0}
+.bento .bh .t{font-size:calc(24px * var(--ts) * var(--fit));line-height:1.12}
+.bento .checks .d{font-size:calc(20px * var(--ts) * var(--fit))}
+.bento .check i{width:calc(23px * var(--fit));height:calc(23px * var(--fit))}
+/* note: no card of its own, so it reads as a closing line rather than a fifth box */
+.bento .bk-note{background:color-mix(in srgb,var(--c-accent) 8%,transparent);
+  border-color:color-mix(in srgb,var(--c-accent) 22%,transparent)}
+.bento .bnote{display:flex;align-items:flex-start;gap:calc(13px * var(--fit))}
+.bento .bnote .d{font-size:calc(21px * var(--ts) * var(--fit))}
+/* flow: marks in a row with arrows between */
+.bento .bflow{display:flex;align-items:flex-start;gap:calc(8px * var(--fit));flex-wrap:nowrap}
+.bento .bflow .st{display:flex;flex-direction:column;align-items:center;gap:calc(7px * var(--fit));
+  min-width:0;flex:1}
+.bento .bflow .sl{font-weight:600;color:var(--c-ink2);text-align:center;line-height:1.16;
+  font-size:calc(16px * var(--ts) * var(--fit));overflow-wrap:break-word}
+.bento .bflow .ar{flex:none;align-self:center;margin-top:calc(-14px * var(--fit))}
+.bento .bflow .ar svg{width:calc(19px * var(--fit));height:calc(19px * var(--fit));
+  fill:var(--c-ink3);color:var(--c-ink3);display:block}
+/* stat: one number, said large */
+.bento .bstat{display:flex;flex-direction:column;gap:calc(6px * var(--fit))}
+.bento .bstat .v{font-family:var(--f-display);font-weight:900;color:var(--c-accent);line-height:.9;
+  font-size:calc(58px * var(--fit));letter-spacing:-.035em}
+.bento .bstat .l{font-weight:600;color:var(--c-ink2);font-size:calc(20px * var(--ts) * var(--fit));line-height:1.24}
+
+/* ---------- feature table: one row per attribute, a mark under each side ---------- */
+.ftable{flex:none;background:var(--c-card);border:1px solid var(--c-line);
+  border-radius:calc(16px * var(--fit));overflow:hidden}
+.ftable .fr{display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;
+  padding:calc(11px * var(--fit)) calc(18px * var(--fit));border-top:1px solid var(--c-line)}
+.ftable .fr:first-child{border-top:0}
+.ftable .fh{background:color-mix(in srgb,var(--c-accent) 8%,transparent)}
+.ftable .fh .fc,.ftable .fh .fv{font-family:var(--f-display);font-weight:800;color:var(--c-ink)}
+.ftable .fc{font-weight:600;color:var(--c-ink2);font-size:calc(20px * var(--ts) * var(--fit));
+  line-height:1.2;min-width:0}
+.ftable .fv{justify-self:center;text-align:center;font-weight:600;color:var(--c-ink);
+  font-size:calc(19px * var(--ts) * var(--fit));line-height:1.2;min-width:0}
+.ftable .fv i{display:grid;place-items:center;border-radius:calc(7px * var(--fit));
+  width:calc(25px * var(--fit));height:calc(25px * var(--fit))}
+.ftable .fv i svg{width:64%;height:64%;fill:#fff}
+.ftable .fv i.yes{background:var(--c-ok)}
+.ftable .fv i.no{background:var(--c-bad,var(--c-warnDot))}
+
+/* ---- stroke glyphs ----
+   The lucide generic icons (ui:database, ui:timer, ui:shopping-cart …) are drawn as an outline in
+   currentColor over a deliberately empty interior. Every rule above sets `fill` on the svg so a
+   filled path can be tinted, and a CSS declaration beats the file's own `fill="none"` presentation
+   attribute — which turns each glyph into a solid lozenge. Give the interior back, and let the
+   outline follow whatever colour the tile already put on `color`.
+   This must stay after the tile, callout and check rules: the specificity is the same, so order
+   is what decides. */
+.tile svg[stroke="currentColor"],
+.callout .dot svg[stroke="currentColor"],
+.check i svg[stroke="currentColor"],
+.ftable .fv i svg[stroke="currentColor"],
+.hdr .topic svg[stroke="currentColor"]{fill:none;stroke:currentColor}
+
+/* The DNS hop diagram (LH.hop), ported from video-content-pipeline's aurora.css so a post matches the
+   video frame for frame: query arcs in the accent, answers in the positive green, resting links faint.
+   One SVG in one viewBox, so it shrinks with --fit as a unit; flex:none so it never gets squeezed. */
+/* The height cap is what lets square and landscape carry it: the viewBox meets inside the box, so a
+   short, wide frame gets a smaller diagram rather than one that runs through the footer. */
+.hop{display:block;flex:none;align-self:center;width:calc(100% * var(--fit));height:auto;overflow:visible;
+  max-height:calc(var(--ch) * .52 * var(--fit))}
+.hop .hop-arc{fill:none;stroke:color-mix(in srgb,var(--c-ink3) 55%,transparent);stroke-width:2.4;stroke-linecap:round}
+.hop .hop-arc.live{stroke:var(--c-accent);stroke-width:4.6}
+.hop .hop-arc.back.live{stroke:var(--c-ok)}
+.hop .hop-arc.seen{stroke:color-mix(in srgb,var(--c-accent) 50%,transparent);stroke-width:3.4}
+.hop .hop-arc.back.seen{stroke:color-mix(in srgb,var(--c-ok) 50%,transparent)}
+.hop .mq{fill:var(--c-accent)} .hop .ma{fill:var(--c-ok)} .hop .s{opacity:.5}
+.hop .hop-node rect{fill:var(--c-card);stroke:var(--c-line);stroke-width:2}
+.hop .hop-node svg{color:var(--c-ink3)}
+.hop .hop-node .rn{font-family:var(--f-display);font-weight:800;font-size:27px;fill:var(--c-ink);text-anchor:middle;letter-spacing:-.01em}
+.hop .hop-node .rs{font-family:var(--f-mono);font-weight:400;font-size:18px;fill:var(--c-ink3);text-anchor:middle}
+.hop .hop-node.seen rect{stroke:color-mix(in srgb,var(--c-accent) 38%,transparent)}
+.hop .hop-node.seen svg{color:color-mix(in srgb,var(--c-accent) 60%,transparent)}
+.hop .hop-node.hot rect{stroke:var(--c-accent);stroke-width:3;fill:color-mix(in srgb,var(--c-accent) 12%,var(--c-card));
+  filter:drop-shadow(0 0 18px color-mix(in srgb,var(--c-accent) 45%,transparent))}
+.hop .hop-node.hot svg{color:var(--c-accent)}
+.hop .hop-node.hot .rs{fill:var(--c-accent)}
+.hop .hop-pk rect{fill:color-mix(in srgb,var(--c-accent) 16%,var(--c-page));stroke:var(--c-accent);stroke-width:2}
+.hop .hop-pk text{font-family:var(--f-mono);font-weight:700;font-size:21px;fill:var(--c-ink);text-anchor:middle}
+.hop .hop-pk.back rect{fill:color-mix(in srgb,var(--c-ok) 16%,var(--c-page));stroke:var(--c-ok)}
+
+/* The web storage limit map (LH.limits), from the where-app-stores-data video: mono names in the accent
+   for fixed-limit rows and the second accent for quota rows, a thin track per row, one shared ceiling
+   line across the fixed rows. Rows dim to their label when another row is the one being discussed. */
+.lim{flex:none;display:flex;flex-direction:column;gap:calc(10px * var(--fit))}
+.lim-row{display:grid;grid-template-columns:30% 22% 1fr 18%;align-items:center;gap:calc(16px * var(--fit));
+  padding:calc(16px * var(--fit)) calc(22px * var(--fit));border-radius:calc(14px * var(--fit));
+  background:var(--c-card);border:2px solid var(--c-line);border-left-width:calc(5px * var(--fit))}
+.lim-row.fixed{border-left-color:color-mix(in srgb,var(--c-accent) 55%,transparent)}
+.lim-row.quota{border-left-color:color-mix(in srgb,var(--c-accent2) 55%,transparent)}
+.lim-n{font-family:var(--f-mono);font-weight:700;font-size:calc(25px * var(--ts) * var(--fit));letter-spacing:.02em;white-space:nowrap}
+.lim-row.fixed .lim-n{color:var(--c-accent)} .lim-row.quota .lim-n{color:var(--c-accent2)}
+.lim-r{font-family:var(--f-display);font-weight:700;font-size:calc(24px * var(--ts) * var(--fit));color:var(--c-ink);white-space:nowrap}
+.lim-t{position:relative;height:calc(10px * var(--fit));border-radius:99px;background:color-mix(in srgb,var(--c-ink3) 22%,transparent)}
+.lim-t i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.lim-row.fixed .lim-t i{width:52%;background:var(--c-accent)}
+.lim-row.quota .lim-t i{width:100%;background:var(--c-accent2)}
+.lim-t u{position:absolute;left:52%;top:calc(-14px * var(--fit));bottom:calc(-14px * var(--fit));width:3px;background:#F43F5E;border-radius:2px}
+.lim-v{font-family:var(--f-mono);font-size:calc(21px * var(--ts) * var(--fit));color:var(--c-ink2);text-align:right;white-space:nowrap}
+.lim-row:not(.on):not(.dim) .lim-t i{opacity:.55}
+.lim-row.on{background:color-mix(in srgb,var(--c-accent) 10%,var(--c-card))}
+.lim-row.quota.on{background:color-mix(in srgb,var(--c-accent2) 10%,var(--c-card))}
+.lim:not(.all) .lim-row.on.fixed{border-color:var(--c-accent);box-shadow:0 0 30px color-mix(in srgb,var(--c-accent) 28%,transparent)}
+.lim:not(.all) .lim-row.on.quota{border-color:var(--c-accent2);box-shadow:0 0 30px color-mix(in srgb,var(--c-accent2) 28%,transparent)}
+.lim-row.on .lim-v{color:var(--c-ink)}
+.lim-row.dim{opacity:.38} .lim-row.dim .lim-t i{opacity:.4}
+
+/* The context budget bar (LH.budget), from the ai-context-window video: segments in the video's own
+   colours, a red limit line at the end of the track, a two-column legend. `.over` shrinks the track so
+   one extra segment can sit past the line. */
+.bud{display:flex;flex-direction:column;gap:calc(22px * var(--fit))}
+.bud-h{display:flex;justify-content:space-between;font-family:var(--f-mono);font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;font-size:calc(20px * var(--ts) * var(--fit));color:var(--c-accent)}
+.bud-h .lim{color:#F43F5E}
+.bud-w{position:relative;display:flex;align-items:stretch;height:calc(118px * var(--fit))}
+.bud-b{flex:1;display:flex;border-radius:calc(10px * var(--fit)) 0 0 calc(10px * var(--fit));overflow:hidden;
+  box-shadow:0 0 0 2px var(--c-line)}
+.bud.over .bud-b{flex:0 0 76%}
+.bud-s{display:block;height:100%;border-right:2px solid rgba(0,0,0,.35)}
+.bud-s.dim{opacity:.22}
+.bud-w u{position:absolute;top:calc(-16px * var(--fit));bottom:calc(-16px * var(--fit));right:0;width:4px;border-radius:2px;
+  background:#F43F5E;box-shadow:0 0 18px rgba(244,63,94,.6)}
+.bud.over .bud-w u{right:24%}
+.bud-o{position:absolute;right:0;top:0;bottom:0;width:calc(24% - 14px * var(--fit));border:3px dashed #F43F5E;
+  border-radius:0 calc(10px * var(--fit)) calc(10px * var(--fit)) 0;background:rgba(244,63,94,.12);
+  display:grid;place-items:center;text-align:center;padding:0 calc(8px * var(--fit))}
+.bud-o span{font-family:var(--f-mono);font-weight:700;font-size:calc(18px * var(--ts) * var(--fit));color:#F43F5E;line-height:1.2}
+.bud-g{display:grid;grid-template-columns:1fr 1fr;gap:calc(12px * var(--fit)) calc(24px * var(--fit))}
+.bud-l{display:flex;align-items:center;gap:calc(14px * var(--fit));font-family:var(--f-display);font-weight:700;
+  font-size:calc(25px * var(--ts) * var(--fit));color:var(--c-ink);white-space:nowrap}
+.bud-l i{flex:none;width:calc(22px * var(--fit));height:calc(22px * var(--fit));border-radius:calc(5px * var(--fit))}
+.bud-l.dim{opacity:.35}
+
+/* The video's opening: Browser / Phone / Desktop cards and the struck-out "your backend database" row. */
+.trio{flex:none;display:flex;flex-direction:column;gap:calc(14px * var(--fit))}
+.trio-row{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(14px * var(--fit))}
+.trio-c{background:var(--c-card);border:2px solid var(--c-line);border-top:calc(5px * var(--fit)) solid var(--c-accent);
+  border-radius:calc(16px * var(--fit));padding:calc(24px * var(--fit));display:flex;flex-direction:column;gap:calc(8px * var(--fit))}
+.trio-i{width:calc(44px * var(--fit));height:calc(44px * var(--fit));color:var(--c-accent)}
+.trio-i svg{width:100%;height:100%;fill:none;stroke:currentColor}
+.trio-s{font-family:var(--f-mono);font-size:calc(19px * var(--ts) * var(--fit));color:var(--c-ink3)}
+.trio-x{display:flex;align-items:center;gap:calc(22px * var(--fit));background:var(--c-card);border:2px solid var(--c-line);
+  border-radius:calc(14px * var(--fit));padding:calc(18px * var(--fit)) calc(24px * var(--fit))}
+.trio-x s{flex:1;font-family:var(--f-display);font-weight:700;font-size:calc(26px * var(--ts) * var(--fit));
+  color:var(--c-ink2);text-decoration-color:#F43F5E;text-decoration-thickness:3px}
+
+/* Questions with the answers held back for the video. */
+.ask{display:flex;flex-direction:column;gap:calc(14px * var(--fit))}
+.ask-r{display:flex;align-items:center;gap:calc(20px * var(--fit))}
+.ask-q{flex:1;font-family:var(--f-display);font-weight:800;font-size:calc(34px * var(--ts) * var(--fit));color:var(--c-ink)}
+.ask-a{flex:none;width:calc(150px * var(--fit));height:calc(58px * var(--fit));border:2px dashed var(--c-accent);border-radius:calc(12px * var(--fit));
+  display:grid;place-items:center;font-family:var(--f-mono);font-weight:700;font-size:calc(28px * var(--ts) * var(--fit));color:var(--c-accent)}
+
+/* ---- The alive kit (LH.stickers, cast, desk, cabinet, chat), from the ai-context-window and cloud-vs-devops
+   videos. Scene materials (wood, paper, folder card) are literal colours on purpose: they are the video's
+   objects, not the style's tokens, and they must read the same on every ground. */
+.stk{position:absolute;inset:0;pointer-events:none;z-index:6}
+.stk-i{position:absolute;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+
+.cast{flex:none;display:flex;align-items:center;gap:calc(22px * var(--fit))}
+.cast.r{flex-direction:row-reverse}
+.cst{flex:none;position:relative;display:flex;flex-direction:column;align-items:center}
+.cst-card{width:calc(150px * var(--fit));height:calc(150px * var(--fit));border-radius:calc(28px * var(--fit));background:#F3E9D6;
+  box-shadow:0 0 0 calc(5px * var(--fit)) var(--c-accent),0 14px 34px rgba(0,0,0,.45);overflow:hidden;display:grid;place-items:end center}
+.cst-card img{width:92%;height:92%;object-fit:contain;display:block}
+.cst b{margin-top:calc(-16px * var(--fit));background:var(--c-accent);color:#1A1208;font:800 calc(19px * var(--ts) * var(--fit)) var(--f-mono);
+  padding:calc(3px * var(--fit)) calc(12px * var(--fit));border-radius:calc(8px * var(--fit));position:relative}
+.bub{position:relative;background:#FFFFFF;color:#17120C;font-family:var(--f-display);font-weight:800;letter-spacing:-.01em;
+  font-size:calc(34px * var(--ts) * var(--fit));line-height:1.15;padding:calc(20px * var(--fit)) calc(26px * var(--fit));
+  border-radius:calc(24px * var(--fit));box-shadow:0 14px 34px rgba(0,0,0,.4);max-width:68%}
+.bub em{color:#B45309;font-style:normal}
+.bub::before{content:'';position:absolute;left:calc(-14px * var(--fit));top:50%;transform:translateY(-50%);border-style:solid;
+  border-width:calc(14px * var(--fit)) calc(16px * var(--fit)) calc(14px * var(--fit)) 0;border-color:transparent #FFFFFF transparent transparent}
+.cast.r .bub::before{left:auto;right:calc(-14px * var(--fit));border-width:calc(14px * var(--fit)) 0 calc(14px * var(--fit)) calc(16px * var(--fit));
+  border-color:transparent transparent transparent #FFFFFF}
+
+.scn{position:relative}
+.scn-cap{margin-top:calc(14px * var(--fit));text-align:center;font:700 calc(20px * var(--ts) * var(--fit)) var(--f-mono);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--c-ink3)}
+.scn-cap.acc{color:var(--c-accent)}
+
+.dsk{position:relative}
+.dsk-top{position:relative;height:calc(380px * var(--fit));border-radius:calc(14px * var(--fit)) calc(14px * var(--fit)) 0 0;
+  background:linear-gradient(180deg,#4A3A2B,#352A20);box-shadow:inset 0 2px 0 rgba(255,255,255,.06),0 24px 50px rgba(0,0,0,.45);
+  display:flex;align-items:center;justify-content:center}
+.dsk-front{height:calc(22px * var(--fit));background:linear-gradient(180deg,#2B2119,#1E1712);border-radius:0 0 calc(8px * var(--fit)) calc(8px * var(--fit))}
+.dsk-nb{position:relative;z-index:2;width:62%;background:linear-gradient(180deg,#F6EEDD,#EADDC4);border-radius:calc(8px * var(--fit));
+  box-shadow:0 18px 36px rgba(0,0,0,.4);padding-bottom:calc(10px * var(--fit))}
+.dsk-nb.left{margin-right:30%}
+.dsk-nb .nh{font:700 calc(19px * var(--ts) * var(--fit)) var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:#6B5A44;
+  padding:calc(14px * var(--fit)) calc(20px * var(--fit));border-bottom:1px solid rgba(60,45,30,.18)}
+.dsk-nb .pg{margin:calc(8px * var(--fit)) calc(14px * var(--fit)) 0;padding:calc(9px * var(--fit)) calc(14px * var(--fit));
+  background:rgba(255,255,255,.55);border-left:calc(4px * var(--fit)) solid #E0A33A;border-radius:calc(4px * var(--fit))}
+.dsk-nb .pg b{font:600 calc(25px * var(--ts) * var(--fit)) var(--f-display);color:#3A3124}
+.dsk-nb .pg.hot{background:#fff;box-shadow:0 0 0 2px #E0A33A}
+.dsk .lp{position:absolute;width:calc(120px * var(--fit));height:calc(150px * var(--fit));background:linear-gradient(180deg,#F3EAD6,#DCCDAF);
+  border-radius:calc(4px * var(--fit));box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.dsk .off{position:absolute;z-index:3;right:2%;width:28%;padding:calc(12px * var(--fit)) calc(14px * var(--fit));
+  background:linear-gradient(180deg,#F3EAD6,#DCCDAF);border-radius:calc(5px * var(--fit));box-shadow:0 14px 26px rgba(0,0,0,.45);opacity:.92}
+.dsk .off b{font:700 calc(22px * var(--ts) * var(--fit)) var(--f-display);color:#5A4A36;text-decoration:line-through;text-decoration-color:#E11D48}
+.dsk.mini .dsk-top{height:calc(230px * var(--fit))}
+.dsk.mini .dsk-nb{width:78%}
+
+.cab{display:grid;grid-template-columns:40% 1fr;gap:calc(26px * var(--fit));align-items:end}
+.cab-body{background:linear-gradient(180deg,#3A2F25,#2A221B);border:2px solid #4A3C2F;border-top:calc(5px * var(--fit)) solid #5B8DEF;
+  border-radius:calc(10px * var(--fit));padding:calc(14px * var(--fit));display:flex;flex-direction:column;gap:calc(12px * var(--fit));
+  box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.cab-open{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(8px * var(--fit));padding:calc(14px * var(--fit)) calc(10px * var(--fit)) calc(10px * var(--fit));
+  background:#2A2119;border-radius:calc(6px * var(--fit));box-shadow:inset 0 6px 14px rgba(0,0,0,.5)}
+.fold{position:relative;height:calc(120px * var(--fit));background:linear-gradient(180deg,#C9B48E,#A8946E);border-radius:calc(4px * var(--fit));
+  display:flex;align-items:flex-end;padding:calc(10px * var(--fit))}
+.fold::before{content:'';position:absolute;left:0;top:calc(-12px * var(--fit));width:45%;height:calc(14px * var(--fit));background:#C9B48E;border-radius:calc(4px * var(--fit)) calc(4px * var(--fit)) 0 0}
+.fold b{font:700 calc(18px * var(--ts) * var(--fit)) var(--f-display);color:#2E2418;line-height:1.1}
+.fold.hot{background:linear-gradient(180deg,#F3E7C8,#DCC79E)} .fold.hot::before{background:#F3E7C8}
+.cab-dr{height:calc(70px * var(--fit));background:linear-gradient(180deg,#3E3228,#30271F);border:1px solid #4A3C2F;border-radius:calc(6px * var(--fit));display:grid;place-items:center}
+.cab-dr i{width:26%;height:calc(9px * var(--fit));border-radius:99px;background:#6B5947}
+
+.cht{background:#0F131C;border:2px solid var(--c-line);border-radius:calc(20px * var(--fit));overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.cht-bar{display:flex;align-items:center;gap:calc(9px * var(--fit));padding:calc(14px * var(--fit)) calc(20px * var(--fit));background:#1A202C;border-bottom:1px solid var(--c-line)}
+.cht-bar i{width:calc(13px * var(--fit));height:calc(13px * var(--fit));border-radius:50%;background:#F43F5E} .cht-bar i:nth-child(2){background:#F59E0B} .cht-bar i:nth-child(3){background:#22C55E}
+.cht-bar span{margin-left:calc(10px * var(--fit));font:700 calc(19px * var(--ts) * var(--fit)) var(--f-mono);color:var(--c-ink3);letter-spacing:.06em}
+.cht-body{display:flex;flex-direction:column;gap:calc(14px * var(--fit));padding:calc(22px * var(--fit))}
+.cht-m{display:flex;align-items:flex-end;gap:calc(12px * var(--fit))}
+.cht-m.you{justify-content:flex-end}
+.cht-b{max-width:78%;font:600 calc(26px * var(--ts) * var(--fit)) var(--f-display);line-height:1.3;padding:calc(14px * var(--fit)) calc(20px * var(--fit));border-radius:calc(20px * var(--fit))}
+.cht-m.you .cht-b{background:var(--c-accent);color:#1A1208;border-bottom-right-radius:calc(6px * var(--fit))}
+.cht-m.ai .cht-b{background:#232A38;color:var(--c-ink);border-bottom-left-radius:calc(6px * var(--fit))}
+.cht-av{flex:none;width:calc(44px * var(--fit));height:calc(44px * var(--fit));border-radius:50%;background:#2E3646;display:grid;place-items:center;
+  font:800 calc(16px * var(--ts) * var(--fit)) var(--f-mono);color:var(--c-accent2)}
+.cht-mk{display:inline-block;vertical-align:middle;width:calc(46px * var(--fit));height:calc(30px * var(--fit));margin-right:calc(8px * var(--fit))}
+.cht-mk svg{width:100%;height:100%}
+.cht-div{display:flex;align-items:center;gap:calc(14px * var(--fit));font:700 calc(18px * var(--ts) * var(--fit)) var(--f-mono);color:var(--c-ink3);
+  letter-spacing:.12em;text-transform:uppercase}
+.cht-div::before,.cht-div::after{content:'';flex:1;height:1px;background:var(--c-line)}
+.cht-note{padding:0 calc(22px * var(--fit)) calc(14px * var(--fit));text-align:left;font:500 calc(16px * var(--ts) * var(--fit)) var(--f-mono);color:var(--c-ink3)}
+
+/* element tile (item.el, _shared.js elTile): a periodic-table square, number top-left, symbol, the mark on a white badge */
+.tile.el{position:relative;width:calc(76px * var(--fit));height:calc(76px * var(--fit));border-radius:calc(12px * var(--fit));
+  background:var(--c-accent);color:#14151A;display:block;overflow:hidden}
+.tile.el.eg2{background:var(--c-accent2)}
+.tile.el.eg12{background:linear-gradient(135deg,var(--c-accent) 50%,var(--c-accent2) 50%)}
+.tile.el.sm{width:calc(70px * var(--fit));height:calc(70px * var(--fit))}
+.tile.el .en{position:absolute;left:calc(7px * var(--fit));top:calc(5px * var(--fit));font:700 calc(14px * var(--fit)) var(--f-mono,monospace);line-height:1}
+.tile.el .es{position:absolute;left:calc(7px * var(--fit));bottom:calc(4px * var(--fit));font-family:var(--f-display);font-weight:900;
+  font-size:calc(34px * var(--fit));letter-spacing:-.04em;line-height:1}
+.tile.el .eb{position:absolute;right:calc(5px * var(--fit));top:calc(5px * var(--fit));width:calc(24px * var(--fit));height:calc(24px * var(--fit));
+  border-radius:calc(7px * var(--fit));background:#FFFFFF;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.tile.el .eb svg{width:70%;height:70%;fill:var(--tint,#14151A);color:var(--tint,#14151A)}
+
+/* the lab style (js-runtimes) reads on a phone: fragments a size up */
+[data-style=lab] .sheet .pts li{font-size:calc(21px * var(--ts) * var(--fit))}
+[data-style=lab] .sheet .cn .t{font-size:calc(27px * var(--ts) * var(--fit))}
+[data-style=lab] .sheet .cn .sub{font-size:calc(18px * var(--ts) * var(--fit));color:var(--c-ink2)}
+
+/* stat-hero: the panel grows into the free height and centres its number (see stat-hero.js) */
+.stat-card{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.stat-card .stat-ic{margin-bottom:calc(18px * var(--fit))}
+.stat-card .stat-ic .tile{width:calc(84px * var(--fit));height:calc(84px * var(--fit));border-radius:calc(20px * var(--fit))}
+
+/* periodic (core/layouts/periodic.js): labelled groups of element cards */
+.periodic{flex:1 0 auto;display:flex;flex-direction:column;gap:calc(var(--gap) * 1.1 * var(--fit))}
+.pgroup{display:flex;flex-direction:column;gap:calc(10px * var(--fit))}
+.plab{display:flex;align-items:baseline;gap:calc(12px * var(--fit));font-size:calc(19px * var(--ts) * var(--fit));color:var(--c-ink2)}
+.plab b{font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--c-accent);font-size:calc(20px * var(--ts) * var(--fit))}
+.pgroup:nth-child(2) .plab b{color:var(--c-accent2,var(--c-accent))}
+.pgrid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:calc(var(--gap) * var(--fit))}
+.pcard{background:var(--c-card);border:1px solid var(--c-line);border-radius:calc(18px * var(--fit));padding:calc(var(--pad) * .6 * var(--fit));
+  display:flex;flex-direction:column;gap:calc(10px * var(--fit));min-width:0}
+.pcard .tile.el{width:calc(96px * var(--fit));height:calc(96px * var(--fit));border-radius:calc(16px * var(--fit))}
+.pcard .tile.el .es{font-size:calc(46px * var(--fit));left:calc(10px * var(--fit));bottom:calc(6px * var(--fit))}
+.pcard .tile.el .en{font-size:calc(17px * var(--fit));left:calc(10px * var(--fit));top:calc(8px * var(--fit))}
+.pcard .tile.el .eb{width:calc(34px * var(--fit));height:calc(34px * var(--fit));right:calc(7px * var(--fit));top:calc(7px * var(--fit));border-radius:calc(9px * var(--fit))}
+.pcard .pn .t{font-family:var(--f-display);font-weight:800;color:var(--c-ink);font-size:calc(30px * var(--ts) * var(--fit));line-height:1.08;overflow-wrap:break-word}
+.pcard .pn .sub{font-size:calc(18px * var(--ts) * var(--fit));color:var(--c-ink2);margin-top:calc(3px * var(--fit))}
+.pcard .pts{list-style:none;display:flex;flex-direction:column;gap:calc(5px * var(--fit))}
+.pcard .pts li{position:relative;padding-left:calc(14px * var(--fit));font-weight:500;color:var(--c-ink2);font-size:calc(19px * var(--ts) * var(--fit));line-height:1.28}
+.pcard .pts li::before{content:"";position:absolute;left:0;top:calc(9px * var(--ts) * var(--fit));width:calc(6px * var(--fit));height:calc(6px * var(--fit));border-radius:50%;background:var(--c-accent)}
+.pcard .pts li em{font-style:normal;font-weight:700;color:var(--c-ink)} .pcard .pts li b{color:var(--c-accent2,var(--c-accent))}
+
+/* bento chips + pairs (bento.js) */
+.bento .bdef{font-size:calc(21px * var(--ts) * var(--fit));color:var(--c-ink2);line-height:1.3}
+.bento .bchips{display:flex;flex-wrap:wrap;gap:calc(8px * var(--fit))}
+.bento .bchip{display:inline-flex;align-items:center;gap:calc(8px * var(--fit));padding:calc(6px * var(--fit)) calc(12px * var(--fit)) calc(6px * var(--fit)) calc(6px * var(--fit));
+  border-radius:calc(12px * var(--fit));background:color-mix(in srgb,var(--c-ink) 6%,transparent);border:1px solid var(--c-line)}
+.bento .bchip b{font-weight:700;color:var(--c-ink);font-size:calc(20px * var(--ts) * var(--fit))}
+.bento .bchip .tile.sm{width:calc(34px * var(--fit));height:calc(34px * var(--fit))}
+.bento .bpairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(10px * var(--fit)) calc(18px * var(--fit))}
+.bento .bpair{display:flex;align-items:center;gap:calc(10px * var(--fit));min-width:0}
+.bento .bpair b{font-weight:700;color:var(--c-ink);font-size:calc(21px * var(--ts) * var(--fit));white-space:nowrap}
+.bento .bpair .ar{width:calc(20px * var(--fit));height:calc(20px * var(--fit));color:var(--c-ink3);display:inline-flex;flex:none}
+.bento .bpair .ar svg{width:100%;height:100%;fill:none;stroke:currentColor}
+.bento .bpair em{font-style:normal;font-weight:700;color:var(--c-accent);font-size:calc(21px * var(--ts) * var(--fit));white-space:nowrap}
+.bento .bpair .tile.sm{width:calc(36px * var(--fit));height:calc(36px * var(--fit))}
+.tile.el[style]{box-shadow:inset 0 0 0 calc(2px * var(--fit)) rgba(255,255,255,.16)}   /* a brand-coloured tile keeps an edge when the brand is black (Deno, aube, vlt) */
+/* periodic: the groups take the free height, so a short set does not leave a band of empty page above the callout */
+.periodic{flex:1 1 auto}
+.pgroup{flex:1 1 auto}
+.pgrid{flex:1 1 auto;grid-auto-rows:1fr}
+
+/* item.badge (_shared.js tile): a logo on a white square, in its own colours */
+.tile.badge{background:#FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.tile.badge svg{width:66%;height:66%;fill:var(--tint,#14151A);color:var(--tint,#14151A)}
+/* the paper style's second ink was too faint for body copy on its warm cards: lift it */
+[data-style=paper] .card .sub,[data-style=paper] .sheet .pts li{color:#E4DCCF}
+/* the heading block sat as close to the first content block as two cards sit to each other, so the kicker
+   read as the first row of the grid; half a gap more sets the heading apart from what it introduces */
+#body>.head{margin-bottom:calc(var(--gap) * .55 * var(--fit))}
