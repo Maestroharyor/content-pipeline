@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 const { parse } = require('../renderer/args');
 const { ROOT, RATIOS, loadBrand } = require('../renderer/project');
 
-const a = parse(process.argv.slice(2), ['slug', 'title', 'brand', 'ratios', 'variants', 'style', 'scale'], ['force']);
+const a = parse(process.argv.slice(2), ['slug', 'title', 'brand', 'ratios', 'variants', 'style', 'scale', 'looks'], ['force']);
 if (!a.slug) { console.error('--slug is required'); process.exit(1); }
 if (!a.brand) { console.error('--brand is required (brands/<slug>/brand.json)'); process.exit(1); }
 const brand = loadBrand(a.brand);
@@ -22,12 +22,18 @@ const slug = path.basename(dir);
 
 for (const d of ['source', 'assets', 'out']) fs.mkdirSync(path.join(dir, d), { recursive: true });
 
+/* --looks diagram,poster,…: the design directions for this run. The first look's first style is the project
+   default; content.json then gives each idea its own style from the chosen looks. */
+const { LOOKS } = require('../renderer/project');
+const looks = String(a.looks || '').split(',').map(x => x.trim()).filter(Boolean);
+for (const l of looks) if (!LOOKS[l]) { console.error('unknown look ' + l + ' (have: ' + Object.keys(LOOKS).join(', ') + ')'); process.exit(1); }
 const sub = s => s
   .replace(/__SLUG__/g, slug)
   .replace(/__TITLE__/g, (a.title || slug).replace(/'/g, "\\'"))
   .replace(/__BRAND__/g, brand.slug)
   .replace(/__RATIOS__/g, ratios.map(r => "'" + r + "'").join(', '))
-  .replace(/__STYLE__/g, a.style || (brand.defaults || {}).style || 'terminal')
+  .replace(/__LOOKS__/g, looks.map(l => "'" + l + "'").join(', '))
+  .replace(/__STYLE__/g, a.style || (looks[0] && LOOKS[looks[0]][0]) || (brand.defaults || {}).style || 'terminal')
   .replace(/__SCALE__/g, a.scale || 2)
   .replace(/__VARIANTS__/g, a.variants || (brand.defaults || {}).variants || 3);
 

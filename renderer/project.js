@@ -9,6 +9,22 @@ const RATIOS = {
   '16:9': { w: 1920, h: 1080, family: 'landscape' },
 };
 
+/* The design directions a run chooses from, each to the core/style.js rows it rotates through. Asked on every
+   run (`npm run image`, `npm run new --looks`, the /new-image skill): the user's kept set from the 2026-10-12
+   review, plus `dark`, the original near-black and mid-tone library, which is only used when asked for. */
+const LOOKS = {
+  diagram: ['diagram'],
+  glow: ['glow'],
+  magazine: ['magazine'],
+  pop: ['pop-orange', 'pop-blue', 'pop-mint', 'pop-coral', 'pop-yellow'],
+  poster: ['poster-cobalt', 'poster-red', 'poster-cream', 'poster-mint'],
+  retro: ['retro'],
+  swiss: ['swiss'],
+  whiteboard: ['whiteboard'],
+  dark: ['terminal', 'blueprint', 'paper', 'eclipse', 'tape', 'mesh', 'wash', 'matrix'],
+};
+const LOOK_NAMES = Object.keys(LOOKS).filter(k => k !== 'dark');
+
 function projectDir(slug) {
   const base = path.join(ROOT, 'projects');
   if (!fs.existsSync(base)) throw new Error('no projects/ directory');
@@ -49,4 +65,4 @@ function loadSpec(dir) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
-module.exports = { ROOT, RATIOS, projectDir, loadProject, loadBrand, loadSpec };
+module.exports = { ROOT, RATIOS, LOOKS, LOOK_NAMES, projectDir, loadProject, loadBrand, loadSpec };

@@ -5,9 +5,9 @@ const fs = require('fs'), path = require('path');
 const readline = require('readline/promises');
 const { execFileSync, spawnSync } = require('child_process');
 const { parse } = require('../renderer/args');
-const { ROOT, RATIOS } = require('../renderer/project');
+const { ROOT, RATIOS, LOOKS, LOOK_NAMES } = require('../renderer/project');
 
-const a = parse(process.argv.slice(2), ['project', 'slug', 'title', 'brand', 'input', 'text', 'url', 'ratios', 'model'],
+const a = parse(process.argv.slice(2), ['project', 'slug', 'title', 'brand', 'input', 'text', 'url', 'ratios', 'model', 'looks'],
   ['no-claude', 'yes']);
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 const node = (script, args) => spawnSync(process.execPath, [path.join(__dirname, script), ...args], { stdio: 'inherit' });
@@ -42,7 +42,13 @@ const brands = fs.readdirSync(path.join(ROOT, 'brands'))
     }
     const title = a.title || (await rl.question('Title: ')).trim() || slug;
     const ratios = a.ratios || (await rl.question('Ratios [' + Object.keys(RATIOS).join(' ') + '] (blank = brand default): ')).trim();
-    node('new-project.js', ['--slug', slug, '--brand', brand, '--title', title, ...(ratios ? ['--ratios', ratios] : [])]);
+    /* Always asked, never defaulted: which design directions this run may use. */
+    let looks = a.looks;
+    while (!looks || looks.split(',').some(l => !LOOKS[l.trim()])) {
+      console.log('\nDesign directions: ' + LOOK_NAMES.join(', ') + ' (or dark, the original library)');
+      looks = (await rl.question('Which? (comma list, e.g. diagram,poster,pop) ')).trim().replace(/\s+/g, '');
+    }
+    node('new-project.js', ['--slug', slug, '--brand', brand, '--title', title, '--looks', looks, ...(ratios ? ['--ratios', ratios] : [])]);
   } else {
     console.log('resuming projects/' + slug);
   }
