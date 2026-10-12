@@ -35,6 +35,7 @@ Parse the whole invocation before doing anything else. Flags pre-answer the ques
 | `--layouts` | pin the layouts instead of letting the skill choose | chosen per idea |
 | `--ratios` | `4:5` `1:1` `9:16` `16:9`, comma separated | brand default (`4:5`) |
 | `--carousel` | render the idea as an N-slide carousel | off |
+| `--looks` | design directions, comma separated: `diagram` `glow` `magazine` `pop` `poster` `retro` `swiss` `whiteboard` (or `dark`, the original library) | **always asked** — never defaulted |
 | `--topic` | the chip in the header (e.g. `AWS`) | inferred |
 | `--scale` | Chrome deviceScaleFactor: 2 = 2160x2700 for a 4:5 | `2` |
 | `--model` | whisper model: `tiny.en` `base.en` `small.en` `medium.en` `large-v3-turbo` | `medium.en` |
@@ -51,7 +52,16 @@ Parse the whole invocation before doing anything else. Flags pre-answer the ques
 2. **Shape of the run** — one idea in several layout variants (the default: pick the best design), or
    several separate ideas from one source (mining a long video), or a carousel.
 3. **Ratios** — which aspect ratios to export. Default to the brand's.
-4. **Social copy** — write per-network post copy for the finished images into `social/<id>.md`?
+4. **Design directions** — which looks this run may use. **Always ask, every run, even when the brand or a
+   previous project has a default.** `multiSelect`; offer the kept set (renderer/project.js `LOOKS`):
+   *diagram* (white, pastel boxes, arrows) · *glow* (soft colour fields, frosted cards) · *magazine* (cream,
+   serif headline, one red) · *pop* (colour-blocked grounds, cream cards, stickers, character) · *poster*
+   (one solid ground, huge Anton capitals; palettes cobalt, red, cream, mint) · *retro* (Win95 dialogs) ·
+   *swiss* (white, black, signal orange) · *whiteboard* (sticky notes, marker). AskUserQuestion takes four
+   options per question, so ask it as two questions of four, both multiSelect; `dark` comes through "Other".
+   Pass the answer to `npm run new -- --looks a,b,c`. Every idea's `style` then comes from the chosen
+   looks, rotating so no two cards in a set share one (`pop` also means the `pop` layout).
+5. **Social copy** — write per-network post copy for the finished images into `social/<id>.md`?
    `multiSelect`, four groups, all ticked by default: *YouTube (title + description)* · *Instagram + TikTok* ·
    *X + LinkedIn* · *WhatsApp status + WhatsApp/Telegram post*. Anything else (Facebook, YouTube Community)
    comes through "Other" as a free-text list. `copy.md` is still written from the brand's own `platforms`;
@@ -74,7 +84,7 @@ and the run record in `manifest.json`.
 **Read:** [references/step-1-source.md](references/step-1-source.md)
 
 ```bash
-npm run new    -- --slug <slug> --brand <brand> --title "…" [--ratios 4:5,1:1]
+npm run new    -- --slug <slug> --brand <brand> --title "…" --looks <chosen,looks> [--ratios 4:5,1:1]
 npm run ingest -- --project <slug> --input <file|url>      # or --text "…"
 ```
 A video or audio file is transcribed with whisper.cpp into `source/transcript.txt` + `source/vo.json`;
@@ -88,7 +98,7 @@ what would stop a scroll, what does the audience already believe.
 
 ## Step 2 — Ideas
 
-**Read:** [references/step-2-ideas.md](references/step-2-ideas.md)
+**Read:** [references/step-2-ideas.md](references/step-2-ideas.md) and [references/design-research.md](references/design-research.md) (what performs, and the design directions)
 
 Write `ideas.md`: one row per candidate post — hook, angle, which layout fits and why, and what makes it
 worth posting. Propose more than asked for, so there is something to reject.

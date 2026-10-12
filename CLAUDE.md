@@ -130,17 +130,30 @@ npm test                                                 # needs Puppeteer's Chr
   a wrong one much louder: a Redash logo beside "Answer time" is decoration wearing a trademark. Give
   every item a mark that means something, or give none of them one.
 - **Three axes, not one. Layout owns structure, brand owns palette, style owns the look.** `core/style.js`
-  holds ten styles, each a row of ground + tone + one graphic device + accent + how much brand chrome
+  holds twenty-seven styles, each a row of ground + tone + one graphic device + accent + how much brand chrome
   survives (`full` band · `mark` corner · `none`). Set it per idea (`spec.ideas[].style`), per project, or
   with `--style`. Any layout can wear any style, so two posts on the same topic never look alike. The
   accent paints `<em>`, and `core/style.js` lifts it until it clears 4.5:1 on its ground.
-- **Every style is dark stock, in two tonal families.** White cards read as documents in a feed, and this
-  audience screenshots a dark card and sends it to a group chat. So a set no longer alternates light and
-  dark; it alternates **tone**: five near-black styles (`#0A0E18`) against five mid-tone ones (`#26231F`
-  to `#262B33`). Names are looks, not materials — `paper` is warm graphite. A style may carry its own
+- **Three tonal families: near-black, mid-tone and light.** The library went all-dark once, and the Deno
+  set (2026-10) showed the cost: "too dark, samey, no visuals". The **design directions** the user kept
+  (2026-10-12) are `diagram` (white, pastel boxes), `glow` (blurred colour fields, frosted cards), `magazine`
+  (cream, Fraunces), `pop` (the `pop` layout + `pop-*` grounds), `poster-cobalt|red|cream|mint` (one solid
+  ground, Anton, a highlighter block), `retro` (Win95 dialogs, VT323), `swiss` (white, black, signal orange)
+  and `whiteboard` (sticky notes, Caveat). Each light one is a style row plus a scoped
+  `core/styles/look-<name>.css`. **`/new-image` always asks which directions a run uses**; never pick silently. A set alternates **tone**, at least
+  two cards in two families on a five-card set (`npm run check-leads` reads the families straight out of
+  `core/style.js`). Names are looks, not materials — `paper` is warm graphite. A style may carry its own
   `page`, `card` and a `tokens` patch, applied before `--c-brand` is lifted, so the lift targets the page
-  the card actually renders on. Grounds are applied in JS, after `brand.js`, because brand tokens are
-  inline properties that beat a CSS class.
+  the card actually renders on, and its own `fonts{display,body,mono}`. A light style starts from the
+  LIGHT ramp instead of the dark one. Grounds are applied in JS, after `brand.js`, because brand tokens are
+  inline properties that beat a CSS class. A look file may only select under `.style-<name>` or
+  `.deco-<name>`, which `test/style.test.js` enforces, and a look may re-declare the ramp inside its cards
+  (retro's dialogs are black ink on silver) because custom properties inherit.
+- **Every card carries a visual, and the probe says so.** `npm run probe` warns, without failing, on a card
+  with no visual anchor (sticker, character, diagram, big number, image), on more than 45 words (40 on an
+  inner slide, 25 on a cover), on text under 22px, and on a sticker sitting over the words. Stickers and
+  characters come from `npm run kit` (Fluent 3D emoji, DiceBear Notionists). The research behind every
+  number is in `skills/new-image/references/design-research.md`.
 - **The footer band is the brand, and it stays saturated.** `band`/`bandInk` are deliberately absent from
   the dark ramp, so `brand.json`'s own colour survives on every card. They used to be in it, which painted
   the band the same colour as a card: an invisible band. On near-black stock that bar is the only saturated

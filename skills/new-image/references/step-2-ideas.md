@@ -24,6 +24,34 @@ Write `projects/<slug>/ideas.md`. This is gate 1: the user picks, you do not.
 - A carousel is one idea with an ordered argument, not a list split across slides. If the slides could be
   shuffled, it is a list and belongs in one image.
 
+## Three hooks per idea
+
+Write **three hook options** for every idea, each in a different pattern, and let the user pick one at
+the gate. The first wording is rarely the best, and the patterns pull in different readers:
+
+| Pattern | Shape | Example |
+|---|---|---|
+| Curiosity gap | the answer is withheld, the subject is not | Why your API is slow (it's not the database) |
+| Contrarian | a claim the reader holds, reversed, with substance | Cloudflare didn't hire Deno for the runtime |
+| Number + payoff | a count and what you get | 5 Git commands that save an hour a week |
+| Wrong-way | "you're doing X wrong" | You're pinning Node versions wrong |
+| Stakes | what it costs, with the real figure | Deno Deploy shuts down in 6 months |
+| Before / after | two states, shown | Same endpoint, two callers |
+
+Every hook names the concrete thing: the tool, the product, the number. Never "Hot take", "Unpopular
+opinion", "Nobody talks about", "Most devs don't know", "This changed everything", a closing "Agree?" or
+"Thoughts?", or a 🚨 opener; `npm run check-standalone` warns on them.
+
+## Carousels
+
+- **8 to 12 slides.** Carousels of that length earn the most saves and engagement on Instagram and LinkedIn
+  (design-research.md, section 1); three-to-five-slide sets sit in the dip.
+- **Slide 2 is a second cover.** Instagram can re-serve a carousel opening on slide 2 to someone who
+  scrolled past the first, so it must hook on its own, never "continued".
+- **The last slide earns the save or the send**: a cheat-sheet recap, or "send this to a dev who still…",
+  plus the video link when there is one.
+- **Alt text per slide**, written from that slide's own words.
+
 ## Stop here
 
 Show the table. Ask which rows to build. Do not write `content.json` until they answer.

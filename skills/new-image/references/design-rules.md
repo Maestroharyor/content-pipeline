@@ -109,7 +109,17 @@ hedging, keep the noun and the verb.
 
 Light, not pattern. Gradients, glows and washes, never repeating lines: a grid or scanline pattern
 reads as lines drawn across the artwork rather than as texture, and it fights the type. Dots at low
-density are acceptable; horizontal or grid rules are not.
+density are acceptable; horizontal or grid rules are not. One deliberate exception lives in the light
+looks, where no body copy sits on the pattern: `whiteboard`'s dot grid (every note is opaque). `swiss` draws its column grid as faint hairlines.
+
+## A visual on every card
+
+Every card needs one picture that is not a box of text: a sticker, a character with a bubble, a diagram,
+a big number, a real screenshot or a large logo. One anchor per card, at most three text blocks. Stickers
+and a character are the default, not the exception: fetch them with `npm run kit`, place a sticker in
+the empty space right of the headline (never over the words; the probe warns), and give carousel covers
+and closing slides a character. Budget the words: about 45 on a single card, 40 on an inner slide, 25 on
+a cover, and nothing under 22px on the 1080 frame (aim for 28).
 
 ## Every card stands alone
 
@@ -171,11 +181,12 @@ One video carries several posts. Split it by angle, not by slicing the same argu
 | **A dense reference: 6–12 named things** | **`sheet`** |
 | **Several kinds of block on one card** | **`bento`** |
 
-**Give every post its own tone too**, not just its own layout and style. Every style is dark stock
-now, so what a set alternates is tone: five near-black styles (`blueprint` `terminal` `eclipse`
-`matrix` `mesh`) against five mid-tone ones (`paper` `editorial` `bento` `wash` `tape`). A five-card
-set carries at least two of each, which `npm run check-leads` enforces. A set that is all near-black
-reads as one template even when the layouts differ.
+**Give every post its own tone too**, not just its own layout and style. There are three tonal
+families: near-black (`blueprint` `terminal` `eclipse` `matrix` `mesh` `lab` `incident` `wire`),
+mid-tone (`paper` `editorial` `bento` `wash` `desk` `tape` `retro` and the pop family) and light
+(`diagram` `poster-*` `whiteboard` `magazine` `glow` `swiss`). A five-card set carries at least two
+cards in at least two families, which `npm run check-leads` enforces. Lead with a light or bright card:
+a feed of near-black cards is what the Deno set was rejected for.
 
 **Give every post in a set its own layout and its own style.** Reusing a pairing is what makes five
 cards read as one template refilled. Pin the style per idea (`ideas[].style`); never leave it to the

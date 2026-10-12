@@ -42,7 +42,7 @@ writing.
 | `id` | all | Kebab-case; becomes the output folder name. |
 | `topic` | chrome | The word in the slim header. Short: `AWS`, `Docker`, `Pricing`. |
 | `mark` | chrome | The technology's own logo in the header, e.g. `brand:express`. Falls back to a guess from `topic`. |
-| `style` | all | One row of `core/style.js`: tone, graphic device, accent, chrome. All eleven are dark stock; five are near-black and six mid-tone (`desk` is the warm brown of the ai-context-window video), and a set alternates the two. Set per idea so no two posts from one source look alike. |
+| `style` | all | One row of `core/style.js`: tone, graphic device, accent, chrome, and for the light looks its own fonts. Three families: near-black, mid-tone and light (`diagram` `poster-*` `whiteboard` `magazine` `glow` `retro` `swiss`, each with a `core/styles/look-<name>.css`, plus the `pop` layout with its `pop-*` grounds). Use only the directions the user picked for this run. Set per idea so no two posts from one source look alike, and lead the set with a light one. |
 | `series` | project | Top level, beside `brand`, not inside an idea: `{ "name": "Improve app performance", "n": 2 }`. Declares a numbered run, and is what allows `ideas[0]`'s headline to read `Improve app performance #2: …`. Only the lead card carries the number. Omit it for a standalone video, which is most of them. |
 | `eyebrow` | all | A short label above the headline, in the accent. Drawn by `_shared.head()`, so every layout carries it; `statement` draws its own. **Usually omit it.** The subject belongs in the headline, and an eyebrow that repeats it is the same word twice; one that carries the subject *instead* of the headline is the defect the whole standalone pass exists to fix. Use it only for a category the headline genuinely does not imply, never a series or episode marker: `#2` and `part 3` fail `npm run check-standalone`. Optional. |
 | `headline` | all | `<em>` marks the key phrase; it renders in the brand colour. |
@@ -51,6 +51,9 @@ writing.
 | `items[]` | list layouts | `title`, `sub`, `icon`, and either `fields` or `body`. |
 | `items[].fields` | `list-blocks`, `quad-grid`, `steps` | Ordered label → value. The first is the problem, the second the fix. |
 | `items[].icons` | `quad-grid` | Two icons on one card, for a pairing like EC2 + EBS. |
+| `items[].size` | any layout drawing a tile | `"lg"` draws the item's logo at 104px instead of 56: the card's picture, not a bullet. Counts as a visual anchor. |
+| `emoji` | all | Stickers: `[{ e, x, y, size, tilt }]`, x/y in % of the stage. Fetch them with `npm run kit -- --emoji "rocket, light bulb"`. Put them in empty space; the probe warns on one over the words. |
+| `cast` | `carousel`, `pop` | A character from `npm run kit -- --character <name> --seed <seed>`: `{ src: 'cast/<name>-<gesture>.svg', name, bubble }`. |
 | `items[].note` | `list-blocks`, `console-hero` | The inset caveat under an item. |
 | `callout` | all | `kind: "warn"` (amber) or `"tip"` (neutral). The closing caveat. |
 | `action` | `quad-grid`, `dense-list`, `carousel` | A checklist that closes the set on something to do. |
