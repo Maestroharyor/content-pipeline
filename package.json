@@ -24,7 +24,8 @@
     "setup": "node scripts/setup.js",
     "doctor": "node scripts/setup.js --check",
     "test": "node --test test/spec.test.js test/canvas.test.js test/console.test.js test/copy.test.js test/highlight.test.js test/icons.test.js test/fit.test.js test/style.test.js test/render.test.js test/social.test.js",
-    "post": "node scripts/post.js"
+    "post": "node scripts/post.js",
+    "kit": "node scripts/fetch-kit.js"
   },
   "devDependencies": {
     "puppeteer": "^25.11.0",
