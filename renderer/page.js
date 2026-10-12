@@ -24,7 +24,9 @@ function layoutFiles() {
 }
 
 function styles() {
-  return ['tokens.css', 'base.css', 'console.css', 'deco.css', 'pop.css']
+  /* look-*.css: one file per light design direction, each scoped to its own .style-<name> */
+  const looks = fs.readdirSync(path.join(ROOT, 'core/styles')).filter(f => /^look-.*\.css$/.test(f)).sort();
+  return ['tokens.css', 'base.css', 'console.css', 'deco.css', 'pop.css'].concat(looks)
     .filter(f => fs.existsSync(path.join(ROOT, 'core/styles', f)))
     .map(f => read('core/styles/' + f))
     // the stylesheet is inlined, so its relative font URLs must resolve from the repo root instead

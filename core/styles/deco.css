@@ -13,6 +13,8 @@
 /* A mid-tone stock has further to fall to the frame edge, so it needs a heavier vignette or the card
    floats. The old `#stage.ground-light` rule that lived here died when the last light style went. */
 #stage.tone-mid .deco .vig{background:radial-gradient(120% 100% at 50% 42%,transparent 56%,rgba(0,0,0,.34))}
+/* A light ground needs no vignette: dark corners on white stock read as a dirty scan. */
+#stage.ground-light .deco .vig{display:none}
 
 /* ---- beam: a soft diagonal sweep of light. Replaces the old drafting grid, which read as
      lines across the artwork rather than as texture. ---- */

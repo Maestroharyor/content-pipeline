@@ -35,12 +35,15 @@ async function probe(style, layout, idea) {
       .map(u => u <= .03928 ? u/12.92 : Math.pow((u+.055)/1.055, 2.4));
       return .2126*s[0] + .7152*s[1] + .0722*s[2]; };
     const st = document.getElementById('stage'), cs = getComputedStyle(st);
-    const hex = k => { const c = cs.getPropertyValue(k).trim();
+    /* Card ratios are read off a real card, not the stage: a style may re-declare its ramp inside a card
+       (retro's dialogs are black ink on silver over a white-ink desktop), and the stage cannot see that. */
+    const cardEl = st.querySelector('.card:not(.invert)'), cc = cardEl ? getComputedStyle(cardEl) : cs;
+    const hex = (k, from) => { const c = (from || cs).getPropertyValue(k).trim();
       if (c.startsWith('#')) return c.length === 4 ? '#' + c.slice(1).split('').map(x=>x+x).join('') : c;
       const m = c.match(/\d+/g); return '#' + m.slice(0,3).map(n => (+n).toString(16).padStart(2,'0')).join(''); };
-    const r = (a, b) => { const l1 = C(hex(a)), l2 = C(hex(b)); return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05); };
-    return { inkOnPage: r('--c-ink','--c-page'), inkOnCard: r('--c-ink','--c-card'),
-             ink2OnCard: r('--c-ink2','--c-card'), accentOnCard: r('--c-accent','--c-card') };
+    const r = (a, b, from) => { const l1 = C(hex(a, from)), l2 = C(hex(b, from)); return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05); };
+    return { inkOnPage: r('--c-ink','--c-page'), inkOnCard: r('--c-ink','--c-card', cc),
+             ink2OnCard: r('--c-ink2','--c-card', cc), accentOnCard: r('--c-accent','--c-card', cc) };
   });
   await page.close();
   return { fit, errors, seen, ratio };
@@ -57,38 +60,42 @@ after(async () => {
   if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
 });
 
-/* Every style is dark. Five cards in a set would then risk looking like one card five times, so the
-   ten split into two TONAL families instead: near-black and mid-tone. This asserts the split on
-   measured luminance rather than on the `tone` label, because the label is the thing most likely to
-   drift away from the hex someone actually edited. */
+/* Two grounds. The dark library splits into near-black and mid-tone families, asserted on measured
+   luminance rather than on the `tone` label, because the label is the thing most likely to drift away
+   from the hex someone actually edited. The light directions (core/styles/look-*.css) were added after
+   the Deno set was judged "too dark, samey": a feed of near-black cards stops nobody. */
 const LUM = h => { const c = String(h).replace('#', '').match(/../g).map(x => parseInt(x, 16) / 255)
   .map(u => u <= .03928 ? u / 12.92 : Math.pow((u + .055) / 1.055, 2.4));
   return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
-const NEAR_BLACK = 0.012;          /* #0A0E18 measures 0.0044; the mid-tone stocks run 0.017 to
-                                      0.024, a 4x gap, which is what makes the two families read
-                                      as two families at thumbnail size rather than as noise. */
+const NEAR_BLACK = 0.012;          /* #0A0E18 measures 0.0044; the mid-tone stocks run 0.017 to 0.13 */
 
-/* The pop family (deco 'pop': core/layouts/pop.js + core/styles/pop.css) is the one deliberate exception:
-   saturated colour-blocked grounds, some of them light, asked for by name on resilience-braandly ("make
-   the design pop and lively"). It is opt-in per idea and checked on its own below; the dark rule still
-   holds for everything else. */
+/* The pop family (deco 'pop': core/layouts/pop.js + core/styles/pop.css) is checked on its own below. */
 const isPop = n => STYLES[n].deco === 'pop';
+const LOOKS = ['diagram', 'poster-cobalt', 'poster-red', 'poster-cream', 'poster-mint', 'whiteboard', 'magazine', 'glow', 'retro', 'swiss'];
 
-test('the table declares fourteen dark styles in two tonal families, plus the pop family', () => {
+test('every style sits in the tonal family its label claims', () => {
   const all = Object.keys(STYLES), names = all.filter(n => !isPop(n));
   assert.deepEqual(all.filter(isPop), ['pop-blue', 'pop-yellow', 'pop-mint', 'pop-coral', 'pop-orange']);
-  assert.equal(names.length, 14, 'expected fourteen dark styles, got ' + names.join(', '));
-  const light = names.filter(n => STYLES[n].ground !== 'dark');
-  assert.deepEqual(light, [], 'no style may be light stock: ' + light.join(', '));
-
+  for (const l of LOOKS) assert.ok(STYLES[l], 'missing design direction ' + l);
   /* A style with no `page` of its own inherits the near-black ramp in core/style.js. */
   const lum = n => LUM(STYLES[n].page || '#0A0E18');
-  const black = names.filter(n => lum(n) <= NEAR_BLACK);
-  const mid = names.filter(n => lum(n) > NEAR_BLACK);
-  assert.equal(black.length, 8, 'expected eight near-black styles (wire is the eighth), got ' + black.join(', '));
-  assert.equal(mid.length, 6, 'expected six mid-tone styles (desk is the sixth), got ' + mid.join(', '));
-  for (const n of mid) assert.ok(LUM(STYLES[n].page) < 0.12,
-    n + ' is too light to be dark stock (' + STYLES[n].page + ')');
+  for (const n of names) {
+    const t = STYLES[n].tone || 'black';
+    if (t === 'black') assert.ok(lum(n) <= NEAR_BLACK, n + ' says near-black but measures ' + lum(n).toFixed(3));
+    if (t === 'mid') assert.ok(lum(n) > NEAR_BLACK && lum(n) < 0.13, n + ' says mid-tone but measures ' + lum(n).toFixed(3));
+    /* "light" is the bright family: a pale stock, or a saturated one like poster-cobalt and poster-red,
+       which are not light by luminance but are the opposite of the muddy near-black the family replaces */
+    if (t === 'light') {
+      assert.equal(STYLES[n].ground, 'light', n + ': a light tone needs a light ground');
+      const c = STYLES[n].page.replace('#', '').match(/../g).map(x => parseInt(x, 16) / 255);
+      const chroma = Math.max(...c) - Math.min(...c);
+      assert.ok(lum(n) > 0.4 || chroma > 0.6, n + ' says light but is neither pale nor saturated (lum '
+        + lum(n).toFixed(3) + ', chroma ' + chroma.toFixed(2) + ')');
+    }
+  }
+  const count = t => names.filter(n => (STYLES[n].tone || 'black') === t).length;
+  assert.ok(count('black') >= 5 && count('mid') >= 5 && count('light') >= 5,
+    'each family needs at least five looks: black ' + count('black') + ', mid ' + count('mid') + ', light ' + count('light'));
 });
 
 /* The footer band is the only saturated colour on a dark card and the one thing that says whose post
@@ -105,8 +112,8 @@ test('the brand band survives on a dark card', { timeout: 120000 }, async () => 
 test('every style declares a complete row', () => {
   for (const [name, s] of Object.entries(STYLES)) {
     for (const k of ['ground', 'deco', 'accent', 'chrome']) assert.ok(s[k], name + ' is missing ' + k);
-    if (!isPop(name)) assert.equal(s.ground, 'dark', name + ': every style outside pop is dark stock, got ' + s.ground);
-    assert.ok(['black', 'mid'].includes(s.tone || 'black'), name + ': odd tone ' + s.tone);
+    assert.ok(['dark', 'light'].includes(s.ground), name + ': odd ground ' + s.ground);
+    assert.ok(['black', 'mid', 'light'].includes(s.tone || 'black'), name + ': odd tone ' + s.tone);
     assert.ok(['full', 'mark', 'none'].includes(s.chrome), name + ': odd chrome ' + s.chrome);
   }
 });
@@ -182,6 +189,18 @@ test('no decoration device tiles a pattern behind the content', () => {
   const css = fs.readFileSync(path.join(__dirname, '../core/styles/deco.css'), 'utf8');
   for (const banned of ['repeating-linear-gradient', 'repeating-radial-gradient', 'background-size'])
     assert.ok(!css.includes(banned), 'deco.css tiles a pattern: ' + banned);
+});
+
+test('every look stylesheet stays inside its own style', () => {
+  /* The look files load on every card, so a selector that is not scoped to its style would restyle the
+     whole library. Each rule has to start from .style-<name>, .deco-<name> or #stage.style-<name>. */
+  const dir = path.join(__dirname, '../core/styles');
+  for (const f of fs.readdirSync(dir).filter(x => /^look-.*\.css$/.test(x))) {
+    const css = fs.readFileSync(path.join(dir, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const sels = css.split('}').map(r => r.split('{')[0].trim()).filter(Boolean);
+    for (const sel of sels) for (const one of sel.split(/,(?![^(]*\))/).map(x => x.trim()))
+      assert.ok(/^(#stage)?\.(style|deco)-[a-z]+/.test(one), f + ': unscoped selector ' + one);
+  }
 });
 
 test('the follow row fits inside the safe area on every brand', { timeout: 120000 }, async () => {

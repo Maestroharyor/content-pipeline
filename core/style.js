@@ -43,6 +43,13 @@
     ink: '#F2F6FF', ink2: '#A8B6D1', ink3: '#6E7F9E', line: '#23304A',
     ok: '#34D399', bad: '#F87171', warnInk: '#F59E0B', warnBg: '#1E1705', warnDot: '#F59E0B',
   };
+  /* The light ramp, for the bright directions added after the Deno set was judged "too dark, samey". A light
+     style starts here instead of from DARK; its own page/card/tokens are folded in the same way. */
+  const LIGHT = {
+    page: '#FFFFFF', card: '#F3F4F8',
+    ink: '#0F1222', ink2: '#3D4357', ink3: '#5F6680', line: '#D5D9E4',
+    ok: '#12805C', bad: '#D7263D', warnInk: '#7A4B00', warnBg: '#FFF1CC', warnDot: '#D98E04',
+  };
   /* `band` and `bandInk` are deliberately NOT in the ramp. They used to be (#111A2B), which made the
      footer the same colour as a card: an invisible band that read as part of the page. The brand's own
      #3B5A9B therefore survives on every card, and on near-black stock that bar is the only saturated
@@ -111,6 +118,50 @@
     /* the mcp-server-tutorial video's wire theme: packet-trace black, orange request packets, blue responses */
     wire:      { ground: 'dark', tone: 'black', deco: 'beam',   accent: '#FF8A3D', accent2: '#5CC8FF', chrome: 'full',
                  page: '#07090D', card: '#0E1218', tokens: { line: '#2E3746' } },
+
+    /* ---- the light directions (core/styles/look-*.css), one per reference look from the 2026-10 design
+       research (skills/new-image/references/design-research.md). Each names its own faces; the look file
+       owns the signature device. Bright grounds stop the scroll that a feed of near-black cards does not. ---- */
+    /* ByteByteGo lane: white, pastel boxes, coloured connectors. The picture is the explanation. */
+    diagram:    { ground: 'light', tone: 'light', deco: 'dots',     accent: '#2563EB', accent2: '#D9480F', chrome: 'full',
+                  page: '#FFFFFF', card: '#EEF3FF', fonts: { display: 'Plex', body: 'Plex', mono: 'PlexMono' },
+                  tokens: { line: '#C9D6F5' } },
+    /* poster: one solid ground, one huge condensed headline (Anton), the key phrase on a highlighter block.
+       A family like pop-*: the palette is the row, the look is core/styles/look-poster.css (scoped .deco-poster).
+       The first cut paired #FFD60A with an orange sun and was rejected as "horrendous": each palette now keeps
+       its shape tonal (a deeper shade of its own ground) and spends contrast only on the highlighter. */
+    'poster-cobalt': { ground: 'light', tone: 'light', deco: 'poster', accent: '#FFFFFF', accent2: '#FFE45C', chrome: 'full',
+                       page: '#2B44D9', card: '#FFFFFF', fonts: { display: 'Anton' },
+                       tokens: { ink: '#FFFFFF', ink2: '#EEF1FF', ink3: '#E3E8FF', line: '#111111' } },
+    'poster-red':    { ground: 'light', tone: 'light', deco: 'poster', accent: '#111111', accent2: '#111111', chrome: 'full',
+                       page: '#EE3B2B', card: '#FFFFFF', fonts: { display: 'Anton' },
+                       tokens: { ink: '#111111', ink2: '#1A0503', ink3: '#1A0503', line: '#111111' } },
+    'poster-cream':  { ground: 'light', tone: 'light', deco: 'poster', accent: '#D7301F', accent2: '#111111', chrome: 'full',
+                       page: '#F2EBDD', card: '#FFFFFF', fonts: { display: 'Anton' },
+                       tokens: { ink: '#141414', ink2: '#3A352C', ink3: '#5A5346', line: '#141414' } },
+    'poster-mint':   { ground: 'light', tone: 'light', deco: 'poster', accent: '#0F2A1F', accent2: '#0F2A1F', chrome: 'full',
+                       page: '#86E3BE', card: '#FFFFFF', fonts: { display: 'Anton' },
+                       tokens: { ink: '#0F2A1F', ink2: '#1E4434', ink3: '#2D5A46', line: '#0F2A1F' } },
+    /* off-white dot grid, cards as rotated sticky notes, marker-red handwriting for the key phrase */
+    whiteboard: { ground: 'light', tone: 'light', deco: 'dotgrid',  accent: '#C92A2A', accent2: '#1864AB', chrome: 'full',
+                  page: '#FAFAF7', card: '#FFF2A8', tokens: { line: '#E3D98A', ink2: '#3A3A30', ink3: '#5A5A48' } },
+    /* cream paper, a serif headline, one red: the magazine cover */
+    magazine:   { ground: 'light', tone: 'light', deco: 'folio',    accent: '#C1121F', accent2: '#1D3557', chrome: 'full',
+                  page: '#F4EFE6', card: '#FFFDF8', fonts: { display: 'Fraunces' },
+                  tokens: { ink: '#16130F', ink2: '#3E3830', ink3: '#5E564B', line: '#D8CDBA' } },
+    /* off-white, blurred colour blobs, frosted cards */
+    glow:       { ground: 'light', tone: 'light', deco: 'blobs',    accent: '#7C3AED', accent2: '#DB2777', chrome: 'full',
+                  page: '#F6F5FB', card: '#FFFFFF', fonts: { display: 'Jakarta', body: 'Jakarta' },
+                  tokens: { line: '#E2DEF2' } },
+    /* the Windows 95 desktop: teal ground, silver dialogs. Ink is white on the desktop; look-retro.css
+       re-declares the ramp inside each dialog, where the ink is black. */
+    retro:      { ground: 'dark',  tone: 'mid',   deco: 'desktop',  accent: '#FFFF66', accent2: '#FFFFFF', chrome: 'full',
+                  page: '#006D6D', card: '#C0C0C0', fonts: { display: 'VT323' },
+                  tokens: { ink: '#FFFFFF', ink2: '#E6FFFF', ink3: '#BFEFEF', line: '#808080' } },
+    /* white, black, one signal orange, flush-left giant type */
+    swiss:      { ground: 'light', tone: 'light', deco: 'hairline', accent: '#E03A00', accent2: '#1F3FFF', chrome: 'full',
+                  page: '#FFFFFF', card: '#F1F1EF', fonts: { display: 'ArchivoBlack' },
+                  tokens: { ink: '#0A0A0A', ink2: '#2E2E2E', ink3: '#555555', line: '#0A0A0A' } },
   };
 
   const name = (window.PROJECT && window.PROJECT.style) || 'wash';
@@ -134,12 +185,18 @@
         --c-brand has to be lifted against the page this card actually renders on, not against the
         family default. Lifting it against #0A0E18 and then painting it on #2A303A was the bug this
         ordering avoids. */
-  const dark = Object.assign({}, DARK, B.tokensDark || {}, def.tokens || {});
+  /* A light ground starts from the LIGHT ramp. The brand's own light tokens are not folded in: they were
+     written for one look (page #F2F5FC) and would flatten eight directions back into one. */
+  const dark = def.ground === 'light'
+    ? Object.assign({}, LIGHT, def.tokens || {})
+    : Object.assign({}, DARK, B.tokensDark || {}, def.tokens || {});
   if (def.page) dark.page = def.page;
   if (def.card) dark.card = def.card;
   for (const k in dark) stage.style.setProperty('--c-' + k, dark[k]);
   stage.style.setProperty('--c-brand', readable(brandCol, dark.page, 4.5));
   const ground = dark.page;
+  /* a style's own faces beat the brand's: Anton is what makes `poster` a poster */
+  if (def.fonts) for (const k of ['display', 'body', 'mono']) if (def.fonts[k]) stage.style.setProperty('--f-' + k, def.fonts[k]);
 
   /* 2. accent — 'brand' follows the brand, a literal is used as given; either way it must be readable
         on this ground, because an accent is what <em> and every callout dot are painted with. */
@@ -197,6 +254,7 @@
     if (def.deco === 'beam') inner = '<i class="b1"></i><i class="b2"></i>';
     if (def.deco === 'ember') inner = '<i class="e1"></i><i class="e2"></i>';
     if (def.deco === 'panels') inner = panels();
+    if (def.deco === 'blobs') inner = '<i class="bl1"></i><i class="bl2"></i><i class="bl3"></i>';
     deco.innerHTML = inner + '<i class="vig"></i>';
     stage.insertBefore(deco, stage.firstChild);
     return deco;
@@ -225,5 +283,5 @@
 
   window.STYLE = { name: name, def: def, accent: accent, accent2: accent2, ground: def.ground,
                    tone: def.tone || 'black', chrome: def.chrome, mount: mount,
-                   hash: hash, contrast: contrast, readable: readable, DARK: DARK, ACCENTS: A, STYLES: STYLES };
+                   hash: hash, contrast: contrast, readable: readable, DARK: DARK, LIGHT: LIGHT, ACCENTS: A, STYLES: STYLES };
 })();

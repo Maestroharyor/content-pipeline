@@ -25,12 +25,13 @@ const WAVES = {
     'braandly-docs-choice', 'pr-kit', 'ai-design-workflow'],
   '5 · reviews and buying': ['mx-mechanical-review', 'temu-order', 'laptop-for-cs-students', 'google-ai-plus'],
 };
-/* Every style is dark stock now. What a set has to alternate is TONE: the five near-black styles
-   against the five mid-tone ones. Mirrors the `tone` field in core/style.js; the old light/dark map
-   here became unsatisfiable the moment the last light style went, and would have failed every
-   project in the library. */
-const TONE = { blueprint:'black', terminal:'black', eclipse:'black', matrix:'black', mesh:'black',
-               paper:'mid', editorial:'mid', bento:'mid', wash:'mid', tape:'mid' };
+/* What a set has to alternate is TONE: near-black, mid-tone and, since the light directions, light.
+   Read straight out of core/style.js so a new style is counted the day it lands; the hardcoded map
+   this replaced knew ten of twenty-seven styles and silently dropped the rest. core/style.js is a
+   browser file, so its STYLES rows are read as text: `name: { ground: 'x', tone: 'y'`. */
+const TONE = {};
+for (const m of fs.readFileSync(path.join(ROOT, 'core/style.js'), 'utf8')
+  .matchAll(/^\s+'?([a-z-]+)'?:\s*\{\s*ground:\s*'(\w+)',\s*tone:\s*'(\w+)'/gm)) TONE[m[1]] = m[3];
 
 /* projects/<slug>/project.js is a browser file (`window.PROJECT = {...}`), so it is read as text
    rather than required. Only the style is needed here. */
@@ -58,13 +59,15 @@ for (const [wave, slugs] of Object.entries(WAVES)) {
     if (seen.has(pair)) { console.log('FAIL  same wave, same lead pair: ' + pair + '  ' + seen.get(pair) + ' / ' + slug); fail++; }
     else seen.set(pair, slug);
     (everywhere.get(pair) || everywhere.set(pair, []).get(pair)).push(wave + ':' + slug);
-    /* every set should mix tone: at least two of each on a five-card set, one on a short one.
-       An idea with no `style` inherits the project default, which is a real style and counts:
-       dropping it read aws-forgotten as a one-card set and failed a project that is balanced. */
+    /* every set should mix tone: two families with at least two cards each on a five-card set, one each
+       on a short one. An idea with no `style` inherits the project default, which is a real style and
+       counts: dropping it read aws-forgotten as a one-card set and failed a project that is balanced. */
     const g = j.ideas.map(i => TONE[i.style || projectStyle(slug)]).filter(Boolean);
-    const b = g.filter(x => x === 'black').length, m = g.length - b;
+    const per = { black: 0, mid: 0, light: 0 }; for (const t of g) per[t] = (per[t] || 0) + 1;
     const need = j.ideas.length >= 5 ? 2 : 1;
-    if (b < need || m < need) { console.log('FAIL  ' + slug + ' tone: ' + b + ' near-black / ' + m + ' mid-tone (needs ' + need + ' of each)'); fail++; }
+    if (Object.values(per).filter(n => n >= need).length < 2) {
+      console.log('FAIL  ' + slug + ' tone: ' + per.black + ' near-black / ' + per.mid + ' mid-tone / ' + per.light
+        + ' light (needs ' + need + ' in at least two families)'); fail++; }
   }
 }
 const cross = [...everywhere.entries()].filter(([, v]) => v.length > 1);

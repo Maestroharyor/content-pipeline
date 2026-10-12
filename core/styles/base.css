@@ -134,6 +134,8 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 .tile svg,.tile img{width:62%;height:62%;display:block;color:#fff;fill:#fff}
 /* an AWS Architecture icon already is a coloured square: let it fill the tile, just round the corners */
 .tile.bleed{background:none;overflow:hidden}
+/* item.size 'lg': the logo is the card's picture, not a bullet */
+.tile.lg{width:calc(104px * var(--fit));height:calc(104px * var(--fit));border-radius:calc(24px * var(--fit))}
 /* a soft tile carries a brand-coloured glyph rather than a white one */
 .tile.soft{background:color-mix(in srgb,var(--c-brand) 12%,transparent)}
 .tile.soft svg{fill:var(--c-brand);color:var(--c-brand)}

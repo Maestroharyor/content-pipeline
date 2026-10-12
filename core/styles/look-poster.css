@@ -1,0 +1,30 @@
+/* poster: one solid ground and one huge condensed headline. Anton has a single weight, so the size and the
+   highlighter block carry all the emphasis. Every palette in the family (core/style.js poster-*) shares this
+   file through .deco-poster and sets only its own colours below. The shape behind the content is a deeper
+   shade of the ground, never a second hue: the first cut's orange sun on yellow was the part that clashed. */
+.style-poster-cobalt{--pp-ink:#FFFFFF;--pp-num:#FFFFFF;--pp-card-accent:#2B44D9;--pp-em-bg:#FFE45C;--pp-em-ink:#111111;--pp-shape:#2238B8;--pp-edge:#111111}
+.style-poster-red{--pp-ink:#111111;--pp-num:#111111;--pp-card-accent:#C42617;--pp-em-bg:#111111;--pp-em-ink:#F6EFE3;--pp-shape:#D42E1F;--pp-edge:#111111}
+.style-poster-cream{--pp-ink:#141414;--pp-num:#C42617;--pp-card-accent:#C42617;--pp-em-bg:#D7301F;--pp-em-ink:#FFFFFF;--pp-shape:#E8DECB;--pp-edge:#141414}
+.style-poster-mint{--pp-ink:#0F2A1F;--pp-num:#0F2A1F;--pp-card-accent:#0F6B47;--pp-em-bg:#0F2A1F;--pp-em-ink:#86E3BE;--pp-shape:#6FD3AB;--pp-edge:#0F2A1F}
+.deco-poster > .deco::before{content:"";position:absolute;right:-22%;top:-16%;width:66%;aspect-ratio:1;border-radius:50%;background:var(--pp-shape)}
+.deco-poster > .deco::after{content:"";position:absolute;left:var(--gx);right:var(--gx);bottom:calc(var(--ftr) + var(--gx) * .5);height:calc(6px * var(--fit));background:var(--pp-edge);opacity:.9}
+.deco-poster .h1{text-transform:uppercase;font-weight:400;letter-spacing:.005em;line-height:1.06;
+  font-size:calc(var(--h-size) * 1.32 * var(--hfit,var(--fit)))}
+.deco-poster .h1 em{display:inline-block;background:var(--pp-em-bg);color:var(--pp-em-ink);padding:.02em .1em 0;line-height:.98}
+.deco-poster .h1 b{color:var(--c-accent2)}
+.deco-poster .kicker{font-weight:700;color:var(--c-ink)}
+/* Inside a white card the palette's own ink and accent do not apply: cobalt's are white. Each palette names
+   the accent it wants on white (--pp-card-accent), and callouts become white cards too. */
+.deco-poster .card:not(.invert),.deco-poster .sheet .cell,.deco-poster .callout{background:#fff;border:calc(4px * var(--fit)) solid #111;border-radius:0;
+  box-shadow:calc(10px * var(--fit)) calc(10px * var(--fit)) 0 #111;--c-ink:#111111;--c-ink2:#2B2B2B;--c-ink3:#4A4A4A;
+  --c-brand:var(--pp-card-accent);--c-accent:var(--pp-card-accent);--c-accent2:#111111;--c-warnInk:var(--pp-card-accent);--c-card:#FFFFFF}
+/* the stat panel is not a card here: the numeral sits straight on the ground in the palette's own ink */
+.deco-poster .card.stat-card{background:transparent;border:none;box-shadow:none;
+  --c-ink:var(--pp-ink);--c-ink2:var(--pp-ink);--c-ink3:var(--pp-ink);--c-accent:var(--pp-num)}
+/* the action card is the one solid black block, on every palette */
+.deco-poster .card.invert{background:#111111;color:#FFFFFF;border:calc(4px * var(--fit)) solid #111;border-radius:0;
+  box-shadow:calc(10px * var(--fit)) calc(10px * var(--fit)) 0 rgba(0,0,0,.35)}
+.deco-poster .stat-card > div:nth-child(2),.deco-poster .stat-card > div:first-child:not(.stat-ic){font-weight:400;letter-spacing:0;
+  font-size:calc(var(--h-size) * 3.3 * var(--fit)) !important;line-height:.86 !important;text-transform:uppercase}
+.deco-poster .pill{background:#111;color:#fff;border-radius:0;font-family:var(--f-display)}
+.deco-poster .t{font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:.01em}

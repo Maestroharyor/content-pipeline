@@ -155,3 +155,30 @@ Every bundled icon and font, and where it came from.
 | `brands/typescript.svg` | simple-icons npm package (TypeScript) | https://www.typescriptlang.org/branding |
 | `brands/axios.svg` | simple-icons npm package (Axios) | https://github.com/axios/axios-docs/blob/ba35d67160f94419c1b0292831cd1a4b378adb42/assets/logo.svg |
 | `lucide/bot.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/bot.svg |
+| `brands/netlify.svg` | simple-icons npm package (Netlify) | https://www.netlify.com/press/ |
+| `brands/jsr.svg` | simple-icons npm package (JSR) | https://github.com/jsr-io/jsr/blob/98c4448c64b1dddd1fc7cc54af961284f4262e82/frontend/static/logo.svg |
+| `brands/rust.svg` | simple-icons npm package (Rust) | https://www.rust-lang.org |
+| `brands/tailwindcss.svg` | simple-icons npm package (Tailwind CSS) | https://tailwindcss.com/brand |
+| `lucide/git-fork.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/git-fork.svg |
+| `lucide/calendar.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/calendar.svg |
+| `lucide/pin.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/pin.svg |
+| `lucide/eye.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/eye.svg |
+| `lucide/users.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/users.svg |
+| `lucide/hourglass.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/hourglass.svg |
+| `lucide/shield-check.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/shield-check.svg |
+| `lucide/file-lock.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/file-lock.svg |
+
+## Fonts for the light design directions (2026-10-12)
+
+Latin subset woff2 files served by Google Fonts, all under the SIL Open Font License 1.1. Variable families are one file.
+
+| File | Family | Used by | URL |
+|---|---|---|---|
+| `fonts/Anton-Regular.woff2` | Anton | `poster-*` | https://fonts.google.com/specimen/Anton |
+| `fonts/ArchivoBlack-Regular.woff2` | Archivo Black | `swiss` | https://fonts.google.com/specimen/Archivo+Black |
+| `fonts/Caveat-Bold.woff2` | Caveat 700 | `whiteboard` | https://fonts.google.com/specimen/Caveat |
+| `fonts/Fraunces-Variable.woff2` | Fraunces (variable) | `magazine` | https://fonts.google.com/specimen/Fraunces |
+| `fonts/IBMPlexSans-Variable.woff2` | IBM Plex Sans (variable) | `diagram` | https://fonts.google.com/specimen/IBM+Plex+Sans |
+| `fonts/IBMPlexMono-Medium.woff2` | IBM Plex Mono 500 | `diagram` | https://fonts.google.com/specimen/IBM+Plex+Mono |
+| `fonts/PlusJakartaSans-Variable.woff2` | Plus Jakarta Sans (variable) | `glow` | https://fonts.google.com/specimen/Plus+Jakarta+Sans |
+| `fonts/VT323-Regular.woff2` | VT323 | `retro` | https://fonts.google.com/specimen/VT323 |

@@ -1,0 +1,19 @@
+/* whiteboard: off-white board, cards as rotated sticky notes with tape, the key phrase in marker.
+   The dots sit on the board only; every note is opaque, so no glyph of body copy is ever over them. */
+.deco-dotgrid > .deco{background-image:radial-gradient(#DCDCD3 1.5px,transparent 1.7px);background-size:34px 34px}
+.style-whiteboard .card:not(.invert),.style-whiteboard .sheet .cell{border:none;border-radius:calc(4px * var(--fit));overflow:visible;
+  box-shadow:0 calc(14px * var(--fit)) calc(22px * var(--fit)) rgba(40,40,20,.16),0 calc(2px * var(--fit)) 0 rgba(0,0,0,.06)}
+.style-whiteboard :is(.card:not(.invert),.cell)::before{content:"";position:absolute;top:calc(-4px * var(--fit));left:50%;width:calc(130px * var(--fit));
+  height:calc(30px * var(--fit));background:rgba(255,255,255,.66);box-shadow:0 1px 2px rgba(0,0,0,.08);transform:translateX(-50%) rotate(-3deg)}
+.style-whiteboard :is(.grid,.stack,.flow,.sheet) > :is(.card:not(.invert),.cell):nth-child(4n+1){background:#FFF2A8;transform:rotate(-.5deg)}
+.style-whiteboard :is(.grid,.stack,.flow,.sheet) > :is(.card:not(.invert),.cell):nth-child(4n+2){background:#FFD9E3;transform:rotate(.45deg)}
+.style-whiteboard :is(.grid,.stack,.flow,.sheet) > :is(.card:not(.invert),.cell):nth-child(4n+3){background:#D4ECFF;transform:rotate(-.3deg)}
+.style-whiteboard :is(.grid,.stack,.flow,.sheet) > :is(.card:not(.invert),.cell):nth-child(4n+4){background:#DAF5CB;transform:rotate(.55deg)}
+.style-whiteboard .h1 em,.style-whiteboard .kicker em{font-family:Caveat,var(--f-display);font-weight:700;letter-spacing:0;
+  font-size:1.24em;line-height:.9;color:var(--c-accent);margin:0 .1em}
+.style-whiteboard .h1 b{font-family:Caveat,var(--f-display);font-weight:700;font-size:1.2em;letter-spacing:0;color:var(--c-accent2)}
+.style-whiteboard .pill{background:transparent;color:var(--c-accent);border:calc(3px * var(--fit)) solid var(--c-accent);border-radius:50%;
+  font-family:Caveat,var(--f-display);font-weight:700;font-size:calc(30px * var(--fit))}
+.style-whiteboard .arrow{color:var(--c-accent)}
+.style-whiteboard .callout{background:#FFD9E3;border:none;border-radius:calc(4px * var(--fit));
+  box-shadow:0 calc(10px * var(--fit)) calc(18px * var(--fit)) rgba(40,40,20,.14)}

@@ -1,0 +1,15 @@
+/* diagram: the ByteByteGo lane. White stock, pastel boxes, coloured connectors, numbered nodes.
+   The picture is the explanation, so every card is a box in a diagram rather than a text panel. */
+.deco-dots > .deco{background-image:radial-gradient(#D6DEF2 1.6px,transparent 1.8px);background-size:30px 30px}
+.style-diagram .card:not(.invert),.style-diagram .sheet .cell{border:calc(2.5px * var(--fit)) solid var(--c-line);box-shadow:0 calc(6px * var(--fit)) 0 color-mix(in srgb,var(--c-line) 70%,transparent);border-radius:calc(18px * var(--fit))}
+/* four pastels, cycled, so a grid of boxes reads as distinct components */
+.style-diagram :is(.grid,.stack,.flow,.sheet) > :is(.card:not(.invert),.cell):nth-child(4n+1){background:#EEF3FF;border-color:#A9C1F5}
+.style-diagram :is(.grid,.stack,.flow,.sheet) > :is(.card:not(.invert),.cell):nth-child(4n+2){background:#FFF1E4;border-color:#F4BE92}
+.style-diagram :is(.grid,.stack,.flow,.sheet) > :is(.card:not(.invert),.cell):nth-child(4n+3){background:#E8F7EE;border-color:#9ED6B4}
+.style-diagram :is(.grid,.stack,.flow,.sheet) > :is(.card:not(.invert),.cell):nth-child(4n+4){background:#F3EDFF;border-color:#C9B5F2}
+.style-diagram .arrow{color:var(--c-accent2)}
+.style-diagram .arrow svg{width:calc(46px * var(--fit));height:calc(46px * var(--fit))}
+.style-diagram .pill{background:var(--c-accent);color:#fff;border-radius:50%;font-family:var(--f-mono)}
+.style-diagram .h1{letter-spacing:-.02em;font-weight:700}
+.style-diagram .h1 em{background:linear-gradient(transparent 62%,#FFE08A 62%,#FFE08A 92%,transparent 92%);color:var(--c-ink)}
+.style-diagram .t{font-weight:700}

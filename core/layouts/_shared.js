@@ -76,12 +76,15 @@
 
   function tile(item, ctx, sm) {
     if (item.el) return elTile(item, ctx, sm);
+    /* item.size 'lg': the logo as the card's picture rather than a bullet, at pop's .pop-lg scale. A 56px
+       tile is a list marker; a 104px one is something a reader recognises from across a feed. */
+    const lg = item.size === 'lg' && !sm ? ' lg' : '';
     /* item.badge: a brand mark shown as a logo, in its own colours on a white square, instead of a tinted
        glyph in a faint well. For dark or multi-colour marks (Bun, JSPM, Rush) that the well washes out. */
     if (item.badge && /^brand:/.test(item.icon || '')) {
       const logo = ctx.icon('brandfull:' + item.icon.slice(6)) || ctx.icon(item.icon, item.title);
       const hx = window.iconHex(item.icon, item.title);
-      if (logo) return '<div class="tile badge' + (sm ? ' sm' : '') + '"' + (hx ? ' style="--tint:' + hx + '"' : '') + '>' + logo + '</div>';
+      if (logo) return '<div class="tile badge' + (sm ? ' sm' : '') + lg + '"' + (hx ? ' style="--tint:' + hx + '"' : '') + '>' + logo + '</div>';
     }
     /* The title only, never the subtitle. A sub is prose ("The cost of being late") and the keyword
        matcher happily turned that into an AWS billing icon on a card about validation. An icon must
@@ -95,7 +98,7 @@
        snowflake and the Laravel mark the same lavender square. An AWS Architecture icon already IS a
        coloured tile and is left alone. */
     const hex = bleed ? null : window.iconHex(item.icon, hint);
-    const cls = 'tile' + (sm ? ' sm' : '') + (bleed ? ' bleed' : '') + (hex ? ' own' : '');
+    const cls = 'tile' + (sm ? ' sm' : '') + lg + (bleed ? ' bleed' : '') + (hex ? ' own' : '');
     const style = bleed ? ''
       : ' style="--tint:' + (hex || ctx.tint(item.icon, item.title)) + '"';
     return '<div class="' + cls + '"' + style + '>' + svg + '</div>';
