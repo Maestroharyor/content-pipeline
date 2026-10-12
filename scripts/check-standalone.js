@@ -77,6 +77,10 @@ const slugs = (only.length ? only : fs.readdirSync(path.join(ROOT, 'projects')))
    failing them all would turn the gate into noise. It prints so the budget is visible on every
    render and the worst offenders get tightened as they are touched. */
 const HOOK_WORDS = 8;
+/* Hooks the feed has stopped believing. From the 2026-10 design research (design-research.md, Hooks): they
+   promise a reveal without naming the thing, and a dev audience scrolls past them on sight. A warning. */
+const CLICHE = /\b(hot take|unpopular opinion|nobody talks about|most devs don'?t know|this changed everything|game[- ]changer|you won'?t believe)\b|\b(agree|thoughts)\?\s*$|🚨/i;
+const cliches = [];
 const plain = h => String(h || '').replace(/<[^>]+>/g, '');
 const words = h => plain(h).trim().split(/\s+/).filter(Boolean).length;
 
@@ -139,6 +143,8 @@ for (const slug of slugs) {
 
     const n = words(idea.headline);
     if (n > HOOK_WORDS) longHeads.push({ slug, id: idea.id, n, text: idea.headline });
+    for (const k of ['headline', 'kicker']) if (CLICHE.test(plain(idea[k])))
+      cliches.push({ slug, id: idea.id, text: plain(idea[k]) });
     if (!fixture && idea.headline && !namesSubject(idea))
       vague.push({ slug, id: idea.id, topic: idea.eyebrow, text: idea.headline });
 
@@ -170,6 +176,11 @@ if (longHeads.length) {
     console.log('  ' + String(h.n).padStart(2) + 'w  ' + h.slug + ' · ' + h.id
       + '\n        ' + plain(h.text));
   if (longHeads.length > 12) console.log('  … and ' + (longHeads.length - 12) + ' more');
+}
+
+if (cliches.length) {
+  console.log('\nWARN  ' + cliches.length + ' hook(s) on the overused list: name the thing instead of promising a reveal');
+  for (const h of cliches) console.log('  ' + h.slug + ' · ' + h.id + '\n        ' + h.text);
 }
 
 if (vague.length) {
