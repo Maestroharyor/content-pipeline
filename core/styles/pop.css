@@ -73,7 +73,8 @@
 .pop-grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(28px * var(--fit))}
 .pop-cell{padding:calc(24px * var(--fit));display:flex;flex-direction:column;gap:calc(12px * var(--fit))}
 .pop-cell.c0{transform:rotate(-1.2deg)} .pop-cell.c1{transform:rotate(1deg)} .pop-cell.c2{transform:rotate(.8deg)} .pop-cell.c3{transform:rotate(-1deg)}
-.pop-cell.c1 .pop-ic{background:#FF5C8A} .pop-cell.c2 .pop-ic{background:#3DDC97} .pop-cell.c3 .pop-ic{background:#7FA2FF}
+/* c0 was var(--hl), which is ink (#111) on the orange, coral and mint grounds: a dark glyph vanished into it */
+.pop-cell.c0 .pop-ic{background:#FFD23F} .pop-cell.c1 .pop-ic{background:#FF5C8A} .pop-cell.c2 .pop-ic{background:#3DDC97} .pop-cell.c3 .pop-ic{background:#7FA2FF}
 .pop-top{display:flex;align-items:center;gap:calc(16px * var(--fit))}
 .pop-do{margin-top:auto;font-family:var(--f-body);font-weight:800;font-size:calc(22px * var(--fit));line-height:1.25;
   background:var(--ink);color:#fff;border-radius:calc(12px * var(--fit));padding:calc(10px * var(--fit)) calc(14px * var(--fit))}
