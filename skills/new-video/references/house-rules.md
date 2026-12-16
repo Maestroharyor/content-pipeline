@@ -17,17 +17,44 @@ step references. Each says what to do and why it was decided, so an edge case ca
 - **Outro is 5 to 6 seconds.** Never longer, whatever the music. Give the outro row a 5-6 s window
   (`npm run timeline -- --tail 5.5` when it is the last row; the row's VO window end wins over `--tail`). `npm run sfx`
   trims and fades longer music. Treat the timeline's "outro over 6 s" warning as an error.
+- **Colour grade is the first question, cutting the second** (docker-vs-kubernetes, 2026-11-22: "Always show the prompt
+  for color grading first. Then cutting"; "should have asked for colour grading first and cut first if the video is
+  uncut"). Whenever camera footage is handed over, the first AskUserQuestion call opens with the grade question (house
+  grade / another look / no grade, any notes), then raw-or-edited plus the script. Approvals in the same order ("color
+  grade confirmation first, then cut confirmation, then the full edits with animation"): the grade review runs on the raw
+  (`--review --input <raw>`) and he picks; then the take list and pacing, then the cut; the full grade applies the pick
+  to the cut (`--input projects/<slug>/aroll.mp4`), then denoise; only then transcribe, storyboard and build.
 - **Ask the title position on 16:9 decks.** Top (heading centred across the top, content under it) or left (heading column
   left, content right). Default top, never left silently. `npm run new --layout top|left`, `PROJECT.layout`. To compare
   an existing deck in the other layout, add a `--variant` block; never overwrite the original renders.
 
 ## Look and motion
 
+- **Transitions are part of the alive kit** (encryption-vs-hashing, 2026-12-08: "make the editing very nice ... with
+  transitions ... adopt [it] in our pipeline"), the ten-layers-of-caching way: fast 0.25 s pushes (`transitionDur`, in the
+  skeleton), every view change moves (split wipe, push over the face, pip slides, morphs), and `npm run sfx` places a recorded
+  whoosh on each view change and scene push and an arrow whoosh on each card change over the face, by itself
+  (renderer/transitions.js, test/transitions.test.js). Do not hand-place whooshes; check them in the preview.
 - **A unique style per video.** Every new deck gets its own theme and motion language. Check what exists
   (`grep -H theme projects/*/project.js`), propose 3-4 genuinely different directions with a preview, ship the pick as a new
   `core/styles/<theme>.css` plus the templates it needs (dns-resolution owns `aurora` + hop/anatomy/tree,
   where-app-stores-data owns `strata` + rail/tiers/matrix/stackcode/quota). The channel publishes back to back, so a reused
   look reads as a template.
+- **Every video looks different, and the theme + animation pick is always a prompt** (sql-injection-xss, 2026-11-27: "Always
+  show prompt for the theme animations and suggestions. Each video look should be different"). Before any build:
+  1. List every theme already shipped (`grep -H "theme:" projects/*/project.js`) and what each looks and moves like.
+  2. Suggest 3-4 directions that differ from ALL of them in BOTH the look (ground, illustration style, props, type) and the
+     animation language (how things enter, move between scenes, transition, celebrate). Name the closest past theme for each
+     and say how this one differs. A direction that borrows a past theme (or a look variant that copies one, e.g. a
+     case-file mix when worst-week-in-cybersecurity owns `casefile`) is flagged, never offered silently.
+  3. RENDER the options first (each direction as a real look variant: clips + a comparison sheet in one folder), pbcopy
+     that folder ("Always copy the looks to clipboard in the dir so I can check and pick the looks. So you create options
+     before starting"), THEN ask with AskUserQuestion (look AND animation as separate questions, multiSelect allowed for
+     mixes) in the same turn. Never a prompt of text-only suggestions.
+     **Come back only when every look video is rendered** (vertical-vs-horizontal-scaling, 2026-12-15: "Only return once
+     the look videos are rendered. Add this to the pipeline"). No progress hand-offs during a look round: wait until all
+     variants' mp4s exist and are checked (posters looked at), then hand over the folder and the prompt in one message. Never start the theme or a build worker before his answer, even when a
+     look was picked earlier in the session: a pick that turns out to repeat a past theme is asked again.
 - **Content at eye level.** A slide's content block sits a little above the middle, never dead centre: keep
   `vcenter: true, vbias: 0.3` (0.5 is dead centre). On review, the block's middle sits above the frame's middle.
 - **Logos everywhere, readable.** Every company or tool the script names gets its mark on the slide that names it. Rows
@@ -80,6 +107,35 @@ step references. Each says what to do and why it was decided, so an edge case ca
   compact layout scaled to fill the deck panel top to bottom, never the full slide shrunk to .75 ("it's not making use
   of the space at the top and bottom"). Every pointer press on screen gets the recorded mouse click
   (`PROJECT.sfx.clicks`, a JSON list of deck times) and a visible press.
+- **Every press is a UI press** (sql-injection-xss preview 4, 2026-11-28: "All button clicks should play sound effects
+  with a pressed state like a UI. Add to pipeline"). Any button pressed on screen, by the cursor, a finger tap or a
+  key-driven send (Sign in, Search, Send to kitchen, Post review, Clear, Subscribe), shows a real pressed state at the
+  press (darker, scale .97, about 0.14 s) AND its time is recorded for the click sfx. In glide this is automatic:
+  `A.press(id, beat | [beats], len)` presses and records (window.GL_CLICKS, exported to clicks.json by the project's
+  typed.js), and a cursor click on a GL.BTN target (the kit's buttons, any `.gl-btn` or `[data-btn]`) presses that
+  button by itself. Never style a press by hand (an inline background swap is silent); mark hand-built buttons
+  `data-btn`. Count the clicks before and after a change (typed.js prints them) and re-run npm run sfx.
+- **Mix the views on every video, never one view throughout** (sql-injection-xss preview 1, 2026-11-27: "Some of these
+  should be split view, some pip. Add this to pipeline to always use a mix and not just stick to one"). Every lens run
+  gets the view that suits its scene: overlay-fade for text-light asides and the hook, split-left where a UI or diagram
+  shares the frame with the face, pip (square, bottom right) where the graphic needs the full frame while he still talks
+  to the lens. A video with three or more face windows uses at least three named views, and the storyboard's ON column
+  names the view per row so he sees the mix at the gate.
+- **Overlay text must read on the actual footage** (same review: rows over the patterned blinds and over the bright wall
+  on the right were unreadable). Overlay rows stay in the LEFT column under the fade, never on the right of the face
+  where the room is bright; the fade is dense enough under every row that the text passes WCAG AA against the darkest
+  and brightest footage pixels behind it (eye-sheet a frame of every overlay window and look at each row). When a
+  window has more rows than the left column holds, it becomes a split or a pip, not a second column on the right.
+- **Real UIs for every user-facing event** (same review: "Use real UIs and mockups where possible, as real as you can.
+  Pop-ups, can't login, etc should be UIs"). An email is a row in a real mail client (Gmail-like inbox, then the open
+  message), a failed login is the app's sign-in page showing its error, a pop-up is the browser's own alert dialog on
+  the real product page, an admin alert is a phone notification or a security email, a 2 AM login is the activity log
+  page of the admin panel. Never a paper card, receipt or tile standing in for a screen.
+- **Mock UIs look current, the camera stays calm** (sql-injection-xss preview 3: "Dashboard and all UI should look like a modern UI"; "these cards are not responsive"; "some zoom effects are much"). Dashboards carry charts, tables and KPI deltas on near-black (never #000) surfaces with no empty regions at any moment; cards keep names and dates on one line (min-width 0, nowrap + ellipsis) and every slide is audited for short labels that wrap; zoom only where something must be read or a click lands, never a nudge under ~1.3, capped ~1.5 (glide: PROJECT.glideZoom).
+- **A made-up brand gets a designed logo** (same review: "Use actual makeshift logo", on a blue "K" letter tile). The
+  fictional company in a story gets a real-looking mark (an SVG symbol + wordmark with its own colours and type), used
+  everywhere the brand appears: favicon in the browser tab, the app header, emails, the overlay. Never a letter in a
+  rounded square.
 - **The hook opens on overlays, not split.** Every face window before the intro splice is `over` (graphics on the
   full-frame face, clear of it); split comes later (php2shell, 2026-10-22: "on the first few seconds, use overlay and not
   split").
@@ -97,13 +153,42 @@ step references. Each says what to do and why it was decided, so an edge case ca
   posting apps cover the bottom ~420px and the right ~140px. `npm run probe` fails UNSAFE and SMALL (text under 28px). The
   user's explicit exceptions on social cuts: the hook band at the very top (0-124) and captions from 1560. When a placement
   request conflicts with the zone, give the measured numbers and ask.
+- **Never an .srt for social** (the user, 2026-11-30: "For social, never include srt"). Social cuts burn their captions in;
+  `npm run social-cut` writes no `.srt` (its caption pass runs `assemble --no-srt`) and `deliver` links only the cut's
+  video, with no transcript. The 16:9 master keeps its `.srt`.
+- **Cross-check the captions, always** (the user, 2026-11-30, after a cut burned in "home business" for "own business": "cross-check captions always"). Before handing over any captioned video or .srt: re-transcribe the finished file with whisper-cli medium.en (no prompt), diff it and source/script.md against the caption words, and fix every real mismatch in words.json / vo.json. Common misses: "2.14" for 2:14, "end point" split, a word dropped at a span edge, US spelling against a British script. A correction from the user beats every model.
 - **Social cuts open on the face** when the master does, with the hook's slides laid over it as motion graphics, for about
   the first 10 s, so the networks' automatic cover pick is the face. `npm run social-cut` does this from
   `PROJECT.reveals` (cuts.json `"reveals"`, `"openFace"`). Check the first frame of each preview.
+- **Over-face graphics never cover the face** (the user, 2026-12-07, where-api-keys-live best-of preview 1: "Overlay
+  should never cover my face. Add to pipeline"). `npm run social-cut` measures the face behind each over slide
+  (scripts/face-box.swift, Apple Vision, mapped through the face window's crop by `SC.faceStageBox`, padded for hair and
+  chin) and passes it to the capture as `--var faceTop/faceBot`: the slate over column sits above the head and scales to
+  fit, and the lower reading fade starts under the chin. The captured alpha is then checked: more than 2% of the face box
+  under near-opaque pixels refuses the cut. When the column does not fit above the head, lower the band (cuts.json
+  `faceY`, e.g. 560 with `faceZoom` 0.6) rather than shrinking the cards past readable.
+- **A best-of is one coherent story** (the user, 2026-12-07, ci-cd-pipeline best-of preview 1, 8 edits across every
+  stage: "its not coherent, we just jumped from one point to another without really explaining anything"). Few long
+  unbroken spans (2-3 edits, on paragraph breaks): the problem, the core explanation in full, the takeaway that calls back
+  to the hook. A stage goes in only if it fits whole; the rest belongs to the parts series.
 - **A best-of is self-contained.** Never one item of a numbered series (a lone "Fix 3" with the tracker's 1-2 done and 4
   "?") or a line that calls back to cut material: the whole series or none (sessions-vs-jwt, 2026-11-15: "Remove the fix
   part as its cut and some parts arent making sense"). On the portrait slides, drop what the cut never sets up (analogy
   tags, a fixes tracker) with `data.v.pos[id].drop: true`.
+- **Check the master's clock against the VO before cutting** (where-api-keys-live best-of preview 2, 2026-12-07: the
+  master ran 0.22 s ahead of vo.wav end to end, so the cut opened on "2025" with "In" gone and the user heard the cut and
+  script as bad). Measure one speech onset before the splice and one after it in both files; any constant difference
+  beyond the splice head goes in cuts.json `splice.shift` (seconds, negative when the master is early).
+- **A best-of walks a numbered series in order** (same review: "We just jumped from 1 to 4. Explain each of the
+  options"). When the video counts options, steps or fixes, the best-of gives each one its own beat, in order.
+- **No step numbers that jump in a vertical cut** (networking-one-tap best-of preview, 2026-12-14: "It shouldn't jump and
+  show step 4 and then maybe step 7. We just want to cut some parts out and not leave people watching confused").
+  core/registry.js strips "Step N ·" from every eyebrow whenever the timeline is a cut (`TIMELINE.cut`, set by social-cut):
+  "Step 4 · DNS" reads "DNS". Spoken step numbers are the span picker's job: a span never says "step four" unless the
+  cut walks the steps in order.
+- **A best-of never centres on a topic the channel already has a video on** (same review: "The only step we explained
+  is the DNS, which I already have a video on"). Check `projects/` and the LifeTech Facts links in memory for an existing
+  video first; pick a section the channel has not covered, and propose the middle span's topic at the gate.
 - **Measure every span edge before a social preview.** The aligner can end a word early when the next one follows with no
   pause, and the cut drops a final "s" (sessions-vs-jwt: "Usually in redis gets cut off. The 's' isnt pronounced").
   Check 2.5 kHz+ energy 40 ms either side of each edge; if the kept side is loud, fix that word's times in words.json
@@ -162,6 +247,10 @@ step references. Each says what to do and why it was decided, so an edge case ca
   The teleprompter sits by the lens, so eye openness alone misleads; the older per-video constants are in
   scripts/lens-windows.py for reference. Scan the A-roll for transitions baked into his edit
   (`select='gt(scene,0.25)'`) and cut before the first blurred frame.
+- **A soft or hazy take is restored in the grade** (laravel-rust-go, 2026-12-12: "I didn't clean the lens so it's a bit
+  blurry"). Lens restore variants (`npm run grade -- --restore-review`, 9-11 light / medium / strong) go beside the grade
+  variants on the lens clip, he picks one, and the full grade applies it in the same encode. Never sharpen as a separate
+  pass afterwards, and never strong by default (halos, hard skin shine).
 - **Screencast tutorials.** The screencast carries the demo. Full-frame slides only for the hook, explainers and the
   close. During the demo, footage only, with a compact card only when it says something the screen does not, and never
   over the code being typed, the element being animated, or a face-cam interlude. Check each card against the real footage
@@ -179,6 +268,10 @@ step references. Each says what to do and why it was decided, so an edge case ca
   voice band moves by the same ~2 dB, which the script's loudness match restores; Audition's denoiser thinned his voice.
   It keeps `vo-original.*`, writes `vo.wav` and `<footage>-clean.mp4`; point `project.js → source` at the clean footage,
   because `npm run dual` takes the voice from the footage. Run it before the first preview.
+- **Measure before you denoise; a clean take keeps its audio.** Floor = the quietest 5% of 50 ms RMS frames of the cut's
+  vo.wav. docker-vs-kubernetes (2026-11-22, iPhone, floor -54.2 dB) was denoised unasked and he said "The original is fine
+  and has no noise": reverted (vo.wav from vo-original.wav, source back to the graded footage). Below about -52 dB keep the
+  original and say so; above it, or when he hears noise, offer the moderate clean, never run it by default.
 - **Never denoise a finished edit.** When the footage is his own finished edit (transitions, sound effects and a music
   bed already mixed in), DeepFilterNet strips the bed and the effects (what-makes-computer-faster, 2026-11-02: "Add back
   the sound effects"). A raw take has sentence gaps below -45 dB; a mixed edit never drops that low
@@ -236,11 +329,23 @@ step references. Each says what to do and why it was decided, so an edge case ca
   Every recording handed over gets the question raw or edited; raw goes through `npm run rough-cut` against the script
   (or `--no-script`), the user reviews `source/takes.md` (last complete take of each line by default, doubtful ones
   flagged), and only then `--stage cut` (Step 1a).
+- **Takes are chosen on the verbatim reading, not whisper's** (user, 2026-12-13: "use the other option as primary. There
+  should be no repeats or speech errors"). Whisper writes a fluffed take as clean text; the verbatim CTC reading keeps
+  restarts and slips, so a take with one loses to a clean take of the same line. Repeats are judged on the verbatim
+  reading alone and cut automatically; a single misread, skipped or added word needs both readings to hear it (the CTC
+  model alone reads his accent too roughly), and one with no clean take is listed as "speech error" and refused by verify
+  until retaken, swapped or cleared (`errorsOk`). Say which errors are automatic and which need his ear (step-1a).
 - **A cut raw take flows: no pause inside a sentence, no repeated word** (undo-git-mistakes, 2026-11-11: "Pauses in
   between sentences or sentences that should flow without pause. Fix ... Remove all repeated words"). Mid-sentence joins
   0.12 s (`edit.json` → `joins`, classified against the script, never whisper's punctuation), sentence joins 0.2-0.3 s
   (`maxGap` 0.3), sections 0.6 s. Whisper drops a repeated phrase inside one island, so a slow island is checked at its
   quiet dips (each side transcribed with no padding) and cut only at a real dip, never at whisper's word times.
+- **The pipeline removes repeats and dead air itself; he never has to flag them** (why-developers-make-content,
+  2026-12-12: "The pipeline should fix repeats without me even checking it or flagging it. That's very important.").
+  `--stage cut` reads its own voice back verbatim (`heardBack`), takes out every sure run said twice (DIS.echoRuns:
+  CTC spellings that drift, a first attempt that wanders off, a cut-off last word) and shortens every join with dead air,
+  writes the fixes to `source/edit.json` and cuts again (up to 3 passes) before the picture is encoded. Hand trim edges
+  hug the words they keep (`hugEdges`), so a trim set late never leaves a long pause. A false catch goes in `repeatsOk`; a hand pause he asked for that the heard-back pass would shorten (CTC ends a drawn-out word early, "Now…") goes in `joinsOk`.
 - **An extra beat in the voice comes from the raw take, or not at all** (review 4: "Don't just pause and insert empty frame.
   Check the original video, there should be space to cut"). First measure the raw silence at that join (source/islands.json,
   edl.json); if the take has the room, widen the gap in the edit. Only when he asks for it anyway and the face is on screen,
@@ -345,11 +450,25 @@ step references. Each says what to do and why it was decided, so an edge case ca
   - The PHP Bug That Made Governments Go Offline (PHP2Shell), https://youtu.be/aLFcdcoWBdI
   - Client - Server Authentication: Authentication Methods Explained (With Pros & Cons), https://youtu.be/k-Be8fVJ3G8 (older upload, no project in this repo; the watch-next for any auth video)
   - JWT vs Session Authentication: Logging Out Doesn't Log You Out (sessions-vs-jwt), https://youtu.be/QRLxsBZJ1nI (thumbnail: 07-row v9, Session OR JWT)
+  - localhost vs 127.0.0.1 vs 0.0.0.0: Why Your Phone Can't Connect (localhost-vs-0000), https://youtu.be/G39KXFHXT5I (thumbnail: 04-flows v1, Where should your app listen?)
 - **Never delete renders without asking** (user, 2026-11-04: "Why did you delete the directions and other variants?
   Always ask for approval"). Candidates, variants, directions, drafts and any render the user has not named for
   deletion stay on disk until the user approves that exact deletion in their own words. A pick, an "ok", or an offer
   ("…and delete the rest?") left unanswered is not approval: list what would go, ask, wait. Pipeline steps the user
-  asked to automate (a master deleting its own preview) are the only exception.
+  asked to automate are the only exception: a master deleting its own preview, and an approved step deleting its own
+  review ("delete the previous review clips … once previous step is approved", 2026-11-22): `grade --approve` removes
+  the grade review clips, `rough-cut --approve` the pacing review clips and copies of earlier cuts. Never keep copies
+  of earlier cuts beside the cut (aroll-cut2.mp4 …); the cut overwrites aroll.mp4.
+- **Delete unused resources and clips** (user, 2026-11-28: "Remember to always delete unused resources and clips. Also we
+  have aroll, aroll-graded, aroll-graded-cleaned. Only leave the final one"). Once a choice is made, what it made unused
+  goes without asking: rejected look clips and their slides, superseded previews and test clips, intermediate A-rolls.
+  Only the final A-roll stays (the file `source` points to: graded, or graded + cleaned once denoised); when a later
+  step writes a new one, delete the one it replaces and repoint `source`. Never delete a file a running render reads.
+  Thumbnail candidates and design directions still wait for his pick (the rule above); after the pick, the rest go.
+  `npm run tidy -- --project <slug> --yes` does it (scripts/tidy.js): root media the project no longer reads (every
+  mp4/mov/m4a/wav except `source` and vo.json's audio), every preview but the newest, picked option folders
+  (renders/bg-options, looks*, grade/review, pace-review) and finished frame caches. Run it after every pick, after every
+  new preview, and before handing over; dry run without --yes. Scratch projects of a round go with the round.
 - **Thumbnails are made with `/new-thumbnail`** (skills/new-thumbnail; user, 2026-11-04: "the pipeline … should have [a]
   skill for thumbnail creation and should include research, suggestions, checks against various screens"). Research
   first (`npm run yt-research`, the topic sheet, a web pass on YouTube's specs), directions approved before building,
@@ -358,7 +477,7 @@ step references. Each says what to do and why it was decided, so an edge case ca
   Offer a Test & compare trio (YouTube tests up to 3 and picks by watch time share, not clicks).
 - **Thumbnails.** KoHo only (`--var font=koho`). Once one is picked, ask whether to delete the other candidates (keep
   them until the user says yes); the slide code always stays. A competitor's thumbnail is an idea to borrow, never a layout to clone: recompose it in the brand (huge white KoHo
-  type, real logos, the LF mark) and offer two or three distinct compositions. **Ground: the video's own theme**, never
+  type, real logos, the LF mark) and offer two or three distinct compositions. **Ground: the video's own theme, its real ground** (user, 2026-12-04: "For thumbnail designs, always use the background used in the video": render the deck's `BS_GROUND` in the thumbs project, never a look-alike gradient and never a second contrast ground in the first round; the ground is not a question. Once a layout is picked he may ask to "change background, try various": then render several distinct grounds on that layout), never
   the default plum radial with a blue glow (he dislikes it; backend-one-click uses the metro charcoal, coloured lines and
   ring stations). **Ask before using the face**; backend-one-click's thumbnail is faceless.
 - **A question thumbnail never answers itself** (user, 2026-11-04, ai-can-clone-apps: "we shouldn't have the not equal
@@ -562,7 +681,66 @@ step references. Each says what to do and why it was decided, so an edge case ca
   extensions through their official Docker images), not just a syntax pass; facts against their primary source.
 - **Channel screenshots never show view counts or upload dates.**
 - **Braandly on screen = braandly.com + a real capture of the site.**
-- **Grade the A-roll** before the first preview: his studio reads too blue ("the aroll is too blueish").
+- **Grade the A-roll** before the first preview: his studio reads too blue ("the aroll is too blueish"). Use `npm run grade`
+  (references/color-grading.md): ask first, `--review` renders the house grade (natural, temp -20 / tint +7, his pick
+  2026-11-21) + 7 variants on a clip where he looks at the lens, he approves one with `--pick`, only then the full
+  grade. Never approve a grade from stills of the whole video. Review folders hold videos and PNGs only, no .cube files.
+  Skin saturation stays capped at 1.2x the recording ("my face is kinda too saturated").
+- **Cut pacing = his edits' spread** (2026-11-21, `/cut-pacing`): sentence pauses ~0.31 s median, varied 0.15-0.45 s,
+  never over 0.6 s; ~169 wpm. Measured on the four edits he picked as the reference. The old caps were wrong on both
+  sides: kafka/reverse-proxy (0.5-0.6 s) dragged, undo-git (every join 0.12-0.2 s) was tighter than any of his edits.
+  A pacing review (house / tight / relaxed on one stretch) comes after the take list and before the cut; `npm run pace`
+  reads IN BAND before the first preview. Never speed up the voice.
+- **Cuts read continuous, not cut every second** (2026-11-21: "I would still love the placement for the recommended but
+  with the cuts, continuity of the relaxed"). A natural pause already inside his band is left whole when trimming it
+  would save under 0.35 s (house.continuity), so the picture jumps less often (undo-git 33 → 27 cuts a minute); every
+  join crossfades the room tone over 30 ms instead of dipping to silence (house.xfade).
+- **Retake cuts are plain hard cuts, placed by the audio** (localhost, 2026-11-22): he chose them over a morph cut, a
+  dissolve and cuts shifted onto his posture holds. No transitions between takes, no punch-ins.
+- **Cut to the script, word by word** (localhost review, 2026-11-22). Never cut inside a word ("Don't ever do that"); no
+  word or phrase said twice unless the script says it twice (now/now, let's/let's test, and and, a tool a tool, its own
+  small localhost / its own localhost, the bug sentence twice); no silent stretches where he types; the last word keeps
+  room after it; holds over 0.35 s lose a third. He gave the script so the cut follows it. Second review, same day: a
+  stretch said twice inside one take 0.15 s apart ("a tool / a tool", whisper hears it once), the end of one take
+  said again by the next ("127.0.0. / 127.0.0.3"), a hand trim that cut "dot one" off an address and no pause after
+  "the 0.0.0.0 Day bug.". The cut now finds those itself (rough-cut fixRepeats, the edge check on trims, sentence ends
+  read from the take's own punctuation) and ends with a per-segment verify that must read clean before he sees it.
+  Third review (docker-vs-kubernetes, 2026-11-22), all missed by the verify: an "Ask-" false start before "asking which",
+  a "handles the" fragment take, "with someth- / with something" inside one take, "It's just measuring / and keeps"
+  before "It keeps measuring", "CRI-O" cut off mid word (re-said in the next take, which had been dropped), no beat
+  after "Same box, different crane". "If they are not in the script, it should be removed." So every cut also gets a
+  **chunk sweep** before he sees it: the cut's audio split at every dip (below voicing.edge_db, -42 dB, for 0.06 s), each chunk transcribed on its
+  own (whisper-server, medium.en), read against the script line by line. A 1-3 word take not in the script, or a line
+  whose last word is cut off and re-said in the next take, is a cut to fix.
+  Fourth review (ci-cd-pipeline, 2026-12-02), after verify and the by-ear check both read clean: "A con- / a config
+  file", "so it's / so it works", "builds / then builds" ("Add to the pipeline to always check for repeats like this").
+  The chunk sweep now runs inside `rough-cut` verify: every cut segment split at its dips, each chunk of 0.2-1.6 s
+  transcribed ALONE (single chunks and pairs, since "So... / It's-" spans two) and flagged when its words start what
+  the cut plays next, itself read alone (whisper's times over a whole segment smear). A connective swapped on the
+  retry ("and builds / then builds") counts; a chunk whisper reads as nothing ("A con-") is read again with the next
+  words as its prompt and counts when it starts like them and stops short (RC.chunkRestart, RC.promptedRestart;
+  settings in assets/pace/house.json `restarts.sweep`). The reads go through one whisper-server (model loaded once):
+  a whisper-cli run per chunk took 73 min for one verify. Review 2: "There should be a slight pause between 'The
+  runner starts with nothing' and 'so it catches'": every join on a script comma, colon or semicolon now gets at least
+  house `retake.comma` (~0.3 s of silence), capped by the raw pause (RC.commaJoins at --stage cut); ranked as
+  mid-sentence pauses, his own 0.4-0.5 s comma pauses had been cut to 0.04-0.1 s. The same review: a mis-take kept over the right one ("and don't" for "and
+  those live"), a script phrase dropped ("real users"), and no beat between "lines with uses" and "pull in" (a hand
+  `joins` pause): read the cut's transcript against the script line by line before handing it over.
+  Fifth review (networking-one-tap, 2026-12-05): about 20 repeats ("so no / so nobody", "long polling keeps each" twice,
+  "like signposts at a junction" twice), "instance" and "spun" clipped, four pauses padded by a breath, all after the
+  verify read clean. "Why is it difficult for the pipeline to find issues like this on its own?" Because every check read
+  whisper, and whisper writes clean text: it drops a restart and its times drift up to 0.6 s. The cut now also reads
+  every island **verbatim** (scripts/verbatim.py: a CTC acoustic model, no language model, so it prints what was said,
+  20 ms word times; cached in source/verbatim.json) and renderer/disfluency.js reads that: a phrase heard twice, a long
+  word heard twice, or a two-or-three-word start stopped on a cut-off word and restarted the way the script says it, is
+  cut on its own at the quietest point between the words (logged in edit.json `auto`); a one-word or cut-off-word match
+  is only listed. Voice edges come in to the words (a span with no word is a breath), an edge more than 30 ms inside a
+  word is refused, and verify reads the finished vo.wav verbatim: runs said twice, a join pause over 0.5 s word to word,
+  a sentence join under 0.25 s. **His review notes are labels**: each note goes into
+  projects/<slug>/source/review-notes.json (raw seconds, kind repeat / clipped / pause-long / pause-short, ok: true for a
+  flag that was wrong) and `npm run cut-eval -- --project <slug> --fixture` must pass before the next cut; the fixture
+  (words only) makes `npm test` replay every label. A note no check hears yet is kept as `check: "ear"` so the miss
+  stays visible.
 - **Phones are accurate iPhone mockups** with real app icons in the dock, never coloured placeholder squares; a queue
   metaphor shows a queue (several tickets on the rail before and after the one being pinned); a "workers pick" demo shows
   each pick as a visible move from the worker to the row.
@@ -576,6 +754,7 @@ step references. Each says what to do and why it was decided, so an edge case ca
 - **The hook can be full motion graphics** when he asks; the overlay-beside-the-face hook is the default, not a must.
 - **Grade by measurement.** A colour-temperature filter left the white wall lavender ("you didn't adjust the bluish hue").
   Neutralise a measured white patch with per-channel gains (colorchannelmixer) and show a before/after still.
+  `npm run grade` now does this (Bradford adaptation of the measured neutral, toward his learned target, not pure white).
 - **No key clicks where the typing is hidden.** Typed rows inside ON / overlay windows are dropped (the project's typed.js);
   a SPLIT shows the slide, so its typing keeps its clicks.
 - **Overview lists hide what is coming** ("Don't show the extensions names. Should make them curious"): "?" rows until each
@@ -596,3 +775,491 @@ step references. Each says what to do and why it was decided, so an edge case ca
 - JSON on screen is pretty-printed: one key per line, closing braces on their own lines.
 - Rulers / spectra show three zones when the script is "does a lot / needs a specialist / breaks": green, amber, red.
 - The channel page shows the newest upload first, including one going live the same day (title from its project.js, duration from its master).
+
+## localhost-vs-0000, review 1 (2026-11-22)
+- **Script shots AND lens contact (review 2).** The Visual cues say what a moment shows; whether the face is on screen is
+  decided by where he actually looks: run `scripts/gaze-model.py predict` on the cut footage, and place every ON/SPLIT window
+  inside a lens run. On a beam-splitter take the model is under-confident: read the 5 s means of p_smooth, take the bins
+  that clearly rise above the floor (0.22 here) as lens, and check them against what he says there ("you can do
+  something interesting" was lens). Never a split where he reads; never full deck where he talks to the lens.
+- **Split layouts use the full content width.** slate draws a split slide at 0.8 scale on the right; a 960-wide layout
+  fills only 60% of the panel.
+- **A new theme gets a name nothing uses.** Check `ls core/styles core/templates` (and `git ls-files`) before naming one: the
+  first build of this redesign wrote over deno-is-dying's committed `dusk.css`. This video's theme is `twilight`.
+- **His review times refer to the cut he watched.** After a re-cut, map each mark to the WORD it fell on in the old vo.json
+  (kept in .whisper/old/) and find that word in the new one; the shot map's `until` phrases do the rest.
+- **(Visual: …) cues are a shot map.** `npm run shots -- --project <slug>` aligns the whole script to the cut vo.json and
+  prints every shot in deck AND preview time (+ the spliced intro after `splice.at`); `--preview 9:47,11:09` converts his
+  times. Diagram / UI / code cues are FULL (the hook too: "Beginning should be full motion graphics like in the script");
+  two-sided cues ("split screen", devices or cards side by side) are SPLIT; title cards and subscribe moments are ON.
+  source/shots.override.json adds the lines he says to the viewer and a few more splits; no shot under 4 s.
+- **Re-run shots after every cut change**: a cut moves every later line, and the face windows move with it.
+- **The same diagram is one slide whose states animate** ("transitions several times instead of animating in or out the
+  changes"). Every point he explains changes the picture on its word (doors light per bind address).
+- **Something new enters at least every 7 s of speech** (`timeline --check` STILL); `data.still` only for code read in silence.
+- **Grounds move, never plain grid lines.** Design variants differ in design (layout, drawing, type, motion), not colour.
+  He picked illustrated scenes + clean tech diagrams, with an iso / 3D view when depth explains better.
+- **Errors are real captures**: Chrome's page from a closed port via Puppeteer, real curl / node output; a command shown
+  with arrows naming each part (`-p 127.0.0.1:3000:3000`: host address, host port, container port).
+- **Output under the right OS**: a Linux table under a Linux prompt; `console.log` lines match the bind they print.
+- **Probe**: WRAP (one-line UI text on two lines: status bar, terminal lines, pills), CLIP-UI (a line half under a
+  terminal's edge or off its side), arrows and walls through labels. All must be 0.
+- **Rough cut**: a plosive release after a dip ("looked up", the p 0.10 s after the vowel) belongs to the word
+  (house.json voicing.release); a sentence end keeps its pause even when the next take starts right on a breath.
+
+## docker-vs-kubernetes, review 1 (2026-11-22)
+- **End states hold, briefly**: "all of the end animation frames … are all showing for just a frame" (review 1), then "I didn't ask for
+  pause everywhere. Reduce all the pauses you added by 1/2" (review 2: 37 holds of up to 1.7 s, +41.8 s, read as dead air).
+  Holds stay short (target ~1.2 s of end state, a hold never over 1 s) and are named at the handover as added by me. A
+  full-frame slide keeps its end state ~1.2 s before the push: run `npm run pauses -- --project <slug> --suggest`
+  on the first timeline (it reads timeline.json + vo.json, places each hold in the silence before the next line or the
+  quietest 10 ms of a tight join, skips face windows) and put its list in `PROJECT.pauses` before the first preview.
+  After pausing, map the cue sheet's VO windows through the same holds (renderer/pauses.js shiftTime) and move
+  `splice.at` and every reveal edge with them.
+- **Pills in sentence case**: every pill and badge starts with a capital ("They aren't competing for the same job"). A
+  first word that is code or a lowercase name stays (containerd, a path, `api`; `PROJECT.probe.lower` for project names;
+  cls `mono` for a command). Probe PILLCASE.
+- **Centre or align**: a pill under a block lines up with it (left edges, centres or right edges). Centre with cls `cx`
+  (x is the centre). Probe ALIGN.
+- **Full-camera windows carry motion graphics**: never a tag alone. A question he asks to the lens gets something that
+  moves (the hook's harbour trio with ? badges), and the closing face windows call back to the video's analogy and its
+  diagrams (a board healing, the trio building, a strike).
+- **Agenda over the face reads top down**: a numbered list, ? until each stop is named (kind `steps`), not a strip.
+- **Reuse a scene, don't repeat it**: two rows that extend one diagram are one slide whose states animate (the tool map).
+- **A request moves as a pill that hops**: down a stack, one hop per spoken layer, each layer lighting as it lands; never
+  a dot sliding at a fixed speed.
+- **Characters for people**: an operator, a manager, a cook come from the cast (DiceBear via `npm run kit`, Fluent emoji),
+  never a flat drawn figure.
+- **Code whole**: an editor shows the whole checked file or nothing; a file cut mid-structure (a Deployment ending at
+  `selector:`) reads as wrong code. Give it its own slide when it needs the height.
+- **Subscribe bar**: it enters with its slide, its clock led so Subscribe is clicked on "subscribe" and the tour ends
+  before the footage does, with the channel's click sting (`sfx.extra`, cta-sting.wav) from the bar's start. The outro
+  shows the channel page (fresh capture), not a diagram repeated.
+
+## docker-vs-kubernetes, review 2 (2026-11-22)
+- **Pauses only where asked**: "I didn't ask for pause everywhere." Holds I add are short (see review 1, now ≤1 s) and are
+  listed at the handover; the pauses he asks for keep their full length.
+- **Rows line up on their centres**: a box between two logo tiles is centred on the tiles, not on tile + label.
+- **One item per hero beat**: when several items share the hero's beat, the pulse ring lands on one of them at random
+  (it outlined a whole logo + label). Give the hero beat to the one element that should pulse.
+- **Pills never straddle**: a pill sits inside a panel or clear of it. Probe COLLIDE.
+- **Reserved class names**: `.cur` (base.css: the pointer, absolute and hidden) and `.lt` in an over (slate: the white
+  logo tile) are taken; a theme element named so vanished or turned into a white block. Probe CLASS.
+- **Analogies drawn realistically**: the thermostat is a real round smart thermostat beside a live chart of the room
+  (desired dashed, actual tracing, the gap shaded), not an abstract box.
+
+## docker-vs-kubernetes, review 4 (2026-11-23)
+- **Face overlays sit a little high and never jump**: every `over` is `valign: 'top'` with the column starting ~160 px
+  down its band (review 5: "too high. I said slightly and not the complete top"). A centred column re-centres each time a row
+  joins (41b → 42 jumped); "I prefer the higher position", "same for the remaining overlays".
+- **File icons from Material Icon Theme**, Dockerfile (the whale) and YAML included (bistro MI); never a letter glyph.
+- **Real-looking registries**: images carry a full registry path (`docker.io/<org>/api:1.0`), not `myregistry/…`.
+- **Scales hang**: a pan hangs from the beam end on strings down to the rim of its dish, contents inside the triangle.
+- **Holds measured, not trusted**: the aligner squeezes words ("3 AM." aligned 0.2 s long, voiced 0.6 s); a hold placed on
+  its word end split "A" and "M". `npm run pauses --suggest` now measures the audio at every hold.
+- **The hook never spends the analogy** (docker-vs-kubernetes, 2026-11-23: "should we include the images here at the beginning
+  or we're giving too much away?"): the opening face card carries each name's real mark and a "?" where its picture goes; the
+  analogy drawings appear on the slide that teaches them and again in the payoff. Each tool gets its own official mark (Docker
+  Compose = the octopus from github.com/docker/compose, never the Docker whale).
+
+## database-indexes (2026-11-24)
+- **After a render phase, report; don't prompt** ("Dont prompt after a phase to make a decision instantly. Just report
+  progress, show and copy the path"). When a preview, master or any render finishes, end the turn with what was done, the
+  full path(s) and the folder on the clipboard, then wait for his notes. AskUserQuestion is for picks that block the work
+  (take lists, looks, grade variants), never right after a phase.
+
+### database-indexes preview 1 (2026-11-24)
+- "Redesign all the motion graphics … this is not good enough": diagrams are illustrations that teach (drawn props, hand-lettered
+  notes, real UIs), held to the postgres-for-everything video's bar; a look picked for one part (iso blocks) stays in that part.
+- A B-tree looks like a tree (wood, branches, paper pages, leaves), not floating slabs or an org chart.
+- Loading states are skeleton rows, never a spinner; the fast app loads almost at once; nothing re-animates (blinks) on the next slide.
+- Always a real UI mockup (the YouTube app, not grey boxes); every icon a card asks for must exist (an empty icon slot reads broken).
+- Face on every lens stretch (per-slide gaze means); split panel centred on his body (split.x from a crop test, not .5).
+- Holds were still long: shorter by a quarter. Channel screenshots include a video scheduled for the next day.
+- Run the repeat sweep up to the last word of the cut ("If you enjoyed this" twice in the outro reached the preview).
+
+### Views and review 2 (database-indexes, 2026-11-24)
+- Views have names (core/views.js), used in storyboards and PROJECT.reveals (`view: 'pip'`): deck · face · overlay-fade ·
+  overlay-box · split-left · split-right · pip (round or square face box in a bottom corner, the deck eases to .84).
+  Every change between views animates (push, wipe, slide); never a hard dissolve.
+- Phone flows start on the home screen and tap through to the screen that matters, each tap a click; load times realistic.
+- Every line that shows a direction ends in an arrowhead (folio: data-arrow).
+- Holds stay rare and short (review 2 halved them again); no hold after every sentence.
+- The probe's SVGTEXT / SVGSPILL / SVGCLIP (text overlapping text, half off its card, off the frame inside drawings) must be 0.
+
+### database-indexes, review 3 (preview 2, 2026-11-24)
+- **Every view change moves.** Splits always wipe in and out (in/out .4, never in 0); split → pip morphs (the face third
+  shrinks and rounds into the corner box); pip → overlay grows the box to full frame; overlays push. Splits sit on the LEFT.
+- **A hook about two apps can open as a split**, then morph into the pip: the face third beside the phones, the box in the
+  corner once the explanation starts.
+- **App mockups are real apps.** Home screen with the app's own icon and label (no stock label under it), the app's real
+  account screen (greeting, balance card, quick actions with icons, account rows, tab bar), lists with merchant icon tiles
+  (never letters), times and dates like the real UI, day headers. Two apps never share data.
+- **No API is instant.** Every load shows the skeleton, timed from the request (the tap + the screen push), even 0.3 s;
+  each step of a flow (icon tap, app opening, row tap) has time to read (about 1 s or more between taps).
+- **A taught picture carries forward.** When a slide sets up a set (four face-down cards), every following slide of the set
+  keeps it on screen (a strip in the heading band) and turns over the card it is about.
+- **The ground keeps texture** without lines: faint large sketches drifting through the middle and a fine paper grain.
+- **Overflow is checked in the view a slide plays in** (probe VIEW pass): split panel, pip corner, overlay cards.
+
+## Review rules from race-conditions review 2 (2026-11-28)
+- **Mock-ups look like real screenshots** ("all the mockups should look like screenshots from a real phone and look very
+  real. Add this to the pipeline so that any future or current project will pick that"). Every phone app, banking or
+  airline app, dashboard, browser and UI is built to pass for a screenshot of a real product on a real device: iOS
+  status bar, nav and tab bars, system font, real density and spacing, real icons, realistic data. Before building one,
+  look at two or three real apps of that kind online and copy their structure (never their brand).
+- **No constant wiggle.** Outlines and text never boil, jitter or wobble while on screen ("distracting... people with
+  eyesight issues will not find it easy to watch"; "I dont like the wiggly boxes"). Shapes animate in and out, then sit
+  still. The ground may move slowly; a polka-dot grid alone is not a background.
+- **An icon for every file type** shown in an editor or chip (.s, .c, Makefile included, Material Icon Theme), and the
+  status bar names the file's real language (Assembly for .s, C for .c), never a default.
+- **Use the space.** Phones and diagrams large; no small content in one corner of an empty frame or split panel.
+- **Show the demo, not only the explanation**: when the voice runs something ("let's run it twice"), a Terminal or an API
+  client runs it on screen with real output.
+
+## docker-image-size preview 1 (2026-11-28)
+- **Mid-video subscribe:** overlay-box (no gradient over the face), the subscribe bar bottom centre and big (over.center, valignC 'bottom', k2 ~.8).
+- **Stacks build on top:** a new layer/sheet drops from above onto the pile; never grows from underneath.
+- **Code highlight = diagram:** the lit line is the one creating the element on screen, one per beat; the first lit line is never scrolled out of the editor.
+- **Continuation = same slide:** a line that adds to the diagram on screen builds on that slide (no push, no re-titled copy).
+- **Production app:** the demo app is a multi-file project (src/routes, db, config, models, middleware, test/), all in code/.
+- **Fill the frame to safe.b**, the background always moves, no label repeating the eyebrow, analogy drawings detailed and realistic.
+- **End state visible ~1.2 s before every push:** last beat ≥ ~2 s before the slide end; timing first (merges, boundary pins), holds last.
+- **PIP keeps the deck full width** (race-conditions review 3: "For pip, always take full width and not add space to the
+  left or right"): pip reveals pass `scale: 1`; the face circle sits over an empty corner.
+- **Avatars on light cards**: black-on-white character art gets a light paper card on dark decks ("I dont like how the
+  images look inverted").
+- **Handwriting only for headlines** in hand-drawn looks; labels, tags, rows and diagram text in Inter / JetBrains Mono
+  ("make everything more readable").
+- **Tickets, passes, receipts look like the real thing** (airline band, codes, barcode, stub), never an outline card.
+- **Diagrams are solid and colourful** (race-conditions review 4: "make all diagrams colorful, solid and non chalk"): every
+  box a solid tinted fill with a bright edge, one hue per part (stack, heap, queue, RAM, CPU…), never white outlines on the
+  page, even in a hand-drawn look.
+- **The PIP never costs the layout**: a slide keeps the same full-width layout with or without the face circle; shrink the
+  circle (220 px) or lift the content before re-laying a slide around it ("still padding in pip").
+- **Value flips sound**: every board value change rattles like a split-flap (scripts/sfx.js reads `steps` beats; on by default).
+- **Subscribe bar click on the word**: an over-the-face bar's `lead` is 2.98 s (SUB.CLICK), so Like and Subscribe press as they
+  are said and the clicks finish before the slide ends ("like subscribe animation never plays").
+- **Overlay windows ramp in on the boundary** (`at` = slide start + 0.4), never during the outgoing slide's exit ("face shown
+  during transition").
+- **Statement slides get a frame**: a takeaway is shown as framed cases (cards, flows, outcomes), never bare lines of text.
+
+### docker-image-size preview 2 (2026-11-28)
+- Tag/label text is never squeezed (no SVG textLength): one type size per diagram, the stake widened to fit (sediment throws when it can't).
+- VS Code status bar shows VS Code's real language mode (.dockerignore / .env = Plain Text, .gitignore = Ignore) and drops items off the right in a narrow window; nothing runs into the rounded corner.
+- Labels never sit on an arrow or on landing dust: the arrow routes clear of tags and its words go in a chip.
+- Buried items stay inside their layer (rows if needed), labels included.
+- Mid-video face asides that are a single short line prefer pip over split when the split panel would start near-empty.
+- Monitor-type claims ("RAM/CPU unchanged") are shown as live, moving graphs side by side, not static dials; no values unless measured.
+- **Screens match the story moment**: after a booking or payment the phone shows the app's confirmation screen (trip page,
+  receipt), not the form with a banner on top ("They've already booked. Shouldn't this be the confirmation screen").
+- **Fintech numbers stay real**: an app never shows a negative balance a real bank would block; show the race as a lost
+  update (balance $200 while $1,600 left), not an overdraft ("No fintech should [show] negative").
+- **PIP is a rounded square** by default on these decks (`shape: 'square'`).
+
+## ten-layers-of-caching-2 preview 1 (2026-11-30)
+- **Transitions are quick, and the whoosh lands on the motion** ("the transition should be faster", "sound effects timing ...
+  just when they are about to actually transition"). Slide pushes 0.25 s (`PROJECT.transitionDur`, read by `npm run
+  timeline`), face-window ramps `in`/`out` .25, pip ramp .3. Each whoosh starts so its audible onset hits the first moving
+  frame: deck → face at `at - in - onset`, face → deck at `to - onset`, a deck push at `boundary - xf - onset` (whoosh.wav
+  onset 0.03 s, the Mixkit arrow whoosh 0.21 s). No whoosh where nothing visibly moves (a card that only changes its words).
+- **The pip shows the face, measured** ("My face doesnt show well in the pip"): crop the box on the face box Vision measures
+  over that window (centre x/y, crop ~1/0.6 of the face height), never the frame centre; on a vertical deck the box sits
+  above the apps' caption block (`pip.bottom`) and is ~320 stage px.
+- **No marker that reads as "you are here" unless it is** ("Why is the indicator on 3?"): a part 2 ladder drops part 1's
+  gold "backend" tag; the recap says what part 1 covered and lights the next slot.
+- **Name more than the voice does** ("Also add other examples"): a scene that names one or two tools also shows a few real
+  alternatives as dashed "also" tags, popping after the named ones (galley `alt`), all with their real marks.
+
+## ten-layers-of-caching-2 preview 2 (2026-11-30)
+- **Captions carry no punctuation** ("No commas or punctuation"): `PROJECT.captions.punct: false` strips leading/trailing
+  commas, full stops, quotes from the burned-in words (core/captions.js); inner dots and apostrophes stay (Next.js, don't).
+  The .srt keeps its sentences.
+- **Examples on the card that names the tool, too** ("Around 54s, include other cdns examples. Not just in the next frame"):
+  the face card where the voice names a tool (Cloudflare) carries the alternatives as dashed chips (`alt: true`), not only
+  the full graphic after it.
+- **"Stale data, images" means both**: when the voice lists two things, the scene shows both (a stale-price pill and a
+  stale-image pill), not one.
+
+## ci-cd-pipeline, preview review 1 (2026-12-03)
+
+- **Every end state holds, enforced.** "Whenever we get to the last animation, the last item shows up ... it automatically
+  transitions, but there is no wait so that users can digest that frame ... I've noticed this repeated in other projects."
+  `npm run timeline -- --check` now ERRORS when a slide's last element lands less than 1.0 s before its push (renderer/
+  timeline.js `checkBeats` endHold; exempt: the last slide, a slide ending inside a face window or at the splice,
+  `data.noHold`). Fix with `npm run pauses -- --suggest` (a short hold in the silence before the next line, put in
+  `PROJECT.pauses`, then `npm run pauses`) or an earlier anchor. Run the check before every preview.
+- **Typing always sounds, measured every time.** "All typing animations should always have typing sound effects. This
+  should be in the pipeline." `npm run sfx` measures the typing on the page itself on every run (scripts/typed.js, or a
+  project's own typed.js) and uses typed.json + clicks.json by default (`sfx.typed: false` opts out). Never fake typing
+  with a width or opacity reveal: only the engine's typing (SL.vsc blocks, SL.term, typeRows) records and sounds.
+- **Creating a file is shown, never popped in.** "When I said let's create ci.yml, it looks real like we create a new
+  file, type it ... and not just that it just appears." VS Code: the folder is selected, the inline new-file box types the
+  name (with key sounds), the Material icon appears, Enter opens the tab, then the content types.
+- **Boxed overlays carry no gradient.** "Use the second overlay style for the left side with boxes" + "since we already
+  include added boxes to everything in the overlay, don't add this gradient/black gradient overlay": every
+  over-the-face line sits on the LEFT in its own solid box (icon chip + text), view overlay-box, no dark fade.
+- **Real UIs from real screenshots.** "Take screenshots online from GitHub, VS Code, and all the platforms we are showing
+  to render pixel perfect UI ... there's usually a toggle, all of those minor details should be there." Capture the live
+  page (or the vendor's docs image) into the project's assets/ref/ first, log it in SOURCES.md, rebuild to match.
+- **Editors show where they are in the file.** Moving to the next job in the same file scrolls visibly (scrollbar thumb,
+  continuous line numbers), lands with at least two lines of the previous block above, and marks the step ("Job 3 of 4").
+- **Corner face box: a rounded square** when he asks; circles are no longer the default for asides.
+- **The channel page shows the scheduled video too**: the newest local project that is finished but not yet public
+  (its thumbnail from the -thumbs project) goes first, before the latest public upload.
+- **Diagrams, not decoration.** "All of the diagrams should be better and improved overall": no empty glass tubes, unlabeled
+  liquid pills, empty brackets or clipped numbers; solid tinted boxes, labelled, filling the frame to safe.b.
+
+## ci-cd-pipeline, preview review 2 (2026-12-03)
+
+- **Holds are short.** "The pauses durations need to be adjusted ... other sentences seem to have unneeded additional
+  pause": the end-state rule is 0.75 s before the push (timeline --check endHold), `pauses --suggest` targets 0.75 s with
+  holds of at most 0.7 s. Never a reversed ("bounce") hold next to a face window: it was heard as an audio glitch.
+- **Boxes draw on as they fade up** ("the transitions for boxes and diagrams should be fade up but like drawing it",
+  as in postgres-for-everything): `PROJECT.entrance = 'draw'` makes every SVG scene part that rises and holds a stroked
+  shape draw its outline over .55 s while its fill and text fade up (core/templates/folio.js drawup).
+- **Scrollbars wherever content scrolls** ("Always add scrollbars where needed"): editors (bistro vsc draws VS Code's
+  scrollbar whenever the file is longer than the window), terminals and browser pages.
+- **Nothing touches its box** ("Texts and icons in a box shouldn't touch the edge"): the probe's NEST check flags a box
+  inside a box, or an SVG text/image/rect inside a drawn rect, closer than 8 px to the edge (text: 8 px at the sides).
+- **Repeated layouts are one slide** ("Same slides should be reused for both"): when the next line stays in the same
+  file and diagram (job 2 → its tag), it is the same slide, never a near-identical second one.
+- **Meters read like real ones**: a disk that "never fills up" is green and moves through believable numbers (41% → 14%).
+
+## ci-cd-pipeline, preview review 3 (2026-12-03)
+- **Every box draws on, the whole video** ("From some point, the boxes revert to fade up"): with `PROJECT.entrance =
+  'draw'` the folio drawup covers SVG parts with fx `rise`, `pour` and `drop`, not only `rise`. Pick any of those for a
+  box; `pop`, `fade` and `slam` stay for badges, highlights and stamps.
+- **Code big enough to read on a phone** ("make the code editor bigger and the code fonts bigger"): code type 22-24 px in
+  world units; drop or narrow the file explorer unless the slide is about files; give the editor the width.
+- **Use the whole content box** ("make the area the items occupy bigger"): on a top layout with a docked tracker, the
+  content box runs from y 188 to the caption-safe 870 and 1680 wide (PROJECT.grid), so a 1640 x 680 world draws at 1.0.
+- **Git history is drawn as a git graph**: branches are coloured lines into a merge commit on `main`, never a filled
+  capsule with arrows.
+- **Avatars in a ring are clipped to it** (SVG: a clipPath circle; HTML: overflow hidden + border-radius 50%).
+- **Every icon slot shows its icon**: a sized `<img>` (width/height 100%) inside the slot, never a bare app image.
+- **Old previews are deleted, never kept as -vN** ("Always delete the old previews to save space or unused assets. Add
+  to pipeline"): `dual --preview` / `assemble --preview` remove every older preview video and other preview chunk cache
+  once the new one is written (its own cache stays for --resume); `npm run tidy -- --yes` after each preview clears the
+  rest (superseded A-roll copies, original audio, finished caches), keeping the pauses inputs.
+
+## ci-cd-pipeline, preview review 4 (2026-12-03)
+- **Git graph lanes, not arrows into a capsule** ("Redesign/improve"): one lane per branch level with its row, the branch
+  name over it, its own commits on it, all lanes curving into one merge commit on `main`; no arrowheads in a git graph.
+- **Space before the split** ("Should be a bit space before the split"): split panel items keep >= 16 px from the
+  divider and the frame edge (probe SPLITGAP). A slide that sets its own --spk must leave that room (s02/s03: .95).
+- **One UI leaves, then the next arrives** ("Slight glitch when transitioning"): when a slide swaps one window for
+  another (editor -> browser), the old one exits on its own beat and the new one fades in a word later as one unit
+  (window and page on the same entrance, no scale-up of the frame while its page only fades).
+- **The video ends on the last word** ("after I will see you in the next one, remove the frames after"): PROJECT.end
+  = where the voice reaches the floor after the last word (~0.2 s), and the last face window ends there too.
+
+## where-api-keys-live, master review (2026-12-04)
+- **Errors sound like errors** ("When we indicate errors, it should be the error sound effects and not just the pop. So
+  add this to the pipeline. Whenever in the UI we indicate or show error, or show a process being or returning error or
+  being rejected, we should have appropriate sound effects"). `npm run sfx` measures every error moment from the page
+  (scripts/typed.js → sfx-marks.json) and plays the err role's sample there, dropping any pop within 0.35 s. Found:
+  parts marked `data-sfx="err"` (KR: `o.sfx: 'err'`; errorSlip, a red reader LED and a red door display mark
+  themselves), a press with a red tone, and red error text (denied, expired, error, exception, failed, rejected, not
+  set, 403…) inside a small beat group. A refusal drawn without words (a bounce, a gate dropping, a red flash) needs
+  the mark by hand; a red X pill that states a rule ("Never share") is not an error and keeps its pop. Read the
+  `err` lines `npm run sfx` prints and check each against the screen.
+- **Every count ticks** ("Counting effects should have counting animation"): every number that counts on screen
+  (folio `data-ct`) gets the counter roll from sfx-marks.json, one tick per value shown up to 20 a second; a count up
+  climbs and lands on a soft confirmation, a countdown falls and stops dead. Make a count run long enough to read
+  (≥ 1.2 s for a price).
+- **The pointer is real size and turns into the hand on clickables** ("Cursor should be smaller and pointer on
+  hover"): `KR.cursor(x, y, {hover: [[on, off?], …]})`, a 24 px macOS arrow that swaps instantly to the pointing hand
+  while it rests on a button, a tab or a link. Never a 34 px+ arrow, never an arrow clicking a button.
+- **Pills never touch their own border** ("the stops at checkout should have more padding right and not touch border"):
+  KR.pill grows to its text whatever o.w says (~30 px right of the text); keep a pill >= 16 px inside its card (probe NEST).
+- **List pauses are cut tight** ("You still didn't reduce the pauses between these words api keys, database passwords
+  etc"): a spoken list (comma items) runs at ~0.10 s between items, sentence end into the list included. Measure each
+  gap on vo.wav (20 ms RMS, -45 dB) and cut on the take joins first; a note about pauses means the AUDIO, not when the
+  graphics land. Cutting a finished, graded cut: the same frame-exact spans from aroll-graded.mp4 and vo.wav, then shift
+  every later time (vo.json words, cue-sheet windows to 4 decimals, PROJECT.reveals/end, sfx stings) by the removed
+  seconds; pointer clicks as `sfx.clickAt` beat offsets so they follow on their own.
+- **A face window opens as he turns to the lens, ramp included** (master review 2, 4:24: "When transitioning away, it
+  shows my face away from the camera"): the 0.4 s push runs BEFORE `at`, so the face is on screen from `at - in`.
+  Check gaze over that ramp too (gaze p ≥ ~.35 at `at - in`); move the slide start later rather than open on him reading.
+  A subscribe bar keeps its own lead to "subscribe", so its window can start late.
+- **A strike is as long as its text** ("Strikethrough longer than the text"): one stroke per text run (a name, a masked
+  value), 4 px past each end, never across the gap between them or over an icon.
+- **Bars stay rounded at every fill** ("Why is it not rounded when empty"): the spent part of a progress / TTL bar is
+  clipped to the bar's own rounded shape, never a square stroke drawn over it.
+- **Connectors touch what they connect** ("Doesn't touch the container"): a tag's string, a leader line or an arrow
+  starts on the shape's outline, not a few px short.
+- **One face window per slide, and the space it leaves gets content** (vertical-vs-horizontal-scaling preview 3,
+  2026-12-16: "every once a second we are taking it away and adding it back ... leave it out as full animation until the
+  next slide"; "Add a new diagram to the full motion graphics where we don't have my video showing because it's just
+  wasted space"; "Whenever we leave split view, make use of the space that was there before"): a slide never takes the
+  face away and brings it back (keep its longest lens run). A card slide's deck stretch draws a diagram scene above the
+  card (brickhall kit BH.scene, faded out by the split wipe); a pip slide fills the box's corner with a small live panel
+  while the box is out (BH.corner). LB→server cables keep fixed arrowheads ("Keep showing the arrows"). Social
+  handles on an outro are written out beside their marks, never icons alone ("Icons are not clickable, cannot be typed
+  in"). A split's face sits with headroom under the panel's ledge ("Shift it down in bits in split view").
+- **The video starts as he starts talking** (master review 3: "Trim the beginning frames a bit so it immediately starts
+  when I start talking"): the first voiced frame (20 ms RMS above ~-30 dB) is within ~0.05 s of frame 0. Measure it on
+  the master; where-api-keys-live opened 0.30 s early and was trimmed 0.25 s (re-encoded at the master's settings).
+  Fix it at the source next time: the rough cut's head pad before the first word stays <= 0.05 s. Measure it before the FIRST
+  preview (vertical-vs-horizontal-scaling preview 3 opened 0.31 s early) and set `PROJECT.trimHead` (dual-render cuts it,
+  splice-srt shifts the srt).
+- **Look rounds and thumbnails live inside the video's folder** (networking-one-tap look gate, 2026-12-08: "whenever you
+  render any looks, it should always be in the same main project folder ... similar with thumbnails too"): look variants
+  are a nested project at `projects/<slug>/looks/` (`npm run render -- --project <slug>/looks`), thumbnails at
+  `projects/<slug>/thumbs/` (`npm run thumb-new -- --video <slug> --out projects/<slug>/thumbs`). Never a new sibling
+  `projects/<slug>-looks` or `<slug>-thumbs` folder. Older videos keep their sibling folders.
+- **Every face window is clipped to his lens runs, shot map or not** (why-developers-make-content review 1, 2026-12-14: "I'm
+  looking away but my face is shown", "shows my face when transitioning away"): the script's shots are candidates only. Before
+  the first preview, intersect each window with `source/gaze.csv` lens runs: ramps included, open 0.3 s into a run, face gone
+  0.8 s before it ends, edges inside a slide 1 s+ from its start and end, pieces showing the face under 3.5 s dropped.
+- **No split-right: use a pip** (same review: "Instead of the split view being on the right, let's instead use PIP").
+- **Analogy props do not outlive the analogy** (same review: "we still have OPEN EAT even after the restaurant analogy"): the
+  one ground stays, its words and props change per section (market theme: `PROJECT.mkBlades`).
+
+## laravel-rust-go, preview review 1 (2026-12-14)
+
+- **Material icon for every file type, enforced** ("Always use material icon for any file type. Add to pipeline"): the whole
+  Material Icon Theme map is vendored in `core/icons/material-files.js` (`node scripts/fetch-file-icons.js` refreshes it) and
+  bistro's `ficon` reads it first. The probe fails `FILEICON` when a file in an editor tab, breadcrumb or file row shows a
+  letter glyph, the blank page, or no icon while Material has one.
+- **Avatars are photos, always** ("Always use images in avatars"): never a letter or initial in a circle, even for
+  anonymous "User A / User B". The probe fails `AVATAR`.
+- **Quoted pages are real screenshots, highlighted on the word** ("Include and highlight screenshots from those webpages and
+  highlight the texts where mentioned, same as the benchmarks released"): every quoted or cited page (blog letter,
+  benchmark, release notes, stats site) is captured with `npm run capture` (source/captures.json → assets/pages/<file>.png +
+  the rects of each quoted phrase) and shown in a browser window that scrolls to each phrase and sweeps a highlighter over
+  it as he says it. A benchmark shows every entry its source shows ("Show all the frameworks in the benchmark").
+- **The finished frame holds, measured from when the last item has settled** ("When the last item shows, it transitions
+  immediately"): `timeline --check` counts the hold from beat + settle (0.6 s, `PROJECT.settle` / `data.settle`) and
+  needs 1.0 s (`PROJECT.endHold`). Fix by timing first: the boundary moves into the next line's slack (its first element
+  enters on a later word anyway), continuation slides merge; `pauses --suggest` holds only as a last resort.
+- **No layout shift between a slide and its continuation** ("Fix layout shifts"): a slide with `data.continues` keeps every
+  element it shares with the previous slide in place (probe `SHIFT`, 4 px); better, build it as one slide.
+- **Every press clicks and the cursor is the hand on anything clickable** ("NO sound effects ... No pointer on hover"):
+  presses publish to `window.GL_CLICKS` (the subscribe bar does it itself now, `SUB.frame(p, T, o, t0)`), `npm run sfx`
+  turns them into clicks; `pointer()` carries the hand, `pointerHand(id, on)` swaps it in while it rests on a button.
+- **The face is never up while he reads** (the pip over his PHP take showed him reading the prompter): the [SHOT] markers
+  propose windows, the gaze measurement disposes. Calibrate `lens-runs.py --dark` on labelled spans when the 2-means split
+  calls the whole video "lens" (here: lens .47-.48, reading .50, threshold .488).
+- **Accurate UIs and screenshots** ("UI and screenshots should be accurate", "All UIs should be improved. They aren't
+  accurate", "No channel screenshots"): every UI is rebuilt from a fresh capture of the real page (Laravel Cloud, YouTube
+  comments, GitHub releases, the @lifetechfacts channel), never from memory.
+
+## laravel-rust-go, preview review 2 (2026-12-15)
+
+- **No empty frame between slides** ("a glitch at transitions"): the engine's default push faded the old slide out, left
+  the ground empty for a few frames, then brought the next headline in. Tracer pairs the push (`window.XF_PAIR`): the old
+  slide slides off left while the next one slides in from the right with its headline already up (`xfin` / slate
+  `headPre`). The probe fails `XFBLANK` when a frame 0.3 s before to 0.12 s after a slide start shows no words (paired-push
+  themes, or `probe.xf: true`). Other themes still use the fading push: port the pair before reusing them.
+- **Browser windows open on content** ("the screenshots are not loading"): a capture window without `top` opens on its
+  first highlighted phrase, never on the page's banner and whitespace. The probe fails `CAPBLANK` when a window's first
+  visible frame misses its first highlight, or (no highlights) is more than 97% one colour.
+- **A headline never states a line before it is said**: "The real gap is CPU" swaps in on "real gap" (two spans and a flag
+  item `on: [{b, cls}]`); a figure is a `?` chip until its word (s01's 18x).
+- **Benchmark bars follow the table beside them**: every chart of one benchmark lists the frameworks in the source table's
+  order, all of them, his three highlighted.
+- **Channel shot on the close only, light mode**: the @lifetechfacts page is captured in light mode (`scheme: 'light'`
+  in captures.json), whole (banner, header, video row; no views, no dates) and shown only on the sign-off. The mid-video
+  subscribe is the bar alone.
+- **Use the width**: content boxes 1720 x 674 (`PROJECT.grid`, `fit: true`), charts as big as the box allows.
+- **Moving scenic ground** ("A, but don't make the background static"): the picked archipelago ground has clouds crossing
+  the sky, an island pan, rolling sea and a boat crossing; every ground keeps visible slow motion, never a still picture.
+
+- **Vertical: face centred, no shine, splits allowed, personal outro** (vertical-vs-horizontal-scaling preview 1,
+  2026-12-15: "I'm not fully centralized, it glows too much", "should be split view", "should be personal branding and
+  not lifetechfacts"). Set `PROJECT.sourceX` to the face's x in the recording so the 9:16 cover crop centres on him (pip.x
+  and faceX then read .5). Shine on forehead and nose is graded down with the `skin_shine` slider (-70; note words
+  shine/glow/oily). Vertical decks may mix split windows with overlays and pips, graphics ON TOP and the face across the
+  foot (preview 2: "Motion graphics should be at the top in split"): `split: {top: .5208, dock: 'bottom', y, zoom: 1,
+  wipe: true}`, the deck's opaque panel above the band with its card and the caption band on it; dual morphs a split
+  into a pip and moves the footage when it meets an ON window. Face windows follow per-frame gaze (iris + head yaw from
+  the cached MediaPipe rows, each look-away of 0.5 s+ checked on an eye sheet): pips slide in and out with the lens
+  runs mid-slide, and card slides with a look-away inside take split windows that wipe mid-slide rather than going deck. A 9:16 outro uses the personal brand from core/brand.js, never the channel's YouTube bar.
+
+## laravel-rust-go, preview review 3 (2026-12-15)
+- **Overlay only on the first slide, the subscribe slide(s) and the outro.** "After the first slide and then the subscribe
+  slide and the outro slide, every other thing where I'm looking at the camera should be either splits or PIP." Every other
+  lens moment is split-left or a pip, mixed. Where he says he isn't on the lens (here 9:02), that slide is deck.
+- **No flash entrances.** "The boxes, animation when it's showing, it's flashing. I don't like that." No amber (or any)
+  tint laid over a box, bar or figure as it lands; boxes settle with a slow fade and a short drop. Probe FLASH: no fill is
+  brighter mid-entrance than at rest.
+- **Browser bars show the page's link**, not the bare domain (16 px, then a middle ellipsis, never cut at the edge).
+- **Readability inside coloured fills.** A chip or card's own text keeps its ink colour whatever card holds it (an overlay
+  copy once turned "18x" orange on an orange chip). Orange cards are deep orange with white words. Probe CONTRAST now also
+  reads the overlay copy of every face window.
+- **Comparisons focus on what the video compares.** A benchmark panel shows the frameworks the video is about (here the
+  three Laravels); the full table stays beside it as the source capture.
+- **Every arrow ends on a target.** A thread or arrow never runs off a panel into the ground.
+- **Audio at cut joins**: a short word ("Now") jammed onto the next line reads as a glitch; a swallowed last word is
+  replaced by a clean retake from the raw, never left. Listen to (or whisper + energy-check) every reported spot.
+
+## laravel-rust-go, preview review 6 (2026-12-16)
+- **An incomplete, off-script fragment comes out of the cut; it is never dipped.** Review 5 dipped the creaky tail of a
+  "Now" fragment and he heard "the now is cut off and incomplete". Cut it out frame-exact (where the deck covers the face),
+  keep the join pause in band, whisper the join, then shift every later time (vo.json, cue sheet, transcript, reveals,
+  edl, gaze) and rebuild timeline + sfx.
+- **A redesign he rejects goes back to the version before it** ("use the previous diagram"). "Previous" means the design he last approved before any redesign of mine, not the round before the latest one: s15 islands (my round-4 idea) went back to islands once and he said "you didn't revert this"; the fix was the PHP, Rust and Go cards with the orange thread. When unsure, show both posters. Keep a copy of a slide before
+  any redesign round (the project is git-ignored, so nothing else holds it).
+- **Progress bars over the face crawl slowly:** about one small step a second, never a fast tick.
+- **A face window ends on the second he names,** before he looks away: move the next slide start into the pause after the
+  last word so the 0.25 s push finishes on that time.
+- **Set PROJECT.end ~0.2 s after the last word on every video,** before the first preview: a lip click after "see you in
+  the next one" read as "a slight pulse".
+
+## laravel-rust-go, preview review 5 (2026-12-16)
+- **The subscribe line stays on the face, even when he glances away.** Trimming the face window so the deck carries the end
+  of the ask was refused ("shouldn't be full motion graphics"). Keep the face to the slide's end.
+- **A reported audio glitch: compare with the raw take first.** Map the word through source/edl.json and read the raw
+  in 40 ms bins plus a whisper pass. (Superseded in review 6: the gain dip below was wrong, see there.)
+- **"?" placeholders sit where their values land,** in the same alignment. Figures go in one fixed column, so the slots
+  line up without giving away the ranking.
+- **Helper over items draw nothing.** A frame-only helper kind in an over column still gets the `.ovi` accent tab: hide
+  the wrapper (`.k-<kind>{display:none}` or zero size), or a dash hangs on the face.
+- **Agent terminals run a real CLI** (`claude "…"` or `codex "…"`), never a made-up `agent` command.
+- **Channel screenshots never scroll:** a still capture, top 0, no highlights.
+
+## laravel-rust-go, preview review 4 (2026-12-16)
+- **Re-measure gaze after every re-cut.** gaze.csv belongs to one cut of the A-roll; after a re-cut it maps the wrong
+  frames (here the stale file read 615 of 616 s as lens). Re-run scripts/gaze.swift on the current A-roll before any face
+  window is set, and check an eye sheet per window. When the 2-means calibration lumps everything into one run, read the
+  per-second eye darkness and lid openness and the eye sheets instead. His word on a slide ("I'm not looking at the camera")
+  wins over the numbers: that slide is deck.
+- **No look-away at a face edge.** A face window ends before his eyes leave the lens, even inside a slide (the deck copy of
+  the slide carries the rest), as long as the slide keeps >= 1 s of deck and the return is out of the slide's push-exit.
+- **Signs: icon and text centred on one line**, the group centred in its box. Probe ICONALIGN (icon centre within 2 px of
+  the text line, left/right gaps within 4 px).
+- **UI label swaps are sequential**: the old label is gone before the new one shows (s22 "Edit" / "Saved" overlapped).
+- **A progress bar on the face animates too**, not only its deck copy.
+- **Results stay hidden until the results line.** A page capture during a setup line never scrolls far enough to show the
+  results table (TRC.capture `stop`: the page y the window's bottom never passes).
+- **Chart order: his stated order wins** for a focused comparison (Laravel Rust, then Go, then PHP); the captured table
+  beside it keeps the page's own order.
+- **The pip corner is empty of boxes, not only words.** Probe VIEWPIP now also flags painted boxes under the face box; a
+  slate slide that plays in a pip may need `fit: false` so the fit does not grow it back into the corner.
+
+## Overlay windows: face shifted right, columns varied (why-developers-make-content review 4)
+- Every overlay-box window holds the footage pushed in ~1.2x pivoted left of the face (`zoom: 1.2, zoomX: .4` on the
+  reveal), so the face sits further right and the left column has room (<= 720 px wide, right edge <= 840 at 1920).
+- Over-the-face columns vary from slide to slide (composed card, stat hero, quote, small UI or illustration), never the same
+  stack of icon rows; any glyph, arrow or label on the footage sits in its own solid chip.
+- Every face edge that meets a full-graphics slide keeps in/out .25 so the slide pushes; in/out 0 is a hard cut and reads
+  as a glitch. 0 only between two face views, at the splice and at the end.
+
+## Zoom the reasons slightly; never take the face off a lens slide (why-developers-make-content reviews 5-6)
+- Overlays play the footage unzoomed by default (column <= ~680 px from x 60, clear of his cap). Reason explanations get a
+  slight push with the face shifted right: `zoom: 1.08, zoomX: .4` (~75 px), as networking-one-tap s01 did.
+- Wherever he looks at the camera the slide is overlay or split, never full motion graphics. Full graphics only where he
+  reads or looks away. Keep the views he approved in earlier reviews; a gaze score alone never turns a slide FULL
+  (the review 5 ">= 70% lens" gate was rejected in review 6).
+- Tracker labels sit on one line, one size across every slide, fitted to the cell with clear padding to its border.
+- A spinning group (`data-spin`) turns on its fill-box centre: its guide circle must be the orbit radius plus the
+  moving dot's radius, or the dot drifts off the ring.
+
+## Review 7 (why-developers-make-content): pips, zoom on overlays, rounded page corners
+- Mix the views for real: a video with only overlay and split is missing pip. A full-graphics slide he delivers to the lens
+  becomes a pip (a split can morph into it, and it can grow into the next overlay).
+- Every overlay window whose column comes near his cap gets the slight zoom (1.08, zoomX .4) or a narrower column.
+- A window's page area (browsers, apps) is clipped to the frame's bottom radius; square page rects under a rounded frame
+  poke out at the corners.

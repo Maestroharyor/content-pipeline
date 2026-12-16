@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "fps": 30,
+ "total": 6,
+ "xf": { "type": "push", "dur": 0.4 },
+ "motion": 2,
+ "slides": [
+  { "id": "s01", "slug": "01-first", "start": 0, "end": 2 },
+  { "id": "s02", "slug": "02-late-words", "start": 2, "end": 4 },
+  { "id": "s03", "slug": "03-good", "start": 4, "end": 6 }
+ ]
+}

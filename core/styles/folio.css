@@ -1,0 +1,260 @@
+/* "folio" theme (PROJECT.theme 'folio', PROJECT.themeBase ['slate']), built for projects/database-indexes: his two picks of
+   four rendered looks, Stacks (a library after hours: ink-outlined drawn props, KoHo lettering inside the drawings, a warm
+   lamp pool) for the analogies and Isoblocks (iso page blocks on a deep navy void, electric blue light, Inter Display
+   headlines, JetBrains Mono readouts) for the data. Accent blue; amber is the lamp and the library; red marks the slow
+   path, green the fast one. Every text colour passes 4.5:1 on its panel. Linked after slate.css (lanes.css carries the
+   cast + fx blocks). */
+@font-face{font-family:KoHo;src:url(../../assets/fonts/KoHo-Bold.ttf) format("truetype");font-weight:700;font-display:block}
+#stage.theme-folio{
+  /* preview 1 redesign: slate's charcoal (the postgres-for-everything ground he holds up), warmed for a library at night */
+  --bg0:#111317; --bg1:#171A20; --bg2:#1D2129; --bd:#30363F; --bd2:#454C57;
+  --tx:#F3F1EC; --tx2:#CFCAC0; --tx3:#9C978E;
+  --chalk:#EDE3D0;
+  --teal:#5CE1FF; --violet:#B49CFF; --rose:#FF7B72; --amber:#F2B84B; --green:#56D364; --blue:#6CA8FF; --orange:#FF9A5C;
+  --cyan:#5CE1FF; --pink:#B49CFF; --lime:#56D364;
+  --card:#171A20; --rad:16px;
+  background:#111317;
+}
+.theme-folio{--bg0:#111317}
+#stage.theme-folio.transparent{background:transparent}   /* theme trap 1: alpha captures */
+#stage.theme-folio.transparent .bgfx{display:none}
+#stage.theme-folio .caps{width:max-content}               /* theme trap 2: caption width */
+
+/* ---------- the ground: a faint index card in the dark, library sketches in the margins, a shelf along the bottom ---------- */
+.theme-folio .bgfx .grid,.theme-folio .sl-pools,.theme-folio .bs-ground .rt,.theme-folio .bs-ground .wm,.theme-folio .sl-gs{display:none}
+.theme-folio .bgfx{background:radial-gradient(1200px 760px at 50% 42%,#171A21 0%,#111317 62%,#0C0D10 100%)}
+.theme-folio .bgfx .vig{background:radial-gradient(120% 100% at 50% 42%,transparent 56%,rgba(0,0,0,.5))}
+.theme-folio .bs-ground{opacity:1}
+.theme-folio .fo-g{position:absolute;inset:0;overflow:hidden}
+.theme-folio .fo-g svg{position:absolute;inset:0;width:100%;height:100%}
+.theme-folio .fo-g .pl{position:absolute;border-radius:50%}
+.theme-folio .fo-g .pl.a{left:-300px;top:-460px;width:1300px;height:1200px;background:radial-gradient(closest-side,rgba(242,184,75,.075),transparent)}
+.theme-folio .fo-g .pl.b{left:1000px;top:360px;width:1200px;height:1100px;background:radial-gradient(closest-side,rgba(108,168,255,.07),transparent)}
+.theme-folio .fo-g svg.rule path{stroke:#EDE3D0;stroke-width:1.2;opacity:.028;fill:none}
+.theme-folio .fo-g svg.rule path.mg{stroke:#FF7B72;opacity:.05;stroke-width:1.6}
+.theme-folio .fo-g svg.sk path,.theme-folio .fo-g svg.sk circle{fill:none;stroke:#EDE3D0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.theme-folio .fo-g svg.sk path.rd{stroke:#FF7B72}
+.theme-folio .fo-g svg.sk text{font:500 13px JB,monospace;fill:#EDE3D0}
+.theme-folio .fo-g svg.sk text.mu{fill:#9C978E}.theme-folio .fo-g svg.sk text.hi{fill:#F2B84B}
+.theme-folio .fo-g svg.sk g.tint path,.theme-folio .fo-g svg.sk g.tint circle{stroke:#6CA8FF}.theme-folio .fo-g svg.sk g.tint text{fill:#6CA8FF}
+.theme-folio .fo-g svg.sk g.tint.a path,.theme-folio .fo-g svg.sk g.tint.a circle{stroke:#F2B84B}.theme-folio .fo-g svg.sk g.tint.a text{fill:#F2B84B}
+.theme-folio .fo-g svg.sk g.shelf{opacity:.06}
+
+/* ---------- heading: mono eyebrow with a blue iso dot, Inter Display headline ---------- */
+#stage.theme-folio .sub,#stage.theme-folio .foot{color:var(--tx2)}
+
+/* ---------- cards and chips ---------- */
+.theme-folio .cf-card{background:#171A20;border:2px solid #30363F;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.theme-folio .cf-card:is(.b,.t,.v,.g,.a,.r,.o){border-color:var(--cc)}
+.theme-folio .cf-card.b{--cc:var(--blue)} .theme-folio .cf-card.g{--cc:var(--green)} .theme-folio .cf-card.a{--cc:var(--amber)} .theme-folio .cf-card.t{--cc:var(--teal)}
+.theme-folio .cf-card.v{--cc:var(--violet)} .theme-folio .cf-card.r{--cc:var(--rose)} .theme-folio .cf-card.o{--cc:var(--amber)}
+.theme-folio .cf-chip{background:#171A20;border:2px solid #454C57;border-radius:999px;font-family:JB,monospace}
+.theme-folio .cf-chip.g{border-color:var(--green)} .theme-folio .cf-chip.r{border-color:var(--rose)} .theme-folio .cf-chip.t{border-color:var(--teal)} .theme-folio .cf-chip.o{border-color:var(--amber)}
+.theme-folio .cf-chip.b{border-color:var(--blue)} .theme-folio .cf-chip.a{border-color:var(--amber)} .theme-folio .cf-chip.v{border-color:var(--violet)}
+
+/* ---------- bphone: the iPhone + the banking app (iOS dark; Inter stands in for SF Pro) ---------- */
+.fo-iph{position:absolute;left:0;top:0;width:433px;height:892px;transform-origin:0 0}
+.fo-iph .frm{position:absolute;left:-4px;top:0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.fo-iph .scr{position:absolute;left:20px;top:20px;width:393px;height:852px;border-radius:55px;overflow:hidden;background:#000}
+.fo-iph .isl{position:absolute;left:50%;top:11px;width:126px;height:37px;margin-left:-63px;border-radius:20px;background:#000}
+.fo-iph .fo-sb{position:absolute;left:0;top:0}.fo-iph .fo-sb .tm{font:600 17px Inter,ID,sans-serif}
+
+/* ---------- readout: rows read + time (look B) ---------- */
+.fo-ro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fo-ro .n{font:700 46px/1.1 JB,monospace;color:#F2F6FF;white-space:nowrap}.fo-ro .n span{color:#C9D6F5;font-size:.7em}
+.fo-ro .tv{font:700 32px/1.3 JB,monospace;color:#93A6D4;margin-top:6px}
+.fo-ro .pl{font:700 24px/1.3 JB,monospace;letter-spacing:.12em;margin-top:8px;padding:4px 14px;border-radius:8px;border:2px solid currentColor}
+.fo-ro.b .n b{color:#5CE1FF}.fo-ro.r .n b{color:#FF8A8A}.fo-ro.g .n b{color:#4FD99A}
+.fo-ro.b .pl{color:#5CE1FF}.fo-ro.r .pl{color:#FF8A8A}.fo-ro.g .pl{color:#4FD99A}
+
+/* ---------- scene: shared drawing styles ---------- */
+.theme-folio svg.fo-sc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* B: iso blocks */
+.fo-sc .fo-blk .t{fill:#1A2750;stroke:#9CC2FF;stroke-opacity:.35;stroke-width:1.5}.fo-sc .fo-blk .l{fill:#101A38}.fo-sc .fo-blk .r{fill:#0C1430}
+.fo-sc .fo-blk.lit .t{fill:#3D8BFF}.fo-sc .fo-blk.done .t{fill:#22407F}
+.fo-sc .fo-blk.hit .t,.fo-sc .fo-blk.on .t{fill:#5CE1FF}.fo-sc .fo-blk.hit .l,.fo-sc .fo-blk.on .l{fill:#1E5C8A}.fo-sc .fo-blk.hit .r,.fo-sc .fo-blk.on .r{fill:#174A73}
+.fo-sc .fo-blk.slab .t{fill:#1E3468}.fo-sc .fo-blk.slab .l{fill:#122247}.fo-sc .fo-blk.slab .r{fill:#0D1A3A}
+.fo-sc .fo-blk.slab.on .t{fill:#3D8BFF}
+.fo-sc .fo-blk.red .t{fill:#C2414B}.fo-sc .fo-blk.red .l{fill:#6E1F28}.fo-sc .fo-blk.red .r{fill:#57161F}
+.fo-sc .fo-blk.grn .t{fill:#2FB57B}.fo-sc .fo-blk.grn .l{fill:#16573C}.fo-sc .fo-blk.grn .r{fill:#114530}
+.fo-sc .fo-blk.amb .t{fill:#E9A947}.fo-sc .fo-blk.amb .l{fill:#7A5420}.fo-sc .fo-blk.amb .r{fill:#634318}
+.fo-sc .fo-m{font-family:JB,monospace;font-weight:700;fill:#E6EEFF}
+.fo-sc .fo-m.c{fill:#5CE1FF}.fo-sc .fo-m.dim{fill:#93A6D4}.fo-sc .fo-m.r{fill:#FF8A8A}.fo-sc .fo-m.g{fill:#4FD99A}.fo-sc .fo-m.a{fill:#FFC46B}
+.fo-sc .fo-d{font-family:ID,sans-serif;font-weight:700;fill:#F2F6FF}
+.fo-sc .fo-ln{fill:none;stroke:#5B9BFF;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.fo-sc .fo-ln.dash{stroke-dasharray:6 8;stroke-opacity:.5;stroke-width:3}
+.fo-sc .fo-ln.c{stroke:#5CE1FF;filter:drop-shadow(0 0 6px rgba(92,225,255,.6))}.fo-sc .fo-ln.r{stroke:#FF6B6B}.fo-sc .fo-ln.g{stroke:#4FD99A}.fo-sc .fo-ln.a{stroke:#FFC46B}
+.fo-sc .fo-pk{filter:drop-shadow(0 0 8px rgba(92,225,255,.8))}
+.fo-sc .fo-panel{fill:#171A20;stroke:#454C57;stroke-width:2}
+.fo-sc .fo-panel.c{stroke:#5CE1FF}.fo-sc .fo-panel.r{stroke:#FF6B6B}.fo-sc .fo-panel.g{stroke:#4FD99A}
+/* A: the library (ink outlines, KoHo) */
+.fo-sc .fo-ink{stroke:#0A0E1C;stroke-linejoin:round}
+.fo-sc .fo-k{font-family:KoHo,sans-serif;font-weight:700;fill:#0A0E1C}
+.fo-sc .fo-k.lt{fill:#FFF3DE}.fo-sc .fo-k.b{fill:#2457C5}.fo-sc .fo-k.r{fill:#B3261E}.fo-sc .fo-k.mu{fill:#5A5040}
+.fo-sc .fo-lamp{fill:#FFD48A;opacity:.13;filter:blur(60px)}
+.fo-sc .hl{fill:#FFE27A;opacity:0}.fo-sc .hl.on{opacity:.85}
+.fo-sc .on > .hlr,.fo-sc .hlr.on{stroke:#5B9BFF;stroke-width:6;fill:none}
+.fo-sc .dimmable.on{opacity:.25}
+
+/* ---------- the ON overlay: transparent wrappers for the custom kinds ---------- */
+.theme-folio .sl-ov .ovi:is(.k-bphone,.k-readout,.k-scene){background:transparent;border:0;padding:0;box-shadow:none}
+
+/* ---------- scene in html mode: a captured plan in a Terminal (lines light on their words) ---------- */
+.theme-folio .fo-hs{position:absolute;inset:0}
+.fo-plan{position:absolute;inset:0}
+.fo-plan .bd{font:500 var(--pfs,19px)/1.55 JB,monospace;color:#C9D6F5;white-space:pre;padding:16px 20px}
+.fo-plan .ln{position:relative;border-radius:6px;transition:none}
+.fo-plan .ln.on{background:rgba(92,225,255,.16);color:#fff}
+.fo-plan .ln.r.on{background:rgba(255,107,107,.16)}
+.fo-plan .ln.g.on{background:rgba(79,217,154,.16)}
+.fo-plan .cost{transition:none}.fo-plan .cost.on{opacity:.3}
+.fo-plan .cmd{color:#F2F6FF}.fo-plan .cmd .pr{color:#4FD99A}
+
+/* ---------- the channel page (rebuilt from the fresh capture; no views, no dates), as on quay ---------- */
+.theme-folio .fo-yt{position:relative;width:100%;height:100%;overflow:hidden;border-radius:14px;background:#0F0F0F;border:2px solid #3F3F3F;box-sizing:border-box}
+.theme-folio .fo-yt .pg{width:1000px;transform:scale(var(--k));transform-origin:0 0;padding:18px 22px;box-sizing:border-box;font-family:Roboto,Inter,sans-serif;color:#F1F1F1}
+.theme-folio .fo-yt .bnr{display:block;width:956px;height:158px;object-fit:cover;border-radius:14px}
+.theme-folio .fo-yt .who{display:flex;gap:24px;margin-top:20px}
+.theme-folio .fo-yt .av{width:130px;height:130px;border-radius:50%}
+.theme-folio .fo-yt .mt{display:flex;flex-direction:column;gap:5px}
+.theme-folio .fo-yt .mt b{font:800 40px Inter;color:#F1F1F1}
+.theme-folio .fo-yt .mt span{font:500 19px Inter;color:#AAAAAA} .theme-folio .fo-yt .mt .lk{color:#F1F1F1;font-weight:600}
+.theme-folio .fo-yt .mt .sb{align-self:flex-start;margin-top:8px;background:#F1F1F1;color:#0F0F0F;font:700 19px Inter;border-radius:999px;padding:10px 20px}
+.theme-folio .fo-yt .tabs{display:flex;gap:34px;margin-top:20px;border-bottom:1px solid #3F3F3F;font:600 20px Inter;color:#AAAAAA}
+.theme-folio .fo-yt .tabs span{padding-bottom:12px} .theme-folio .fo-yt .tabs .on{color:#F1F1F1;border-bottom:3px solid #F1F1F1}
+.theme-folio .fo-yt .chips{display:flex;gap:12px;margin:16px 0}
+.theme-folio .fo-yt .chips span{font:600 18px Inter;background:#272727;border-radius:8px;padding:8px 14px} .theme-folio .fo-yt .chips .on{background:#F1F1F1;color:#0F0F0F}
+.theme-folio .fo-yt .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 14px}
+.theme-folio .fo-yt .th{position:relative} .theme-folio .fo-yt .th img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.theme-folio .fo-yt .th i{position:absolute;right:6px;bottom:6px;font:600 15px Inter;font-style:normal;background:rgba(0,0,0,.8);color:#fff;border-radius:4px;padding:1px 5px}
+.theme-folio .fo-yt .v b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;font:600 17px/1.3 Inter;color:#F1F1F1}
+.fo-plan .ln.a.on{background:rgba(255,196,107,.16)}
+/* a caption panel: the script's on-screen caveats (wraps, never over the art) */
+.fo-cap{position:absolute;inset:0;box-sizing:border-box;padding:14px 20px;border-radius:14px;background:#171A20;border:2px solid #454C57;
+  font:600 22px/1.35 ID,sans-serif;color:#E6EEFF;display:flex;align-items:center;gap:14px}
+.fo-cap::before{content:"i";flex:none;width:34px;height:34px;border-radius:50%;font:800 22px/34px JB,monospace;text-align:center;background:#FFC46B;color:#0A0E1C}
+.fo-cap.a{border-color:#FFC46B}.fo-cap.r{border-color:#FF6B6B}.fo-cap.r::before{background:#FF8A8A}.fo-cap.b{border-color:#5B9BFF}.fo-cap.b::before{background:#5B9BFF}
+
+/* ---------- preview 1 redesign: headings take slate's (accent eyebrow, chalk underline), the eyebrow's dash becomes an index tab ---------- */
+#stage.theme-folio .eyebrow::before{width:22px;height:14px;border-radius:4px 4px 0 0;transform:none;vertical-align:.02em;background:currentColor;
+  clip-path:polygon(0 100%,0 30%,18% 0,82% 0,100% 30%,100% 100%)}
+/* the B-tree as a tree (database-indexes preview 1): wooden limbs, paper pages, green leaves */
+.fo-sc .di-wood{fill:#7A5232;stroke:#1A120C;stroke-width:4;stroke-linejoin:round}
+.fo-sc .di-grain{fill:none;stroke:#A87449;stroke-width:3;stroke-linecap:round;opacity:.8}
+.fo-sc .di-leaf{fill:#4FA35F;stroke:#1A120C;stroke-width:3;stroke-linejoin:round}.fo-sc .di-vein{fill:none;stroke:#2E6B3A;stroke-width:2.5;stroke-linecap:round}
+.fo-sc .di-node .pg{fill:#F4E9D2;stroke:#1A120C;stroke-width:4}.fo-sc .di-node .sh{fill:#000;opacity:.35}
+.fo-sc .di-node .dv{stroke:#B8AD96;stroke-width:3}.fo-sc .di-node .ky{font:700 30px JB,monospace;fill:#1A120C}
+.fo-sc .di-node .rg{fill:none;stroke:#6CA8FF;stroke-width:6;opacity:0}.fo-sc .di-node.on .rg{opacity:1;filter:drop-shadow(0 0 10px rgba(108,168,255,.8))}
+.fo-sc .di-node.on .pg{fill:#FFF8E8}
+.fo-sc .di-ptr{fill:none;stroke:#9C978E;stroke-width:3;stroke-dasharray:4 5}.fo-sc .di-ptrd{fill:#9C978E}
+.fo-sc .di-link{fill:none;stroke:#9C978E;stroke-width:3;stroke-dasharray:2 8;stroke-linecap:round}
+.fo-sc .di-path{fill:none;stroke:#8EC0FF;stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(108,168,255,.95))}
+.fo-sc .fo-hand{font-family:Marker,sans-serif;font-weight:400;fill:#F2B84B}
+.fo-sc .fo-hand.b{fill:#8EC0FF}.fo-sc .fo-hand.r{fill:#FF7B72}.fo-sc .fo-hand.g{fill:#56D364}.fo-sc .fo-hand.w{fill:#EDE3D0}
+/* the YouTube app (iOS dark): app bar, chips, feed, tab bar; Roboto stands in via Inter */
+.di-yt{position:absolute;inset:0;background:#0F0F0F;font-family:Roboto,Inter,sans-serif;color:#F1F1F1}
+.di-yt .bar{position:absolute;left:0;right:0;top:54px;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#0F0F0F;z-index:2}
+.di-yt .lg{display:flex;align-items:center;gap:4px}.di-yt .lg b{font:700 21px/1 Inter;letter-spacing:-.04em}
+.di-yt .ics{display:flex;gap:18px}
+.di-yt .chips{position:absolute;left:0;right:0;top:102px;height:46px;display:flex;gap:8px;padding:6px 12px;background:#0F0F0F;z-index:2;white-space:nowrap;overflow:hidden}
+.di-yt .chips span{font:600 14px/32px Inter;background:#272727;border-radius:8px;padding:0 12px}.di-yt .chips span.on{background:#F1F1F1;color:#0F0F0F}
+.di-yt .vp{position:absolute;left:0;right:0;top:148px;bottom:84px;overflow:hidden}
+.di-yt .c{height:300px}
+.di-yt .th{position:relative}.di-yt .th img{display:block;width:393px;height:221px;object-fit:cover}
+.di-yt .th i{position:absolute;right:8px;bottom:8px;font:600 12px Inter;font-style:normal;background:rgba(0,0,0,.8);border-radius:4px;padding:1px 4px}
+.di-yt .mt{display:flex;gap:12px;padding:10px 12px 0}.di-yt .mt .av{flex:none;width:36px;height:36px;border-radius:50%}
+.di-yt .mt div{flex:1;min-width:0}.di-yt .mt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 15px/1.3 Inter}
+.di-yt .mt span{display:block;font:400 12px Inter;color:#AAAAAA;margin-top:3px}.di-yt .mt em{font-style:normal;color:#AAAAAA}
+.di-yt .tabs{position:absolute;left:0;right:0;bottom:0;height:84px;border-top:1px solid #272727;background:#0F0F0F;display:flex;justify-content:space-around;padding-top:8px}
+.di-yt .tabs span{display:flex;flex-direction:column;align-items:center;gap:3px}.di-yt .tabs small{font:500 10px Inter;color:#F1F1F1}
+.di-yt .tabs .plus svg{width:38px;height:38px;border-radius:50%;background:#272727;padding:7px;box-sizing:border-box}
+.fo-sc g.sl{opacity:0}.fo-sc g.sl.lit,.fo-sc g.sl.done{opacity:1}
+.fo-sc .di-path.g{stroke:#7EE787;filter:drop-shadow(0 0 8px rgba(86,211,100,.9))}
+.fo-sc g.on > .hl,.fo-sc .hl.on{opacity:.85}
+.fo-sc .di-card .rg{fill:none;stroke:#6CA8FF;stroke-width:5;opacity:0}.fo-sc .di-card.on .rg{opacity:1;filter:drop-shadow(0 0 8px rgba(108,168,255,.8))}
+.fo-sc .fo-k.grn{fill:#1F7A33}.fo-sc .fo-m.dk{fill:#F4E9D2}
+.fo-sc .fo-m.dkk{fill:#1A120C}
+/* bphone, review 3 ("UI should be real bank UI mockup built", "use real icons ... time and date like a real UI"): an iOS banking
+   app. Home grid labels and the calendar tile styled like slate's iPhone; the account screen (greeting, balance card, quick
+   actions with icons, account rows, tab bar); the Transactions screen (search, filter chips, day-grouped list with merchant
+   tiles); the skeleton mirrors the list's shape. Every `font` shorthand carries its line-height (review 3: the row text sat
+   on the row's top edge because the shorthand reset it). */
+.fo-iph .app .lbl,.fo-home .bk .lbl{font:500 12px Inter,ID,sans-serif;fill:#fff}
+.fo-iph .cal-d{font:600 9.5px Inter,ID,sans-serif;fill:#FF3B30;letter-spacing:.02em}.fo-iph .cal-n{font:300 31px Inter,ID,sans-serif;fill:#000}
+.fo-home{position:absolute;inset:0;z-index:3}.fo-home svg{position:absolute;left:0;top:0}
+.fo-home .fo-tap,.fo-acct .fo-tapr{position:absolute;width:90px;height:90px;border-radius:50%;border:4px solid rgba(255,255,255,.9);background:rgba(255,255,255,.22);opacity:0;pointer-events:none}
+.fo-appw{position:absolute;inset:0;overflow:hidden;border-radius:55px;background:#000}
+.fo-txw{position:absolute;inset:0;background:#000}
+.fo-app,.fo-acct{position:absolute;inset:0;background:#000;font-family:Inter,ID,sans-serif;color:#fff}
+.fo-top{position:absolute;left:18px;right:18px;top:60px;height:40px;display:flex;align-items:center;justify-content:space-between}
+.fo-back{font:500 17px/1 Inter,ID,sans-serif}.fo-dots{display:flex;gap:16px;align-items:center}
+.fo-title{position:absolute;left:18px;top:104px;font:800 32px/1 Inter,ID,sans-serif;letter-spacing:-.01em}
+.fo-search{position:absolute;left:16px;right:16px;top:148px;height:36px;border-radius:11px;background:#1C1C1E;color:#8E8E93;display:flex;align-items:center;gap:8px;padding-left:10px;font:400 16px/1 Inter,ID,sans-serif}
+.fo-chips{position:absolute;left:16px;top:196px;display:flex;gap:8px}
+.fo-chips span{padding:0 14px;height:30px;border-radius:15px;background:#1C1C1E;color:#EBEBF5;font:600 14px/30px Inter,ID,sans-serif}.fo-chips span.on{color:#03101C}
+.fo-list,.fo-skel{position:absolute;left:16px;right:16px;top:236px;bottom:84px;overflow:hidden}
+.fo-day{height:30px;font:600 13px/30px Inter,ID,sans-serif;color:#8E8E93;text-transform:uppercase;letter-spacing:.05em;padding-left:4px}
+.fo-grp{border-radius:14px;background:#1C1C1E;overflow:hidden;margin-bottom:8px}
+.fo-row{position:relative;display:flex;align-items:center;height:60px;padding:0 12px;border-bottom:1px solid #2C2C2E}
+.fo-row:last-child{border-bottom:0}
+.fo-row>i{position:relative;flex:none;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-right:11px}
+.fo-row>i .bd{position:absolute;right:-7px;top:-7px;width:22px;height:22px;border-radius:50%;background:#FFC46B;color:#0A0E1C;font:800 15px/22px Inter,ID,sans-serif;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;transform:scale(0)}
+.fo-row b{flex:1;min-width:0;font:600 15.5px/1.2 Inter,ID,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fo-row b small{display:block;font:400 12.5px/1.3 Inter,ID,sans-serif;color:#8E8E93;margin-top:2px}
+.fo-row span{flex:none;margin-left:8px;font:600 15.5px/1 Inter,ID,sans-serif}.fo-row span.in{color:#30D158}
+.fo-row.ask{background:rgba(255,196,107,.14);box-shadow:inset 0 0 0 2px rgba(255,196,107,.7)}
+.fo-row.found{background:rgba(48,209,88,.16);box-shadow:inset 0 0 0 2px rgba(48,209,88,.75)}.fo-row.found>i .bd{background:#30D158}
+.fo-skel{opacity:0}
+.fo-skel .fo-day u{display:inline-block;width:70px;height:10px;border-radius:5px;background:#2C2C2E;vertical-align:middle}
+.fo-skel .sk{display:flex;align-items:center;height:60px;padding:0 12px;border-bottom:1px solid #2C2C2E}.fo-skel .sk:last-child{border-bottom:0}
+.fo-skel .sk i{flex:none;width:38px;height:38px;border-radius:11px;background:#2C2C2E;margin-right:11px}
+.fo-skel .sk b{flex:1;display:flex;flex-direction:column;gap:8px}.fo-skel .sk u{display:block;height:12px;border-radius:6px;background:#2C2C2E;width:62%}
+.fo-skel .sk u+u{width:40%;height:9px}.fo-skel .sk s{width:64px;height:13px;border-radius:7px;background:#2C2C2E}
+.fo-skel .sh{position:absolute;top:-60px;bottom:-60px;left:50%;width:120px;margin-left:-60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent)}
+.fo-tabs{position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(18,18,20,.96);border-top:1px solid #2C2C2E;display:flex;justify-content:space-around;padding-top:8px;box-sizing:border-box}
+.fo-tabs span{display:flex;flex-direction:column;align-items:center;gap:3px;font:500 10.5px/1 Inter,ID,sans-serif;color:#8E8E93;width:70px}
+.fo-tabs .hb{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#fff}
+.fo-acct .fo-top .av{width:36px;height:36px;border-radius:50%;color:#03101C;font:800 16px/36px Inter,ID,sans-serif;text-align:center}
+.fo-acct .fo-top .gr{flex:1;margin-left:10px;font:700 19px/1.1 Inter,ID,sans-serif}.fo-acct .fo-top .gr small{display:block;font:500 12.5px/1.2 Inter,ID,sans-serif;color:#8E8E93}
+.fo-acct .bal{position:absolute;left:16px;right:16px;top:112px;height:168px;border-radius:20px;padding:16px 18px;box-sizing:border-box;overflow:hidden}
+.fo-acct .bal .lg{position:absolute;right:16px;top:14px}
+.fo-acct .bal small{display:block;font:500 13px/1.2 Inter,ID,sans-serif;color:rgba(255,255,255,.78)}
+.fo-acct .bal b{display:block;font:800 34px/1 Inter,ID,sans-serif;margin-top:12px;letter-spacing:-.01em}
+.fo-acct .bal span{display:block;font:500 12.5px/1.2 Inter,ID,sans-serif;color:rgba(255,255,255,.78);margin-top:6px}
+.fo-acct .bal em{position:absolute;right:18px;top:62px;opacity:.85}
+.fo-acct .bal p{position:absolute;left:18px;right:18px;bottom:12px;margin:0;padding-top:9px;border-top:1px solid rgba(255,255,255,.22);display:flex;justify-content:space-between;font:500 13px/1.2 Inter,ID,sans-serif;color:rgba(255,255,255,.85)}
+.fo-acct .bal p i{font-style:normal;font-weight:700;color:#fff}
+.fo-acct .qa{position:absolute;left:16px;right:16px;top:298px;display:flex;justify-content:space-between}
+.fo-acct .qa span{width:76px;display:flex;flex-direction:column;align-items:center;gap:7px;font:600 12.5px/1.1 Inter,ID,sans-serif;color:#EBEBF5}
+.fo-acct .qa span i{width:56px;height:56px;border-radius:50%;background:#1C1C1E;display:flex;align-items:center;justify-content:center}
+.fo-acct .sec{position:absolute;left:20px;top:396px;font:700 17px/1 Inter,ID,sans-serif}
+.fo-acct .rows{position:absolute;left:16px;right:16px;top:424px;border-radius:14px;background:#1C1C1E}
+.fo-acct .rw{position:relative;display:flex;align-items:center;height:64px;padding:0 14px;border-bottom:1px solid #2C2C2E}.fo-acct .rw:last-child{border-bottom:0}
+.fo-acct .rw>i:first-child{flex:none;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-right:12px}
+.fo-acct .rw b{flex:1;font:600 16px/1.2 Inter,ID,sans-serif}.fo-acct .rw b small{display:block;font:400 12.5px/1.3 Inter,ID,sans-serif;color:#8E8E93}
+.fo-acct .rw em{font:400 24px/1 Inter,ID,sans-serif;font-style:normal;color:#636366}
+.fo-acct .rw.pr{background:#2C2C2E}
+.fo-acct .fo-tapr{left:110px;top:-13px}
+.fo-acct .ins{position:absolute;left:16px;right:16px;top:634px;height:104px;border-radius:14px;background:#1C1C1E;padding:14px 16px;box-sizing:border-box}
+.fo-acct .ins small{display:block;font:500 12.5px/1.2 Inter,ID,sans-serif;color:#8E8E93}.fo-acct .ins b{display:block;font:800 24px/1 Inter,ID,sans-serif;margin-top:6px}
+.fo-acct .ins span{position:absolute;right:16px;top:40px;font:500 12.5px/1 Inter,ID,sans-serif;color:#8E8E93}
+.fo-acct .ins u{position:absolute;left:16px;right:16px;bottom:16px;height:8px;border-radius:4px;background:#2C2C2E;overflow:hidden}.fo-acct .ins u i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+/* review 3 ground: index-page leaders, the far sketch layer (2.5%, thin), a fine paper grain */
+.theme-folio .fo-g svg.sk path.ld{stroke-dasharray:1 4;stroke-width:1.4;opacity:.8}
+.theme-folio .fo-g svg.sk g.far{opacity:.022}.theme-folio .fo-g svg.sk g.far text{display:none}.theme-folio .fo-g svg.sk g.far path,.theme-folio .fo-g svg.sk g.far circle{stroke-width:1.1}
+.theme-folio .fo-g svg.nz{opacity:.05;mix-blend-mode:overlay}
+/* review 3 ("the right side of the screenshot is still cut off"): the channel page card in an overlay gets a thin padding so
+   the 1000 px page at k .47 fits whole (the card's 22 px padding left 456 px for 470) */
+.theme-slate .sl-ov .k-card.fo-chov{padding:10px}
+/* review 3 ("skeleton loader still shows text underneath"): the skeleton is opaque, so the list never shows through its gaps */
+.fo-skel{background:#000}
+/* bphone hl (review 3): the rows the query on screen reads light in the bank's colour */
+.fo-list.q .fo-grp{box-shadow:inset 0 0 0 3px var(--hc);background:color-mix(in srgb,var(--hc) 16%,#1C1C1E)}
+/* 9:16 (database-indexes social cut): a psql plan in the phone column wraps like a narrow terminal; its centred QUERY PLAN
+   header is centred, the dash rule clipped to the column */
+.theme-folio.canvas-vertical .fo-plan .bd{white-space:pre-wrap;overflow-wrap:anywhere}
+.theme-folio.canvas-vertical .fo-plan .ln.qh{white-space:normal;text-align:center}
+.theme-folio.canvas-vertical .fo-plan .ln.rule{white-space:pre;overflow:hidden}
+.theme-folio.canvas-vertical .bs-term .ln{word-break:normal;overflow-wrap:anywhere}   /* a command wraps at its spaces in the column, not mid-word */
+.theme-folio.canvas-vertical .fo-ro .pl{font-size:27px}   /* the phone column scales the plan readout down: its tag stays >= 28px on screen */
+.theme-folio.canvas-vertical .cf-chip{white-space:nowrap}   /* a chip moved into the 640 column keeps its one line */

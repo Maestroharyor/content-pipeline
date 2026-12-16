@@ -1,0 +1,121 @@
+/* "twilight" theme (PROJECT.theme 'twilight', PROJECT.themeBase ['slate', 'drafting']), built for projects/localhost-vs-0000
+   review 1. His pick of four redesign families: illustrated explainer + clean tech diagrams ("I lke illustrated and tech"),
+   with an iso switch where depth explains better. One palette for both: a dusk sky that moves (core/templates/twilight.js
+   ground: twinkling stars, drifting clouds, a sweeping aurora band, a far skyline whose windows switch), chunky inked
+   illustrations, and crisp tech panels with an offset "sticker" shadow. KoHo headlines, JetBrains Mono for addresses.
+   One colour per door everywhere: loopback / staff door mint (g), Wi-Fi / main entrance sky (b), Ethernet / side door peach
+   (a); the request coral (o); refused rose (r); names cyan (t); Docker violet (v). Every role colour passes 4.5:1 on the
+   card fill (#1E1846). Linked after slate.css + drafting.css; the stage carries theme-slate and theme-drafting too. */
+@font-face{font-family:KoHo;src:url(../../assets/fonts/KoHo-Bold.ttf) format("truetype");font-weight:700;font-display:block}
+#stage.theme-twilight{
+  --bg0:#140F2E; --bg1:#1E1846; --bg2:#272056; --bd:#3A3270; --bd2:#544A94;
+  --tx:#FFF4DC; --tx2:#D6CDF2; --tx3:#A79ED4;
+  --chalk:#FFF4DC;
+  --teal:#5FE0EA; --violet:#B896FF; --rose:#FF6B81; --amber:#FFC98B; --green:#7CF2B8; --blue:#6EC1FF; --orange:#FF8A5C;
+  --cyan:#5FE0EA; --pink:#B896FF; --lime:#7CF2B8;
+  --ink:#1A1238; --card:#1E1846; --wall:#FFF4DC;
+  --rad:22px;
+  background:#140F2E;
+}
+#stage.theme-twilight.transparent{background:transparent}   /* theme trap 1 */
+#stage.theme-twilight.transparent .bgfx{display:none}
+#stage.theme-twilight .caps{width:max-content}               /* theme trap 2 */
+
+/* ---------- the ground: dusk gradient, aurora, stars, clouds, skyline (twilight.js) ---------- */
+.theme-twilight .bgfx .grid,.theme-twilight .sl-pools,.theme-twilight .bs-ground .rt,.theme-twilight .bs-ground .wm,.theme-twilight .sl-gs,.theme-twilight .dr-gs{display:none}
+.theme-twilight .bgfx{background:linear-gradient(180deg,#110C28 0%,#1C1442 42%,#33215E 76%,#5A3474 100%)}
+.theme-twilight .bgfx .vig{background:radial-gradient(130% 100% at 50% 40%,transparent 55%,rgba(8,4,22,.55))}
+.theme-twilight .bs-ground{opacity:1}
+.theme-twilight .dk-g{position:absolute;inset:0;overflow:hidden}
+.theme-twilight .dk-g svg{position:absolute;inset:0;width:100%;height:100%}
+.theme-twilight .dk-g .aur{position:absolute;left:-20%;top:8%;width:140%;height:42%;filter:blur(60px);opacity:.55;
+  background:radial-gradient(30% 45% at 30% 50%,rgba(124,242,184,.28),transparent 70%),radial-gradient(35% 50% at 68% 45%,rgba(184,150,255,.30),transparent 70%),radial-gradient(25% 40% at 50% 60%,rgba(95,224,234,.18),transparent 70%)}
+.theme-twilight .dk-g .star{fill:#FFF4DC}
+.theme-twilight .dk-g .cl path{fill:#FFF4DC;opacity:.09}
+.theme-twilight .dk-g .blk .b{fill:#211846;opacity:.42}
+.theme-twilight .dk-g .blk .w{fill:#FFC98B;opacity:.5}
+
+/* ---------- heading: peach mono eyebrow, KoHo headline, the key phrase in mint ---------- */
+#stage.theme-twilight .eyebrow{font:700 var(--eb-size) JB;letter-spacing:.22em;color:#FFC98B}
+#stage.theme-twilight .eyebrow::before{width:22px;height:22px;border-radius:7px;transform:rotate(45deg) scale(.55);vertical-align:-.08em;margin-right:12px}
+#stage.theme-twilight .eyebrow:is(.b,.g,.a,.t,.v,.r,.o){color:#FFC98B}
+#stage.theme-twilight .eyebrow.b::before{background:var(--blue)} #stage.theme-twilight .eyebrow.g::before{background:var(--green)} #stage.theme-twilight .eyebrow.a::before{background:var(--amber)}
+#stage.theme-twilight .eyebrow.t::before{background:var(--teal)} #stage.theme-twilight .eyebrow.v::before{background:var(--violet)} #stage.theme-twilight .eyebrow.r::before{background:var(--rose)} #stage.theme-twilight .eyebrow.o::before{background:var(--orange)}
+#stage.theme-twilight .h1{font-family:KoHo,ID,sans-serif;font-weight:700;letter-spacing:-.01em;color:var(--tx);text-shadow:0 6px 0 rgba(12,6,34,.45)}
+#stage.theme-twilight .h1 em{color:var(--green);background-image:none}
+#stage.theme-twilight .h1[style*="--blue"] em{color:var(--blue)} #stage.theme-twilight .h1[style*="--green"] em{color:var(--green)}
+#stage.theme-twilight .sub,#stage.theme-twilight .foot{color:var(--tx2)}
+
+/* ---------- cards, chips, stamps: ink panels with an offset sticker shadow; the role colour edges them ---------- */
+.theme-twilight .cf-card{background:var(--card);border:3px solid var(--bd);border-radius:22px;box-shadow:0 10px 0 rgba(10,5,30,.55)}
+.theme-twilight .cf-card:is(.b,.t,.v,.g,.a,.r,.o){border-color:var(--cc)}
+.theme-twilight .cf-card.b{--cc:var(--blue)} .theme-twilight .cf-card.g{--cc:var(--green)} .theme-twilight .cf-card.a{--cc:var(--amber)} .theme-twilight .cf-card.t{--cc:var(--teal)}
+.theme-twilight .cf-card.v{--cc:var(--violet)} .theme-twilight .cf-card.r{--cc:var(--rose)} .theme-twilight .cf-card.o{--cc:var(--orange)}
+.theme-twilight .cf-card b{font-family:KoHo,ID,sans-serif}
+.theme-twilight .cf-chip{background:var(--card);border:3px solid var(--bd2);border-radius:999px;box-shadow:0 7px 0 rgba(10,5,30,.55);font-family:ID,Inter,sans-serif}
+.theme-twilight .cf-chip.g{border-color:var(--green)} .theme-twilight .cf-chip.r{border-color:var(--rose)} .theme-twilight .cf-chip.t{border-color:var(--teal)} .theme-twilight .cf-chip.o{border-color:var(--orange)}
+.theme-twilight .cf-chip.b{border-color:var(--blue)} .theme-twilight .cf-chip.a{border-color:var(--amber)} .theme-twilight .cf-chip.v{border-color:var(--violet)}
+.theme-twilight .cf-edge{stroke:rgba(255,244,220,.8)}
+.theme-twilight svg.ck.dr .s1{stroke:var(--bd2)}
+.theme-twilight svg.ck.dr .fl{fill:var(--card)}
+
+/* ---------- bld: the building (twilight.js) ---------- */
+.theme-twilight .sl-bldw{overflow:visible}
+.theme-twilight svg.dk-bld{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dk-bld .ol,.dk-bld .roof,.dk-bld .plate,.dk-bld .odf,.dk-bld .dsk,.dk-bld .addr,.dk-bld .ep,.dk-bld .rbb,.dk-bld .sgr,.dk-bld .tgr{stroke:#1A1238;stroke-width:5;stroke-linejoin:round}
+.dk-bld .sw{fill:#2A2150}
+.dk-bld .in2{fill:#FFF4DC}
+.dk-bld .in0{fill:#3B2F72} .dk-bld .in1{fill:#2F2763}   /* review 6: darker rooms, the wires and doors carry the colour */
+.dk-bld .roof{fill:#E66A5B}
+.dk-bld .cr{fill:#F6E7C8}
+.dk-bld .st{fill:none;stroke:#F6E7C8;stroke-width:14;stroke-linejoin:round}
+.dk-bld .fe{fill:none;stroke:#C9BFE8;stroke-width:8;stroke-linejoin:round} .dk-bld .fe2{fill:#C9BFE8}
+.dk-bld .addr{fill:#2A1F4A} .dk-bld .addrt{font:700 28px JB,monospace;fill:#FFC98B;text-anchor:middle}
+.dk-bld .ofl{fill:#FFC98B;opacity:0}
+.dk-bld .plate{fill:#2A1F4A} .dk-bld .pt{font:700 32px JB,monospace;fill:#FFF4DC;text-anchor:middle}
+.dk-bld .odf{fill:#2A1F4A} .dk-bld .odl{fill:#A07CF5;stroke:#1A1238;stroke-width:5} .dk-bld .knob{fill:#FFC98B}
+.dk-bld .dk-off.dim .odl{fill:#5B5288}
+.dk-bld .dk-door .fr{fill:#1A1238} .dk-bld .dk-door .lf{fill:var(--c);stroke:#1A1238;stroke-width:3}
+.dk-bld .dk-door .glow{fill:none;stroke:var(--c);stroke-width:10;filter:drop-shadow(0 0 14px var(--c));opacity:0}
+.dk-bld .dk-door .nx{stroke:#FF6B81;stroke-width:12;stroke-linecap:round;fill:none;opacity:0}
+.dk-bld .dk-pill .pa{font:700 24px KoHo,sans-serif;fill:#1A1238;text-anchor:middle} .dk-bld .dk-pill .pb{font:700 22px JB,monospace;fill:#1A1238;text-anchor:middle}
+.dk-bld .dk-wireu{fill:none;stroke:#120B2E;stroke-width:16;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.dk-bld .dk-wire{fill:none;stroke:var(--c);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.dk-bld .dsk{fill:#E66A5B} .dk-bld .dskt{font:700 26px KoHo,sans-serif;fill:#FFF4DC;text-anchor:middle}
+.dk-bld .dk-desk.lit .dsk{fill:#FF8A5C;filter:drop-shadow(0 0 12px rgba(255,138,92,.7))}
+.dk-bld .skin{fill:#F2B48A} .dk-bld .hair{fill:#2A1F4A} .dk-bld .ink{fill:#1A1238} .dk-bld .mouth{stroke:#1A1238;stroke-width:3;fill:none}
+.dk-bld .rbb{fill:#3B3F6E} .dk-bld .rbf{fill:#1A1238} .dk-bld .eye{fill:#7CF2B8} .dk-bld .ant{stroke:#1A1238;stroke-width:5}
+.dk-bld .sgr{fill:#7CF2B8} .dk-bld .sgt{font:700 24px JB,monospace;fill:#1A1238;text-anchor:middle}
+.dk-bld .ep{fill:#FFF4DC} .dk-bld .ef{fill:none;stroke:#1A1238;stroke-width:5;stroke-linejoin:round} .dk-bld .lg{stroke:#1A1238;stroke-width:6;stroke-linecap:round}
+.dk-bld .tgr{fill:#FF8A5C} .dk-bld .tgt{font:700 24px JB,monospace;fill:#1A1238;text-anchor:middle}
+.dk-bld .dk-envw.bad .ep{fill:#FF6B81} .dk-bld .dk-envw.bad .tgr{fill:#FF6B81}
+.dk-bld .dk-bub .br{fill:#FFF4DC;stroke:#1A1238;stroke-width:4} .dk-bld .dk-bub .bt{fill:#FFF4DC;stroke:#1A1238;stroke-width:4;stroke-linejoin:round}
+.dk-bld .dk-bub .bx{font:700 30px KoHo,sans-serif;fill:#1A1238}
+.dk-bld .dk-stamp rect{fill:#FF6B81;stroke:#1A1238;stroke-width:6} .dk-bld .dk-stamp text{font:700 50px KoHo,sans-serif;fill:#1A1238;text-anchor:middle}
+
+/* ---------- flow: tech nodes (twilight.js) ---------- */
+.dk-flow{position:absolute;inset:0}
+.dk-flow .pl{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%}
+.dk-flow svg.ar{position:absolute;left:0;top:0;overflow:visible}
+.dk-flow svg.ar .bed{fill:none;stroke:#3A3270;stroke-width:7;stroke-linecap:round}
+.dk-flow svg.ar .fl{fill:none;stroke:#5FE0EA;stroke-width:7;stroke-linecap:round;stroke-dasharray:14 16;opacity:0}
+.dk-flow svg.ar .hd{fill:none;stroke:#5FE0EA;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.dk-flow svg.ar .bk{fill:none;stroke:#FF6B81;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0 1000}
+.dk-flow svg.ar .bkh{fill:none;stroke:#FF6B81;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.dk-flow .nd{position:absolute;box-sizing:border-box;padding:30px 26px;border-radius:24px;background:#1E1846;border:3px solid #3A3270;box-shadow:0 10px 0 rgba(10,5,30,.55);
+  transform:translateY(var(--ty,0)) translateZ(var(--tz,0));color:#FFF4DC}
+.dk-flow .nd.on{border-color:var(--c);box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 20%,transparent),0 10px 0 rgba(10,5,30,.55)}
+.dk-flow .nd .num{position:absolute;right:18px;top:18px;width:42px;height:42px;border-radius:13px;background:#2A2358;font:800 22px/42px JB;text-align:center;color:#A79ED4;font-style:normal}
+.dk-flow .nd.on .num{background:var(--c);color:#1A1238}
+.dk-flow .nd .ic{width:60px;height:60px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dk-flow .nd b{display:block;margin-top:18px;font:700 34px/1.05 KoHo,ID,sans-serif}
+.dk-flow .nd span{display:block;margin-top:10px;font:600 21px/1.3 JB,monospace;color:#D6CDF2;white-space:nowrap}
+.dk-flow .lyr{position:absolute;text-align:center;font:700 20px/1 JB;letter-spacing:.18em;color:#A79ED4;text-transform:uppercase;opacity:0}
+.dk-flow .pk{position:absolute;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:#FF8A5C;color:#1A1238;font:800 22px/1 JB;white-space:nowrap;
+  box-shadow:0 6px 0 rgba(10,5,30,.5);border:3px solid #1A1238}
+.dk-bld .dk-fake .fd{fill:none;stroke:#FFF4DC;stroke-width:6;stroke-linecap:round;opacity:0}
+.dk-bld .dk-fake .mk rect{fill:#FF8A5C;stroke:#1A1238;stroke-width:4} .dk-bld .dk-fake .mk path{fill:#1A1238}
+.dk-bld .dk-fake .fx{stroke:#FF6B81;stroke-width:12;stroke-linecap:round;fill:none;opacity:0}
+/* "?" slots before each item's word (PROJECT.ghosts; review 4 "mid": postgres-for-everything never opens on an empty frame) */
+.theme-twilight .cf-ghost{position:absolute;box-sizing:border-box;border:3px dashed rgba(184,150,255,.38);border-radius:18px;background:rgba(26,18,56,.35);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.theme-twilight .cf-ghost span{font:800 72px KoHo,sans-serif;color:rgba(184,150,255,.5)}

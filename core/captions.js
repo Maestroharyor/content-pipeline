@@ -33,7 +33,11 @@
     if (yAt) { const y = yFor(T); const f = y != null ? y : st.y; box.style.top = f != null ? f + 'px' : ''; }
     if (box.dataset.g !== String(i)) {
       box.dataset.g = String(i);
-      box.innerHTML = g.words.map(w => `<span>${w.w}</span>`).join(' ');
+      /* PROJECT.captions.punct === false: no commas, full stops or quotes on screen (ten-layers-of-caching-2: "No commas or
+         punctuation"); inner dots and apostrophes stay (Next.js, don't). The .srt keeps its punctuation. */
+      const bare = window.PROJECT && PROJECT.captions && PROJECT.captions.punct === false;
+      const tx = w => bare ? w.replace(/^[\s"'“”‘(\[]+|[\s.,!?;:"'“”’)\]…]+$/g, '') : w;
+      box.innerHTML = g.words.map(w => `<span>${tx(w.w)}</span>`).join(' ');
     }
     const spans = box.children; let cur = -1;
     for (let k = 0; k < g.words.length; k++) if (g.words[k].s <= T + 0.02) cur = k;

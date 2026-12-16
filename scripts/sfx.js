@@ -9,6 +9,8 @@
    chains (k r t c i li ri s m + n) pluck up a pentatonic scale, badges pluck high, bubbles boop, stamps thump with a
    glitch (sd) or a falling tone (stop), a deadline track ticks (ticks, m6, m12), a burst adds a chime. What it does
    not claim falls through to the rules below; PROJECT.sfx.palette = 'pop' skips it entirely:
+     whoosh transitions (renderer/transitions.js, default): the recorded whoosh on every view change and scene push, the
+            arrow whoosh on a card change over the face, onset on the first moving frame; sfx.transitions: false = the rise:
      rise   soft whoosh 0.3s before each slide enters (not the first, not the outro, not PROJECT.sfx.noRise slides)
      type   key clicks under a terminal command typing (c<n>, tc<n>, w<n>c<n>) and code lines (l<n>, p<i>l<j>, w<n>l<n>),
             ONLY on the slides listed in PROJECT.sfx.type (opt-in). Never under a prompt being typed: prompts pop
@@ -35,6 +37,7 @@
             "typing sound effect here"); those beats make no other sound.
             With PROJECT.sfx.typed as well, keys only silences those beats: the clicks come from typed.json.
    PROJECT.sfx = { noRise: [slug prefixes], tick: [slug prefixes], type: [slug prefixes], noType: [slug prefixes: c<n> there is a card, so it pops], thump: [{slide, beat}], outroBed: bool, extra: [cue…] } tunes them;
+   typed    every typing animation gets key clicks: measured from the page on every run (scripts/typed.js, see below).
    `extra` cues are appended as written ({s, t, v, …}, see build-sting.js for the sounds). Levels are low on purpose:
    sound on reveals, not on every sentence. */
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -43,17 +46,22 @@ const { resolve } = require('../renderer/config');
 const { loadBrand } = require('../renderer/brand');
 const { resolveAudio } = require('../renderer/project');
 const { parseArgs } = require('../renderer/args');
+const { transitionCues, handPlaced } = require('../renderer/transitions');
 
 const argv = process.argv.slice(2), dry = argv.includes('--dry');
-const args = parseArgs(argv.filter(a => a !== '--dry')), cfg = resolve(args), P = cfg.project || {}, S = P.sfx || {};
+const args = parseArgs(argv.filter(a => a !== '--dry' && a !== '--no-measure')), cfg = resolve(args), P = cfg.project || {}, S = P.sfx || {};
 const dir = cfg.projectDir, tlFile = path.join(dir, 'timeline.json');
 if (!fs.existsSync(tlFile)) { console.error('no timeline.json: run npm run timeline -- --project ' + cfg.slug + ' first'); process.exit(1); }
 const TL = JSON.parse(fs.readFileSync(tlFile, 'utf8'));
 const LEAD = TL.lead || .1, r3 = v => Math.round(v * 1000) / 1000, cues = [];
 // beats that are text, effects or handled below get no default pop: underline/eyebrow/headline/footnote/subtitle,
 // code lines (typed only on PROJECT.sfx.type slides), tick items, stickers, confetti, shakes, stamps, pagers, dims
-const QUIET = /^(em|eb|h1|foot|sub|dim|shake|burst|stamp|divx|pager|mj\d+|[lr]i\d+|l\d+|p\dl\d+|w\dl\d+)$/;
+const QUIET = /^(cnt\d*|em|eb|h1|foot|sub|dim|shake|burst|stamp|divx|pager|mj\d+|[lr]i\d+|l\d+|p\dl\d+|w\dl\d+)$/;
 const has = (list, slug) => (list || []).some(k => slug.startsWith(String(k)));
+/* transition sounds (renderer/transitions.js): a recorded whoosh on every view change and scene push, an arrow whoosh on a card
+   change over the face; they replace the synth rise. PROJECT.sfx.transitions: false = the old rise; a project that places
+   its own whooshes in sfx.extra keeps them instead */
+const AUTO_XF = S.transitions !== false && !handPlaced(S.extra);
 /* The default palette gives each kind of moment its own sound, so a deck is not one pop repeated (PROJECT.sfx.palette
    = 'pop' restores the old every-point-pops mapping). Chains climb a pentatonic scale; lines and strikes swish; cards
    and panels land with a soft tap; stamps thump with a glitch or a falling tone; a deadline track ticks like a clock.
@@ -109,7 +117,7 @@ function uiRole(slug, n) {
   // a click is a pointer pressing something; nothing else may click (revision 3: cards named c1/c2 used to)
   if (/^(click|cart|order|btn|press)$/.test(n)) return 'click';
   if (/^(burst|ok|done|conf|confirmed|paid|orig|deployed|plus|s5)$/.test(n)) return 'ok';
-  if (/^(shake|crash|brk|err|fail|stamp)$/.test(n)) return n === 'stamp' ? null : 'err';
+  if (/^(shake|crash|brk|err|error|fail|failed|stamp|den|deny|denied|rej|reject|rejected|expired|invalid|blocked|refused)$/.test(n)) return n === 'stamp' ? null : 'err';
   if (/^(x\d*|strike|st)$/.test(n)) return 'strike';
   if (/^(q\d*|why|ask|who)$/.test(n)) return 'ask';
   if (/^(e\d+|ride|back|resp|hook|charge|copy|miss|hit|route|flow|go|leave|pub|ev)$/.test(n)) return 'glass';
@@ -142,6 +150,35 @@ function typedCues(rows) {
   });
   return out;
 }
+/* Typing always sounds (ci-cd-pipeline review 1: "All typing animations should always have typing sound effects. This
+   should be in the pipeline"): the typing on screen is measured on every run (a project's own typed.js when it has one,
+   else scripts/typed.js) and typed.json / clicks.json are used unless the project sets sfx.typed / sfx.clicks to false.
+   --no-measure reuses the last measurement. */
+if (S.typed !== false || S.clicks !== false) {
+  const own = path.join(dir, 'typed.js');
+  if (!argv.includes('--no-measure') || !fs.existsSync(path.join(dir, 'typed.json'))) {
+    execFileSync('node', fs.existsSync(own) ? [own] : [path.join(__dirname, 'typed.js'), '--project', cfg.slug], { stdio: 'inherit' });
+  }
+  if (S.typed == null && fs.existsSync(path.join(dir, 'typed.json'))) S.typed = 'typed.json';
+  if (S.clicks == null && fs.existsSync(path.join(dir, 'clicks.json'))) S.clicks = 'clicks.json';
+}
+/* Errors sound like errors (where-api-keys-live master review: "When we indicate errors, it should be the error sound
+   effects and not just the pop ... Whenever in the UI we indicate or show error, or show a process being or returning
+   error or being rejected"). sfx-marks.json (measured with typed.json: marked parts, red presses, red error text) gives
+   each moment the err role's sample, and any landing pop within 0.35 s of it is dropped. PROJECT.sfx.errors: false = off;
+   PROJECT.sfx.errorsAt = [{slide, beat, dt}] adds a moment the page cannot show (a bounce, a refused hand-off). */
+const ERRS = [], ROLLS = [];
+if (S.errors !== false) {
+  const mf = path.join(dir, 'sfx-marks.json');
+  if (fs.existsSync(mf)) JSON.parse(fs.readFileSync(mf, 'utf8')).forEach(m => { if ((m.role || 'err') === 'err') ERRS.push(m.t); });
+  // every number counting on screen rolls (sfx-marks.json role 'roll'), unless sfx.counters already scores that count
+  if (fs.existsSync(mf)) JSON.parse(fs.readFileSync(mf, 'utf8')).forEach(m => { if (m.role === 'roll' || m.role === 'rolldown') ROLLS.push(m); });
+  (S.errorsAt || []).forEach(({ slide, beat, dt }) => {
+    const s = TL.slides.find(x => x.id === slide || x.slug.startsWith(String(slide))), b = s && s.beats && s.beats[beat];
+    if (!b) return console.warn(`sfx errorsAt: ${slide} has no beat ${beat}`);
+    ERRS.push(r3(b[0] - LEAD + (dt || 0)));
+  });
+}
 if (S.typed) cues.push(...typedCues(JSON.parse(fs.readFileSync(path.join(dir, S.typed), 'utf8'))));
 /* PROJECT.sfx.cues = a JSON file of ready cues ([{s, t, …}] in deck time) that a scene placed itself (measured from the page
    like `typed`): react-to-solid's cheat sheet swishes on every card and pops on every recap rule. sfx.typedGain scales the
@@ -152,6 +189,18 @@ if (S.cues) cues.push(...JSON.parse(fs.readFileSync(path.join(dir, S.cues), 'utf
    falls within 0.6 s of one is dropped so a press never sounds twice (user, frontend-one-click review 5: "All click
    demos in the UI should have click sound effects, we have in some and not in others"). */
 const CLICKS = S.clicks ? JSON.parse(fs.readFileSync(path.join(dir, S.clicks), 'utf8')) : [];
+/* a drawn tap or press with no cursor engine behind it (nightride's fingertip ripple) marks itself [data-sfx="click"]:
+   it reaches sfx-marks.json like an error moment and clicks here (networking-one-tap preview 1: "why is there no click
+   sound effect in the tap") */
+{ const mf = path.join(dir, 'sfx-marks.json');
+  if (fs.existsSync(mf)) JSON.parse(fs.readFileSync(mf, 'utf8')).forEach(m => { if (m.role === 'click' && !CLICKS.some(c => Math.abs(c - m.t) < .05)) CLICKS.push(m.t); }); }
+/* PROJECT.sfx.clickAt = [{slide, beat, dt}]: a drawn cursor press that lands off its beat (ci-cd-pipeline preview 2: the
+   GitHub kit's presses are scene offsets like ck-0.5, which neither roles nor GL_CLICKS reach) */
+(S.clickAt || []).forEach(({ slide, beat, dt }) => {
+  const s = TL.slides.find(x => x.id === slide), b = s && s.beats && s.beats[beat];
+  if (!b) { console.warn(`sfx clickAt: ${slide} has no beat ${beat}`); return; }
+  CLICKS.push(r3(b[0] + (dt || 0)));   // a scene offset counts from the beat as the slide sees it (its entry time)
+});
 CLICKS.forEach(t => cues.push(...uiCue('click', t)));
 const nearClick = t => CLICKS.some(c => Math.abs(c - t) < .6);
 TL.slides.forEach((s, i) => {
@@ -161,7 +210,7 @@ TL.slides.forEach((s, i) => {
   Object.keys(s.beats || {}).forEach(n => { const m = n.match(/^([a-z]+)\d+$/); if (m) series[m[1]] = (series[m[1]] || 0) + 1; });
   const listed = n => { const m = n.match(/^([a-z]+)\d+$/); return n === s.hero || !!(m && series[m[1]] > 1); };                                    // the outro carries its own bed
   if (has(S.arrive, s.slug)) cues.push({ s: 'chime', t: r3(s.start + .35), v: .4 });   // a station arrival: the section's first scene
-  if (i > 0 && !has(S.noRise, s.slug)) cues.push({ s: 'rise', t: r3(s.start - .3), d: .32, f: 2600, v: S.palette === 'pop' || S.palette === 'rich' ? .55 : .3 });
+  if (!AUTO_XF && i > 0 && !has(S.noRise, s.slug)) cues.push({ s: 'rise', t: r3(s.start - .3), d: .32, f: 2600, v: S.palette === 'pop' || S.palette === 'rich' ? .55 : .3 });
   Object.entries(s.beats || {}).forEach(([n, [a]]) => {
     const t = r3(a - LEAD);
     /* with sfx.typed the clicks come from the measured typing (typed.json), so a keys entry only marks the beat as a
@@ -200,11 +249,81 @@ if (S.outroBed) {
     if (S.outroFx !== false && pops && path.basename(bed) !== 'outro.wav') cues.push({ s: 'sample', f: rel(pops), t: r3(outro.start), v: r3(g) });
   }
 }
+/* Board flips (user, race-conditions review 4: "When prices flip like here, there should be flip sound effect"): every
+   value change on a board, a row's `steps` beat in a slide file, rattles like a split-flap, five quick ticks over 0.2 s.
+   Read from the slide sources (the timeline knows beats, not which ones change a value). PROJECT.sfx.flips: false = off. */
+if (S.flips !== false) {
+  const TICK = ['ki-tick_001.wav', 'ki-tick_002.wav', 'ki-tick_004.wav'];
+  const flip = t => [0, .045, .09, .14, .2].map((o, j) => ({ s: 'sample', f: UI + TICK[j % 3], t: r3(t + o), v: r3(.55 - j * .07) }));
+  const sdir = path.join(dir, 'slides');
+  const stepBeats = src => { const out = []; let i = 0;
+    while ((i = src.indexOf('steps:', i)) >= 0) { const a = src.indexOf('[', i);
+      // a `steps: 4` (a number) after the file's last '[' would restart the scan at 0 and loop forever
+      if (a < 0) break;
+      let d = 0, j = a;
+      for (; j < src.length; j++) { if (src[j] === '[') d++; else if (src[j] === ']' && --d === 0) break; }
+      for (const m of src.slice(a, j).matchAll(/\bb:\s*'([^']+)'/g)) out.push(m[1]); i = j; }
+    return out; };
+  if (fs.existsSync(sdir)) fs.readdirSync(sdir).filter(f => f.endsWith('.js')).forEach(f => {
+    const s = TL.slides.find(x => f.startsWith(x.slug)); if (!s) return;
+    stepBeats(fs.readFileSync(path.join(sdir, f), 'utf8')).forEach(b => {
+      const m = b.match(/^([a-z]\w*)\s*([+-]\s*[\d.]+)?$/); if (!m || !(s.beats || {})[m[1]]) return;
+      cues.push(...flip(s.beats[m[1]][0] - LEAD + (m[2] ? +m[2].replace(/\s/g, '') : 0))); });
+  });
+}
+/* The concept counter (nightride PROJECT.terms, the cnt beats): one tick on EVERY term as it lands in the tab, on the
+   landing clock core/templates/nightride.js uses (termHold/termLand; keep the two in step). cnt beats themselves are QUIET
+   (preview 4: "a tick or count sound ... not in sync with the counting ... either we add it everywhere or remove it"). */
+if ((P.terms || []).length) {
+  const ts = [];
+  TL.slides.forEach(s => Object.keys(s.beats || {}).filter(k => /^cnt\d*$/.test(k)).forEach(k => { const v = s.beats[k]; const sv = Array.isArray(v) ? v[0] : v && v.s != null ? v.s : v; if (typeof sv === "number") ts.push(sv); }));
+  ts.sort((a, b) => a - b);
+  const hold = i => Math.min(1.1, Math.max(.3, (i + 1 < ts.length ? ts[i + 1] : 1e9) - ts[i] - .6));
+  ts.forEach((s0, i) => { const t = r3(s0 + .28 + hold(i) + .45 - LEAD); cues.push({ s: "clock", t, f: 2600, v: .55 }, { s: "pop", t: r3(t + .02), v: .35 }); });
+  console.log("  counter: " + ts.length + " landings ticked");
+}
+/* Counters (user, websockets review 2: "whenever we have animation for counter like this, it should be accompanied by the
+   suitable sound effects"). PROJECT.sfx.counters = [{ slide, beat, dur, kind, step, v }] (beat may be "name+0.4"; times from
+   the beat's word, like the slide's own clock):
+     kind 'clock'  a stopwatch / ring timer: one clock tick per displayed second (`step`, default 1 s), tock on every other
+     kind 'roll'   a number counting up: ticks that start dense and thin out as the digits settle, then one soft landing */
+const CTICK = ['ki-tick_001.wav', 'ki-tick_002.wav', 'ki-tick_004.wav'];
+(S.counters || []).forEach(k => {
+  const s = TL.slides.find(x => x.slug.startsWith(String(k.slide))); if (!s) return console.warn('  ! sfx.counters: no slide ' + k.slide);
+  const m = String(k.beat).match(/^([a-z]\w*)\s*([+-]\s*[\d.]+)?$/), bt = m && (s.beats || {})[m[1]];
+  if (!bt) return console.warn(`  ! sfx.counters: no beat ${k.beat} on ${s.slug}`);
+  const t0 = bt[0] - LEAD + (m[2] ? +m[2].replace(/\s/g, '') : 0), v = k.v || 1;
+  if (k.kind === 'clock') { const st = k.step || 1; for (let i = 0, t = t0; t <= t0 + k.dur + 1e-6; i++, t = t0 + i * st) cues.push({ s: 'clock', t: r3(t), f: i % 2 ? 2000 : 2600, v: r3(.6 * v) }); }
+  /* roll, revised (websockets review 3, "sound effect for this isn't accurate"): the first version thinned out like random
+     coins. Now a digital counter: an even run of short clicks, 20 a second, climbing in pitch while the digits spin, then
+     one landing on the final number */
+  else { const n = Math.max(8, Math.round(k.dur * 20)); for (let i = 0; i < n; i++) cues.push({ s: 'clock', t: r3(t0 + i * k.dur / n), f: Math.round(1700 + 1500 * i / n), v: r3(.34 * v) });
+    cues.push({ s: 'sample', f: UI + 'ki-confirmation_001.wav', t: r3(t0 + k.dur), v: r3(.5 * v) }); }
+});
+ROLLS.forEach(m => {
+  if ((S.counters || []).some(k => { const s = TL.slides.find(x => x.slug.startsWith(String(k.slide))), m2 = s && String(k.beat).match(/^([a-z]\w*)/), bt = m2 && (s.beats || {})[m2[1]]; return bt && Math.abs(bt[0] - LEAD - m.t) < .6; })) return;
+  // a count up climbs in pitch and lands on a soft confirmation; a countdown falls and stops dead (what follows it, an
+  // expiry or a deletion, carries its own sound)
+  const down = m.role === 'rolldown', n = Math.max(1, Math.min(m.steps || 1e9, Math.round(m.d * 20)));   // never more ticks than values shown (60 → 59 is one)
+  for (let i = 0; i < n; i++) cues.push({ s: 'clock', t: r3(m.t + i * m.d / n), f: Math.round(down ? 3200 - 1500 * i / n : 1700 + 1500 * i / n), v: .34 });
+  // no confirmation chime when an error lands right after the count (s37: the year rolls to 2026, then "Expired")
+  if (!down && !ERRS.some(e => e >= m.t + m.d - .2 && e < m.t + m.d + .6)) cues.push({ s: 'sample', f: UI + 'ki-confirmation_001.wav', t: r3(m.t + m.d), v: .5 });
+});
 (S.extra || []).forEach(c => cues.push(c));
+if (AUTO_XF) {
+  const xf = transitionCues(TL.slides, P.reveals, { xfDur: (TL.xf && TL.xf.dur) || P.transitionDur || .25, dir: UI, noRise: S.noRise, total: TL.total });
+  xf.forEach(({ why, ...c }) => cues.push(c));
+  console.log(`  transitions: ${xf.length} whooshes (${xf.map(c => c.t.toFixed(2) + ' ' + c.why).join(', ')})`);
+}
 /* --var k=v names a variant of the deck (e.g. --var fx=plus): PROJECT.sfx.variants[v](timeline) adds its cues, and the
    track goes to assets/sfx-<v>.wav (cue list sting-<v>.json), so the main cut's sfx.wav is never touched */
 const tag = Object.values(cfg.vars || {}).join('-');
 if (tag && S.variants && S.variants[tag]) S.variants[tag](TL).forEach(c => cues.push(c));
+// error moments: the err sample, never a pop on top of it, never two error sounds for one moment
+const nearErr = t => ERRS.some(e => Math.abs(e - t) < .35);
+for (let i = cues.length - 1; i >= 0; i--) { const c = cues[i]; if ((c.role === 'land' || (c.s === 'pop' && !c.role)) && nearErr(c.t)) cues.splice(i, 1); }
+[...new Set(ERRS.map(r3))].sort((a, b) => a - b).forEach(t => { if (!cues.some(c => c.role === 'err' && Math.abs(c.t - t) < .35)) cues.push(...uiCue('err', t)); });
+if (ERRS.length) console.log(`  error sounds: ${ERRS.length} moments (${ERRS.map(t => t.toFixed(2)).join(', ')})`);
 let kept = cues.filter(c => c.t >= 0).sort((x, y) => x.t - y.t);
 { // landings: only cues that coincide (< 0.08 s apart) merge, so every point still sounds (consistency over thinning)
   let last = -9; kept = kept.filter(c => { if (c.role !== 'land') return true; if (c.t - last < .08) return false; last = c.t; return true; });

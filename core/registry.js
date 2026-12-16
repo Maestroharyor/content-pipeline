@@ -28,6 +28,8 @@
     Object.keys(v).forEach(k => { out[k] = isObj(v[k]) && isObj(d[k]) ? vMerge(d[k], v[k]) : v[k]; });
     return out;
   }
+  // "Step 4 · DNS" → "DNS"; "Step 1 · get on a network" → "Get on a network"
+  const stepless = e => { const r = e.replace(/^\s*step\s+\d+\s*[·:|\-–]\s*/i, ''); return r === e ? e : r.charAt(0).toUpperCase() + r.slice(1); };
   window.defineTemplate = function (name, def) {
     if (!def.html || !def.frame) throw new Error('template ' + name + ' needs html and frame');
     TEMPLATES[name] = def;
@@ -58,6 +60,10 @@
   };
   function build() {
     const stage = document.getElementById('stage');
+    /* a social cut (TIMELINE.cut) keeps only some slides, so the master's "Step 4 · DNS" eyebrows would jump (step 4,
+       then step 7) and leave viewers lost (networking-one-tap best-of, 2026-12-14): the step number goes, the name stays */
+    const cut = window.TIMELINE && !Array.isArray(window.TIMELINE) && window.TIMELINE.cut;
+    if (cut) for (const s of slides) if (s.data && typeof s.data.eyebrow === 'string') s.data.eyebrow = stepless(s.data.eyebrow);
     for (const s of slides) {
       const root = document.createElement('div');
       root.className = 'slide'; root.id = s.id;
@@ -134,8 +140,12 @@
          the deck default happened to be and pin every slide to it. */
       return { id: s.id, slug: s.slug, dur: s.dur, audio: s.audio || null, template: s.template || 'custom',
         xfWant: s.xf || null,
+        xfDurWant: s.xfDur != null ? s.xfDur : null,   // defineSlide({ xfDur }): this slide's own entrance length (database-indexes review 3)
         fxAt: (s.data.emoji || []).filter(m => m.at != null).map(m => m.at),   // stickers timed in seconds (audio-bed slides), for review tools
-        beats: s.data.beats || null, beatNames: fxBeats(s, T && T.beats ? T.beats(s.data) : (s.beatNames || null)) };
+        beats: s.data.beats || null, beatNames: fxBeats(s, T && T.beats ? T.beats(s.data) : (s.beatNames || null)),
+        // the flags review tools read (timeline --check: noHold, settle, still; probe SHIFT: continues). They used to be dropped
+        // here, so a slide's data.noHold never reached the check (laravel-rust-go preview 1)
+        data: { noHold: s.data.noHold || null, settle: s.data.settle != null ? s.data.settle : null, still: s.data.still || null, continues: s.data.continues || null } };
     });
     if (window.TL) {
       window.SLIDES = window.TL.played(window.SLIDES, window.TIMELINE || null);
@@ -167,14 +177,24 @@
     c.t = u; c.motion = o.motion != null ? o.motion : e ? e.motion : s.dur; c.screen = o.screen != null ? o.screen : e ? e.screen : s.dur + HOLD;
     const r6 = x => Math.round(x * 1e6) / 1e6;   // microsecond clock: start + u*motion and u*motion must agree bit for bit (clip ≡ timeline)
     c.local = r6(o.local != null ? o.local : u * c.motion); c.T = r6(o.T != null ? o.T : c.local);
+    /* timed = on the video's clock (setTime). T === local is not proof of a clip render: the first slide starts at 0, so its
+       T equals its local time, and it lost its face window (database-indexes review 3: the hook's split drew full frame) */
+    c.timed = o.T != null;
     c.hold = Math.max(0, c.local - c.motion); c.out = o.out || 0;
     c.beats = e ? e.beats : null; c.hero = e ? e.hero || null : null; c.exit = c.screen - (e ? e.xfOut || 0 : 0);
+    // xfType lives on the entering slide's entry: a slide that arrives by a paired push (window.XF_PAIR) is marked xfin, so
+    // its heading counts as already in (it rode in with the push) instead of animating again after the boundary
+    if (window.XF_PAIR) root.classList.toggle('xfin', !!(c.timed && e && e.xfType === 'push' && e.xfDur > 0));
     s.frame(u, c);
     FXL().forEach(f => f.frame(c, root));
     // a slide mid split-wipe (bistro .wiping) holds instead of fading: its exit would fade the plate the wipe is moving, and
     // the face showed through the panel (reverse-proxy-lb-gateway, preview 7); the next slide still cuts in on time
     // a slide that ends on a face-window edge (slate .xhold) holds its last frame too: the window cuts, nothing dissolves
-    if (c.out > 0 && !root.classList.contains('wiping') && !root.classList.contains('xhold')) exitTransform(root, o.xfType, c.out);
+    /* a theme may replace the generic exit and give the next slide a matching entrance (window.XF_EXIT(root, type, out, base),
+       window.XF_ENTER(root, local)): laravel-rust-go preview 2 read rise + fade, a few empty frames, then a masked headline
+       as a glitch. The entrance runs only after a push exit, never into a face window or a split wipe. */
+    const held = root.classList.contains('wiping') || root.classList.contains('xhold');
+    if (c.out > 0 && !held) (window.XF_EXIT ? window.XF_EXIT(root, o.xfType, c.out, exitTransform) : exitTransform(root, o.xfType, c.out));
     if (window.bgFrame) window.bgFrame(c.T);
     if (window.capsFrame) window.capsFrame(c.T);
   }
@@ -187,9 +207,23 @@
     const i = window.TL.slideAt(L, T), e = L[i], s = byKey[e.id];
     const pg = window.TL.progress(e, T), tr = window.TL.transition(L, i, T);
     renderAt(s, pg.u, { T, local: pg.local, motion: e.motion, screen: e.screen, out: tr.out, xfType: tr.type });
+    /* a paired push (window.XF_PAIR, opt-in per theme): while the slide leaves, the next one is drawn at its first frame and
+       slides in beside it, so both are on screen for the whole move and no frame is empty (laravel-rust-go preview 2) */
+    const root = document.getElementById(s.id);
+    if (window.XF_PAIR && tr.out > 0 && tr.type === 'push' && L[i + 1] && !root.classList.contains('wiping') && !root.classList.contains('xhold')) {
+      const n = L[i + 1], ns = byKey[n.id], nr = document.getElementById(n.id);
+      if (ns && nr) {
+        nr.style.cssText = ''; nr.classList.add('on'); nr.classList.add('xfin');
+        const c = ns.ctx; c.t = 0; c.motion = n.motion; c.screen = n.screen; c.local = 0; c.T = n.start; c.timed = true; c.hold = 0; c.out = 0;
+        c.beats = n.beats; c.hero = n.hero || null; c.exit = c.screen - (n.xfOut || 0);
+        ns.frame(0, c); FXL().forEach(f => f.frame(c, nr));
+        window.XF_PAIR(nr, tr.out);
+      }
+    }
     return { id: s.id, u: pg.u, out: tr.out };
   };
   window.slideFor = key => byKey[key];
+  window.slideDefs = () => slides.slice();   // every defined slide in deck order, played or not (a cut's subset timeline keeps only some)
   window.TEMPLATES = TEMPLATES;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();

@@ -18,7 +18,7 @@ const { assembleMp4, bitrateCeiling } = require('./video');
 const { loadTimeline, validateTimeline } = require('./timeline');
 const { findVo } = require('./transcribe');
 const { buildCaptions, srt } = require('./captions');
-const { clearPreviews } = require('./previews');
+const { clearPreviews, clearOlderPreviews } = require('./previews');
 const TL = require('../core/timeline');
 
 /* o.transparent = capture on alpha; o.capsOnly = alpha capture of the caption band alone (dual-render's reveal layer) */
@@ -122,12 +122,15 @@ async function main() {
   const out = args.preview ? path.join(cfg.previewDir, cfg.outName + '-preview.mp4') : path.join(cfg.outputDir, 'final', cfg.outName + '.mp4');
   assembleMp4(dir, cfg, { out, total, vo: vo && fs.existsSync(vo) ? vo : null, beds: beds.filter(b => b.file), preview: args.preview, over, overEnd, range: { from: args.from, to: args.to } });
   // the .srt goes beside the file it captions: a preview's into renders/previews/, never over the master's
-  if (inject.CAPTIONS) fs.writeFileSync(out.replace(/\.mp4$/, '.srt'), srt(inject.CAPTIONS.groups));
+  // --no-srt: a social cut's caption pass (the captions are burned in; never an .srt for social, the user 2026-11-30)
+  if (inject.CAPTIONS && !args.noSrt) fs.writeFileSync(out.replace(/\.mp4$/, '.srt'), srt(inject.CAPTIONS.groups));
   if (!args.keepFrames) fs.rmSync(dir, { recursive: true, force: true });
   const bytes = fs.statSync(out).size;
   if (bytes > cfg.maxSize) console.warn(`  ! ${(bytes / 1e9).toFixed(2)} GB is over the ${(cfg.maxSize / 1e9).toFixed(2)} GB budget (raise --max-size or --crf)`);
   /* a full master (not a --from/--to stretch) clears every preview of the project (renderer/previews.js) */
   if (!args.preview && args.from == null && args.to == null) clearPreviews(cfg);
+  // a new full preview replaces the older ones (renderer/previews.js clearOlderPreviews); a --from/--to stretch is a candidate clip and clears nothing
+  if (args.preview && args.from == null && args.to == null) clearOlderPreviews(cfg, [out]);
   console.log(`done → ${path.relative(cfg.root, out)}  ${(bytes / 1e6).toFixed(0)} MB  (capture ${capT.toFixed(0)}s, total ${((Date.now() - t0) / 1000).toFixed(0)}s${vo && fs.existsSync(vo) ? ', voiceover ' + path.basename(vo) : ', no voiceover'}${beds.length ? ', ' + beds.length + ' bed(s)' : ''})`);
 }
 if (require.main === module) main().catch(e => { console.error(e.message || e); process.exit(1); });

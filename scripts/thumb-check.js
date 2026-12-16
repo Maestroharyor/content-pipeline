@@ -73,7 +73,7 @@ function main(argv) {
   if (!project) throw new Error('usage: npm run thumb-check -- --project <x>-thumbs [--file <image>] [--pick] [--all]');
   const pdir = path.isAbsolute(project) ? project : path.join(ROOT, 'projects', project);
   const renders = path.join(pdir, 'renders'), cand = path.join(renders, 'candidates');
-  const base = path.basename(pdir).replace(/-thumbs$/, '');
+  const base = path.basename(pdir) === 'thumbs' ? path.basename(path.dirname(pdir)) : path.basename(pdir).replace(/-thumbs$/, '');   // <x>/thumbs (nested) or <x>-thumbs
   let files;
   if (get('--file')) files = [path.resolve(get('--file'))];
   else if (argv.includes('--all')) files = (fs.existsSync(cand) ? fs.readdirSync(cand) : []).filter(f => /\.(jpg|png)$/.test(f) && !/^0-/.test(f)).map(f => path.join(cand, f));

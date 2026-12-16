@@ -1,0 +1,152 @@
+/* "piste" theme (PROJECT.theme = 'piste'), built for projects/where-to-host-python (look gate 2026-12-08: a mix of
+   A "Night piste" as the base and D "Python switchback" for the recap scene).
+   One ground on every slide: a floodlit ski slope at night (navy slope under a starry ridge, faint corduroy groom lines,
+   two floodlight cones, pine silhouettes ~7% in the margins, slow snowfall). Host tiers are resort trail signs: solid
+   fill, white border, difficulty symbols on a white panel (double black, black, blue + black, blue, green + blue, green);
+   named runs get a white host plate with real marks; the bonus is an amber sign behind a bamboo-and-pennant rope.
+   Animation: CARVE. Signs carve in from the right on a short S-curve and land with a snow-spray puff.
+   The drawing code (ground, sign, plate, ladder, mini ladder, card, puff, ski tracks, snake) is window.PI in the
+   project's kit.js; this sheet styles it. Cast and sticker styles are copied from lanes.css (bottom of this file). */
+
+.theme-piste{
+  --bg0:#081330; --bg1:#0D1F40; --bg2:#122A52; --bd:#2B4774; --bd2:#3D5F94;
+  --tx:#F4F8FF; --tx2:#C3D3EE; --tx3:#8FA6CC;
+  --teal:#5EE6D0; --violet:#B79CFF; --green:#6BE39A; --rose:#FF8FA3; --amber:#F2B33D; --blue:#7FB2FF; --orange:#FF9F43;
+  --snow:#EAF2FF;
+  /* trail-sign fills (resort standard): black diamond, blue square, green circle, amber bonus, Python navy */
+  --sg-d:#12161F; --sg-b:#1C5BC9; --sg-g:#157A3C; --sg-a:#F2B33D; --sg-py:#0F2E66;
+}
+#stage.theme-piste{background:#0B1834}
+#stage.theme-piste.transparent{background:transparent}   /* alpha captures (dual's caption layer, over windows) must stay clear */
+
+/* ---------- the ground (kit.js PI ground, installed into .bgfx; base.css hides .bgfx in alpha captures) ---------- */
+#stage.theme-piste .bgfx{background:#0A1631;overflow:hidden}
+#stage.theme-piste .bgfx > *{position:absolute;left:0;top:0;pointer-events:none}
+#stage.theme-piste .bgfx .pi-gw{will-change:transform}
+#stage.theme-piste .bgfx .pi-cord{left:-200px;top:520px;width:1480px;height:1600px;transform-origin:740px 800px;will-change:transform;
+  background:repeating-linear-gradient(90deg,rgba(220,232,255,.05) 0 2px,transparent 2px 15px)}
+#stage.theme-piste .bgfx .pi-cones{will-change:opacity}
+
+/* ---------- headings on piste slides ---------- */
+#stage.theme-piste .eyebrow{font:700 30px JB;letter-spacing:.08em;color:var(--blue)}
+#stage.theme-piste .h1{text-shadow:0 4px 18px rgba(3,8,20,.55)}
+#stage.theme-piste .caps{width:max-content}   /* the base box wraps a lone word at 540px (caption-box-wrap rule) */
+/* tracker slides (kit.js stage tracker top-right, x >= 806): the heading stops short of it */
+#stage.theme-piste .slide.pi-narrow .h1,#stage.theme-piste .slide.pi-narrow .eyebrow{width:720px}
+
+/* ---------- difficulty symbols ---------- */
+.pi-sym{display:flex;align-items:center;justify-content:center;gap:4px;background:#FFFFFF;border-radius:8px;flex:none}
+.pi-sym svg{display:block}
+.pi-sym img{display:block;width:52px;height:52px}
+.pi-sym .q{font:900 48px/1 ID;color:#1A1206}
+
+/* ---------- a trail sign (PI.sign) ---------- */
+.pi-sign{position:absolute;box-sizing:border-box;border:5px solid #FFFFFF;border-radius:14px;overflow:hidden;
+  box-shadow:0 14px 30px rgba(2,8,22,.55);background:var(--sg-d);transform-origin:50% 100%}
+.pi-sign.k-dd,.pi-sign.k-d{background:var(--sg-d)}
+.pi-sign.k-bd,.pi-sign.k-b{background:var(--sg-b)}
+.pi-sign.k-gb,.pi-sign.k-g{background:var(--sg-g)}
+.pi-sign.k-bonus{background:var(--sg-a)}
+.pi-sign.k-py{background:var(--sg-py)}
+.pi-sign .pi-sym{position:absolute;left:10px;top:7px;width:112px;height:72px}
+.pi-sign .pi-q{position:absolute;left:146px;top:0;height:86px;display:flex;align-items:center;font:900 58px/1 ID;color:#FFFFFF;transform-origin:50% 50%}
+.pi-sign .pi-nm{position:absolute;left:146px;top:0;height:86px;display:flex;align-items:center;font:800 44px/1 ID;color:#FFFFFF;letter-spacing:-.01em;white-space:nowrap;opacity:0}
+.pi-sign .pi-lv{position:absolute;right:22px;top:0;height:86px;display:flex;align-items:center;font:700 30px/1 JB;color:#E6EEFF;white-space:nowrap}
+.pi-sign.k-bonus .pi-q,.pi-sign.k-bonus .pi-nm,.pi-sign.k-bonus .pi-lv{color:#1A1206}
+.pi-sign .pi-tag{position:absolute;right:22px;top:20px;height:48px;padding:0 20px;border-radius:24px;background:#0B1A33;color:#FFFFFF;display:flex;align-items:center;font:800 28px/1 Inter}
+/* the host plate: white, under the name row; it unfolds when the run is named */
+.pi-plate{position:absolute;left:10px;right:10px;top:95px;height:88px;background:#FFFFFF;border-radius:10px;display:flex;align-items:center;justify-content:space-evenly;overflow:hidden}
+.pi-mk{display:flex;align-items:center;gap:12px;font:700 28px/1 Inter;color:#162033;letter-spacing:-.01em;white-space:nowrap;transform-origin:50% 50%}
+.pi-mk img{width:44px;height:44px;display:block;object-fit:contain}
+.pi-mk img.word{width:auto;height:40px}
+.pi-mk .aws{width:46px;height:46px;border-radius:8px;background:#232F3E;display:flex;align-items:center;justify-content:center}
+.pi-mk .aws img{width:36px;height:36px}
+.pi-mk.q{width:64px;height:64px;border-radius:12px;background:#0F2E66;color:#FFFFFF;justify-content:center;font:900 40px/1 ID}
+
+/* bamboo-and-pennant rope in front of the bonus sign (svg, PI.rope) */
+.pi-rope{position:absolute;overflow:visible;pointer-events:none}
+
+/* snow-spray puff and ski tracks: drawn svg layers, no text */
+.pi-puff,.pi-trk-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+
+/* ---------- the overlay-box card (PI.card): ONE solid sign-styled card, left, foot at y 1440 ---------- */
+.pi-card{position:absolute;left:60px;bottom:480px;width:880px;box-sizing:border-box;padding:24px 28px 26px;border:6px solid #FFFFFF;border-radius:22px;
+  background:var(--sg-d);box-shadow:0 18px 44px rgba(2,8,22,.6);transform-origin:20% 100%;z-index:4}
+.pi-card.k-py{background:var(--sg-py)}
+.pi-card.k-b,.pi-card.k-bd{background:var(--sg-b)}
+.pi-card.k-g,.pi-card.k-gb{background:var(--sg-g)}
+.pi-card.k-bonus{background:var(--sg-a)}
+.pi-card .pi-top{position:relative;display:flex;gap:24px}
+.pi-card .pi-main{flex:1;min-width:0}
+.pi-card .pi-ebr{display:flex;align-items:center;gap:20px;height:72px}
+.pi-card .pi-ebr .pi-sym{width:112px;height:72px}
+.pi-card .pi-eb{font:700 30px/1.1 JB;letter-spacing:.06em;text-transform:uppercase;color:#DCE8FF}
+.pi-card .pi-h{margin-top:14px;font:800 66px/1.06 ID;letter-spacing:-.025em;color:#FFFFFF;text-wrap:balance}
+.pi-card .pi-h em{position:relative;font-style:normal;color:var(--acc,var(--orange))}
+.pi-card .pi-h em::after{content:"";position:absolute;left:0;right:0;bottom:-.04em;height:.09em;border-radius:.05em;background:currentColor;
+  transform:scaleX(var(--ul,0));transform-origin:0 50%}
+.pi-card.k-bonus .pi-eb{color:#3A2A08}
+.pi-card.k-bonus .pi-h{color:#1A1206}
+.pi-card.k-bonus .pi-h em{color:#8A1538}   /* any accent on amber fails contrast: a deep rose instead */
+.pi-card .pi-row{position:relative;margin-top:20px;height:100px;background:#FFFFFF;border-radius:14px;display:flex;align-items:center;gap:22px;padding:0 24px;overflow:hidden}
+.pi-card .pi-row.even{justify-content:space-evenly;padding:0 12px;gap:10px}
+.pi-card .pi-row .arw{width:44px;height:44px;flex:none;opacity:0}
+.pi-card .pi-row .arw path{fill:none;stroke:#8FA6CC;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pi-card .pi-chip{position:absolute;right:26px;top:-24px;height:54px;padding:0 22px;border-radius:27px;background:#F2B33D;color:#1A1206;border:4px solid #FFFFFF;
+  display:flex;align-items:center;font:800 30px/1 Inter;white-space:nowrap;box-shadow:0 8px 18px rgba(2,8,22,.45);opacity:0;z-index:2}
+.pi-card .pi-rp{position:relative;margin-top:16px;height:60px}
+
+/* ---------- the mini ladder (PI.mini): six rungs + the bonus, used by the stage tracker and inside cards ---------- */
+.pi-mini{display:flex;flex-direction:column;gap:4px;width:118px;flex:none}
+.pi-mr{position:relative;height:48px;box-sizing:border-box;border:2px solid #FFFFFF;border-radius:9px;display:flex;align-items:center;gap:6px;padding:0 8px;
+  background:var(--sg-d);transform-origin:100% 50%}
+.pi-mr.k-bd,.pi-mr.k-b{background:var(--sg-b)}
+.pi-mr.k-gb,.pi-mr.k-g{background:var(--sg-g)}
+.pi-mr.k-bonus{background:var(--sg-a)}
+.pi-mr .ms{width:46px;height:24px;background:#FFFFFF;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:2px;flex:none}
+.pi-mr .ms svg{display:block}
+.pi-mr .mq{flex:1;text-align:center;font:900 28px/1 ID;color:#FFFFFF;transform-origin:50% 50%}
+.pi-mr.k-bonus .mq{color:#1A1206}
+.pi-mr .mk{position:absolute;right:18px;top:12px;width:20px;height:20px;opacity:0}
+.pi-mr .mk path{fill:none;stroke:#FFFFFF;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pi-mr.k-bonus .mk path{stroke:#1A1206}
+.pi-mr .pt{position:absolute;left:-22px;top:15px;width:14px;height:14px;opacity:0}
+.pi-mr .pt path{fill:#FFFFFF}
+/* the stage tracker: top-right, above the slides; hidden over the face (alpha captures) */
+.pi-trk{position:absolute;left:822px;top:226px;z-index:30;opacity:0;pointer-events:none}
+#stage.transparent .pi-trk{display:none}
+
+/* ---------- the Python snake (PI.snake, recap / mascot) ---------- */
+.pi-snake{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+
+/* ---------- over windows: only the card (and stickers / confetti) show over the face ---------- */
+#stage.theme-piste.transparent .slide.ovs::before{display:none}   /* the card is opaque; base's dark scrim would dim the face */
+#stage.transparent .slide.ovs > :not(.pi-card):not(.fx-emoji):not(.fx-burst):not(.pi-ov){visibility:hidden}
+
+/* ---------- cast: characters on sticker cards, speech bubbles (copied from lanes.css) ---------- */
+.cst{position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:6;transform-origin:50% 100%}
+.cst-card{border-radius:26px;background:#F4F1EA;border:4px solid var(--cc,#F4F1EA);overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,.55);display:grid;place-items:end center}
+.cst-card img{width:100%;height:100%}
+.cst b{font:700 28px JB;letter-spacing:.06em;color:#0B0D12;background:var(--cc,#F4F1EA);border-radius:5px;padding:5px 10px;
+  white-space:nowrap;margin-top:-26px;position:relative}
+.cst.b{--cc:var(--blue)} .cst.o{--cc:var(--orange)} .cst.v{--cc:var(--violet)} .cst.t{--cc:var(--teal)} .cst.g{--cc:var(--green)}
+.bub{position:absolute;z-index:7;padding:18px 24px;border-radius:20px;background:#FFFFFF;color:#0B0D12;
+  font:700 28px Inter;line-height:1.3;box-shadow:0 16px 36px rgba(0,0,0,.5);opacity:0}
+.bub::after{content:'';position:absolute;width:0;height:0;border:14px solid transparent}
+.bub.tail-l{transform-origin:0 50%} .bub.tail-l::after{left:-22px;top:calc(50% - 14px);border-right-color:#fff;border-left:10px solid transparent}
+.bub.tail-r{transform-origin:100% 50%} .bub.tail-r::after{right:-22px;top:calc(50% - 14px);border-left-color:#fff;border-right:10px solid transparent}
+.bub.tail-d{transform-origin:30% 100%} .bub.tail-d::after{left:36px;bottom:-26px;border-top-color:#fff}
+.bub.tail-u{transform-origin:30% 0} .bub.tail-u::after{left:36px;top:-26px;border-bottom-color:#fff}
+.bub code{font:700 28px JB;background:#EEF1F6;border-radius:4px;padding:1px 6px}
+.bub em{font-style:normal;color:#0A6FA8}
+.bub.o em{color:#C2410C} .bub.v em{color:#6D28D9} .bub.t em{color:#0F766E}
+/* slide fx (core/components/fx.js) */
+.fx-emoji{position:absolute;z-index:50;opacity:0;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.fx-emoji img{width:100%;height:100%;display:block}
+.fx-burst{position:absolute;z-index:49;width:0;height:0;pointer-events:none}
+.fx-burst i{position:absolute;left:-7px;top:-5px;width:14px;height:10px;border-radius:3px;opacity:0}
+.fx-burst b{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;border:4px solid rgba(61,220,151,.9);opacity:0}
+
+/* the AWS mark tile inside a piste mark: aws-console.css styles every .aws as the console frame (absolute, 960 wide) */
+.pi-mk .aws{position:static;width:46px;height:46px;border:0;box-shadow:none;flex:none}

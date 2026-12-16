@@ -10,11 +10,19 @@
                                    stripped module: the syntax, not the types (no tsc in this repo)
      *.json                        JSON.parse
      *.sh                          bash -n
-     *.conf (nginx)                nginx -t on a scratch nginx.conf: events {} + http { <the file> }. Paths the file names under
+     *.s                           x86-64 assembly: clang's integrated assembler (-target x86_64-linux-gnu -c), a real assemble
+     *.conf (nginx)                nginx -t on a scratch nginx.conf: events {} + http { <the file> }. Paths the file names under (/var/cache/ too)
                                    /etc/ssl and /var/log are rewritten into the scratch prefix, and a throwaway self-signed
                                    certificate is made for every ssl_certificate pair, so the check is the syntax and the
                                    directives, not this machine's files.
      Caddyfile                     caddy validate --adapter caddyfile (local caddy, else docker image caddy:2)
+     Dockerfile / *.Dockerfile     docker build --check (BuildKit's own linter: syntax, instructions, best-practice rules,
+                                   any warning fails), needs the Docker daemon (docker-vs-kubernetes, 2026-11-22)
+     compose.yaml / docker-compose  docker compose config -q: Compose's own parser and schema, no daemon needed; variables
+                                   it reads from a server's .env come from a hidden sidecar code/_<name>.env
+     *.yaml / *.yml with `kind:`   kubeconform -strict (Kubernetes JSON schemas) in its official image
+                                   ghcr.io/yannh/kubeconform; needs the Docker daemon. kubectl --dry-run=client cannot stand
+                                   in: it asks a cluster for the API groups
      *.sql                         RUN on a real Postgres, statement by statement (user, 2026-11-17: "every code example and
                                    facts must be correct"), not parsed. Each file gets its own fresh database: the declared
                                    extensions are created, the setup files run (tables + sample rows the video never shows),
@@ -75,8 +83,9 @@ function ts(file) {
 function nginx(file) {
   if (!has('nginx')) return null;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vid-nginx-'));
-  ['logs', 'ssl', 'log'].forEach(d => fs.mkdirSync(path.join(tmp, d), { recursive: true }));
-  let body = fs.readFileSync(file, 'utf8').replace(/\/etc\/ssl\//g, tmp + '/ssl/').replace(/\/var\/log\/nginx\//g, tmp + '/log/');
+  ['logs', 'ssl', 'log', 'cache'].forEach(d => fs.mkdirSync(path.join(tmp, d), { recursive: true }));
+  // proxy_cache_path dirs are created by nginx -t, so /var/cache/… goes to the scratch prefix too
+  let body = fs.readFileSync(file, 'utf8').replace(/\/etc\/ssl\//g, tmp + '/ssl/').replace(/\/var\/log\/nginx\//g, tmp + '/log/').replace(/\/var\/cache\//g, tmp + '/cache/');
   // a throwaway self-signed pair for every certificate the file names
   const certs = [...body.matchAll(/ssl_certificate\s+(\S+);/g)].map(m => m[1]);
   certs.forEach(crt => {
@@ -96,6 +105,38 @@ function caddy(file) {
     return { ok: r.ok, tool: 'caddy validate (docker)', out: r.out };
   }
   return null;
+}
+function dockerfile(file) {
+  if (!dockerOk()) return { unchecked: 'docker build --check needs the Docker daemon (docker info failed)' };
+  const r = run('docker', ['build', '--check', '-f', file, path.dirname(file)]);
+  const warn = /WARNING|warning:/.test(r.out) && !/Check complete, no warnings found/.test(r.out);
+  return { ok: r.ok && !warn, tool: 'docker build --check', out: r.out };
+}
+/* Kubernetes manifests: kubeconform's image first; where ghcr.io refuses the pull (docker-vs-kubernetes, 2026-11-22: "denied"
+   on every tag), a throwaway single-node k3s (rancher/k3s from Docker Hub, --rm) and `kubectl apply --dry-run=server`: a real
+   API server admits or rejects the object, which is stricter than the schema. One k3s serves every manifest of the run. */
+const K3S = 'rancher/k3s:v1.34.1-k3s1';
+let k3s = null;
+function k3sUp() {
+  if (k3s !== null) return k3s;
+  const name = 'vid-check-k3s-' + process.pid;
+  const r = run('docker', ['run', '-d', '--rm', '--privileged', '--name', name, '-v', dir + ':/w:ro', K3S, 'server', '--disable', 'traefik,metrics-server,local-storage,coredns']);
+  if (!r.ok) return (k3s = { err: r.out });
+  for (let i = 0; i < 90; i++) {
+    if (run('docker', ['exec', name, 'kubectl', 'get', '--raw', '/readyz']).ok && run('docker', ['exec', name, 'kubectl', 'get', 'ns', 'default']).ok) return (k3s = { name });
+    spawnSync('sleep', ['1']);
+  }
+  run('docker', ['rm', '-f', name]);
+  return (k3s = { err: 'k3s did not become ready in 90 s' });
+}
+function kube(file) {
+  if (!dockerOk()) return { unchecked: 'kubeconform / k3s run in Docker: the Docker daemon is not reachable' };
+  const r = run('docker', ['run', '--rm', '-v', path.dirname(file) + ':/w:ro', 'ghcr.io/yannh/kubeconform:latest-alpine', '-strict', '-summary', '/w/' + path.basename(file)]);
+  if (!/Unable to find image[\s\S]*denied|pull access denied/.test(r.out)) return { ok: r.ok && !/Invalid: [1-9]|Errors: [1-9]/.test(r.out), tool: 'kubeconform -strict (docker)', out: r.out };
+  const k = k3sUp();
+  if (k.err) return { ok: false, tool: 'k3s', out: k.err };
+  const a = run('docker', ['exec', k.name, 'kubectl', 'apply', '--dry-run=server', '-f', '/w/' + path.relative(dir, file)]);
+  return { ok: a.ok, tool: `kubectl apply --dry-run=server (${K3S}, kubeconform's image was refused)`, out: a.out };
 }
 /* formatting, the house rule (code is never cut off, formatted like prettier): no line past --width (80, prettier's
    printWidth), no block on one line (`upstream x { server …; server …; }`), no tabs */
@@ -329,9 +370,9 @@ function sql(f) {
   let script = '\\pset pager off\n';
   stmts.forEach((s, k) => {
     script += `\\echo '@@vid ${k + 1}'\n`;
-    if (!s.params) { script += s.sql + ';\n'; return; }
+    if (!s.params) { script += s.sql + '\n;\n'; return; }   // the terminator on its own line: a statement may end in a -- comment (sql-injection-xss: x' OR 1=1 --)
     if (!params.length) throw new Error(`${f} statement ${k + 1} uses $n but _check.json gives no params`);
-    script += `PREPARE vid_${k + 1}(${params.map(p => p.type).join(', ')}) AS\n${s.sql};\n` +
+    script += `PREPARE vid_${k + 1}(${params.map(p => p.type).join(', ')}) AS\n${s.sql}\n;\n` +
       `EXECUTE vid_${k + 1}(${params.map(p => lit(p.value)).join(', ')});\nDEALLOCATE vid_${k + 1};\n`;
   });
   script += "\\echo '@@vid end'\n";
@@ -371,8 +412,26 @@ function check(f) {
   if (/\.ts$/.test(f)) return ts(file);
   if (/\.json$/.test(f)) { try { JSON.parse(fs.readFileSync(file, 'utf8')); return { ok: true, tool: 'JSON.parse' }; } catch (e) { return { ok: false, tool: 'JSON.parse', out: e.message }; } }
   if (/\.sh$/.test(f)) { const r = run('bash', ['-n', file]); return { ok: r.ok, tool: 'bash -n', out: r.out }; }
+  // Python (where-to-host-python): CPython's own compiler, isolated mode, nothing written to disk. Syntax only: imports
+  // are not resolved, so a framework the machine lacks (Flask) does not fail the check
+  if (/\.py$/.test(f)) { const py = ['/usr/bin/python3', 'python3'].find(p => p.includes('/') ? fs.existsSync(p) : has(p)); if (!py) return null;
+    const r = run(py, ['-I', '-c', 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], "exec")', file]);
+    return { ok: r.ok, tool: 'python3 compile (syntax)', out: r.out }; }
+  // x86-64 assembly (Intel syntax, race-conditions): assembled for real by clang's integrated assembler into a scratch object
+  if (/\.s$/.test(f)) { if (!has('clang')) return null; const o = path.join(os.tmpdir(), 'vid-asm-' + process.pid + '.o');
+    const r = run('clang', ['-target', 'x86_64-linux-gnu', '-c', '-x', 'assembler', file, '-o', o]); try { fs.unlinkSync(o); } catch (e) {}
+    return { ok: r.ok, tool: 'clang -c (x86_64 assembler)', out: r.out }; }
   if (/\.conf$/.test(f)) return nginx(file);
   if (/^Caddyfile/.test(f)) return caddy(file);
+  if (/(^|\.)Dockerfile$/.test(f)) return dockerfile(file);
+  // a compose file that reads its variables from a server's .env (ci-cd-pipeline: image: ${IMAGE}) gets them from a hidden
+  // sidecar code/_<name>.env (never shown): file + sidecar (as .env) are checked in a scratch dir
+  if (/^(compose|docker-compose)[\w.-]*\.ya?ml$/.test(f)) { const envf = path.join(path.dirname(file), '_' + f.replace(/\.ya?ml$/, '') + '.env');
+    let cf = file, tmpd = null;
+    if (fs.existsSync(envf)) { tmpd = fs.mkdtempSync(path.join(require('os').tmpdir(), 'vid-compose-')); cf = path.join(tmpd, f); fs.copyFileSync(file, cf); fs.copyFileSync(envf, path.join(tmpd, '.env')); }
+    const r = run('docker', ['compose', '-f', cf, 'config', '-q']); if (tmpd) fs.rmSync(tmpd, { recursive: true, force: true });
+    return has('docker') ? { ok: r.ok, tool: 'docker compose config', out: r.out } : null; }
+  if (/\.ya?ml$/.test(f) && /^kind:/m.test(fs.readFileSync(file, 'utf8'))) return kube(file);
   return null;
 }
 
@@ -392,6 +451,7 @@ for (const f of listFiles()) {
   else { bad++; console.log(`  FAIL       ${f}  (${r.tool})\n${indent(r.out || '')}`); }
 }
 cleanup();
+if (k3s && k3s.name) run('docker', ['rm', '-f', k3s.name]);
 // read after the checks, so outputs captured by this run (--capture) are in code.js
 const files = listFiles(), out = {};
 files.forEach(f => { out[f] = fs.readFileSync(path.join(dir, f), 'utf8').replace(/\n$/, '').split('\n'); });

@@ -28,7 +28,9 @@ function heading(p, d) {
     (d.foot ? `<div class="foot" id="${p}ft"${d.footTop ? ` style="top:${d.footTop}px"` : ''}>${d.foot}</div>` : '');
 }
 /* pointer + ripple elements */
-function pointer(id) { return `<div class="cur" id="${id}"><svg viewBox="0 0 24 24"><use href="#i-cursor"/></svg></div><div class="rip" id="${id}-rip" style="opacity:0"></div>`; }
+/* the arrow, and the pointing hand that replaces it while it rests on something clickable (pointerHand; laravel-rust-go
+   preview 1: "No pointer on hover") */
+function pointer(id) { return `<div class="cur" id="${id}"><svg class="ar" viewBox="0 0 24 24"><use href="#i-cursor"/></svg><svg class="hd" viewBox="-9 0 23 24"><path d="M-2 2A2 2 0 0 1 2 2V9.5A1.8 1.8 0 0 1 5.6 9.5V10.3A1.8 1.8 0 0 1 9.2 10.3V11.2A1.6 1.6 0 0 1 12.4 11.2V16C12.4 20 10 22.6 6.5 22.6H1.5C-.5 22.6-2 21.6-3 20.2L-7.2 14.3C-8 13.2-7.7 11.9-6.7 11.4C-5.8 10.9-4.8 11.2-4.2 11.9L-2 14.4Z" fill="#FFFFFF" stroke="#0F141A" stroke-width="1.2" stroke-linejoin="round"/><path d="M2 9.5V14M5.6 10.3V14.4M9.2 11.2V14.8" stroke="#0F141A" stroke-width="1" stroke-linecap="round" fill="none"/></svg></div><div class="rip" id="${id}-rip" style="opacity:0"></div>`; }
 /* checklist row */
 function checkRow(o) {
   return `<div class="chk" id="${o.id}" style="left:${o.x || 0}px;top:${o.y}px"><span class="bx"><svg viewBox="0 0 24 24" id="${o.id}-ck"><path d="m5 12.5 4.6 4.6L19 6.8"/></svg></span>${o.icon || o.src ? `<img src="${o.src || logo(o.icon, o.brand)}" alt="" onerror="this.remove()">` : ''}${o.src2 ? `<img src="${o.src2}" alt="" onerror="this.remove()">` : ''}<span class="tx">${o.text}<small>${o.sub || ''}</small></span>${o.tail ? `<span class="tail">${o.tail}</span>` : ''}</div>`;
@@ -116,3 +118,5 @@ function clickFlow(t, o) {
   }
   return { menuOpen: t >= T.menuIn[0] && t < T.menuOut[1], picked: t >= T.clickItem[1], confirmed: t >= T.clickOk[1], done: t >= T.modalOut[1] };
 }
+
+function pointerHand(id, on) { const e = el(id); if (e) e.classList.toggle('hand', !!on); }

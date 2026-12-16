@@ -1,0 +1,126 @@
+/* "chalk" theme (PROJECT.theme 'chalk', themeBase ['slate', 'concourse']), built for projects/race-conditions from his look
+   pick 8c "Doodle · Chalk schematic": the dark sketchbook. Charcoal page, faint chalk dot grid, white chalk outlines that
+   still outlines (no boil: review 2), Caveat headlines, amber marker notes, readable chalk rows for data. Real
+   screens (iPhone, VS Code, Terminal, the channel page) stay crisp. Linked after concourse.css. Every text colour passes
+   4.5:1 on #141416. */
+@font-face{font-family:CAV;src:url(../../assets/fonts/Caveat-Bold.woff2) format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:MK;src:url(../../assets/fonts/PermanentMarker-Regular.woff2) format("woff2");font-display:block}
+#stage.theme-chalk{
+  --bg0:#141416; --bg1:#1B1B1E; --bg2:#222226; --bd:#3A3936; --bd2:#57544E;
+  --tx:#F2EEE6; --tx2:#D9D4CA; --tx3:#ABA59A;
+  --chalk:#F2EEE6;
+  --teal:#7FE3D0; --violet:#C3B1FF; --rose:#FF7B72; --amber:#FFB547; --green:#7EE2A0; --blue:#8FBFFF; --orange:#FFA26B;
+  --cyan:#7FE3D0; --pink:#FFB547; --lime:#7EE2A0;
+  --card:#1B1B1E; --rad:14px;
+  background:#141416;
+}
+.theme-chalk{--bg0:#141416}
+#stage.theme-chalk.transparent{background:transparent}   /* theme trap 1: alpha captures */
+#stage.theme-chalk.transparent .bgfx{display:none}
+#stage.theme-chalk .caps{width:max-content}               /* theme trap 2: caption width */
+
+/* ---------- the page ---------- */
+#stage.theme-chalk .bgfx{background:radial-gradient(120% 90% at 50% 40%,#18181B 0%,#141416 55%,#0F0F11 100%)}
+#stage.theme-chalk .bgfx .vig{background:radial-gradient(120% 100% at 50% 45%,transparent 60%,rgba(0,0,0,.45))}
+.theme-chalk .ck-g{position:absolute;inset:0;overflow:hidden}
+.theme-chalk .ck-pools{position:absolute;inset:0;overflow:hidden}
+.theme-chalk .ck-pools .pl{position:absolute;width:1100px;height:1100px;border-radius:50%}
+.theme-chalk .ck-pools .pl.a{left:-260px;top:-420px;background:radial-gradient(closest-side,rgba(127,227,208,.07),transparent)}
+.theme-chalk .ck-pools .pl.b{left:1100px;top:380px;background:radial-gradient(closest-side,rgba(255,181,71,.055),transparent)}
+.theme-chalk .ck-pools .pl.c{left:420px;top:-160px;width:1300px;height:900px;background:radial-gradient(closest-side,rgba(143,184,255,.06),transparent)}
+.theme-chalk svg.ck-gs{position:absolute;inset:0;width:100%;height:100%}
+.theme-chalk svg.ck-gs .gl{fill:none;stroke:rgba(242,238,230,.065);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.theme-chalk svg.ck-gs .gl text{fill:rgba(242,238,230,.075);stroke:none;font:600 15px JB,monospace}
+.theme-chalk svg.ck-gs .gl text.mu{fill:rgba(242,238,230,.06);font:700 17px CAV,cursive}
+.theme-chalk svg.ck-gs .gl .hi{stroke:rgba(127,227,208,.18)}
+.theme-chalk svg.ck-gs .gl .ds{stroke-dasharray:6 6}
+.theme-chalk svg.ck-gs .tr rect{fill:none;stroke:rgba(242,238,230,.045);stroke-width:2}
+.theme-chalk svg.ck-gs .tr text{fill:rgba(242,238,230,.065);font:600 15px JB,monospace}
+
+/* ---------- heading: Caveat, chalk white, the key phrase amber ---------- */
+#stage.theme-chalk .eyebrow{font:400 calc(var(--eb-size) * 1.05) MK,cursive;letter-spacing:.04em;text-transform:none;color:var(--acc,var(--amber))}
+#stage.theme-chalk .eyebrow::before{content:"✎";margin-right:12px}
+#stage.theme-chalk .eyebrow.t{color:var(--teal)} #stage.theme-chalk .eyebrow.a{color:var(--amber)} #stage.theme-chalk .eyebrow.r{color:#FF8F87}
+#stage.theme-chalk .eyebrow.g{color:var(--green)} #stage.theme-chalk .eyebrow.b{color:var(--blue)}
+#stage.theme-chalk .h1{font-family:CAV,cursive;font-weight:700;font-size:calc(var(--h1-size, 64px) * 1.22);letter-spacing:0;color:var(--tx)}
+#stage.theme-chalk .h1 em{color:var(--amber)}
+#stage.theme-chalk .sub,#stage.theme-chalk .foot{color:var(--tx2)}
+
+/* ---------- the tracker: chalk chips, "?" only until each section is reached ---------- */
+#stage.theme-chalk .sl-tracker .sc{background:#1A2233;border:2px solid #3B4A6B;border-radius:12px;color:var(--tx2);box-shadow:none}
+#stage.theme-chalk .sl-tracker .lb{font:600 19px Inter,sans-serif;letter-spacing:0}
+#stage.theme-chalk .sl-tracker .q{font:600 19px Inter,sans-serif;color:var(--tx3)}
+#stage.theme-chalk .sl-tracker .sc.later .lb,#stage.theme-chalk .sl-tracker .sc.later .lg{display:none}
+#stage.theme-chalk .sl-tracker .sc.later{border-style:dashed}
+#stage.theme-chalk .sl-tracker .sc.past{border-color:#3B4A6B;color:var(--tx2);opacity:.85}
+#stage.theme-chalk .sl-tracker .sc.on{border:2.5px solid var(--amber);color:var(--amber);background:rgba(255,181,71,.06);box-shadow:0 0 18px rgba(255,181,71,.3)}
+
+/* ---------- cards and chips: chalk outlines on the page, no ink shadows ---------- */
+/* review 4 ("make all diagrams colorful, solid and non chalk"): solid slate cards and tinted chips, coloured edges */
+#stage.theme-chalk .cf-card{background:#1A2233;border:2.5px solid #3B4A6B;border-radius:14px;box-shadow:none}
+#stage.theme-chalk .cf-card.t{--cc:var(--teal)} #stage.theme-chalk .cf-card.a{--cc:var(--amber)} #stage.theme-chalk .cf-card.r{--cc:var(--rose)}
+#stage.theme-chalk .cf-card.g{--cc:var(--green)} #stage.theme-chalk .cf-card.b{--cc:var(--blue)} #stage.theme-chalk .cf-card.o{--cc:var(--amber)} #stage.theme-chalk .cf-card.v{--cc:var(--violet)}
+#stage.theme-chalk .cf-chip{background:#1A2233;border:2.5px solid #3B4A6B;border-radius:999px;font:600 24px Inter,sans-serif;padding:10px 22px;box-shadow:none}
+#stage.theme-chalk .cf-chip.mono{font:700 22px JB,monospace;padding:10px 22px}
+#stage.theme-chalk .cf-chip.t{border-color:#2FC4A6;background:#0F2F2B} #stage.theme-chalk .cf-chip.a,#stage.theme-chalk .cf-chip.o{border-color:#F2A93B;background:#33270F} #stage.theme-chalk .cf-chip.r{border-color:#F0625A;background:#3A1719}
+#stage.theme-chalk .cf-chip.g{border-color:#3CC47A;background:#10301F} #stage.theme-chalk .cf-chip.b{border-color:#4C8DF6;background:#14254A} #stage.theme-chalk .cf-chip.v{border-color:#8F6BFF;background:#241B45}
+#stage.theme-chalk .cf-card.t{background:#0F2F2B;border-color:#2FC4A6} #stage.theme-chalk .cf-card.a,#stage.theme-chalk .cf-card.o{background:#33270F;border-color:#F2A93B} #stage.theme-chalk .cf-card.r{background:#3A1719;border-color:#F0625A}
+#stage.theme-chalk .cf-card.g{background:#10301F;border-color:#3CC47A} #stage.theme-chalk .cf-card.b{background:#14254A;border-color:#4C8DF6} #stage.theme-chalk .cf-card.v{background:#241B45;border-color:#8F6BFF}
+
+/* ---------- scene drawings: ink outlines become boiling chalk, navy fills become the page ---------- */
+
+#stage.theme-chalk .fo-sc [stroke="#070B16"]{stroke:#3B4A6B}
+#stage.theme-chalk .fo-sc [fill="#1B2348"],#stage.theme-chalk .fo-sc [fill="#0E1226"],#stage.theme-chalk .fo-sc [fill="#121A36"],#stage.theme-chalk .fo-sc [fill="#13204A"]{fill:#1A2233}
+#stage.theme-chalk .fo-sc [stroke="#1A2347"],#stage.theme-chalk .fo-sc [stroke="#2A3566"]{stroke:#2A3550}
+#stage.theme-chalk .fo-sc [fill="#1A2347"],#stage.theme-chalk .fo-sc [fill="#20284A"],#stage.theme-chalk .fo-sc [fill="#15192A"],#stage.theme-chalk .fo-sc [fill="#0A1230"],#stage.theme-chalk .fo-sc [fill="#2A3566"]{fill:#1A2233}
+#stage.theme-chalk .fo-sc [fill="#3B4B8F"],#stage.theme-chalk .fo-sc [fill="#2A3560"],#stage.theme-chalk .fo-sc [fill="#5568B5"]{fill:#24314D}
+#stage.theme-chalk .fo-sc .cc-k{font-family:Inter,sans-serif;font-weight:600}
+#stage.theme-chalk .fo-sc .cc-k.lt{fill:#F2EEE6}
+#stage.theme-chalk .fo-sc .cc-k.mu{fill:#ABA59A}#stage.theme-chalk .fo-sc .cc-k.dim{fill:#ABA59A}
+#stage.theme-chalk .fo-sc .cc-st{font-family:MK,cursive;font-weight:400;letter-spacing:.04em}
+#stage.theme-chalk .fo-sc .cc-ln{stroke:#F2EEE6;stroke-width:6}
+#stage.theme-chalk .fo-sc .cc-ln.t{stroke:var(--teal)}#stage.theme-chalk .fo-sc .cc-ln.a{stroke:var(--amber)}#stage.theme-chalk .fo-sc .cc-ln.r{stroke:var(--rose)}#stage.theme-chalk .fo-sc .cc-ln.g{stroke:var(--green)}
+/* slide drawings that still name the old chalk colours (a page-coloured fill, a white or faint white edge) become solid:
+   slate boxes, and a box edged in an accent gets that accent's tinted fill. The pass's punched holes (circles) stay page. */
+#stage.theme-chalk .fo-sc :is(rect,path,polygon)[fill="#141416"]{fill:#1A2233}
+#stage.theme-chalk .fo-sc rect[stroke="#F2EEE6"],#stage.theme-chalk .fo-sc rect[stroke^="rgba(242,238,230"]{stroke:#3B4A6B}
+#stage.theme-chalk .fo-sc :is(rect,path,circle)[fill="#141416"][stroke="#7FE3D0"]{fill:#0F2F2B;stroke:#2FC4A6}
+#stage.theme-chalk .fo-sc :is(rect,path,circle)[fill="#141416"][stroke="#FFB547"]{fill:#33270F;stroke:#F2A93B}
+#stage.theme-chalk .fo-sc :is(rect,path,circle)[fill="#141416"]:is([stroke="#FF7B72"],[stroke="#FF6B6B"]){fill:#3A1719;stroke:#F0625A}
+#stage.theme-chalk .fo-sc :is(rect,path,circle)[fill="#141416"][stroke="#7EE2A0"]{fill:#10301F;stroke:#3CC47A}
+#stage.theme-chalk .fo-sc :is(rect,path,circle)[fill="#141416"]:is([stroke="#8FB8FF"],[stroke="#8FBFFF"]){fill:#14254A;stroke:#4C8DF6}
+#stage.theme-chalk .fo-sc :is(rect,path,circle)[fill="#141416"][stroke="#C3B1FF"]{fill:#241B45;stroke:#8F6BFF}
+#stage.theme-chalk .fo-sc .cc-pass circle{fill:#141416}
+/* a phone inside a scene keeps its glass crisp: the boil is on the drawing around it, not the screen */
+#stage.theme-chalk .fo-hs .cc-iph{filter:none}
+
+/* ---------- board: readable chalk rows ---------- */
+.ck-bd{position:absolute;left:0;top:0;box-sizing:border-box}
+.ck-bd .ck-box{position:absolute;inset:0;border:2.5px solid #3B4A6B;border-radius:18px;background:#1A2233}
+.ck-bd .ck-rule{position:absolute;left:20px;right:20px;height:0;border-top:2px solid #2E3A57}
+.ck-bd .tt{position:absolute;left:26px;top:14px;font:600 22px Inter,sans-serif;letter-spacing:.01em;color:#FFB547}
+.ck-bd .hd{position:absolute;font:600 18px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ABA59A}
+.ck-bd .rw{position:absolute;left:0;right:0}
+.ck-bd .rw .band{position:absolute;left:12px;right:12px;top:-5px;bottom:-5px;border-radius:12px;background:transparent}
+.ck-bd .rw.r .band{background:rgba(240,98,90,.16)} .ck-bd .rw.g .band{background:rgba(60,196,122,.15)}
+.ck-bd .rw.t .band{background:rgba(47,196,166,.12)} .ck-bd .rw.a .band{background:rgba(242,169,59,.12)}
+.ck-bd .cel{position:absolute;top:0;height:var(--th);display:flex;align-items:center;white-space:nowrap}
+.ck-bd .cel b{font:700 var(--fs) JB,monospace;line-height:1;color:#F2EEE6}
+.ck-bd .cel .od{position:absolute;left:0;top:0;height:var(--th);display:flex;align-items:center;color:#ABA59A}
+.ck-bd .cel .sk{position:absolute;left:-4px;top:50%;height:4px;margin-top:-2px;background:#FF7B72;border-radius:2px;transform-origin:0 50%;opacity:0}
+.ck-bd .cel .qm{position:absolute;left:0;top:50%;transform:translateY(-50%);font:600 var(--fs) JB,monospace;color:#ABA59A;font-style:normal;opacity:0}
+.ck-bd .rw.t .cel b{color:#7FE3D0} .ck-bd .rw.a .cel b{color:#FFC46B} .ck-bd .rw.r .cel b{color:#FF8F87} .ck-bd .rw.g .cel b{color:#7EE2A0}
+.ck-bd .rw .cel .od{color:#ABA59A}
+.ck-bd .lamp{position:absolute;top:calc(var(--th) / 2 - 11px);width:22px;height:22px;border-radius:50%;border:3px solid #3B4A6B;box-sizing:border-box;background:transparent}
+.ck-bd .rw.t .lamp{background:#7FE3D0} .ck-bd .rw.a .lamp{background:#FFB547} .ck-bd .rw.r .lamp{background:#FF6B6B} .ck-bd .rw.g .lamp{background:#7EE2A0} .ck-bd .rw.w .lamp{background:#F2EEE6}
+.ck-bd .rw.hot .lamp{box-shadow:0 0 14px currentColor}
+.ck-bd .fr{position:absolute;left:6px;right:6px;border:4.5px solid #FF6B6B;border-radius:16px;box-sizing:border-box;opacity:0}
+.ck-bd .fr.g{border-color:#7EE2A0} .ck-bd .fr.a{border-color:#FFB547}
+.ck-bd .fr span{position:absolute;right:-16px;top:50%;transform:translate(100%,-50%) rotate(-3deg);font:400 30px MK,cursive;color:#FF8F87;white-space:nowrap}
+.ck-bd .fr.g span{color:#7EE2A0} .ck-bd .fr.a span{color:#FFB547}
+
+/* ---------- the ON overlay: transparent wrappers for the custom kinds ---------- */
+.theme-chalk .sl-ov .ovi:is(.k-board,.k-scene){background:transparent;border:0;padding:0;box-shadow:none}
+
+/* review 2: no always-moving decoration (the hero pulse ring read as a misaligned frame around the psql window on s54) */
+#stage.theme-chalk .ring{display:none}

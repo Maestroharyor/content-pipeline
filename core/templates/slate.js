@@ -19,7 +19,7 @@
           a hand-drawn chalk box (uneven, rounded stroke) that draws itself on over .55 s from its beat, then its tint and
           text fade in. cls colours stroke + tint (w = plain chalk white, the default). Big actor blocks: font 'marker'.
    arrow  {pts: [[x, y], …] (world coords, straight segments), b, d? (.6 s), cls?, dash?, head? (true), label?, lp? [x, y],
-          lcls?, until?, out?: {b}}   a chalk arrow drawn on along its straight path, the hand-drawn head (two strokes)
+          lcls?, until?, dim? (opacity left after until), out?: {b}}   a chalk arrow drawn on along its straight path, the hand-drawn head (two strokes)
           landing at the tip; label = a marker annotation at lp (default: above the middle of the first segment). Like
           bistro's packets it never starts before the items at either end have entered (+.45 s). x/y/w/h are set for you.
    page   {title, size?, cols?, rows: [row], states?: [state], rowIn?: [{b, row}], gc?, rh? (72), w}
@@ -88,7 +88,7 @@
      moves down for it (GRID.ebY 96, h1Y 136, h1Size 60): the safe content box is x 190-1730, y 230-870 (the top layout's).
 
    ---------- the ground (BS_GROUND, margins only, ~5%): chalk schematics of the subject drift up the left (x 18-168) and
-   right (x 1752-1902) margins: a heap page (line pointers, tuples), a query-plan tree, a B-tree node, a WAL segment, a
+   right (x 1722-1902) margins: a heap page (line pointers, tuples), a query-plan tree, a B-tree node, a WAL segment, a
    JSONB blob, a vector; a WAL tape creeps left along the bottom band (y 1000-1040); three soft colour pools (cyan, pink,
    Postgres blue) orbit slowly behind everything; a faint dot grid and a vignette. All from absolute time. PROJECT.ground:
    'schematic' (default) | 'quiet' (pools, dots and vignette only).
@@ -107,7 +107,7 @@
      SL.bubble(id, x, y, w, h, html, o)            o.to [x, y] or o.tail
      SL.scan(id, x, y, w, h, tokens, o)
      SL.counter(id, x, y, w, h, o)                 o.from, o.to, o.steps, o.dec, o.pre, o.suf, o.label
-     SL.chip(id, x, y, html, o)                    o.logo | o.src | o.icon; cls b/g/a/r/t/v, fill-*, mono
+     SL.chip(id, x, y, html, o)                    o.logo | o.src | o.icon; cls b/g/a/r/t/v, fill-*, mono; 'cx': x is its centre
      SL.card(id, x, y, w, h, label, sub, o)        o.logo | o.img | o.icon | o.who; cls b/g/a/r
      SL.logo(id, x, y, name, label, o)             a mark on a white tile, 150 x 150 (cls 'sm'); name = slug or path
      SL.who(id, x, y, src, name, o)                a character (light sticker outline), 170 x 170; src = avatar name or path
@@ -115,7 +115,7 @@
      SL.tag(id, x, y, html, o)                     a mono uppercase label
      SL.note(id, x, y, html, o)                    a marker annotation ("(1) locked → skip"), cls for colour
      SL.img(id, x, y, w, h, src, o)                an image, contained
-     SL.vsc(id, x, y, w, h, file, lines, o)        VS Code (title 'jobs-app'); bistro vsc fields in o (files, blocks, hl …)
+     SL.vsc(id, x, y, w, h, file, lines, o)        VS Code (title 'jobs-app'); bistro vsc fields in o (files, blocks, hl, create + from = the typed New File flow …)
      SL.term(id, x, y, w, h, lines, o)             macOS Terminal; '$ ' lines type at PROJECT.prompt
      SL.psql(id, x, y, w, h, lines, o)             a Terminal running psql ('$ ' lines type at 'app=# '), title 'psql'
      SL.chrome(id, x, y, w, h, url, html, o)       Chrome with a rebuilt page
@@ -123,7 +123,8 @@
      SL.edge(id, a, z, o)                          a data.edges entry (a/z = item ids or [x, y]); cls b/a/g/r/mute, o.b, o.dash */
 (function () {
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const IS = !!(window.PROJECT && PROJECT.theme === 'slate');
+  // on for slate itself and for any theme built on it (PROJECT.themeBase 'slate': drafting)
+  const IS = !!(window.PROJECT && (PROJECT.theme === 'slate' || [].concat(PROJECT.themeBase || []).includes('slate')));
   const HS = n => { const s = Math.sin(n * 127.1 + 11.3) * 43758.5453; return s - Math.floor(s); };
   const seedOf = s => { let h = 17; String(s).split('').forEach(ch => { h = (h * 31 + ch.charCodeAt(0)) % 100003; }); return h; };
   const f1 = v => (Math.round(v * 10) / 10).toString();
@@ -257,7 +258,8 @@
       }
       if (al) { const k = eo4(seg(el0, d0 * .5, d0 * .5 + .4)); al.style.opacity = (it.__pre ? 1 : k).toFixed(3); al.style.transform = `translateY(${f1((1 - (it.__pre ? 1 : k)) * 10)}px) rotate(-3deg)`; }
       let o = el0 < -.02 && !it.__pre ? 0 : 1;
-      if (it.until && c.beats && c.beats[it.until] && c.local >= c.beats[it.until].s) o *= 1 - seg(c.local, c.beats[it.until].s, c.beats[it.until].s + .3);
+      // until: gone (or down to dim, a faded trace that keeps the path readable) from that beat
+      if (it.until && c.beats && c.beats[it.until] && c.local >= c.beats[it.until].s) o *= 1 - (1 - (it.dim || 0)) * seg(c.local, c.beats[it.until].s, c.beats[it.until].s + .3);
       if (it.out) { const ob = B.at(it.out.b, .9, .98, 'enter', { focal: false, len: .4 }); o *= 1 - eo(ob.p); }
       e.style.opacity = o.toFixed(3);
     },
@@ -461,8 +463,9 @@
       return `<path d="M${f1(31 + 20 * Math.cos(a))} ${f1(31 + 20 * Math.sin(a))}L${f1(31 + 23 * Math.cos(a))} ${f1(31 + 23 * Math.sin(a))}" stroke="#111" stroke-width="1.6"/>`; }).join('') +
       '<path d="M31 31 31 15M31 31 41 37" stroke="#111" stroke-width="2.6" stroke-linecap="round"/><path d="M31 31 22 46" stroke="#FF9500" stroke-width="1.2"/><circle cx="31" cy="31" r="2" fill="#FF9500"/>',
     Weather: u => grad(u, '#4DA9FF', '#1B68DD') + tile(`url(#${u})`) + '<circle cx="24" cy="24" r="9" fill="#FFD60A"/><path d="M20 46h22a8 8 0 0 0 0-16 11 11 0 0 0-21 3.5A6.3 6.3 0 0 0 20 46z" fill="#fff"/>',
-    'App Store': u => grad(u, '#1EC8FF', '#1A6FF0') + tile(`url(#${u})`) +
-      '<g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M27 15 40.5 39M35 15 21.5 39M16 39.5H46"/></g>',
+    // the glyph is the App Store icon's own outline (Wikimedia Commons App_Store_(iOS).svg, 800 units, scaled to the 62 tile)
+    'App Store': u => grad(u, '#18BFFB', '#2072F3') + tile(`url(#${u})`) +
+      '<path fill="#fff" transform="scale(.0775)" d="M396.6,183.8l16.2-28c10-17.5,32.3-23.4,49.8-13.4s23.4,32.3,13.4,49.8L319.9,462.4h112.9 c36.6,0,57.1,43,41.2,72.8H143c-20.2,0-36.4-16.2-36.4-36.4c0-20.2,16.2-36.4,36.4-36.4h92.8l118.8-205.9l-37.1-64.4 c-10-17.5-4.1-39.6,13.4-49.8c17.5-10,39.6-4.1,49.8,13.4L396.6,183.8L396.6,183.8z M256.2,572.7l-35,60.7 c-10,17.5-32.3,23.4-49.8,13.4S148,614.5,158,597l26-45C213.4,542.9,237.3,549.9,256.2,572.7L256.2,572.7z M557.6,462.6h94.7 c20.2,0,36.4,16.2,36.4,36.4c0,20.2-16.2,36.4-36.4,36.4h-52.6l35.5,61.6c10,17.5,4.1,39.6-13.4,49.8c-17.5,10-39.6,4.1-49.8-13.4 c-59.8-103.7-104.7-181.3-134.5-233c-30.5-52.6-8.7-105.4,12.8-123.3C474.2,318.1,509.9,380,557.6,462.6L557.6,462.6z"/>',
     Health: () => tile('#FFFFFF') + '<path d="M31 48 17 34.5A8.6 8.6 0 0 1 31 23a8.6 8.6 0 0 1 14 11.5Z" fill="#FF2D55"/>',
     Wallet: () => tile('#0B0B0C') + '<rect x="11" y="13" width="40" height="11" rx="3" fill="#1E7CF2"/><rect x="11" y="19" width="40" height="11" rx="3" fill="#FFB000"/><rect x="11" y="25" width="40" height="11" rx="3" fill="#34C759"/><rect x="11" y="31" width="40" height="11" rx="3" fill="#FF3B30"/>' +
       '<path d="M9 36h44v13a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4z" fill="#2C2C2E"/>',
@@ -499,7 +502,7 @@
         screen = `<svg class="home" width="${SW}" height="${SH}" viewBox="0 0 ${SW} ${SH}"><defs><linearGradient id="${u}w" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#2A3A73"/><stop offset=".5" stop-color="#3B2A6B"/><stop offset="1" stop-color="#0E3A4F"/></linearGradient>` +
           `<radialGradient id="${u}g" cx=".7" cy=".35" r=".6"><stop offset="0" stop-color="#7B5BD6" stop-opacity=".55"/><stop offset="1" stop-color="#7B5BD6" stop-opacity="0"/></radialGradient></defs>` +
           `<rect width="${SW}" height="${SH}" fill="url(#${u}w)"/><rect width="${SW}" height="${SH}" fill="url(#${u}g)"/>` +
-          apps.map((a, i) => appSvg(a, COLX[i % 4], ROW0 + Math.floor(i / 4) * PITCH, true)).join('') +
+          apps.map((a, i) => a ? appSvg(a, COLX[i % 4], ROW0 + Math.floor(i / 4) * PITCH, true) : '').join('') +
           `<g class="dots"><circle cx="${SW / 2 - 8}" cy="724" r="3.4" fill="#fff"/><circle cx="${SW / 2 + 8}" cy="724" r="3.4" fill="#fff" opacity=".4"/></g>` +
           `<rect x="10" y="${DOCKY}" width="${SW - 20}" height="96" rx="34" fill="#fff" fill-opacity=".2"/>` +
           dk.map(a => { const p = appPos(it, a); return appSvg(a, p[0], p[1], false); }).join('') + '</svg>';
@@ -522,6 +525,17 @@
       });
     },
   };
+  /* the home screen alone (SL.homeSvg): for app screens that start on the home grid (folio bphone, database-indexes review 2) */
+  function homeSvg(apps, dk, it) {
+    const u = 'iph' + (++UID); it = it || {};
+      return `<svg class="home" width="${SW}" height="${SH}" viewBox="0 0 ${SW} ${SH}"><defs><linearGradient id="${u}w" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#2A3A73"/><stop offset=".5" stop-color="#3B2A6B"/><stop offset="1" stop-color="#0E3A4F"/></linearGradient>` +
+          `<radialGradient id="${u}g" cx=".7" cy=".35" r=".6"><stop offset="0" stop-color="#7B5BD6" stop-opacity=".55"/><stop offset="1" stop-color="#7B5BD6" stop-opacity="0"/></radialGradient></defs>` +
+          `<rect width="${SW}" height="${SH}" fill="url(#${u}w)"/><rect width="${SW}" height="${SH}" fill="url(#${u}g)"/>` +
+          apps.map((a, i) => a ? appSvg(a, COLX[i % 4], ROW0 + Math.floor(i / 4) * PITCH, true) : "").join('') +
+          `<g class="dots"><circle cx="${SW / 2 - 8}" cy="724" r="3.4" fill="#fff"/><circle cx="${SW / 2 + 8}" cy="724" r="3.4" fill="#fff" opacity=".4"/></g>` +
+          `<rect x="10" y="${DOCKY}" width="${SW - 20}" height="96" rx="34" fill="#fff" fill-opacity=".2"/>` +
+          dk.map(a => { const p = appPos(it, a); return appSvg(a, p[0], p[1], false); }).join('') + '</svg>';
+  }
   // an app icon's centre in world coords (for a photo flying into its slot)
   function iphoneApp(it, name) {
     const p = appPos(it, name); if (!p) throw new Error('slate iphone: no app ' + name + ' on this phone');
@@ -624,17 +638,17 @@
     const norm = (list, side) => (list || []).map((x, i) => { const o = Object.assign({ k: 'row' }, x, { id: x.id || 'ov' + side + (i + 1), side });
       if (o.k === 'page') { o.rows = o.rows.map(r => Array.isArray(r) ? { cells: r[0], st: r[1] || 'pend' } : r); o.h = o.h || pageH(o); }
       return o; });
-    return { tag: o.tag != null ? o.tag : d.eyebrow, h1: o.h1, valign: o.valign || 'center', left: norm(o.h1 ? [{ k: 'h', html: o.h1, b: o.h1b, at: o.h1b ? undefined : 0 }].concat(o.left || []) : o.left, 'l'), right: norm(o.right, 'r') };
+    return { tag: o.tag != null ? o.tag : d.eyebrow, h1: o.h1, valign: o.valign || 'center', valignC: o.valignC || o.valign || 'center', left: norm(o.h1 ? [{ k: 'h', html: o.h1, b: o.h1b, at: o.h1b ? undefined : 0 }].concat(o.left || []) : o.left, 'l'), right: norm(o.right, 'r'), center: norm(o.center, 'c') };   // center: a column centred across the frame (review 2: the subscribe aside at the bottom centre)
   }
   function ovInner(p, it) {
-    const mark = it.logo ? `<span class="lt"><img src="${src(it.logo)}" alt=""></span>` : it.src ? `<span class="lt"><img src="${it.src}" alt=""></span>` : it.icon ? `<span class="ic">${icon(it.icon)}</span>` : '';
+    const mark = it.logo ? `<span class="lt"><img src="${src(it.logo)}" alt=""></span>` : it.src ? `<span class="lt${it.photo ? ' ph' : ''}"><img src="${it.src}" alt=""></span>` : it.icon ? `<span class="ic">${icon(it.icon)}</span>` : '';
     switch (it.k) {
       case 'row': return `${mark}<span class="tx">${it.html}</span>`;
       case 'h': return `<b class="hh">${it.html}</b>${it.sub ? `<small>${it.sub}</small>` : ''}`;
       case 'card': return it.html;
       case 'img': return `<img class="im" src="${it.src}" alt=""${it.h ? ` style="height:${it.h}px"` : ''}>${it.cap ? `<span class="cp">${it.cap}</span>` : ''}`;
       case 'chips': return it.items.map(ch => `<span class="ch ${ch.cls || ''}">${ch.logo ? `<img src="${src(ch.logo)}" alt="">` : ch.icon ? icon(ch.icon) : ''}<span>${ch.html}</span></span>`).join('');
-      case 'sub': return `<div class="sbw">${SUB.html(p + it.id + '-', SUB_OV)}</div>`;
+      case 'sub': { const o = subOv(it); return `<div class="sbw" style="width:${(SUB.W * o.k).toFixed(0)}px;height:${(SUB.H * o.k).toFixed(0)}px">${SUB.html(p + it.id + '-', o)}</div>`; }
       case 'term': {
         const pr = it.prompt || (window.PROJECT && PROJECT.prompt) || 'mia@MacBook-Pro ~ % ';
         return `<div class="bs-term"><div class="tb"><span class="dots"><i></i><i></i><i></i></span><span class="tt">${esc(it.title || pr.split('@')[0] + ' — -zsh')}</span></div><div class="bd">` +
@@ -646,10 +660,12 @@
     }
   }
   const SUB_OV = { x: 0, y: 0, k: .4, name: 'LifeTechFacts', handle: '@lifetechfacts' };
+  // an over item may set k, menuAt and hold (the readable click tour over the face, localhost review 4)
+  const subOv = it => Object.assign({}, SUB_OV, it.k2 ? { k: it.k2 } : {}, it.menuAt ? { menuAt: it.menuAt } : {}, it.hold ? { hold: true } : {});
   function overHtml(p, o) {
     if (!o) return '';
-    const col = (list, side) => `<div class="ovc ${side} v-${o.valign}">${list.map(it => `<div class="ovi k-${it.k} ${it.cls || ''}" id="${p}${it.id}" style="${it.w ? 'width:' + it.w + 'px;' : ''}${it.h ? 'height:' + it.h + 'px;' : ''}">${ovInner(p, it)}</div>`).join('')}</div>`;
-    return `<div class="sl-ov" id="${p}slov">${o.tag ? `<div class="tag" id="${p}slovtag"><i></i><span>${o.tag}</span></div>` : ''}${col(o.left, 'l')}${col(o.right, 'r')}</div>`;
+    const col = (list, side) => `<div class="ovc ${side} v-${side === 'c' ? o.valignC : o.valign}">${list.map(it => `<div class="ovi k-${it.k} ${it.cls || ''}" id="${p}${it.id}" style="${it.w ? 'width:' + it.w + 'px;' : ''}${it.h ? 'height:' + it.h + 'px;' : ''}">${ovInner(p, it)}</div>`).join('')}</div>`;
+    return `<div class="sl-ov" id="${p}slov">${o.tag ? `<div class="tag" id="${p}slovtag"><i></i><span>${o.tag}</span></div>` : ''}${col(o.left, 'l')}${col(o.right, 'r')}${o.center.length ? col(o.center, 'c') : ''}</div>`;
   }
   function ovTerm(c, it, e, s0) {
     const pr = e.querySelectorAll('.ln'), cps = it.cps || 28, T0 = absT(c) - c.local, sched = [];
@@ -667,23 +683,63 @@
     });
     (window.PL_TYPED = window.PL_TYPED || {})[c.p + it.id] = sched.filter(x => x && x.cmd && x.L).map(x => [+(T0 + x.s).toFixed(3), +x.d.toFixed(3), x.L]);
   }
+  /* 9:16 over the face (social cut): the column sits ABOVE the speaker's head, bottom-aligned to the measured face top
+     (window.VARS.faceTop, stage px, from scripts/social-cut.js + scripts/face-box.swift), with the face left where the
+     cut frames it (centred; best-of preview 2: "why is my face down and not center"). Rows that have not entered take no
+     room; when the entered ones outgrow the space between the hook band (236) and the head, the oldest leave and the
+     newest stay at full size (a rotating stack), scaled only when the newest alone is too tall (where-api-keys-live
+     best-of preview 1: "Overlay should never cover my face"). The social cut checks the captured alpha against the face
+     box and refuses a clip that covers it. Runs after the rows' opacities are set for this frame. */
+  function overClearFace(c) {
+    const V = window.VARS || {}, top = +V.faceTop;
+    if (!(top > 0) || GRID.canvas !== 'vertical' || !isTransparent()) return;
+    const col = el(c.p + 'slov') && el(c.p + 'slov').querySelector('.ovc.l');
+    if (!col) return;
+    // the lower reading fade (core/styles/base.css --ovs-low) starts under the chin, not across it
+    if (+V.faceBot > 0 && el(c.id)) el(c.id).style.setProperty('--ovs-low', Math.max(62, +V.faceBot / 19.2).toFixed(1) + '%');
+    const y0 = 236, y1 = top - 24, room = Math.max(120, y1 - y0), gap = 18;
+    Object.assign(col.style, { top: y0 + 'px', bottom: (1920 - y1) + 'px', height: 'auto', justifyContent: 'flex-end', transformOrigin: '0 100%' });
+    col.style.scale = '';
+    const kids = Array.from(col.children);
+    kids.forEach(e => { e.style.display = ''; e.style.flexShrink = '0'; });   // a fixed-height flex column would squash the rows (and every scene's svg) to fit instead
+    const shown = kids.filter(e => +(e.style.opacity || 0) > 0);
+    kids.forEach(e => { if (!shown.includes(e)) e.style.display = 'none'; });
+    let need = 0, keep = 0;
+    for (let i = shown.length - 1; i >= 0; i--) {
+      const h = shown[i].offsetHeight + (keep ? gap : 0);
+      if (keep && need + h > room) break;
+      need += h; keep++;
+    }
+    shown.slice(0, shown.length - keep).forEach(e => { e.style.display = 'none'; });
+    if (need > room) col.style.scale = (room / need).toFixed(3);
+  }
   function overFrame(c, B, o) {
     if (!o) return;
-    const items = o.left.concat(o.right);
+    const items = o.left.concat(o.right, o.center || []);
     items.forEach((it, i) => {
       const e = el(c.p + it.id); if (!e) return;
       const bt = it.b && c.beats && c.beats[it.b];
       const s = bt ? bt.s : it.at != null ? it.at : it.b && !B.on ? B.at(it.b, .1 + .1 * i, .2 + .1 * i, 'enter', { focal: false }).s : .3 + .35 * i;
-      const q = eo4(seg(c.local, s, s + .5));
+      // a subscribe bar with a lead shows from the start of its own clock (race-conditions review 5: "I hear the click sound but
+      // the subscribe animation only comes up after the click"): appearing on the beat hid the Like press that leads the word
+      // it.delay: seconds after its beat, so a collapse swap brings the new row in once the old one has gone (review 4: the
+      // two rows shared the centred column for a moment and both jumped)
+      const sv = it.k === 'sub' ? s - (it.lead || 0) : s + (it.delay || 0);
+      const q = eo4(seg(c.local, sv, sv + .5));
       let op = q;
       if (it.out) { const ob = c.beats && c.beats[it.out.b]; if (ob) op *= 1 - seg(c.local, ob.s, ob.s + .3); }
-      e.style.opacity = op.toFixed(3); e.style.transform = `translateY(${f1((1 - q) * 24)}px)`;
-      if (it.k === 'sub') { const t0 = s - (it.lead || 0); SUB.frame(c.p + it.id + '-', Math.max(0, c.local - t0), SUB_OV); }
+      // a theme's own over-the-face entrance (window.SL_OVERFX(e, raw, op, it, c)): interchange's signs drive in
+      if (window.SL_OVERFX) SL_OVERFX(e, seg(c.local, sv, sv + .5), op, it, c);
+      else { e.style.opacity = op.toFixed(3); e.style.transform = `translateY(${f1((1 - q) * 24)}px)`; }
+      /* it.collapse: the row takes no room before it enters or after it has left, so a stack can swap rows in place (a 9:16
+         over-face stack under the chin has room for two or three at once) */
+      if (it.collapse) e.style.display = op > 0 ? '' : 'none';
+      if (it.k === 'sub') { const t0 = s - (it.lead || 0); SUB.frame(c.p + it.id + '-', Math.max(0, c.local - t0), subOv(it), ((c.T != null ? c.T : c.local) - c.local) + t0); }
       else if (it.k === 'term') ovTerm(c, it, e, s + .35);
       else if (K[it.k] && K[it.k].frame) K[it.k].frame(c, B, Object.assign({ w: 540, h: 300 }, it, { x: 0, y: 0 }), e);
-    });
+    });    overClearFace(c);
   }
-  const ovBeats = o => o ? o.left.concat(o.right).reduce((n, it) => n.concat(it.b ? [it.b] : [], it.out ? [it.out.b] : [], K[it.k] && K[it.k].beats ? K[it.k].beats(it) : []), []) : [];
+  const ovBeats = o => o ? o.left.concat(o.right, o.center || []).reduce((n, it) => n.concat(it.b ? [it.b] : [], it.out ? [it.out.b] : [], K[it.k] && K[it.k].beats ? K[it.k].beats(it) : []), []) : [];
 
   /* =========================== the ground =========================== */
   const GSTYLE = (window.PROJECT && PROJECT.ground) || 'schematic';
@@ -697,20 +753,20 @@
     // a query plan: a join over two scans
     n => grect(20, 0, 110, 30, n) + gtext(30, 20, n % 2 ? 'Hash Join' : 'Nested Loop') + '<path d="M50 30L28 64M100 30L122 64"/>' +
       grect(0, 64, 74, 30, n + 3) + gtext(6, 84, 'Seq Scan') + grect(78, 64, 74, 30, n + 5) + gtext(82, 84, 'Index') + '<path d="M115 94V122"/>' +
-      grect(80, 122, 70, 26, n + 8) + gtext(86, 140, 'idx_jobs', 'mu'),
+      grect(76, 122, 84, 26, n + 8) + gtext(84, 140, 'idx_jobs', 'mu'),
     // a B-tree node and its children
     n => grect(30, 0, 92, 28, n) + '<path d="M60 0V28M91 0V28"/>' + gtext(38, 19, String(20 + n % 30)) + gtext(68, 19, String(50 + n % 40)) +
       '<path d="M44 28L18 70M76 28V70M108 28L134 70"/>' + [0, 1, 2].map(i => grect(i * 52, 70, 46, 24, n + 2 + i)).join('') + gtext(6, 120, 'btree · jobs_pkey', 'mu'),
     // a WAL segment: records in order
     n => gtext(0, 12, '000000010000000' + (n % 9), 'mu') + ['INSERT jobs', 'UPDATE jobs', 'COMMIT', 'INSERT orders'].map((s, i) =>
-      grect(0, 22 + i * 34, 150, 26, n + i) + gtext(8, 40 + i * 34, '0/' + (0x16B3F40 + n * 97 + i * 40).toString(16).toUpperCase().slice(-6) + ' ' + s)).join(''),
+      grect(0, 22 + i * 34, 180, 26, n + i) + gtext(8, 40 + i * 34, '0/' + (0x16B3F40 + n * 97 + i * 40).toString(16).toUpperCase().slice(-5) + ' ' + s)).join(''),
     // a JSONB blob
     n => gtext(0, 14, '{') + gtext(14, 38, '"theme": "dark",') + gtext(14, 60, '"alerts": {') + gtext(28, 82, '"email": true') + gtext(14, 104, '},') + gtext(14, 126, '"tags": [' + (n % 7) + ']') + gtext(0, 150, '}'),
     // an embedding
     n => gtext(0, 14, 'embedding', 'mu') + [0, 1, 2, 3, 4].map(i => grect(i * 30, 24, 26, 26, n + i)).join('') +
       gtext(0, 72, '[0.12, -0.83,') + gtext(0, 94, ' 0.41, …]') + '<path d="M10 116H140M10 116L30 104M10 116L30 128"/>' + gtext(0, 150, '<-> nearest', 'mu'),
   ];
-  const GCOLS = [{ x: 18, spd: 7, o: 0 }, { x: 1752, spd: 9, o: 3 }], GPITCH = 250, GN = 7;
+  const GCOLS = [{ x: 18, spd: 7, o: 0 }, { x: 1722, spd: 9, o: 3 }], GPITCH = 250, GN = 7;
   function groundHtml() {
     const pools = '<div class="sl-pools"><i class="pl a"></i><i class="pl b"></i><i class="pl c"></i></div>';
     if (GSTYLE === 'quiet') return pools;
@@ -737,7 +793,7 @@
       });
     });
     // the WAL tape along the bottom band, records creeping left
-    const rw = 150, gap = 16, pitch = rw + gap, off = T * 13, k0 = Math.floor(off / pitch);
+    const rw = 180, gap = 16, pitch = rw + gap, off = T * 13, k0 = Math.floor(off / pitch);
     const OPS = ['INSERT jobs', 'UPDATE jobs', 'DELETE jobs', 'COMMIT', 'INSERT orders', 'UPDATE users'];
     g.querySelectorAll('svg.sl-gs g.wal g.wr').forEach((e, i) => {
       const k = k0 + i, x = k * pitch - off;
@@ -764,6 +820,19 @@
   function prep(d) {
     if (d.__sl) return; d.__sl = true;
     d.__ov = ovNorm(d); delete d.over;   // bistro must not draw its own over rows: slate owns the overlay
+    /* data.v.pos (the 9:16 canvas, merged by core/registry.js): laid over each item BEFORE its html is built, so a page, an
+       editor or a phone is drawn at its portrait size, not resized after. drop leaves the item out (cafe.js semantics);
+       pts on a packet replaces its walk. cafe's own pos pass then finds nothing left to do. */
+    if (d.pos) {
+      const pos = d.pos; delete d.pos;
+      d.items = (d.items || []).filter(it => !(pos[it.id] && pos[it.id].drop)).map(it => {
+        const q = pos[it.id]; if (!q) return it;
+        const o = Object.assign({}, it, q);
+        if (q.pts && it.walk) { o.walk = Object.assign({}, it.walk, { pts: q.pts }); delete o.pts; if (q.x == null) { o.x = q.pts[0][0] - 14; o.y = q.pts[0][1] - 14; } }
+        if (it.k === 'page' && q.w && !q.h) delete o.h;   // re-measured for the new width below
+        return o;
+      });
+    }
     d.items = (d.items || []).map(it => {
       const KD = K[it.k]; if (!KD) {
         if (it.k === 'logo' && it.src) return Object.assign({}, it, { k: 'html', fx: it.fx || 'pop', cls: 'cf-logo ' + (it.cls || ''),
@@ -785,11 +854,16 @@
   /* the face window this frame is in, and the layout it asks for */
   function layoutOf(c) {
     const RV = (window.PROJECT && Array.isArray(PROJECT.reveals)) ? PROJECT.reveals : [];
-    const timed = c.T != null && c.T !== c.local;
+    const timed = c.timed != null ? c.timed : c.T != null && c.T !== c.local;
     const win = timed ? RV.find(r => c.T >= r.at - (r.in || 0) - .001 && c.T < r.to + (r.out || 0)) : null;
     /* the ramp of an ON window (before at, after to) is the full slide pushing over / off the face (onPush) */
     if (win && !win.split && win.over && (c.T < win.at || c.T >= win.to)) return { win, mode: 'full', push: true };
+    if (win && win.pip) return { win, mode: 'pip' };
     if (win) return { win, mode: win.split ? 'split' : win.over ? 'on' : 'full' };
+    /* a social cut's overFace capture (9:16, alpha) runs on the cut's clock, which PROJECT.reveals (VO time) cannot
+       name: a slide that carries data.over draws only its card there, never the whole diagram across the face
+       (localhost-vs-0000 best-of, "You didnt show my face at all?") */
+    if (timed && c.data.__ov && isTransparent() && GRID.canvas === 'vertical') return { win: null, mode: 'on' };
     if (timed) return { win: null, mode: 'full' };
     return { win: null, mode: c.data.split ? 'split' : c.data.__ov ? 'on' : 'full' };
   }
@@ -841,12 +915,25 @@
     if (!L.push || !isTransparent() || L.win.wipe === false) return;
     const w = L.win, into = c.T < w.at;
     let k = into ? (w.at - c.T) / (w.in || 1) : (c.T - w.to) / (w.out || 1);   // 1 = the slide covers the frame
-    k = eio(cl(k, 0, 1));
+    /* the push over the face eases OUT (laravel-rust-go preview 2, "s23 shows my face while transitioning"): the over boxes
+       end on the cut, and an ease-in-out push barely moved for its first frames, leaving the bare face for ~0.1 s */
+    k = into ? eio(cl(k, 0, 1)) : 1 - Math.pow(1 - cl(k, 0, 1), 3);
     const x = (into ? -1 : 1) * 1920 * (1 - k);
     root.classList.add('onwipe', 'wiping');
     const sg = el(c.p + 'sg'); if (sg && window.BS_groundFrame) window.BS_groundFrame(sg, c.T);   // the plate carries the deck's moving ground
     root.style.translate = x.toFixed(1) + 'px 0px';
     if (D) D.style.translate = x.toFixed(1) + 'px 0px';
+  }
+  /* view 'pip' (core/views.js): the deck stays opaque and full; over pip.ramp s after the window opens it eases to .84 about
+     the corner opposite the face box, so the box (laid by dual-render) never covers content, and back before it closes.
+     Same ease-out cubic as the box's slide. The deck-only master shows the same eased layout with an empty corner. */
+  function pipEase(root, L, c) {
+    root.style.removeProperty('scale'); root.style.removeProperty('transform-origin');
+    if (L.mode !== 'pip' || c.T == null) return;
+    const p = L.win.pip, R = p.ramp || .45, e = x => 1 - Math.pow(1 - cl(x, 0, 1), 3);
+    const k = e((c.T - L.win.at) / R) * e((L.win.to - c.T) / R), SC = p.scale || .84;
+    root.style.transformOrigin = p.corner === 'bl' ? '1840px 40px' : '80px 40px';
+    root.style.scale = (1 - (1 - SC) * k).toFixed(4);
   }
   defineTemplate('slate', {
     check: (d, def) => { prep(d); B0().check(d, def); },
@@ -863,11 +950,12 @@
          (postgres review 3: "fix all transition glitches": every cut from the face landed on a near-empty dark plate while
          the heading wiped in). Render-time only (c.T set): posters keep the slide's own data.headPre. */
       if (c.data.__hp0 === undefined) c.data.__hp0 = !!c.data.headPre;
-      c.data.headPre = c.data.__hp0 || (c.T != null && c.T !== c.local && edgeStart(c));
+      const xr = el(c.id);   // a slide that rode in on a paired push (registry XF_PAIR, class xfin) has its heading up already
+      c.data.headPre = c.data.__hp0 || ((c.timed != null ? c.timed : c.T != null && c.T !== c.local) && (edgeStart(c) || !!(xr && xr.classList.contains('xfin'))));
       B0().frame(t, c);
       /* the heading of every timed slide is up within 0.35 s (review 3, "add all necessary fixes": with the push back between
          slides, the 0.1-0.9 s headline wipe left ~0.3 s of empty plate after each push) */
-      if (c.T != null && c.T !== c.local && !c.data.headPre) { up(c.p + 'eb', seg(c.local, 0, .2)); h1In(c.p + 'h1', seg(c.local, 0, .35)); }
+      if ((c.timed != null ? c.timed : c.T != null && c.T !== c.local) && !c.data.headPre) { up(c.p + 'eb', seg(c.local, 0, .2)); h1In(c.p + 'h1', seg(c.local, 0, .35)); }
       const B = beats(c), d = c.data;
       d.items.forEach(it => { if (!it.__sl) return; const e = el(c.p + it.id); if (e) K[it.__sl].frame(c, B, kindOf(it), e); });
       const L = layoutOf(c), root = el(c.id);
@@ -879,8 +967,11 @@
         const T0 = absT(c) - c.local, end = T0 + c.screen;
         const RV = (window.PROJECT && PROJECT.reveals) || [];
         root.classList.toggle('xhold', RV.some(r => [r.at, r.to, r.at - (r.in || 0), r.to + (r.out || 0)].some(e => Math.abs(e - end) < .05)) || (L.mode !== 'full' && isTransparent()));
+        root.classList.toggle('sr', L.mode === 'split' && !!(L.win && L.win.split && L.win.split.side === 'right'));
+        root.classList.toggle('ovfade', L.mode === 'on' && !!(L.win && L.win.look === 'fade'));
         splitWipe(root, L, c);
         onPush(root, L, c);
+        pipEase(root, L, c);
       }
       if (L.mode === 'on') overFrame(c, B, d.__ov);
       dockFrame(c, L.mode);
@@ -892,6 +983,11 @@
   const promptUser = () => ((window.PROJECT && PROJECT.prompt) || 'mia@MacBook-Pro ~ % ').split('@')[0];
   const row = (cells, st, o) => X({ cells, st: st || 'pend' }, o);
   window.SL = {
+    // a theme or project adds its own kinds ({html, frame(c, B, it, e), beats?(it), fx?}) and times them with slate's helpers
+    kind: (name, def) => { K[name] = def; },
+    homeSvg: (apps, dock) => homeSvg(apps || HOME, dock || DOCK0), HOMEGEO: { COLX, ROW0, PITCH, IC, SW, SH },
+    getKind: name => K[name],
+    util: { enterAt, cl, seg, eo, eo4, f1, segLen, seedOf, rough },
     src, row,
     box: (id, x, y, w, h, html, o) => X({ id, k: 'box', x, y, w, h, html }, o),
     arrow: (id, b, pts, o) => X({ id, k: 'arrow', b, pts }, o),

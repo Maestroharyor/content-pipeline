@@ -7,7 +7,7 @@ approved. The full-resolution master is only started once the user has watched t
 npm run timeline -- --project <slug> [--lead 0.10]   # cue sheet (+ vo.json word anchors + Beats column) → timeline.json; validates
 npm run timeline -- --project <slug> --check         # rebuild without writing and report beat issues (errors exit 1)
 
-npm run sfx -- --project <slug>                      # sound effects from the beats (alive kit): re-run after every timeline change
+npm run sfx -- --project <slug>                      # sound effects from the beats (alive kit) + key clicks under every typing measured on the page: re-run after every timeline change
 
 # 1. the preview — minutes, half size, 30fps. Show it, wait for sign-off.
 npm run dual -- --project <slug> --only a --preview --source <the voiceover>   # with a splice → renders/previews/<slug>[-variant]-preview.mp4
@@ -79,7 +79,7 @@ ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_fr
   and warns when over). A `--preview` file is the review draft (1× capture halved, 30fps): never deliver it, and
   never report it as the master;
 - `npm run timeline -- --project <slug> --check` must end `timeline ok` with 0 errors. Errors: unresolved words, unknown element
-  names, `?` placeholders, an entrance after the exit starts. Warnings: speech order inside a chain, beats < 0.35 s apart,
+  names, `?` placeholders, an entrance after the exit starts, an end state that holds under 1.0 s before the push (fix: `npm run pauses -- --suggest` → PROJECT.pauses → `npm run pauses`, then timeline again). Warnings: speech order inside a chain, beats < 0.35 s apart,
   dwell below 0.9 s, rows with ≥ 2 beats and no hero, rushed console slides, audio-bed motion. Example:
   ```
   warn s05: r2 → r3 only 0.21s apart (< 0.35s)

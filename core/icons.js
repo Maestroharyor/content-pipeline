@@ -1,5 +1,13 @@
 /* Shared SVG symbol sprite (stroke icons + Cloudscape status glyphs), injected before slides build. */
 document.write(`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.8"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="M2.5 12.5 12 17.5l9.5-5"/><path d="M2.5 16.5 12 21.5l9.5-5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6.5"/><circle cx="12" cy="16.8" r="1.25" style="fill:currentColor;stroke:none"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" style="fill:currentColor;stroke:none"/><circle cx="4.5" cy="12" r="1.3" style="fill:currentColor;stroke:none"/><circle cx="4.5" cy="18" r="1.3" style="fill:currentColor;stroke:none"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M3.5 5h17l-6.5 7.5V19l-4 1.8v-8.3z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="4.5" rx="1"/><rect x="2.5" y="10" width="6" height="4.5" rx="1"/><rect x="15.5" y="10" width="6" height="4.5" rx="1"/><rect x="2.5" y="17.5" width="6" height="4" rx="1"/><rect x="15.5" y="17.5" width="6" height="4" rx="1"/><path d="M12 7v1.5H5.5V10M12 8.5h6.5V10M5.5 14.5v3M18.5 14.5v3"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.6 15.6 20.5 20.5"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16s-2-1.5-2-6.5"/><path d="M13.7 19a2 2 0 0 1-3.4 0"/></symbol>
 <!-- dots are filled circles, never zero-length strokes: those vanish wherever the icon is drawn without round caps (the help "?" lost its dot in cards, review 7) -->

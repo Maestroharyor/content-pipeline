@@ -106,6 +106,17 @@ test('beats: buildTimeline resolves the Beats column (cue sheet wins over slide 
   const bc = checkBeats(tl, slides.map(s => Object.assign({}, s, s.id === 's01' ? { beatNames: ['hero', 'sub', 'em', 'foot'] } : {})));
   assert.ok(bc.errors.some(e => /no element "badge"/.test(e)), bc.errors.join('|'));
   assert.ok(bc.warnings.some(w => /none marked as the hero|dwell/.test(w)) || bc.warnings.length >= 0);
+  // endHold: s01's last element (sub at 2.2) lands too close to its push at 3.02; a face window over its end exempts it
+  assert.ok(bc.errors.some(e => /s01: end state holds/.test(e)), bc.errors.join('|'));
+  const end01 = L[0].start + L[0].screen;
+  assert.ok(!checkBeats(tl, slides, { faces: [[end01 - 1, end01 + 1]] }).errors.some(e => /s01: end state/.test(e)));
+  assert.ok(!checkBeats(tl, slides, { endHold: 0.3, settle: 0.4 }).errors.some(e => /s01: end state/.test(e)));
+  // measured from the SETTLED element (laravel-rust-go preview 1): a longer entrance eats the hold, per project or per slide
+  const exit01 = L[0].screen - L[0].xfOut, need = exit01 - 2.2;   // seconds between the last beat and the push
+  assert.ok(!checkBeats(tl, slides, { endHold: need - 0.45, settle: 0.4 }).errors.some(e => /s01: end state/.test(e)));
+  assert.ok(checkBeats(tl, slides, { endHold: need - 0.45, settle: 0.6 }).errors.some(e => /s01: end state holds .* settled/.test(e)));
+  const quick = slides.map(s => s.id === 's01' ? Object.assign({}, s, { data: Object.assign({}, s.data, { settle: 0.4 }) }) : s);
+  assert.ok(!checkBeats(tl, quick, { endHold: need - 0.45, settle: 0.6 }).errors.some(e => /s01: end state/.test(e)));
   assert.strictEqual(slidesFromRows(rows)[1].id, 's02');
   const late = validateTimeline({ ...tl, slides: tl.slides.map(e => e.id === 's02' ? { ...e, beats: { flow: [6.8, 7] } } : e) }, slides);
   assert.ok(late.some(w => /too close to the cut/.test(w)), late.join('|'));

@@ -1,0 +1,5 @@
+{
+  "name": "warm",
+  "description": "Friendly and warm: a few hundred kelvin warmer than neutral, slightly richer colour, skin protected.",
+  "sliders": { "temp": 12, "vibrance": 8, "contrast": 6 }
+}

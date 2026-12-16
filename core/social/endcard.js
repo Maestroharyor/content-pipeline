@@ -32,6 +32,8 @@
   .ec-play{position:absolute;left:50%;top:50%;width:150px;height:104px;margin:-52px 0 0 -75px;border-radius:30px;background:#FF0033;
     display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(0,0,0,.45)}
   .ec-play:after{content:'';border-left:44px solid #fff;border-top:26px solid transparent;border-bottom:26px solid transparent;margin-left:10px}
+  /* .ec-ch sits two 46 px lines under the title: a title past ~66 characters (docker-vs-kubernetes, 72) wraps to three and
+     runs into it, so it steps down to 38 px and stays on two */
   .ec-t{position:absolute;left:${TX}px;width:${TW}px;top:${TY + TH + 44}px;font:700 46px/1.2 ID;color:var(--tx)}
   .ec-ch{position:absolute;left:${TX}px;width:${TW}px;top:${TY + TH + 186}px;font:600 34px Inter;color:var(--tx2)}
   .ec-url{position:absolute;left:0;width:${W}px;top:${TY + TH + 290}px;display:flex;justify-content:center}
@@ -46,7 +48,7 @@
 <div class="ec-eb" id="${p}eb">Watch the full video</div>
 <div class="ec-h" id="${p}h">on <img src="${logo('youtube', true)}" alt="YouTube"> YouTube</div>
 <div class="ec-th" id="${p}th"><img src="${passet('yt-thumb.jpg')}" alt=""><div class="ec-bar" id="${p}bar"></div><div class="ec-play" id="${p}pl"></div></div>
-<div class="ec-t" id="${p}t">${d.ytTitle}</div>
+<div class="ec-t" id="${p}t"${String(d.ytTitle).length > 66 ? ' style="font-size:38px"' : ''}>${d.ytTitle}</div>
 <div class="ec-ch" id="${p}ch">LifeTech Facts · @lifetechfacts</div>
 <div class="ec-url" id="${p}url"><span><i></i>${d.ytUrl}</span></div>${d.next ? `<div class="ec-nx" id="${p}nx"><span><b>Next:</b> ${d.next}</span></div>` : ''}`;
     },

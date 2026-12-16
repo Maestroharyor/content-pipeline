@@ -241,3 +241,6 @@
 .canvas-vertical .cf-rcpt .rr > span:first-child{display:none}
 .canvas-vertical .cf-rcpt .rh{letter-spacing:0}
 .canvas-vertical .cf-card .wh{width:104px;height:104px}
+/* cls 'cx' on any world item: its x is its centre (a pill centred under a block; docker-vs-kubernetes review 1: "Always
+   centralize or align when needed"). `translate` composes with the entrance transforms. */
+.cf-world > .cx{translate:-50% 0}

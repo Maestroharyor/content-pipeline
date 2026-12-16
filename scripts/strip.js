@@ -19,7 +19,8 @@ async function main() {
   if (errors.length) { console.error(errors.join('\n')); await browser.close(); process.exit(1); }
   const wanted = !args.slide.length || args.slide.includes('all') ? slides : slides.filter(s => args.slide.some(k => k === s.id || k === s.slug || s.slug.startsWith(k)));
   const outDir = path.join(cfg.outputDir, 'strip'); fs.mkdirSync(outDir, { recursive: true });
-  const tmp = path.join(cfg.frameDir, 'strip'); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
+  const tmp = path.join(cfg.frameDir, 'strip-' + process.pid);   // own folder per run, so strips can run in parallel
+  fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
   const stage = await page.$('#stage');
   const tileW = cfg.canvas === 'vertical' ? 216 : 384;
   const timed = args.noTimed ? false : (args.timed || slides.some(s => s.start != null));   // with a timeline: sample the slide's real window

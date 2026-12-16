@@ -45,21 +45,23 @@ function loadProject(slugOrDir, opts = {}) {
     if (!P[opts.variant]) throw new Error(`project.js has no "${opts.variant}" block (--variant ${opts.variant})`);
     Object.assign(P, P[opts.variant]); P.variant = opts.variant;
   }
+  require('../core/views').normalizeProject(P);   // named views (pip, split-right, overlay-fade …) → plain reveal flags
   P.canvas = P.canvas || 'vertical';
   if (!CANVAS[P.canvas]) throw new Error('unknown canvas ' + P.canvas);
   return { dir, project: P };
 }
 /* every engine script a project index.html loads, in order (managed by syncIndex so adding a core file is a one-line change) */
-const CORE_SCRIPTS = ['grid.js', 'timeline.js', 'bg.js', 'anim.js', 'components/aws-console.js', 'components/cost-chart.js', 'components/vpc-diagram.js',
-  'components/misc.js', 'components/cast.js', 'components/fx.js', 'components/subscribe.js', 'components/figure.js', 'brand.js', 'captions.js', 'registry.js', 'overlay.js', 'templates/_shared.js', 'templates/title.js', 'templates/statement.js',
+const CORE_SCRIPTS = ['icons/material-files.js', 'views.js', 'grid.js', 'timeline.js', 'bg.js', 'anim.js', 'components/aws-console.js', 'components/cost-chart.js', 'components/vpc-diagram.js',
+  'components/misc.js', 'components/cast.js', 'components/fx.js', 'components/subscribe.js', 'components/figure.js', 'components/td.js', 'brand.js', 'captions.js', 'registry.js', 'overlay.js', 'templates/_shared.js', 'templates/title.js', 'templates/statement.js',
   'templates/compare.js', 'templates/list.js', 'templates/logos.js', 'templates/code.js', 'templates/console.js', 'templates/chart.js',
   'templates/checklist.js', 'templates/diagram.js', 'templates/cards.js', 'templates/hop.js', 'templates/anatomy.js', 'templates/tree.js',
   'templates/rail.js', 'templates/lanes.js', 'templates/app.js', 'templates/map.js', 'templates/bench.js', 'templates/talk.js', 'templates/providers.js', 'templates/meter.js', 'templates/term.js', 'templates/pipeline.js', 'templates/tiers.js', 'templates/matrix.js', 'templates/stackcode.js', 'templates/quota.js',
-  'templates/desk.js', 'templates/cabinet.js', 'templates/budget.js', 'templates/flow.js', 'templates/swap.js', 'templates/crash.js', 'templates/noc.js', 'templates/recover.js', 'templates/gap.js', 'templates/wire.js', 'templates/chat.js', 'templates/xray.js', 'templates/bakery.js', 'templates/prep.js', 'templates/trail.js', 'templates/redline.js', 'templates/warehouse.js', 'templates/board.js', 'templates/cafe.js', 'templates/plan.js', 'templates/bistro.js', 'templates/gitgraph.js', 'templates/signed.js', 'templates/heap.js', 'templates/slate.js', 'templates/studio.js', 'templates/outro.js'];
+  'templates/desk.js', 'templates/cabinet.js', 'templates/budget.js', 'templates/flow.js', 'templates/swap.js', 'templates/crash.js', 'templates/noc.js', 'templates/recover.js', 'templates/gap.js', 'templates/wire.js', 'templates/chat.js', 'templates/xray.js', 'templates/bakery.js', 'templates/prep.js', 'templates/trail.js', 'templates/redline.js', 'templates/warehouse.js', 'templates/board.js', 'templates/cafe.js', 'templates/plan.js', 'templates/bistro.js', 'templates/gitgraph.js', 'templates/signed.js', 'templates/heap.js', 'templates/slate.js', 'templates/drafting.js', 'templates/doorway.js', 'templates/twilight.js', 'templates/quay.js', 'templates/sediment.js', 'templates/folio.js', 'templates/concourse.js', 'templates/chalk.js', 'templates/studio.js', 'templates/galley.js', 'templates/papertill.js', 'templates/glide-kit.js', 'templates/glide.js', 'templates/broadcast.js', 'templates/glass.js', 'templates/keyring.js', 'templates/nightride.js', 'templates/market.js', 'templates/interchange.js', 'templates/tracer.js', 'templates/outro.js'];
 /* relative to the project folder: ../../core for projects/<slug>, ../../../core for a nested one (projects/<slug>/social) */
 const coreBlock = dir => '<!-- core:start (managed by the renderer: engine scripts in load order) -->\n' +
   CORE_SCRIPTS.map(f => `<script src="${path.relative(dir, ROOT).split(path.sep).join('/')}/core/${f}"></script>`).join('\n') + '\n<!-- core:end -->';
-const slidesBlock = files => '<!-- slides:start (managed by the renderer: every slides/*.js in numeric order) -->\n' +
+const slidesBlock = (files, pages) => '<!-- slides:start (managed by the renderer: every slides/*.js in numeric order) -->\n' +
+  (pages ? '<script src="assets/pages/pages.js"></script>\n' : '') +   // npm run capture: window.PAGES, the phrase rects slides highlight
   files.map(f => `<script src="slides/${f}"></script>`).join('\n') + '\n<!-- slides:end -->';
 /* keep the managed blocks of index.html in sync: core scripts and slides/*.js (name order = deck order).
    An index.html without core markers (pre-timeline projects) is rebuilt from the skeleton, keeping its <title>. */
@@ -82,7 +84,7 @@ function syncIndex(dir) {
     const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || path.basename(dir);
     html = fs.readFileSync(path.join(ROOT, 'core', 'skeleton', 'index.html'), 'utf8').replace('__TITLE__', title);
   }
-  const out = html.replace(/<!-- core:start[\s\S]*?<!-- core:end -->/, coreBlock(dir)).replace(/<!-- slides:start[\s\S]*?<!-- slides:end -->/, slidesBlock(files));
+  const out = html.replace(/<!-- core:start[\s\S]*?<!-- core:end -->/, coreBlock(dir)).replace(/<!-- slides:start[\s\S]*?<!-- slides:end -->/, slidesBlock(files, fs.existsSync(path.join(dir, 'assets', 'pages', 'pages.js'))));
   if (out !== fs.readFileSync(idx, 'utf8')) fs.writeFileSync(idx, out);
   return files;
 }

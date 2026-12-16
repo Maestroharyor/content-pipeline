@@ -121,6 +121,9 @@ img{display:block}
 .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none;z-index:8}
 .cur{position:absolute;z-index:60;width:44px;height:44px;opacity:0}
 .cur svg{width:44px;height:44px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.cur .hd{display:none}
+.cur.hand .ar{display:none}
+.cur.hand .hd{display:block;margin-left:-17px}   /* fingertip (x 0 of its -9..14 viewBox) on the arrow tip */
 .shim{position:absolute;top:0;bottom:0;width:220px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.30),transparent);opacity:0}
 .x-mark{position:absolute;overflow:visible}
 .x-mark path{fill:none;stroke:var(--rose);stroke-width:10;stroke-linecap:round}
@@ -250,7 +253,8 @@ img{display:block}
    content stacked small over the shirt and ending by 1480 (captions burn in from 1560), short fades so the face shows, a fade top and bottom so both read on any frame, the face clear between. A theme with
    its own 9:16 over-face look (arena .ovl) overrides these. !important beats the geometry vcenter and vfit write inline. */
 #stage.transparent.canvas-vertical .slide:is(.ovs,.ovl)::before{content:"";position:absolute;inset:0;z-index:0;
-  background:linear-gradient(to bottom,rgba(6,5,10,.78) 0,rgba(6,5,10,.45) 14%,transparent 22%,transparent 62%,rgba(6,5,10,.6) 70%,rgba(6,5,10,.82) 80%)}
+  background:linear-gradient(to bottom,rgba(6,5,10,.78) 0,rgba(6,5,10,.45) 14%,transparent 22%,transparent var(--ovs-low,62%),rgba(6,5,10,.6) calc(var(--ovs-low,62%) + 8%),rgba(6,5,10,.82) calc(var(--ovs-low,62%) + 18%))}
+/* --ovs-low: the lower reading fade starts under the chin when the social cut passes the measured face (VARS.faceBot, core/templates/slate.js) */
 #stage.transparent.canvas-vertical .slide:is(.ovs,.ovl) .eyebrow{left:60px!important;top:236px!important;width:880px!important;text-align:left;justify-content:flex-start}
 #stage.transparent.canvas-vertical .slide:is(.ovs,.ovl) .h1{left:60px!important;top:278px!important;width:880px!important;text-align:left;font-size:72px;line-height:1.04;text-shadow:0 4px 24px rgba(0,0,0,.6)}
 #stage.transparent.canvas-vertical .slide:is(.ovs,.ovl) .content{left:60px!important;top:auto!important;bottom:440px!important;width:880px!important;scale:.86;transform-origin:0 100%;transform:none!important}

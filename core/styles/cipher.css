@@ -1,0 +1,182 @@
+/* "cipher" theme (PROJECT.theme = 'cipher'), built for projects/encryption-vs-hashing (look gate 2026-12-08: A "Rotor
+   room" as the one theme, B "Folded paper" as the data object; the references are projects/encryption-vs-hashing-looks
+   slides 01 and 02).
+   One ground on every slide: dark blue-black brushed steel with machined panel seams that drift, a faint cyan light band
+   sweeping across, a cool bloom and a vignette. Machines, chrome and chips are the rotor room's: steel housings, cipher
+   rotors with engraved letters and a cyan (encryption) or violet (hashing) backlight, solid tinted chips with a filled
+   icon tile. Data is paper: a cream note for plaintext, blue security-envelope paper for ciphertext (a sealed packet),
+   a violet embossed plate for a hash.
+   Motion: TURN for the machines and chrome (things turn into place on a detent, damped settle; values roll glyph by glyph
+   like rotor letters; rotors step per character) and FOLD for the paper (notes unfold along a crease, encryption folds the
+   note shut into a sealed packet, hashing crumples it and a press stamps it flat).
+   Blue = encryption, violet = hashing, green = success, red = blocked.
+   Drawing code is window.CX in the project's kit.js; this sheet styles it. Cast and sticker styles are copied from
+   lanes.css (bottom of this file). */
+
+.theme-cipher{
+  --bg0:#070C16; --bg1:#0D1628; --bg2:#132238; --bd:#24375A; --bd2:#3A5072;
+  --tx:#EEF5FF; --tx2:#A9BCD8; --tx3:#7F93B4;
+  --teal:#5EE6D0; --violet:#A78BFA; --green:#34D399; --rose:#FB7185; --amber:#F2B33D; --blue:#38BDF8; --orange:#FF9F43;
+  --xb:#38BDF8; --xbl:#7DD3FC; --xv:#8B5CF6; --xvl:#C4B5FD; --xg:#34D399; --xr:#FB7185;
+  --paper:#F4EEDF; --ink:#1B2140;
+}
+#stage.theme-cipher{background:#070C16}
+#stage.theme-cipher.transparent{background:transparent}   /* alpha captures (dual's caption layer, over windows) must stay clear */
+
+/* ---------- the ground (kit.js installs it into .bgfx; base.css hides .bgfx in alpha captures) ---------- */
+#stage.theme-cipher .bgfx{background:#070C16;overflow:hidden}
+#stage.theme-cipher .bgfx > *{position:absolute;left:0;top:0;pointer-events:none}
+#stage.theme-cipher .bgfx .cxg-brush{left:-40px;top:-40px;width:1160px;height:2000px;
+  background:repeating-linear-gradient(0deg,rgba(150,180,230,.035) 0 1px,transparent 1px 3px,rgba(0,0,0,.18) 3px 4px,transparent 4px 7px)}
+#stage.theme-cipher .bgfx .cxg-sweep{top:-340px;width:520px;height:2600px;
+  background:linear-gradient(90deg,rgba(125,211,252,0),rgba(125,211,252,.07) 50%,rgba(125,211,252,0))}
+
+/* ---------- headings ---------- */
+#stage.theme-cipher .eyebrow.cx-eb{left:60px;top:236px;height:48px;display:flex;align-items:center;gap:16px;font:800 34px/1 ID,Inter,sans-serif;
+  letter-spacing:.01em;text-transform:none;color:var(--xbl);transform-origin:0 50%}
+#stage.theme-cipher .eyebrow.cx-eb.t-v{color:var(--xvl)}
+#stage.theme-cipher .eyebrow.cx-eb b{width:48px;height:48px;border-radius:12px;background:var(--xb);display:flex;align-items:center;justify-content:center;flex:none}
+#stage.theme-cipher .eyebrow.cx-eb.t-v b{background:var(--xvl)}
+#stage.theme-cipher .h1.cx-h1{left:60px;top:300px;width:880px;font:800 var(--cx-h1,76px)/1.05 ID,Inter,sans-serif;color:var(--tx);letter-spacing:-.02em;
+  perspective:700px;white-space:nowrap}
+#stage.theme-cipher .h1.cx-h1 em{color:var(--xb);background:none}
+#stage.theme-cipher .h1.cx-h1.t-v em{color:var(--violet)}
+#stage.theme-cipher .h1.cx-h1 .cx-w{display:inline-block;transform-origin:50% 100%;backface-visibility:hidden}
+#stage.theme-cipher .caps{width:max-content}   /* the base box wraps a lone word at 540px (caption-box-wrap rule) */
+
+/* the scene block: one full-stage .content (so fx.js shake moves the scene, not the heading); no .rel, so vcenter leaves it */
+.cx-scene.content{left:0;top:0;width:1080px;height:1920px}
+
+/* ---------- rolling cells: one glyph per cell, two stacked glyphs slide like a rotor letter stepping ---------- */
+.cx-cells{display:flex}
+.cx-c{position:relative;display:inline-block;overflow:hidden;flex:none;height:1.4em;line-height:1.4em;font-family:JB,monospace;font-weight:700;width:.6em}
+.cx-c i{position:absolute;left:0;top:0;width:100%;height:100%;font-style:normal;text-align:center;white-space:pre}
+.cx-c.s48{font-size:48px} .cx-c.s40{font-size:40px} .cx-c.s36{font-size:36px} .cx-c.s34{font-size:34px} .cx-c.s30{font-size:30px} .cx-c.s28{font-size:28px}
+
+/* ---------- icon tiles, chips, pills, slots ---------- */
+.cx-chip{position:absolute;height:62px;border-radius:12px;background:#1B3A63;display:flex;align-items:center;gap:14px;padding:0 20px 0 8px;box-sizing:border-box;
+  font:700 30px/1 Inter,sans-serif;color:var(--tx);white-space:nowrap;box-shadow:0 0 0 2px rgba(56,189,248,.25),0 10px 22px rgba(0,0,0,.5);transform-origin:50% 50%}
+.cx-chip b,.cx-pill b,.cx-hk-it b{width:44px;height:44px;border-radius:10px;background:var(--xb);display:flex;align-items:center;justify-content:center;flex:none}
+.cx-chip .mono,.cx-pill .mono{font-family:JB,monospace}
+.cx-chip.t-v{background:#33246E;box-shadow:0 0 0 2px rgba(167,139,250,.3),0 10px 22px rgba(0,0,0,.5)} .cx-chip.t-v b{background:var(--xvl)}
+.cx-chip.t-g{background:#0F3D2F;color:#D1FAE5;box-shadow:0 0 0 2px rgba(52,211,153,.3),0 10px 22px rgba(0,0,0,.5)} .cx-chip.t-g b{background:var(--xg)}
+.cx-chip.t-r{background:#4A1420;color:#FFE4E8;box-shadow:0 0 0 2px rgba(251,113,133,.3),0 10px 22px rgba(0,0,0,.5)} .cx-chip.t-r b{background:var(--xr)}
+.cx-pill{position:absolute;height:60px;border-radius:30px;background:#0F3D2F;display:flex;align-items:center;gap:14px;padding:0 26px 0 8px;box-sizing:border-box;
+  font:700 30px/1 Inter,sans-serif;color:#D1FAE5;white-space:nowrap;box-shadow:0 10px 22px rgba(0,0,0,.45);transform-origin:0 50%}
+.cx-pill.cx{translate:-50% 0;transform-origin:50% 50%}
+.cx-pill b{width:46px;height:46px;border-radius:23px;background:var(--xg)}
+.cx-pill.t-b{background:#17355C;color:#E0F2FE} .cx-pill.t-b b{background:var(--xb)}
+.cx-pill.t-v{background:#3B2A78;color:#F1EDFF} .cx-pill.t-v b{background:var(--xvl)}
+.cx-pill.t-r{background:#4A1420;color:#FFE4E8} .cx-pill.t-r b{background:var(--xr)}
+.cx-pill.t-s{background:#1A2940;color:var(--tx)} .cx-pill.t-s b{background:#8FA6CC}
+.cx-slot{position:absolute;border-radius:14px;background:#060C17;box-shadow:inset 0 3px 8px rgba(0,0,0,.7)}
+.cx-slot.empty{display:flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;border:2px dashed #3A5072;
+  font:700 28px/1 Inter,sans-serif;color:var(--tx2);white-space:nowrap}
+.cx-slot.empty svg{flex:none}
+
+/* ---------- the rotor machine ---------- */
+.cx-hs{position:absolute;border-radius:24px;background:linear-gradient(180deg,#16243A 0%,#0E1828 60%,#0B1422 100%);transform-origin:50% 0;
+  box-shadow:inset 0 2px 0 rgba(170,210,255,.16),inset 0 -2px 0 rgba(0,0,0,.5),0 24px 40px rgba(0,0,0,.55)}
+.cx-hs svg.cx-rot{position:absolute;left:0;top:0;overflow:visible}
+.cx-rim{font:700 28px JB,monospace;fill:#DCE9FB}
+.cx-rimd{font:700 28px JB,monospace;fill:#02060D}
+.cx-mode{position:absolute;height:54px;display:flex;align-items:center;justify-content:center;gap:10px}
+.cx-mode .cx-c{color:var(--xbl)}
+
+/* ---------- paper: a note, the foldable packet, the crumpled ball, the embossed plate ---------- */
+.cx-persp{position:absolute;perspective:1700px;perspective-origin:50% 40%}
+.cx-paper{background:linear-gradient(160deg,#F7F2E6 0%,#EDE5D3 60%,#E2D8C2 100%)}
+.cx-envl{background:linear-gradient(160deg,#2C5BE0 0%,#2350D0 55%,#1C42B4 100%)}
+.cx-envl::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.055) 0 2px,rgba(255,255,255,0) 2px 11px),repeating-linear-gradient(45deg,rgba(10,20,80,.10) 0 2px,rgba(0,0,0,0) 2px 11px)}
+.cx-vio{background:linear-gradient(160deg,#5634C4 0%,#4A2BAE 55%,#3D2394 100%)}
+.cx-note{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:8px;transform-origin:50% 0;
+  box-shadow:0 14px 28px rgba(2,4,22,.5),0 2px 0 rgba(255,255,255,.4) inset}
+.cx-tag{position:absolute;left:18px;height:54px;padding:0 18px;border-radius:10px;background:#DDD0B2;display:flex;align-items:center;
+  font:700 28px/1 JB,monospace;color:#3A2F17;white-space:nowrap}
+.cx-val{position:absolute;display:flex;color:var(--ink)}
+.cx-caret{position:absolute;width:5px;border-radius:2px;background:#2350D0;opacity:0}
+.cx-sh{position:absolute;inset:0;background:#05081F;opacity:0;pointer-events:none;border-radius:inherit}
+.cx-pk,.cx-half,.cx-flap{position:absolute;transform-style:preserve-3d}
+.cx-pk{left:0;top:0;width:100%;height:100%;transform-origin:50% 0}
+.cx-half{left:0;top:0;width:100%;height:50%}
+.cx-flap{left:0;top:50%;width:100%;height:50%;transform-origin:50% 0}
+.cx-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.cx-half .cx-face{border-radius:8px 8px 0 0;box-shadow:0 14px 28px rgba(2,4,22,.5),0 2px 0 rgba(255,255,255,.45) inset}
+.cx-flap .cx-face.fr{border-radius:0 0 8px 8px;box-shadow:inset 0 3px 0 rgba(90,80,60,.22);background:linear-gradient(180deg,#E6DDC9 0%,#EEE7D6 30%,#E4DAC5 100%)}
+.cx-flap .cx-face.bk{transform:rotateX(180deg);border-radius:8px}
+.cx-rule{position:absolute;left:28px;right:28px;height:2px;background:rgba(80,100,170,.16)}
+
+.cx-flap .cx-val{color:#FFFFFF;text-shadow:0 1px 0 rgba(5,15,70,.6)}
+.cx-btag{position:absolute;left:18px;height:44px;padding:0 14px;border-radius:10px;background:rgba(6,16,70,.55);display:flex;align-items:center;gap:10px;
+  font:700 28px/1 JB,monospace;color:#E6EEFF;white-space:nowrap}
+.cx-ok{position:absolute;width:52px;height:52px;border-radius:50%;background:#1F9D57;display:flex;align-items:center;justify-content:center;opacity:0}
+.cx-seal,.cx-ball,.cx-arw,.cx-x{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.cx-tray{position:absolute;border-radius:18px;background:#060C17;box-shadow:inset 0 4px 12px rgba(0,0,0,.75),0 0 0 2px #17243A}
+.cx-tray .cx-tq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:18px;font:700 30px/1 Inter,sans-serif;color:var(--tx2)}
+.cx-tray .cx-tq b{width:64px;height:64px;border-radius:14px;background:#17243A;color:var(--tx);display:flex;align-items:center;justify-content:center;font:900 44px/1 ID,Inter,sans-serif}
+.cx-plate{position:absolute;border-radius:14px;transform-origin:50% 50%;
+  box-shadow:0 18px 34px rgba(2,4,22,.55),inset 0 3px 0 rgba(255,255,255,.16),inset 0 -4px 0 rgba(0,0,0,.25)}
+.cx-plate .cx-ptop{position:absolute;left:24px;top:18px;height:56px;display:flex;align-items:center;gap:14px;font:700 28px/1 JB,monospace;color:#E9E1FF;white-space:nowrap}
+.cx-plate .cx-val{color:#F3EEFF;text-shadow:0 -1px 0 rgba(10,0,40,.55),0 1px 0 rgba(255,255,255,.18)}
+.cx-press{position:absolute;border-radius:0 0 14px 14px;background:linear-gradient(180deg,#2B3B57 0%,#3E5274 70%,#24324B 100%);
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.45),0 14px 24px rgba(0,0,0,.55)}
+.cx-press::before{content:'';position:absolute;left:18px;right:18px;bottom:12px;height:10px;border-radius:5px;
+  background:repeating-linear-gradient(90deg,#1A263B 0 10px,#4B6286 10px 14px)}
+
+/* ---------- solid card, error dialog ---------- */
+.cx-card{position:absolute;box-sizing:border-box;border-radius:20px;background:linear-gradient(180deg,#152339,#0E1A2C);
+  box-shadow:inset 0 2px 0 rgba(160,200,255,.14),0 18px 36px rgba(0,0,0,.5)}
+.cx-err{position:absolute;box-sizing:border-box;border-radius:18px;background:#1B0E14;overflow:hidden;transform-origin:50% 0;
+  box-shadow:0 0 0 2px #7F1D2D,0 26px 50px rgba(0,0,0,.65)}
+.cx-err .cx-ebar{margin:8px 8px 0;border-radius:12px;height:60px;background:#2A141C;display:flex;align-items:center;gap:10px;padding:0 18px;box-sizing:border-box}
+.cx-err .cx-ebar i{width:16px;height:16px;border-radius:8px;background:#FF5F57;display:block} .cx-err .cx-ebar i:nth-child(2){background:#FEBC2E} .cx-err .cx-ebar i:nth-child(3){background:#28C840}
+.cx-err .cx-ebar span{margin-left:12px;font:700 28px/1 JB,monospace;color:#D9C2CA}
+.cx-err .cx-ebd{display:flex;align-items:center;gap:22px;padding:22px 26px 26px}
+.cx-err .cx-ebd > b{width:72px;height:72px;border-radius:36px;background:var(--xr);display:flex;align-items:center;justify-content:center;flex:none}
+.cx-err .cx-et{font:800 40px/1.1 ID,Inter,sans-serif;color:#FFE4E8;white-space:nowrap}
+.cx-err .cx-es{margin-top:10px;font:700 28px/1.2 JB,monospace;color:#FDA4AF;white-space:nowrap}
+
+/* ---------- the overlay-box hook card (CX.hook): ONE solid steel card over the face ---------- */
+.cx-hook{position:absolute;left:60px;width:880px;box-sizing:border-box;padding:22px 28px 26px;border-radius:24px;z-index:4;
+  background:linear-gradient(180deg,#14223A 0%,#0C1628 100%);box-shadow:inset 0 2px 0 rgba(160,200,255,.18),0 0 0 2px #24375A,0 20px 44px rgba(0,0,0,.6);transform-origin:50% 0}
+.cx-hook .cx-hk-eb{display:flex;align-items:center;gap:14px;height:44px;font:700 30px/1 JB,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--xbl)}
+.cx-hook .cx-hk-eb b{width:44px;height:44px;border-radius:10px;background:var(--xb);display:flex;align-items:center;justify-content:center}
+.cx-hook .cx-hk-h{margin-top:12px;font:800 72px/1.05 ID,Inter,sans-serif;letter-spacing:-.025em;color:#FFFFFF;white-space:nowrap}
+.cx-hook .cx-hk-h em{font-style:normal;color:var(--xbl)}
+.cx-hook .cx-hk-row{position:relative;margin-top:14px;height:82px;border-radius:16px;background:#060C17;box-shadow:inset 0 3px 8px rgba(0,0,0,.7);
+  display:flex;align-items:center;justify-content:space-evenly}
+.cx-hk-it{height:62px;border-radius:14px;display:flex;align-items:center;gap:14px;padding:0 24px 0 12px;font:700 32px/1 Inter,sans-serif;color:var(--tx);
+  white-space:nowrap;transform-origin:50% 50%;opacity:0}
+.cx-hk-it.t-b{background:#1B3A63;box-shadow:0 0 0 2px rgba(56,189,248,.3)}
+.cx-hk-it.t-v{background:#33246E;box-shadow:0 0 0 2px rgba(167,139,250,.35)} .cx-hk-it.t-v b{background:var(--xvl)}
+.cx-hk-it.q{width:62px;padding:0;justify-content:center;background:#24375A;font:900 40px/1 ID,Inter,sans-serif;color:#FFFFFF}
+
+/* ---------- over windows: only the hook card (and stickers / confetti) show over the face ---------- */
+#stage.theme-cipher.transparent .slide.ovs::before{display:none}   /* the card is opaque; base's dark scrim would dim the face */
+#stage.theme-cipher.transparent .slide.ovs > :not(.cx-hook):not(.fx-emoji):not(.fx-burst){visibility:hidden}
+
+/* ---------- cast: characters on sticker cards, speech bubbles (copied from lanes.css) ---------- */
+.cst{position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:6;transform-origin:50% 100%}
+.cst-card{border-radius:26px;background:#F4F1EA;border:4px solid var(--cc,#F4F1EA);overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,.55);display:grid;place-items:end center}
+.cst-card img{width:100%;height:100%}
+.cst b{font:700 28px JB;letter-spacing:.06em;color:#0B0D12;background:var(--cc,#F4F1EA);border-radius:5px;padding:5px 10px;
+  white-space:nowrap;margin-top:-26px;position:relative}
+.cst.b{--cc:var(--blue)} .cst.o{--cc:var(--orange)} .cst.v{--cc:var(--violet)} .cst.t{--cc:var(--teal)} .cst.g{--cc:var(--green)}
+.bub{position:absolute;z-index:7;padding:18px 24px;border-radius:20px;background:#FFFFFF;color:#0B0D12;
+  font:700 28px Inter;line-height:1.3;box-shadow:0 16px 36px rgba(0,0,0,.5);opacity:0}
+.bub::after{content:'';position:absolute;width:0;height:0;border:14px solid transparent}
+.bub.tail-l{transform-origin:0 50%} .bub.tail-l::after{left:-22px;top:calc(50% - 14px);border-right-color:#fff;border-left:10px solid transparent}
+.bub.tail-r{transform-origin:100% 50%} .bub.tail-r::after{right:-22px;top:calc(50% - 14px);border-left-color:#fff;border-right:10px solid transparent}
+.bub.tail-d{transform-origin:30% 100%} .bub.tail-d::after{left:36px;bottom:-26px;border-top-color:#fff}
+.bub.tail-u{transform-origin:30% 0} .bub.tail-u::after{left:36px;top:-26px;border-bottom-color:#fff}
+.bub code{font:700 28px JB;background:#EEF1F6;border-radius:4px;padding:1px 6px}
+.bub em{font-style:normal;color:#0A6FA8}
+.bub.o em{color:#C2410C} .bub.v em{color:#6D28D9} .bub.t em{color:#0F766E}
+/* slide fx (core/components/fx.js) */
+.fx-emoji{position:absolute;z-index:50;opacity:0;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.fx-emoji img{width:100%;height:100%;display:block}
+.fx-burst{position:absolute;z-index:49;width:0;height:0;pointer-events:none}
+.fx-burst i{position:absolute;left:-7px;top:-5px;width:14px;height:10px;border-radius:3px;opacity:0}
+.fx-burst b{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;border:4px solid rgba(61,220,151,.9);opacity:0}

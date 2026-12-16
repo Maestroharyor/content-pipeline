@@ -93,6 +93,22 @@ function levelTo(cleaned, dst, lufs, expand) {
   const m = JSON.parse(r.stderr.slice(r.stderr.lastIndexOf('{'), r.stderr.lastIndexOf('}') + 1));
   const measured = `measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}`;
   ff(['-i', cleaned, '-af', `${pre},loudnorm=${target}:${measured}:linear=true`, '-ar', '48000', '-c:a', 'pcm_s24le', dst]);
+  // linear loudnorm stops short when the gain would push a peak past -1.5 dBTP (encryption-vs-hashing landed at -15.7):
+  // the missing gain goes on with a limiter at -1.5 dB run at 4x the rate (so it holds true peaks, not just samples); the
+  // limiter eats some of that gain, so the gain is re-aimed from the loudnorm output until it lands within 0.3 LU
+  let short = lufs - integratedLufs(dst);
+  if (short > 0.5) {
+    const tmp = dst.replace(/\.wav$/, '.short.wav');
+    fs.renameSync(dst, tmp);
+    let gain = short;
+    for (let i = 0; i < 3 && short > 0.3; i++) {
+      ff(['-i', tmp, '-af', `aresample=192000,volume=${gain.toFixed(2)}dB,alimiter=limit=0.84:attack=1:release=60:level=disabled,aresample=48000`,
+        '-c:a', 'pcm_s24le', dst]);
+      short = lufs - integratedLufs(dst);
+      gain += short;
+    }
+    fs.rmSync(tmp);
+  }
   return integratedLufs(dst).toFixed(1);
 }
 

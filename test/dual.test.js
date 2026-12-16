@@ -106,3 +106,29 @@ test('muteExpr silences B\'s effects only where the face is alone, in the part\'
   assert.strictEqual(muteExpr(chunks, 5, 40), 'between(t,5.45,10)+between(t,25,29)');
   assert.strictEqual(muteExpr(chunks.slice(0, 2), 0, 11), null);
 });
+
+test('a split that ends where a pip starts morphs into it, and a pip that ends where an overlay starts grows into it', () => {
+  const split = { at: 0, to: 10, in: 0, out: 0, over: true, split: { x: .5, zoom: 1, y: 0, wipe: true, side: 'left' } };
+  const pip = { at: 10, to: 20, pip: { shape: 'round', corner: 'bl', size: 340, margin: 40, x: .5, y: .5, crop: .7, ramp: .45 } };
+  const on = { at: 20, to: 30, in: 0, out: 0, over: true, on: true };
+  const cs = plan(30, 60, [split, pip, on], 30, []);
+  const m = cs.filter(c => c.mode === 'morph');
+  assert.strictEqual(m.length, 2);
+  assert.deepStrictEqual([m[0].t0, m[0].t1], [10, 10.45]);
+  assert.strictEqual(m[0].morph.from.split.side, 'left');
+  assert.ok(m[0].morph.to.pip);
+  assert.deepStrictEqual([m[1].t0, m[1].t1], [19.55, 20]);
+  assert.ok(m[1].morph.from.pip && m[1].morph.to.full);
+  assert.ok(cs.some(c => c.mode === 'pip' && c.t0 === 10.45 && c.t1 === 19.55));
+  // a pip after plain deck frames still slides in: no morph
+  assert.ok(!plan(30, 60, [Object.assign({}, pip, { at: 5 })], 30, []).some(c => c.mode === 'morph'));
+});
+
+test('plan never asks for a frame past the capture (total a hair past a frame)', () => {
+  // laravel-rust-go preview 4: an overlay ending at 616.76 with a 616.767 total planned a one-frame chunk at frame 18503,
+  // but the capture stops at Math.round(616.767 * 30) = 18503 frames, so that frame never existed
+  const cs = plan(616.767, 20, [{ at: 608.08, to: 616.76, in: 0, out: 0, over: true }], 30, []);
+  const N = Math.round(616.767 * 30);
+  assert.ok(cs.every(c => c.f1 <= N && c.n > 0));
+  assert.equal(cs[cs.length - 1].f1, N);
+});

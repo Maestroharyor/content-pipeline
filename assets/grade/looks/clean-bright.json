@@ -1,0 +1,11 @@
+{
+  "name": "clean-bright",
+  "description": "Bright tech-YouTube look: clearly higher key (it must still read brighter after the studio profile, which darkens), open shadows, highlights held.",
+  "sliders": {
+    "exposure": 16,
+    "shadows": 22,
+    "highlights": -12,
+    "contrast": 2,
+    "vibrance": 4
+  }
+}

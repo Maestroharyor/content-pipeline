@@ -118,7 +118,8 @@ function wipe(id, p, dir) {
 }
 /* a connector draws, then its target pops just after the line completes (p 0..1 over the whole sequence) */
 function drawPop(lineId, targetId, p) { draw(lineId, seg(p, 0, .7)); pp(targetId, seg(p, .62, 1), .8); }
-/* pulse ring around an absolutely positioned element: an expanding, fading ring on a time loop.
+/* pulse ring around an absolutely positioned element: an expanding, fading ring on a time loop. It copies the target's
+   `translate` (a cls cx pill is centred with it; docker-vs-kubernetes review 2: the ring sat half a pill off).
    sec = seconds into the hold (< 0 hides it), o: {period (2s), amp (.55), color}. The ring element is created next to the
    target on first use (idempotent), so frames stay a pure function of (u, ctx). */
 function ring(id, sec, o) {
@@ -128,5 +129,5 @@ function ring(id, sec, o) {
   if (!(sec >= 0)) { r.style.opacity = '0'; return; }
   const ph = (sec % period) / period, q = eo(ph);
   st(r, { left: (e.offsetLeft - 6) + 'px', top: (e.offsetTop - 6) + 'px', width: (e.offsetWidth + 12) + 'px', height: (e.offsetHeight + 12) + 'px',
-    borderRadius: getComputedStyle(e).borderRadius || '20px', borderColor: o.color || 'currentColor', opacity: String((1 - q) * (o.amp || .8)), transform: "scale(" + (1 + .12 * q).toFixed(4) + ")" });
+    translate: getComputedStyle(e).translate, borderRadius: getComputedStyle(e).borderRadius || '20px', borderColor: o.color || 'currentColor', opacity: String((1 - q) * (o.amp || .8)), transform: "scale(" + (1 + .12 * q).toFixed(4) + ")" });
 }

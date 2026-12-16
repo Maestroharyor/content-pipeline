@@ -87,7 +87,7 @@ function main(argv) {
 
   // 4. the pick: the one file deliver/ links
   if (has('--pick')) {
-    const base = project.replace(/-thumbs$/, '');
+    const base = project.replace(/[/\\]thumbs$|-thumbs$/, '');   // <x>/thumbs (nested, the current layout) or an older <x>-thumbs sibling
     for (const e of ['png', 'jpg']) fs.rmSync(path.join(pdir, 'renders', `${base}-thumbnail.${e}`), { force: true });
     const pick = path.join(pdir, 'renders', `${base}-thumbnail.${won.ext}`);
     fs.copyFileSync(out, pick);

@@ -351,6 +351,9 @@
 .theme-slate .sl-ov .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2}
 .theme-slate .sl-ov .lt{flex:none;width:56px;height:56px;display:grid;place-items:center;border-radius:12px;background:#fff}
 .theme-slate .sl-ov .lt img{width:38px;height:38px;object-fit:contain}
+/* a person's photo fills its rounded tile (websockets review 7: "should be rounded, the white space reduced") */
+.theme-slate .sl-ov .lt.ph{background:none;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.theme-slate .sl-ov .lt.ph img{width:100%;height:100%;object-fit:cover;border-radius:12px}
 .theme-slate .sl-ov .k-h{padding:18px 26px;display:flex;flex-direction:column;gap:8px}
 .theme-slate .sl-ov .k-h .hh{font:800 44px ID;letter-spacing:-.02em;line-height:1.08;color:#fff}
 .theme-slate .sl-ov .k-h .hh em{font-style:normal;color:var(--rc)}
@@ -410,3 +413,56 @@
 .theme-slate .sl-tracker.big.d-row :is(.lb,.q,.vd,.no){font-size:17px}
 .theme-slate .sl-tracker.big.d-row .lg{width:30px;height:30px} .theme-slate .sl-tracker.big.d-row .lg img{width:21px;height:21px}
 .theme-slate .sl-tracker.big.d-row .lb{white-space:nowrap} .theme-slate .sl-tracker.big.d-row .vd{white-space:normal;line-height:1.15}
+
+/* ---- 9:16 social cuts, postgres-for-everything builder A (slides s02 s04 s09 s10 s13 s16): portrait type sizes ---- */
+.theme-slate.canvas-vertical #s02 .s02-c{gap:14px;padding:0 14px}
+.theme-slate.canvas-vertical #s02 .s02-slot,.theme-slate.canvas-vertical #s02 .s02-slot .t{width:72px;height:72px}
+.theme-slate.canvas-vertical #s02 .s02-slot.two .t{width:52px;height:52px} .theme-slate.canvas-vertical #s02 .s02-slot.two .t + .t{left:20px;top:20px}
+.theme-slate.canvas-vertical #s02 .s02-slot .q{font-size:38px;border-radius:16px}
+.theme-slate.canvas-vertical #s02 .s02-c .tx small{font-size:21px}
+.theme-slate.canvas-vertical #s02 .s02-nw > b{font-size:25px;white-space:nowrap}
+.theme-slate.canvas-vertical #s02 .sl-counterw .nm{font-size:96px}
+.theme-slate.canvas-vertical #s02 .sl-ctr .lb{font-size:21px;letter-spacing:.06em}
+.theme-slate.canvas-vertical #s02 .cf-chip.pa-big{font-size:30px;padding:12px 20px}
+.theme-slate.canvas-vertical #s09 .pa-tbl .tr{grid-template-columns:36px 1fr 116px;column-gap:8px;padding:0 14px}
+.theme-slate.canvas-vertical #s09 .pa-tbl .tr.hd{font-size:21px;letter-spacing:.04em}
+.theme-slate.canvas-vertical #s09 .pa-tbl .th{font-size:22px;padding:0 14px}
+.theme-slate.canvas-vertical #s09 .sl-boxw .in small{font-size:21px}
+/* s10 portrait: the token bar breaks on its own newline tokens (data.v pos.sc.tokens, two formatted lines), no flex wrap (it spaced every token apart) */
+.theme-slate.canvas-vertical #s10 .sl-scan .st{display:block;line-height:1.55}   /* aws-console.css .st is an inline-flex row, which ignores the <br> */
+.theme-slate.canvas-vertical #s13 .s13-t{gap:14px} .theme-slate.canvas-vertical #s13 .s13-t .mk{width:130px;height:130px;border-radius:24px}
+.theme-slate.canvas-vertical #s13 .s13-t b{font-size:34px} .theme-slate.canvas-vertical #s13 .s13-t small{font-size:22px;margin-top:-8px}
+.theme-slate.canvas-vertical #s13 .s13-q{font-size:56px;line-height:1.2}
+/* postgres-for-everything social cuts, builder C (s43-s45): portrait scenes scale ~1.1x, so their small print is set up to read 28px+ */
+.theme-slate.canvas-vertical #s43 .sl-boxw small{font-size:26px} .theme-slate.canvas-vertical #s43 .c43-sb{font-size:25px}
+.theme-slate.canvas-vertical #s44 .c3-bt small{font-size:26px}
+.theme-slate.canvas-vertical #s45 .sl-boxw small{font-size:26px}
+.theme-slate.canvas-vertical #s45 .c45-log{gap:2px} .theme-slate.canvas-vertical #s45 .c45-log i{width:36px;height:46px;font-size:26px}
+/* postgres-for-everything social cuts, builder B (s29, s34): portrait scenes scale ~1.4x; these 19-20px labels are set to read 28px+ */
+.theme-slate.canvas-vertical #s29 .b29-hd small{font-size:22px}
+.theme-slate.canvas-vertical #s34 .b34-rp{font-size:23px} .theme-slate.canvas-vertical #s34 .sl-ctr .lb{font-size:23px;letter-spacing:.05em} .theme-slate.canvas-vertical #s34 .cf-card small{font-size:23px} .theme-slate.canvas-vertical #s34 .b34-pr small{font-size:23px}
+.theme-slate.canvas-vertical #s34 .cf-chip{font-size:24px}   /* the portrait chip size (30px) ran the two write chips under the Primary arrows */
+.theme-slate.canvas-vertical #s34 .b34-post{gap:10px;padding:16px 26px} .theme-slate.canvas-vertical #s34 .b34-post h3{font-size:28px} .theme-slate.canvas-vertical #s34 .b34-post p{font-size:18px}
+.theme-slate.canvas-vertical #s09 .cf-card b{font-size:30px}
+.theme-slate.canvas-vertical #s10 .sl-scanw.pa-sc .st{font-size:27px}
+.theme-slate.canvas-vertical #s16 .sl-page .hd,.theme-slate.canvas-vertical #s16 .sl-page .ch,.theme-slate.canvas-vertical #s16 .sl-page .pl,.theme-slate.canvas-vertical #s16 .sl-page .lk{font-size:23px}
+/* postgres social best-of: the scorecard (s46-s48) as three stacked cards of two-wide chips (S46.v) */
+.theme-slate.canvas-vertical :is(#s46,#s47,#s48) .c46-it{font-size:23px;gap:10px}
+.theme-slate.canvas-vertical :is(#s46,#s47,#s48) .c46-col .hd{height:58px}
+.theme-slate.canvas-vertical :is(#s46,#s47,#s48) .c46-col .t{font-size:30px}
+/* views (core/views.js): split-right mirrors the split (the face third on the right, the panel and its plate on the left);
+   overlay-fade drops the boxes for a dark gradient from the left */
+#stage.theme-slate.transparent.canvas-horizontal .slide.split.sr{translate:calc(-1 * var(--spx,320px)) 0}
+#stage.theme-slate.transparent.canvas-horizontal .slide.split.sr::before{left:-1000px;width:calc(1960px + (320px + var(--spx,320px)) / var(--spk,.8))}
+#stage.theme-slate.transparent.canvas-horizontal .slide.split.sr .bs-sg{left:-1000px}
+#stage.theme-slate.transparent .slide.ovs.ovfade .sl-ov{background:linear-gradient(90deg,rgba(8,10,14,.86) 0%,rgba(8,10,14,.62) 30%,rgba(8,10,14,0) 52%)}
+#stage.theme-slate.transparent .slide.ovs.ovfade .sl-ov .ovi{background:transparent;border-color:transparent;box-shadow:none}
+/* an over item that draws its own boxes (cls "bare"): no frame around them, so rows still to come leave no empty panel */
+.theme-slate .sl-ov .ovi.bare{background:transparent;border-color:transparent;box-shadow:none}
+.theme-slate .sl-ov .ovc.c{left:120px;right:120px;align-items:center}
+/* review 3 (database-indexes: "the subscribe isn't centralized"): in the centre column the bar's box is the bar itself (the
+   fixed 560 px box let a .62-scale bar overflow to the right of the centre line) */
+.theme-slate .sl-ov .ovc.c .k-sub{width:max-content;height:auto;max-width:none}
+/* database-indexes review 3 ("also overflows when transitioning"): Chrome hints SVG text to whole font sizes, so while a split
+   wipe scales the slide the labels drew at the wrong size and slid off their pills. Geometric precision scales them exactly. */
+.theme-slate svg text{text-rendering:geometricPrecision}

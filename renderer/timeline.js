@@ -81,7 +81,7 @@ function findPhrase(words, phrase, lo, hi, nth = 1) {
   const hits = [];
   for (let i = 0; i < words.length; i++) {
     const w = words[i];
-    if (w.s < lo) continue; if (w.s >= hi) break;
+    if (w.s < lo - .006) continue; if (w.s >= hi - .006) break;   // window edges are rounded to 0.01 s: a word on the edge belongs to the window it starts
     if (norm(w.w) !== toks[0]) continue;
     let score = 1;
     for (let k = 1; k < toks.length; k++) { if (words[i + k] && norm(words[i + k].w) === toks[k]) score++; else break; }
@@ -132,7 +132,7 @@ function anchor(row, words, floor = 0, win = 1.5) {
   return best ? best.s : null;
 }
 /* rows (cue sheet) + slides (window.SLIDES) + optional vo → timeline object */
-function buildTimeline({ slides, rows, vo, fps = 30, xf = { type: 'push', dur: 0.4 }, motion = 5, tail = 6, voFile = null, lead = TL.LEAD, log = () => {}, issues = [] }) {
+function buildTimeline({ slides, rows, vo, fps = 30, xf = { type: 'push', dur: 0.4 }, motion = 5, tail = 6, end = null, voFile = null, lead = TL.LEAD, log = () => {}, issues = [] }) {
   const bySlug = {}; slides.forEach(s => { bySlug[s.slug] = s; bySlug[s.id] = s; });
   const used = rows.map(r => bySlug[r.file] || bySlug[r.file.replace(/\.js$/, '')]).filter(Boolean);
   if (!used.length) throw new Error('no cue-sheet row matches a slide (File column must hold the slide slug)');
@@ -155,11 +155,14 @@ function buildTimeline({ slides, rows, vo, fps = 30, xf = { type: 'push', dur: 0
        slides that hold the same standing object avoid a cross-fade: identical geometry either side of a cut
        reads as the object never moving, where a fade dips it through 40% opacity and looks like a rebuild. */
     if (s.xfWant) e.xf = s.xfWant;
+    if (s.xfDurWant != null) e.xfDur = s.xfDurWant;   // a shorter push where the face under it moves (database-indexes s29)
     if (s.audio) { e.motion = 5; e.audio = s.audio; }
     out.push(e); floor = start;
   });
   out.forEach((e, i) => {
     if (i < out.length - 1) e.end = out[i + 1].start;
+    /* end: an explicit cut point (PROJECT.end) wins over the voiceover's length, e.g. to drop the room tone after the last word */
+    else if (end != null) e.end = r3(end);
     else { const row = rows[rows.length - 1]; const voEnd = vo && vo.duration ? vo.duration : 0; e.end = r3(Math.max(e.start + tail, voEnd, isNaN(row.window.end) ? 0 : row.window.end)); }
     if (!(e.end > e.start)) throw new Error(`${e.id}: empty window (${e.start} → ${e.end})`);
   });
@@ -180,19 +183,38 @@ function buildTimeline({ slides, rows, vo, fps = 30, xf = { type: 'push', dur: 0
   return { version: 1, fps, total: out[out.length - 1].end, vo: voFile, words: vo ? 'vo.json' : null, xf, motion, lead, slides: out };
 }
 /* beat sanity for `npm run timeline --check`: {errors, warnings}. slides may carry beatNames (from the deck) to validate names. */
-function checkBeats(tl, slides, { minGap = 0.35, dwell = 0.9 } = {}) {
+/* endHold (ci-cd-pipeline review 1: "whenever we get to the last animation ... it automatically transitions, but there is
+   no wait so that users can digest that frame ... I've noticed this repeated in other projects"): a slide's LAST element
+   must have landed endHold seconds before its push (0.75: preview 2 of the same video, "the pauses durations need to be adjusted", after 1.2 s targets read as dead air), or the slide is an error. Fix it with `npm run pauses -- --suggest`
+   (a short hold in the silence before the next line) or an earlier anchor. Exempt: the last slide, slides whose end sits
+   in a face window (faces: [[at, to]] absolute: the face carries the moment), the slide that ends at the splice (the
+   intro cuts in), and slides with data.noHold.
+   Measured from when the last element has SETTLED, not when it starts (laravel-rust-go preview 1: "When the last item
+   shows, it transitions immediately"; the Go card started 1.5 s before the slide's end and passed, but its 0.6 s entrance
+   left ~0.8 s of finished frame): landed = beat + settle (0.6 s, PROJECT.settle or a slide's data.settle), and it must
+   hold endHold (1.0 s). Fix by timing first: move the boundary into the next line's slack (its first element enters on a
+   later word anyway), merge a continuation slide; pauses --suggest holds only as a last resort. */
+function checkBeats(tl, slides, { minGap = 0.35, dwell = 0.9, endHold = 1.0, settle = 0.6, faces = [], splice = null, still = { warn: 4.5, err: 7 } } = {}) {
   const errors = [], warnings = [];
   const L = TL.layout(slides.filter(s => tl.slides.some(e => e.id === s.id)), tl);
   const byId = {}; slides.forEach(s => { byId[s.id] = s; });
   L.forEach(e => {
     if (!e.beats) return;
     const s = byId[e.id], names = Object.keys(e.beats), exit = e.screen - e.xfOut;
-    if (s && s.beatNames) names.forEach(n => { if (!s.beatNames.includes(n) && !s.beatNames.includes(n.replace(/\d+$/, '*'))) errors.push(`${e.id}: ${s.template || 'slide'} has no element "${n}" (beat names: ${s.beatNames.join(' ')})`); });
+    // an element on 'typo+0.6' is driven by the beat 'typo' too (laravel-rust-go: offsets after a word)
+    const used = s && s.beatNames ? s.beatNames.concat(s.beatNames.map(x => String(x).replace(/[+-][\d.]+$/, ''))) : [];
+    if (s && s.beatNames) names.forEach(n => { if (!used.includes(n) && !used.includes(n.replace(/\d+$/, '*'))) errors.push(`${e.id}: ${s.template || 'slide'} has no element "${n}" (beat names: ${s.beatNames.join(' ')})`); });
     names.forEach(n => {
       const b = e.beats[n];
       if (b.s + TL.BEAT_LEN > exit) errors.push(`${e.id}: ${n} enters at ${b.s}s but the exit starts at ${r3(exit)}s`);
       else if (exit - (b.s + TL.BEAT_LEN) < dwell) warnings.push(`${e.id}: ${n} settles ${r3(exit - (b.s + TL.BEAT_LEN))}s before the exit (dwell floor ${dwell}s)`);
     });
+    const st = Math.max(TL.BEAT_LEN, s && s.data && s.data.settle != null ? +s.data.settle : settle);
+    const lastS = Math.max(...names.map(n => e.beats[n].s)), held = r3(exit - (lastS + st));
+    const endT = e.start + e.screen, isLast = e === L[L.length - 1];
+    const exempt = isLast || (s && s.data && s.data.noHold) || faces.some(([a, b]) => endT - .05 >= a && endT - .05 < b)
+      || (splice != null && Math.abs(endT - splice) < .05);
+    if (!exempt && held >= 0 && held < endHold) errors.push(`${e.id}: end state holds ${held}s settled before the push (needs ${endHold}s): move the boundary into the next line's slack, or npm run pauses -- --suggest`);
     // chains (r1, r2, …) must run in speech order and not bunch up
     const chains = {};
     names.forEach(n => { const m = n.match(/^([A-Za-z.]+?)(\d+)$/); if (m) (chains[m[1]] = chains[m[1]] || []).push([+m[2], e.beats[n].s, n]); });
@@ -202,6 +224,15 @@ function checkBeats(tl, slides, { minGap = 0.35, dwell = 0.9 } = {}) {
         else if (ch[i][1] - ch[i - 1][1] < minGap) warnings.push(`${e.id}: ${ch[i - 1][2]} → ${ch[i][2]} only ${r3(ch[i][1] - ch[i - 1][1])}s apart (< ${minGap}s)`);
       } });
     if (names.length >= 2 && !e.hero) warnings.push(`${e.id}: ${names.length} beats, none marked as the hero (!)`);
+    /* STILL (localhost review 1: "There are places I'm speaking but no motion graphics"): while he talks, something new
+       enters at least every `still` seconds (a beat), from the slide's start to its exit. A slide with data.still (a code
+       hold for reading, npm run pauses) opts out of the error and only warns. */
+    const ev = [0, ...names.map(n => e.beats[n].s)].sort((a, b) => a - b).concat(exit);
+    for (let i = 1; i < ev.length; i++) {
+      const g = ev[i] - ev[i - 1];
+      if (g > still.err && !(s && s.data && s.data.still)) errors.push(`${e.id}: ${r3(g)}s with nothing new on screen (${r3(ev[i - 1])}s → ${r3(ev[i])}s); add a beat on what he says there`);
+      else if (g > still.warn) warnings.push(`${e.id}: ${r3(g)}s still (${r3(ev[i - 1])}s → ${r3(ev[i])}s)`);
+    }
   });
   return { errors, warnings };
 }

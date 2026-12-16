@@ -140,9 +140,36 @@
 .bs-vsc .ex .ep{font:700 13px Inter;padding:4px 12px;color:#CCCCCC}
 .bs-vsc .ex .ef{display:flex;align-items:center;gap:8px;height:28px;white-space:nowrap;padding-left:20px}
 .bs-vsc .ex .ef.on{background:#37373D;outline:1px solid #0078D4;outline-offset:-1px}
+/* the New File flow (bistro.js vsc create), VS Code Dark Modern: the section header's hover actions (codicons, 22 px
+   buttons, toolbar hover rgba(90,93,94,.31)), the focused selection (#04395E + the #0078D4 focus outline), the inactive
+   one (#37373D, focus in the editor), the inline name box (input #313131, 1 px #0078D4 border), the line-1 highlight */
+.bs-vnew .ex .ep{display:flex;align-items:center;height:30px;padding:0 6px 0 12px;white-space:nowrap}
+.bs-vnew .ex .ep>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bs-vnew .ex .ep .acts{margin-left:auto;display:flex;gap:2px;opacity:0;flex:none}
+.bs-vnew .ex .ep .ac{width:24px;height:24px;border-radius:5px;display:grid;place-items:center;color:#CCCCCC}
+.bs-vnew .ex .ep .ac.hov{background:rgba(90,93,94,.31)}
+.bs-vnew .ex .ep .cdi{width:17px;height:17px;display:block;stroke:none}   /* codicons are filled glyphs: the window's outline-icon stroke (svg:not(.fi svg)) made them solid blobs (ci-cd-pipeline preview 2, "Icons are wrong") */
+.bs-vnew .ex .ef.sel{background:#04395E;outline:1px solid #0078D4;outline-offset:-1px}
+.bs-vnew .ex .ef.sel2{background:#37373D}
+.bs-vnew .ex .ef .tw{font-style:normal;width:12px;color:#CCCCCC}
+.bs-vnew .ex .ef.inp{gap:8px;padding-right:8px}
+.bs-vnew .ex .ef.inp .nic{display:inline-grid;place-items:center;flex:none}
+.bs-vnew .ex .ef.inp .box{flex:1;min-width:0;height:24px;display:flex;align-items:center;background:#313131;border:1px solid #0078D4;padding:0 5px;color:#CCCCCC;font:400 16px Inter;white-space:pre;overflow:hidden}
+.bs-vnew .ex .ef.inp .cu{display:inline-block;width:1.5px;height:17px;background:#CCCCCC;margin-left:1px;flex:none}
+.bs-vnew .ln.lnow{box-shadow:inset 0 0 0 2px #282828}
+.bs-vnew .ptr{position:absolute;left:0;top:0;width:28px;height:28px;opacity:0;pointer-events:none;z-index:5;transform-origin:5px 3px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .bs-vsc .fi{font:700 12px Inter;font-style:normal;width:18px;text-align:center}
 .bs-vsc .fi.mi{width:18px;height:18px;display:inline-grid;place-items:center;flex:none} .bs-vsc .fi.mi svg{width:18px;height:18px;display:block}   /* Material Icon Theme marks (bistro.js MI) */
-.bs-vsc .ea{flex:1;display:flex;flex-direction:column;min-width:0;background:#1F1F1F}
+.bs-vsc .ea{flex:1;display:flex;flex-direction:column;min-width:0;background:#1F1F1F;position:relative}
+/* the vertical scrollbar (bistro.js vscAfter, ci-cd-pipeline preview 2 "Always add scrollbars where needed"): VS Code Dark Modern's
+   14 px scrollbar over the code area's right edge, the overview ruler's border, the slider (#79797966) and the cursor's marker */
+.bs-vsc .vsb{position:absolute;right:0;top:0;width:14px;height:0;border-left:1px solid rgba(127,127,127,.3);box-sizing:border-box;pointer-events:none;z-index:2}
+.bs-vsc .vsb .th{position:absolute;left:-1px;right:0;background:rgba(121,121,121,.4)}
+.bs-vsc .vsb .cu{position:absolute;left:0;right:0;height:2px;background:rgba(160,160,160,.8)}
+.bs-vsc .cd.scr{box-shadow:inset 0 6px 6px -6px #000}
+/* a pill beside a line (vsc tags: "← Job 2 of 4"); .on = the lit one */
+.bs-vsc .ln .tag{position:absolute;top:50%;left:0;opacity:0;padding:1px 14px;border-radius:999px;font:700 17px Inter,sans-serif;white-space:nowrap;transform-origin:0 50%;transform:translateY(-50%);background:#1F2A30;border:1.5px solid #4A6373;color:#C6D6E0}
+.bs-vsc .ln .tag.on{background:#0E3438;border:2px solid #4FE3E0;color:#4FE3E0;box-shadow:0 0 14px rgba(79,227,224,.35)}
 .bs-vsc .tabs{height:40px;flex:none;background:#181818;border-bottom:1px solid #2B2B2B;display:flex}
 .bs-vsc .tab{display:flex;align-items:center;gap:8px;padding:0 14px;font:400 16px Inter;color:#9D9D9D;border-right:1px solid #2B2B2B}
 .bs-vsc .tab.on{background:#1F1F1F;color:#FFFFFF;box-shadow:inset 0 2px 0 #0078D4;margin-bottom:-1px}
@@ -159,21 +186,23 @@
 .bs-vsc .ln.hl::before,.bs-vsc .ln.edited::before{content:"";position:absolute;left:52px;top:0;bottom:0;width:4px;background:#2EA043}
 .bs-vsc .ln.hl::before{background:#0078D4}
 .bs-vsc .ln.bad{background:rgba(198,40,40,.32)}
-.bs-vsc .sb{height:30px;flex:none;background:#181818;border-top:1px solid #2B2B2B;display:flex;align-items:center;gap:22px;padding-right:16px;font:400 15px Inter;color:#9D9D9D}
+.bs-vsc .sb{height:30px;flex:none;background:#181818;border-top:1px solid #2B2B2B;display:flex;align-items:center;gap:22px;padding-right:16px;font:400 15px Inter;color:#9D9D9D;overflow:hidden}
+.bs-vsc .sb>span{white-space:nowrap;flex:none}   /* localhost review 1: "Ln 11, / Col 1" broke in a narrow editor; VS Code drops items off the right instead */
 .bs-vsc .sb .rm{background:#0078D4;color:#fff;height:100%;width:44px;display:flex;align-items:center;justify-content:center}
 .bs-vsc .sb .sp{flex:1}
 .bs-vsc .k{color:#569CD6} .bs-vsc .kc{color:#C586C0} .bs-vsc .s{color:#CE9178} .bs-vsc .n{color:#B5CEA8} .bs-vsc .c{color:#6A9955}
 .bs-vsc .fn{color:#DCDCAA} .bs-vsc .ty{color:#4EC9B0} .bs-vsc .tg{color:#569CD6} .bs-vsc .at,.bs-vsc .v{color:#9CDCFE} .bs-vsc .pu{color:#D4D4D4} .bs-vsc .tc{color:#4EC9B0}
 
-/* ---------- macOS Terminal (the dark Pro look) ---------- */
+/* ---------- macOS Terminal, dark mode, default profile (Apple's Terminal User Guide: the default zsh prompt is plain
+   text, user@host folder %; Terminal colours nothing itself): flat title bar, SF Mono, no syntax colours ---------- */
 .bs-term{position:absolute;inset:0;display:flex;flex-direction:column;background:#1E1E1E;border-radius:12px;overflow:hidden;border:1px solid #3A3A3A;
   box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.bs-term .tb{height:40px;flex:none;background:linear-gradient(#3A3A3A,#2E2E2E);border-bottom:1px solid #111;display:flex;align-items:center;padding:0 14px;position:relative}
-.bs-term .tt{position:absolute;left:0;right:0;text-align:center;font:600 16px Inter;color:#B5B5B5;pointer-events:none}
-.bs-term .bd{flex:1;padding:16px 20px;font:400 22px/1.55 Menlo,JB;color:#E6E6E6;overflow:hidden;font-variant-ligatures:none}
+.bs-term .tb{height:40px;flex:none;background:#2D2D2D;border-bottom:1px solid #151515;display:flex;align-items:center;padding:0 14px;position:relative}
+.bs-term .tt{position:absolute;left:0;right:0;text-align:center;font:600 16px -apple-system,BlinkMacSystemFont,Inter,sans-serif;color:#D4D4D4;pointer-events:none}
+.bs-term .bd{flex:1;padding:16px 20px;font:400 22px/1.55 ui-monospace,'SF Mono',SFMono-Regular,Menlo,JB,monospace;color:#E6E6E6;overflow:hidden;font-variant-ligatures:none}
 .bs-term .ln{white-space:pre-wrap;word-break:break-all;position:relative}
-.bs-term .pr{color:#7CE38B}
-.bs-term .k{color:#FFB547;font-weight:700} .bs-term .s{color:#6CB6FF} .bs-term .fn{color:#fff;font-weight:700}
+.bs-term .pr{color:inherit}
+.bs-term .k,.bs-term .s,.bs-term .fn{color:inherit;font-weight:400}
 .bs-term .ln.typing .t::after{content:"";display:inline-block;width:.6em;height:1.1em;background:#BFBFBF;vertical-align:-.18em}
 .bs-term .ln.typing.blink .t::after{opacity:0}
 .bs-term .ln.hl{background:rgba(255,181,71,.18)}

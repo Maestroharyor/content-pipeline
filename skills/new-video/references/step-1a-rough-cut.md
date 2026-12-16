@@ -14,7 +14,7 @@ Ask for the script: pasted, or a path. Accepted:
   commands, diagrams and short `Label: …` sub-headings are **optional** (matched if spoken, never reported missing).
 - Plain text or Markdown (headings or blank lines become sections when there are no `[mm:ss]` markers).
 - Prompter exports: `.rtf`, `.docx`, `.doc`, `.odt`, `.html` are converted with macOS `textutil`.
-- **No script**: `--no-script`. The transcript is its own reference: an island repeated by the next one is a retake.
+- **No script**: `--no-script`. The transcript is its own reference: an island repeated by the next one is a retake. The verbatim reading still runs on every stage: repeats and dead air heard in the cut are fixed by the heard-back pass, and holds inside a take (a look at the lens the level reads as voice) are split out and paced like any pause (DIS.holdSplits, holdGap 0.4 s).
 
 A pasted script: save it to `projects/<slug>/source/script.md` and pass that path. The script is copied into `source/`
 either way. It may carry the user's name in a byline: it is only read, never shown on screen.
@@ -28,7 +28,21 @@ npm run rough-cut -- --project <slug> --raw <file> --script <file>    # or --no-
 1. **Islands**: the raw voice is split at silences (`-38 dB` for `0.18 s`, the threshold both hand cuts used). One
    whisper pass over the whole raw gives every island its words; islands whisper was unsure of (no words, or average
    confidence under 0.55) are re-transcribed alone. → `source/islands.json` (cached; `--force` redoes it).
-2. **Match** (`renderer/roughcut.js`): each island is aligned to the script (Smith-Waterman on words), then:
+   Every island is also read **verbatim** (scripts/verbatim.py, CTC, no language model: restarts and slips stay in) →
+   `source/verbatim.json`, the same cache the cut and verify read. **The verbatim reading is the primary one** (user,
+   2026-12-13: "use the other option as primary. There should be no repeats or speech errors"): whisper writes a fluffed
+   take as clean text, so it could win the match.
+2. **Match** (`renderer/roughcut.js`): each island is aligned to the script (Smith-Waterman, on sound keys for the
+   verbatim words, on words for whisper's; the reading that places more of the take wins), then:
+   - **clean take wins**: each take's speech errors are read (`DIS.takeErrors`): a run said twice (verbatim alone), and a
+     misread, skipped or added word **only when both readings hear it at the same script word** (`DIS.heardErrors`; the CTC
+     model reads his accent roughly, "kick" for click, "dis" for this: alone it flagged 433 of 1105 takes, nearly all
+     spelling noise; an accent-aware fold, `loose()`, keeps homophones and th/d, h-drop out). A later take with more
+     errors loses to an earlier one that says all of it ("speech error in retake …");
+   - **speech error**: a kept take of 5+ script words with a 1-2 word slip and no cleaner take, flagged with what was said
+     vs the script and the verbatim words; written to `edit.json` `errors`, and verify refuses the cut until each is
+     retaken, swapped for another take in `keep`, or heard and added to `errorsOk`;
+   - **reworded**: both readings off the script on more words (his own wording, or a take placed on the wrong line);
    - **last take wins**: an island whose script words a later island says again (≥ 60% overlap) is a retake, dropped;
    - **fluffed retake**: when the later take reads clearly worse (coverage 15+ points lower) and the earlier one is clean,
      the earlier one is kept and flagged `check` (the hand cuts did this: a clipped "door", a slurred line);
@@ -59,8 +73,14 @@ overrides by island number ("keep 131 instead of 132", "drop the ad-lib at 4:12"
 - `keep`: the island numbers kept, in order;
 - `trim`: `{ "<island>": { "a": <new start>, "b": <new end>, "room": <pause seconds> } }` to cut inside an island at a
   measured inner pause (a stutter, a mid-island restart);
-- `sections`: islands that open a section (they get the 0.85 s beat before them);
-- pacing (house rule, retake-cut pacing): `maxGap 0.6`, `minJoin 0.3`, `maxJoin 0.55`, `sectionGap 0.85`, `endTail 0.3`.
+- `sections`: islands that open a section (they get a fuller pause before them);
+- `pace`: `house` (his edits' pause spread, recommended), `tight`, `relaxed` or a scale; `kinds`: each join's kind
+  (mid / sentence / section) from the script; `joins`: hand overrides in seconds, per island. The numbers and how they
+  are applied: [../../cut-pacing/references/pacing.md](../../cut-pacing/references/pacing.md). Old edit.json files
+  without `pace` keep their fixed caps (`maxGap`, `minJoin`, `maxJoin`, `sectionGap`).
+
+After the take list is approved and before the cut: `npm run rough-cut -- --project <slug> --stage review` (one stretch
+cut house / tight / relaxed), he picks with `--pace`, then the cut, then `npm run pace` must read IN BAND.
 
 Re-running the match overwrites these overrides, so it refuses without `--force`.
 

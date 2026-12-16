@@ -15,8 +15,8 @@ function snapSpan(words, from, to) {
   const prev = words[words.indexOf(first) - 1], next = words[words.indexOf(last) + 1];
   // whisper stretches a sentence-final word's end over the following silence, so cap it at 0.9s. A number is the
   // exception: "8.2.35" is said as "eight point two point thirty-five" (1.8s in php2shell), and the cap clipped it, so
-  // each digit group adds 0.3s
-  const lastEnd = Math.min(last.e, last.s + 0.9 + 0.3 * ((last.w || '').match(/\d+/g) || []).length);
+  // each digit adds 0.3s (per digit group was too short for an IP: "203.0.113.50" takes 3.3s in networking-one-tap and was clipped at "fifty")
+  const lastEnd = Math.min(last.e, last.s + 0.9 + 0.3 * ((last.w || '').match(/\d/g) || []).length);
   // no earlier than the middle of the gap before it: an aligned word's end can be a frame or two early, and a start
   // right on it keeps the tail of the word before ("So" in front of "that is the whole path")
   const a = Math.max(first.s - 0.08, prev ? (prev.e + first.s) / 2 : 0);
@@ -24,14 +24,26 @@ function snapSpan(words, from, to) {
   return { from: r3(a), to: r3(b) };
 }
 
-/* VO time → master time. A splice inserts `head` seconds of intro at `at`, so everything after it moves. */
-const toMaster = (t, splice) => (splice && t >= splice.at ? r3(t + splice.head) : r3(t));
+/* VO time → master time. A splice inserts `head` seconds of intro at `at`, so everything after it moves. `shift` (seconds,
+   default 0) is a constant offset of the master's clock against the VO's, measured on the audio: where-api-keys-live's
+   master runs 0.22 s ahead of vo.wav from the first frame to the last, so every span cut on VO times opened 0.22 s into
+   its first word ("In 2025" lost its "In") and ended before its last. */
+const shiftOf = splice => (splice && splice.shift) || 0;
+const toMaster = (t, splice) => r3(Math.max(0, (splice && t >= splice.at ? t + splice.head : t) + shiftOf(splice)));
 
 /* A VO span that crosses the splice point becomes two master spans with the intro left out between them. */
 function masterSpans(span, splice) {
+  const sh = shiftOf(splice);
+  return masterSpans0(span, splice).map(p => ({ from: r3(Math.max(0, p.from + (p.shifted ? 0 : sh))), to: r3(p.to + (p.shifted ? 0 : sh)) }));
+}
+function masterSpans0(span, splice) {
   // a span that ends exactly on the splice point ends before the intro: toMaster would move its end past it
   if (splice && span.to <= splice.at) return [{ from: r3(span.from), to: r3(span.to) }];
-  if (!splice || span.from >= splice.at) return [{ from: toMaster(span.from, splice), to: toMaster(span.to, splice) }];
+  /* a span snapped open in the pause just before the splice (localhost-vs-0000: 50.164 against a splice at 50.2, its
+     first word at 50.24) would keep a few frames of silence before the intro as a piece of its own, too short to fade;
+     it starts at the splice instead, since no word fits in 0.1 s */
+  if (splice && span.from < splice.at && splice.at - span.from < 0.1) span = { from: splice.at, to: span.to };
+  if (!splice || span.from >= splice.at) return [{ from: toMaster(span.from, splice), to: toMaster(span.to, splice), shifted: true }];
   return [{ from: r3(span.from), to: r3(splice.at) }, { from: r3(splice.at + splice.head), to: r3(span.to + splice.head) }];
 }
 
@@ -119,7 +131,7 @@ function clampOvers(at, to, faceWins) {
    windows tile 0..total, and one slide that spans a join keeps a single window across it. Its beats are resolved again
    from the cue sheet against the cut's words inside that window, so every element enters on its word in the cut; a
    beat whose words were cut falls back to the template's fraction schedule. Returns { tl, issues }. */
-function cutTimeline({ tl, rows, laid, words, total, minKeep = 1 }) {
+function cutTimeline({ tl, rows, laid, words, total, minKeep = 1, schedule = [] }) {
   /* a sliver dropped at the head of a span hands its time to the next slide in the same span, so the slide the span is
      about takes over on the join (undo-git-mistakes best-of: 1.2 s of "stash pop" opened "So, which one do you…";
      without the hand-over the previous span's slide would hold across the edit instead) */
@@ -161,6 +173,14 @@ function cutTimeline({ tl, rows, laid, words, total, minKeep = 1 }) {
     r.beats.forEach(it => {
       if (res.beats[it.name] || !src[it.name]) return;
       // vt: when the line was said in the full video; next: where the cut resumes after it (a gap inside the slide)
+      /* schedule (cuts.json 'listFallback': slide ids): a recap list whose item lines were cut builds on the template's own
+         schedule after its header instead of never coming (postgres best-of: the scorecard keeps only the column headers) */
+      if (schedule.includes(e.id)) {
+        delete res.beats[it.name];
+        res.issues = res.issues.filter(t => !t.startsWith(`beat ${it.name} `));
+        issues.push(`${e.id}: beat ${it.name} cut, on the template schedule`);
+        return;
+      }
       const vt = src[it.name][0], next = toCutOrNext(vt, laid);
       res.beats[it.name] = vt < vStart ? [e.start, r3(e.start + 0.1)]
         : next != null && next < e.end - 1 ? [r3(next), r3(next + 0.1)]   // the slide resumes after a gap inside it
@@ -185,6 +205,24 @@ function cutTimeline({ tl, rows, laid, words, total, minKeep = 1 }) {
    0.5 when not measured), clamped inside the frame. */
 function faceCropPx(x, srcW, cropW) {
   return Math.round(Math.min(Math.max((x == null ? 0.5 : x) * srcW - cropW / 2, 0), srcW - cropW));
+}
+
+/* The speaker's face box (scripts/face-box.swift: 0..1 of the source frame, brows to chin) → where it lands on the
+   1080x1920 stage in a face window, by the same crop scripts/social-cut.js buildSource draws: a 9:16 crop centred on
+   faceX, or with faceZoom (< 1) a crop 1/zoom wider shown as a band zoom x the height at faceY (default centred). The
+   box is padded for the hair above (45% of the face height) and the chin and beard below (15%): over-face graphics
+   stay outside it (where-api-keys-live best-of preview 1: "Overlay should never cover my face"). */
+function faceStageBox(box, src, x, frame) {
+  const even = v => 2 * Math.round(v / 2);
+  const cw = even(src.h * 9 / 16), zoom = frame && frame.zoom > 0 && frame.zoom < 1 ? frame.zoom : 1;
+  const cwz = zoom === 1 ? cw : Math.min(src.w, even(cw / zoom)), bh = 1920 * zoom;
+  const by = zoom === 1 ? 0 : frame.y != null ? frame.y : (1920 - bh) / 2;
+  const cx = faceCropPx(typeof x === 'number' ? x : 0.5, src.w, cwz), k = 1080 / cwz, ky = bh / src.h;
+  const fy = box.y * src.h, fh = box.h * src.h;
+  return {
+    x0: Math.round((box.x * src.w - cx) * k), x1: Math.round(((box.x + box.w) * src.w - cx) * k),
+    y0: Math.round(by + (fy - 0.45 * fh) * ky), y1: Math.round(by + (fy + 1.15 * fh) * ky),
+  };
 }
 
 /* A screencast region [x, y, w, h] (source px) fitted inside a pane box {x, y, w, h} (output px): the largest even
@@ -294,4 +332,4 @@ function cropExpr(keys, travel) {
   return `if(lt(t,${keys[0][0]}),${px(keys[0][1])},${e})`;
 }
 
-module.exports = { followCrop, cropExpr, widenDeckGaps, revealFaces, mergeFaces, overSlides, clampOvers, snapSpan, cutTimeline, toMaster, masterSpans, layout, cutLength, toCut, toCutOrNext, mapWindows, faceCropPx, paneFit, stackPanes, cutWords, facesFromLuma };
+module.exports = { followCrop, cropExpr, widenDeckGaps, revealFaces, mergeFaces, overSlides, clampOvers, snapSpan, cutTimeline, toMaster, masterSpans, layout, cutLength, toCut, toCutOrNext, mapWindows, faceCropPx, faceStageBox, paneFit, stackPanes, cutWords, facesFromLuma };

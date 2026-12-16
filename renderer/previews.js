@@ -32,3 +32,20 @@ function clearPreviews(cfg, log = console.log) {
   return gone;
 }
 module.exports = { clearPreviews, VIDEO };
+
+/* Every new preview replaces the ones before it (ci-cd-pipeline preview 4, 2026-12-03: "Always delete the old previews to
+   save space or unused assets. Add to pipeline"). After a preview is written, every other video/caption file under
+   renders/previews/ goes (older drafts, -vN copies, the look-round clips once a look is picked), and so does every other
+   preview chunk cache under frames/; the files just written (keep) and this run's own cache (keepDirs) stay, so the next
+   round can still --resume. */
+function clearOlderPreviews(cfg, keep = [], keepDirs = [], log = console.log) {
+  const gone = [], k = new Set(keep.flatMap(f => [path.resolve(f), path.resolve(f).replace(/\.mp4$/, '.srt')]));
+  const kd = new Set(keepDirs.map(d => path.resolve(d)));
+  const rm = p => { fs.rmSync(p, { recursive: true, force: true }); gone.push(p); log(`  removed old preview ${path.relative(cfg.root || process.cwd(), p)}`); };
+  walk(cfg.previewDir, (p, e, d, down) => { if (e.isDirectory()) down(); else if (VIDEO.test(e.name) && !k.has(path.resolve(p))) rm(p); });
+  pruneEmpty(cfg.previewDir);
+  const frames = cfg.projectDir ? path.join(cfg.projectDir, 'frames') : cfg.frameDir;
+  walk(frames, (p, e, d, down) => { if (!e.isDirectory()) return; if (/^dual.*-preview$/.test(e.name)) { if (!kd.has(path.resolve(p))) rm(p); } else down(); });
+  return gone;
+}
+module.exports.clearOlderPreviews = clearOlderPreviews;

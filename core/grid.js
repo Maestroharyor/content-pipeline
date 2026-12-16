@@ -28,9 +28,10 @@
   /* a YouTube thumbnail (PROJECT.thumbs, 16:9): wider players and some feeds crop ~10% off the top and bottom (user,
      2026-10-22), the duration badge is a fixed pixel size so at sidebar size (168x94) it covers about a fifth of the
      width and height in the bottom-right, and the hover icons (Watch later, Add to queue) stack in the top-right.
-     scripts/probe.js fails any text or logo outside `box` or inside either corner, and type too small to read small */
+     scripts/probe.js fails any text or logo outside `box` or inside either corner, and type too small to read small.
+     PROJECT.thumbs.box overrides edges of the box for one project, when the user accepts the crop risk (networking-one-tap) */
   if (canvas === 'horizontal' && window.PROJECT && window.PROJECT.thumbs)
-    G.thumb = { box: { l: 96, r: 1824, t: 108, b: 972 }, badge: { l: 1530, t: 850 }, hover: { l: 1730, b: 330 }, hookPx: 120, textPx: 44 };
+    G.thumb = { box: Object.assign({ l: 96, r: 1824, t: 108, b: 972 }, window.PROJECT.thumbs.box), badge: { l: 1530, t: 850 }, hover: { l: 1730, b: 330 }, hookPx: 120, textPx: 44 };
   G.ts = canvas === 'vertical' ? 1 : .9;      // body type scale (headline/eyebrow/foot/sub have their own sizes per grid)
   /* PROJECT.layout (horizontal): 'top' = heading centred across the top on one line, content centred in a wide column
      under it (the new-project default since 2026-10-10); 'left' = the original heading column left, content right.
@@ -56,5 +57,8 @@
   for (const k in vars) stage.style.setProperty('--' + k, k === 'ts' ? String(vars[k]) : vars[k] + 'px');
   stage.classList.add('canvas-' + canvas);
   if (layout) stage.classList.add('layout-' + layout);
-  if (window.PROJECT && window.PROJECT.theme) stage.classList.add('theme-' + window.PROJECT.theme);   // e.g. 'mono' → core/styles/mono.css
+  if (window.PROJECT && window.PROJECT.theme) stage.classList.add('theme-' + window.PROJECT.theme);
+  // a theme built on another (PROJECT.themeBase, e.g. drafting on slate) carries the base's class too, so the base's CSS
+  // applies and the theme's own sheet, linked after it, overrides it
+  if (window.PROJECT && window.PROJECT.themeBase) [].concat(window.PROJECT.themeBase).forEach(b => stage.classList.add('theme-' + b));   // a list stacks bases: doorway = ['slate', 'drafting']   // e.g. 'mono' → core/styles/mono.css
 })();

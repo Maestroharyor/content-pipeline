@@ -2,7 +2,7 @@
    Everything here is Node-only. normalizeWhisper() and transcriptText() are pure and unit-tested. */
 const fs = require('fs');
 const path = require('path');
-const { execFileSync, spawnSync } = require('child_process');
+const { execFileSync, spawn, spawnSync } = require('child_process');
 const { ROOT } = require('./project');
 
 const MODEL_DIR = path.join(ROOT, 'assets', '.cache', 'whisper');
@@ -102,4 +102,38 @@ function transcribe({ dir, audio, model = 'medium.en', prompt, threads, download
   log(`${vo.words.length} words, ${vo.segments.length} sentences, ${vo.duration}s audio, ${((Date.now() - t0) / 1000).toFixed(1)}s → ${path.relative(ROOT, voFile)}, ${path.relative(ROOT, txtFile)}`);
   return { vo, files: { vo: voFile, transcript: txtFile, audio: src } };
 }
-module.exports = { findVo, toWav16k, audioDuration, ensureModel, runWhisper, normalizeWhisper, transcriptText, transcribe, MODEL_DIR, MODEL_URL, MODEL_SIZE };
+
+/* One whisper-server for many short reads: rough-cut's chunk sweep makes ~1,700 of them, and a whisper-cli run reloads
+   the model every time (73 min for one verify; the server reads a clip in ~0.7 s). Synchronous through curl, like the rest
+   of rough-cut. Returns null when whisper-server is not installed, so callers fall back to whisper-cli. */
+function whisperServer({ model, threads = 8, language = 'en' }) {
+  const bin = which('whisper-server');
+  if (!bin || !which('curl')) return null;
+  const port = 18000 + (process.pid % 2000), url = `http://127.0.0.1:${port}`;
+  const proc = spawn(bin, ['-m', model, '--port', String(port), '-l', language, '-t', String(threads)], { stdio: 'ignore' });
+  const close = () => { if (proc.exitCode == null) proc.kill(); };
+  process.on('exit', close);
+  const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+  for (let k = 0; spawnSync('curl', ['-sf', '-o', '/dev/null', url + '/']).status !== 0; k++) {
+    if (k > 480 || proc.exitCode != null) { close(); throw new Error('whisper-server did not start on port ' + port); }
+    sleep(250);
+  }
+  // prompt goes as --form-string: a prompt starting with @ or < must never read a file
+  const text = (wav, prompt) => {
+    const args = ['-sSf', url + '/inference', '-F', `file=@${wav}`, '-F', 'response_format=json', '-F', 'temperature=0'];
+    if (prompt) args.push('--form-string', 'prompt=' + prompt);
+    // one dropped request in ~1,700 sank a 25-minute verify: retry before giving up
+    let r;
+    for (let k = 0; k < 3; k++) {
+      r = spawnSync('curl', args, { maxBuffer: 1 << 24 });
+      if (r.status === 0 || proc.exitCode != null) break;
+      sleep(500);
+    }
+    if (r.status !== 0) throw new Error(`whisper-server request failed (curl ${r.status}${proc.exitCode != null ? ', server exited ' + proc.exitCode : ''}): ${r.stderr}`);
+    return cleanText(JSON.parse(r.stdout.toString()).text || '');
+  };
+  return { text, close };
+}
+/* whisper's non-speech tags ("(speaking in foreign language)", "[BLANK_AUDIO]") out of a plain-text read */
+const cleanText = t => t.replace(/\[[^\]]*\]|\([^)]*\)|\*[^*]*\*/g, ' ').replace(/\s+/g, ' ').trim();
+module.exports = { whisperServer, cleanText, findVo, toWav16k, audioDuration, ensureModel, runWhisper, normalizeWhisper, transcriptText, transcribe, MODEL_DIR, MODEL_URL, MODEL_SIZE };
