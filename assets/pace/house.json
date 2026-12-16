@@ -1,0 +1,203 @@
+{
+ "_about": "His pacing, measured 2026-11-21 on the four CapCut edits he picked as the reference ('middle of my edits': Every backend technology explained with a click, Frontend technologies with a click, Mobile frameworks 2026, php2shell; 46 min, 7761 force-aligned words, 169 wpm). Each table maps a rank (0..1) to a pause in seconds: a cut gives the shortest pause in a recording his shortest, the longest his longest, so the cut has his spread instead of one fixed gap. Tight/relaxed (x0.75 / x1.3) are the alternatives the pacing review shows.",
+ "sentence": [
+  [
+   0,
+   0.15
+  ],
+  [
+   0.1,
+   0.15
+  ],
+  [
+   0.2,
+   0.226
+  ],
+  [
+   0.3,
+   0.252
+  ],
+  [
+   0.4,
+   0.287
+  ],
+  [
+   0.5,
+   0.31
+  ],
+  [
+   0.6,
+   0.333
+  ],
+  [
+   0.7,
+   0.365
+  ],
+  [
+   0.8,
+   0.396
+  ],
+  [
+   0.9,
+   0.444
+  ],
+  [
+   0.95,
+   0.488
+  ],
+  [
+   1,
+   0.59
+  ]
+ ],
+ "mid": [
+  [
+   0,
+   0.08
+  ],
+  [
+   0.2,
+   0.1
+  ],
+  [
+   0.4,
+   0.12
+  ],
+  [
+   0.6,
+   0.14
+  ],
+  [
+   0.8,
+   0.22
+  ],
+  [
+   0.9,
+   0.28
+  ],
+  [
+   1,
+   0.44
+  ]
+ ],
+ "section": [
+  [
+   0,
+   0.42
+  ],
+  [
+   0.5,
+   0.48
+  ],
+  [
+   1,
+   0.55
+  ]
+ ],
+ "retake": {
+  "mid": 0.1,
+  "sentence": 0.31,
+  "section": 0.48,
+  "comma": 0.4
+ },
+ "endTail": 0.3,
+ "lead": 0.3,
+ "pre": 0.06,
+ "wpm": [
+  160,
+  195
+ ],
+ "variants": {
+  "tight": 0.75,
+  "house": 1,
+  "relaxed": 1.3
+ },
+ "voicing": {
+  "core_db": -32,
+  "edge_db": -42,
+  "merge": 0.2,
+  "split": 0.2,
+  "pad_before": 0.06,
+  "pad_after": 0.1,
+  "bridge": 0.08,
+  "decay_db": -50,
+  "_edges": "2026-11-22 localhost: edges bridge dips up to 0.08 s above edge_db (a final g after a dip: \"bug\" was clipped) and run on through the audible decay to -50 dB (\"server\" still sounds at -47; a pause measured from -42 was 0.1 s heard, read as clipped).",
+  "release": {
+   "gap": 0.15,
+   "len": 0.08,
+   "quiet": 0.1
+  },
+  "_release": "2026-11-22 localhost review 1: a short burst (<= 0.08 s) within 0.15 s after a word end, quiet after it, is the word's plosive release (\"looked up\": the p came 0.10 s after the vowel and was cut, the next sentence ran straight on)."
+ },
+ "edgeBias": 0.1,
+ "_edgeBias": "The tables are pauses between force-aligned WORD edges (how his edits were measured). The cut plans pauses between VOICE edges (the level above -42 dB), which reach ~0.05 s past each word's aligner edge as the voice fades into the room (noise floor ~-57 dB). So every planned pause is the table's minus edgeBias. Calibrated 2026-11-21 on undo-git: without it the cut measured 0.41 s sentence median against a planned 0.31.",
+ "_mid": "Raw mid-sentence pauses (>= 0.18 s of silence inside a sentence) mapped onto the UPPER half of his within-sentence gaps (p50..p99 of all word gaps: most of his edits' mid-sentence hesitations are closed to 0.08-0.12 s, only the longest stay ~0.2-0.3 s). Mapping them onto his deliberate pauses only gave 57 pauses/min against his ~40.",
+ "continuity": {
+  "_about": "Fewer, larger cuts (2026-11-21: house cut the picture 34 times a minute and trimmed nearly every natural pause by 0.1-0.5 s, so the head jumped every 1-2 s; he heard relaxed as more continuous). A natural pause already inside his band (word-edge length up to keep[kind], times the variant scale) is left whole, with no cut, when trimming it to the planned pause would save less than minTrim seconds.",
+  "minTrim": 0.35,
+  "keep": {
+   "mid": 0.44,
+   "sentence": 0.59,
+   "section": 0.6
+  }
+ },
+ "xfade": 0.03,
+ "_xfade": "Seconds of equal-power room-tone crossfade at every join of a paced cut (renderer/roughcut.js spliceVoice), instead of an 8 ms fade to silence each side.",
+ "match": {
+  "_about": "OPT-IN (edit.json match: true). Hard cuts land on his holds (2026-11-22, localhost): he pauses and holds the same posture at a retake so a plain cut reads continuous; he chose hard cuts over morph cut and dissolve. Each picture cut takes the outgoing end and incoming start inside the two silences where the frames match best (64x36 grey mean difference; no cut = 0-0.8, raw cuts 3-8). maxPause = his band's upper end minus edgeBias, voice-edge seconds (mid 90% under 0.34, sentence longest ~0.59); lambda = frame-difference units per second of pause change; a cut moves only when it is minGain better. Measured: 4.5→2.5, 6.1→2.0, 3.4→0.7; a real posture change stays. Verdict on localhost (2026-11-22): he watched audio-placed vs matched (6 and 14 of 17 cuts moved) and kept the audio-placed cuts, so it stays off by default.",
+  "maxPause": {
+   "mid": 0.25,
+   "sentence": 0.5,
+   "section": 0.5
+  },
+  "lambda": 4,
+  "minGain": 0.15,
+  "reach": 1.5,
+  "size": [
+   64,
+   36
+  ]
+ },
+ "longPause": {
+  "over": 0.35,
+  "scale": 0.667,
+  "floor": 0.3,
+  "_about": "2026-11-22 localhost: \"the pause after the sentences where I am looking at the camera should be reduced by 1/3, intelligently where needed\". Any join whose pause (voice edge to voice edge, decay included) is over 0.35 s is cut to two thirds, never under 0.3 s."
+ },
+ "finalTail": 0.8,
+ "_finalTail": "room after the last word of the cut (localhost: the video ended 0.18 s after \"see you in the next one\", the word sounded cut off)",
+ "restarts": {
+  "sure": 2.25,
+  "maybe": 2.5,
+  "minSim": 0.6,
+  "maxWords": 10,
+  "chunks": {
+   "gap": 0.08,
+   "sure": 2.15
+  },
+  "tails": {
+   "minSim": 0.8,
+   "maxN": 6
+  },
+  "_chunks": "Repeats inside one island (localhost, second review: \"a tool / a tool that tries IPv6\", 0.15 s apart; whisper hears one \"a tool\" even on the island alone). Each kept island split at dips below edge_db for gap s or more, each chunk's echo against the speech after it: the repeat 1.94, the next lowest 2.41 (a parallel line, \"My localhost / Your localhost\"). Under sure: taken out dip to dip.",
+  "_tails": "The end of a take said again at the start of the next (\"and one on 127.0.0. / 127.0.0.3\"): last n words against the next take's first n, characters alike >= minSim, not when the script says them twice there. Words timed inside the island only (the 0.15 s padding reads the neighbours' words: 16 false flags without that filter, 1 real one with it). Located by ear (echo.py locate), cut on the quietest 10 ms before it.",
+  "_about": "False starts the take match keeps (localhost 2026-11-22). echo = subsequence-DTW cost of MFCCs between an island's first 1.2 s and the next island's opening (scripts/echo.py). Measured: restarts 2.08-2.44, ordinary neighbours 2.42 and up (the lowest of those are lines the script itself pairs: \"My localhost... / Your localhost...\"). Under sure: a restart unless the script reads the two in a row; under maybe: only when the script does not explain the pair.",
+  "sweep": {
+   "gap": 0.06,
+   "maxLen": 1.6,
+   "minLen": 0.2,
+   "next": 2.5
+  },
+  "_sweep": "The chunk sweep in rough-cut verify (ci-cd-pipeline review 1, 2026-12-02: \"A con- / a config file\", \"so it's / so it works\", \"builds / then builds\", all read once by whisper over the segment and missed by echo.py). Every cut segment split at dips below voicing.edge_db for gap s or more; each chunk of minLen-maxLen s transcribed alone and read against the words the cut plays after it (RC.chunkRestart)."
+ },
+ "_comma": "2026-12-02 ci-cd-pipeline review 2: joins on a script comma ran on with no pause ('with nothing, / so it catches'). Every join on a script comma (RC.commaJoins) gets at least retake.comma (word-edge 0.4 s, ~0.3 s of silence after edgeBias, the gap he accepted at 'lines with uses / pull in'), never more than the raw pause; ranked with the mid table, his own 0.4-0.5 s comma pauses had been cut to 0.04-0.1 s.",
+ "verbatim": {
+  "voiceLead": 0.15,
+  "voiceTail": 0.22,
+  "pauseLong": 0.5,
+  "pauseShort": 0.25,
+  "planLead": 0.08,
+  "planTail": 0.12,
+  "_about": "2026-12-05 networking-one-tap: ~20 repeats, a clipped word and breath-padded pauses he heard and no check flagged, because every check read whisper, which tidies speech. scripts/verbatim.py reads each island verbatim (CTC, no language model, 20 ms word times); renderer/disfluency.js finds runs said twice, edges inside words and join pauses on those words; thresholds there (DEFAULTS), overridden here. voiceLead/voiceTail: a voiced span ends this far before a word's first spike / after its last spike (a CTC spike sits inside the sound, a fricative onset or a release runs past it); a span with no word in it is a breath and goes. pauseLong/pauseShort: verify flags a join pause, word edge to word edge, over pauseLong (his notes measured 0.68-0.94 s) or a sentence join under pauseShort (0.10 s, 'ridenow.com. But'). npm run cut-eval replays his notes (projects/*/source/review-notes.json) against all of it. planLead/planTail: the voiced span the paced plan uses, narrower than the guard's (networking-one-tap review 4: with 0.15/0.22 the joins measured 0.37 s sentence median word to word against the 0.31 planned)."
+ }
+}
