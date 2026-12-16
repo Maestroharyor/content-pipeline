@@ -32,3 +32,28 @@ Brand marks from simple-icons are trademarks of their respective owners.
   WAV conversion from https://github.com/Calinou/kenney-interface-sounds (lossless), downloaded 2026-10-11.
 - assets/audio/sfx/ku-*.wav: Kenney "UI Audio" (50 files), CC0 1.0, https://kenney.nl/assets/ui-audio,
   WAV conversion from https://github.com/Calinou/kenney-ui-audio, downloaded 2026-10-11. Credit not required (Kenney.nl).
+- assets/audio/sfx/ltf-whoosh.wav: the channel's own whoosh, cut from the channel's recording (projects/dns-resolution/assets, see that
+  SOURCES.md); the view-change and scene-push sound of renderer/transitions.js. Copied 2026-12-08 from ten-layers-of-caching-2.
+- assets/audio/sfx/mixkit-arrow-whoosh-1491.wav: Mixkit "Arrow whoosh" (1491), https://mixkit.co/free-sound-effects/whoosh/,
+  Mixkit Sound Effects Free License, supplied by the channel owner; the card-change sound of renderer/transitions.js.
+
+- App Store icon glyph (slate iPhone home screen, core/templates/slate.js APPS['App Store']): outline path and gradient
+  (#18BFFB → #2072F3) from Wikimedia Commons, https://commons.wikimedia.org/wiki/File:App_Store_(iOS).svg (Apple trademark, shown as the app's own icon).
+
+## three.js (assets/vendor/three.min.js)
+- three.js r159 `build/three.min.js` (the last release with a classic UMD build), MIT licence (assets/vendor/three.LICENSE),
+  from https://unpkg.com/three@0.159.0/build/three.min.js, sha256 7b1c5d75b28d9de15042e2b374f83566d8c7146697af8fdeb4558b0fb528a585,
+  2026-11-22. Used by core/components/td.js (deterministic 3D scenes in slides) when a project's index.html loads it.
+| core/templates/bistro.js MI.docker, MI.yaml (inline) | https://github.com/material-extensions/vscode-material-icon-theme/blob/ced21b9/icons/docker.svg, icons/yaml.svg | Material Icon Theme (MIT), the Dockerfile and YAML file icons (docker-vs-kubernetes review 4: "the material icon is wrong"). Fetched 2026-11-23 |
+
+## ten-layers-of-caching-1 (2026-11-24)
+- projects/ten-layers-of-caching-1/assets/logos/memcached.png: the "M" mark cropped from the official banner https://memcached.org/images/memcached_banner75.jpg (memcached.org home page; simple-icons and Wikimedia Commons carry no Memcached mark)
+- assets/logos/brands/{redis,postgresql,mysql,mongodb,tanstack,typescript}.svg: simple-icons (already cached)
+| core/templates/bistro.js MI.sql (inline) | https://github.com/material-extensions/vscode-material-icon-theme/blob/main/icons/database.svg (mapped to .sql in src/core/icons/fileIcons.ts) | Material Icon Theme (MIT), the SQL file icon (database-indexes review 3). Path copied unchanged, xmlns dropped. Fetched 2026-11-24 |
+| core/templates/bistro.js MI.asm, MI.c, MI.make (inline) | https://github.com/material-extensions/vscode-material-icon-theme/blob/main/icons/assembly.svg, icons/c.svg, icons/makefile.svg | Material Icon Theme (MIT), the assembly (.s, .asm), C (.c, .h) and Makefile icons (race-conditions review 2: "always show icons for every file type"). Paths copied unchanged, xmlns dropped. Fetched 2026-11-28 |
+| projects/race-conditions/slides/14-ticket-101.js + core/templates/chalk.js CC.pass (inline) | https://github.com/google/material-design-icons/blob/master/src/maps/flight/materialicons/24px.svg | Material Icons "flight", Apache-2.0 (Google). The airplane on the s14 flight chip and the boarding pass (race-conditions review 4: "Airplane diagram isn't accurate"). 24 px path, unchanged. 2026-11-28 |
+| core/icons/material-files.js (generated, inline) | npm package material-icon-theme@5.41.0 (https://www.npmjs.com/package/material-icon-theme, from https://github.com/material-extensions/vscode-material-icon-theme): dist/material-icons.json + the 590 icons it maps to file names and extensions | Material Icon Theme, MIT (Copyright (c) 2025 Material Extensions). The whole file-icon map, so every file type a deck shows gets its icon (laravel-rust-go preview 1). Built by scripts/fetch-file-icons.js, SVGs unchanged except the XML prolog and newlines. Fetched 2026-12-14 |
+| core/templates/bistro.js MI.tsx (inline) | https://github.com/material-extensions/vscode-material-icon-theme/blob/ced21b9b5241c1efa502a8c46ec7363a690a7058/icons/react_ts.svg (mapped to .tsx in src/core/icons/fileIcons.ts) | Material Icon Theme (MIT), the TSX file icon (sql-injection-xss ReviewCard.tsx). Paths copied unchanged, xmlns dropped. Fetched 2026-11-27 |
+
+- PressStart2P-Regular.ttf: Press Start 2P (CodeMan38), SIL OFL 1.1, https://github.com/google/fonts/tree/main/ofl/pressstart2p (2026-11-27, race-conditions look round 6)
+| core/templates/bistro.js `CODI` (inline SVG paths) | https://raw.githubusercontent.com/microsoft/vscode-codicons/main/src/icons/new-file.svg, new-folder.svg, refresh.svg, collapse-all.svg | Microsoft Codicons, CC BY 4.0 (https://github.com/microsoft/vscode-codicons). The explorer header's New File / New Folder / Refresh / Collapse actions in the vsc `create` flow; paths unchanged (collapse-all's three paths joined into one). Fetched 2026-12-03 |
