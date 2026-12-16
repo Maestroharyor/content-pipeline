@@ -1,0 +1,189 @@
+{
+  "_about": "Before/after pairs the studio profile (npm run grade -- --learn) is fitted on: raw = the camera file, graded = his finished CapCut export of it. audio = the edit is cut, so frames are found by sound then warped (4K upscale/crop); exact = same timeline. targets = this pair's graded wall/skin colour is HIS target white balance. Only the Postgres video is a target: it was re-graded after 'the aroll is too blueish' (2026-11-17); the older exports carry the CapCut preset's Temp -20 / Tint +7 cast (wall b* -10..-14, a* +3..+5) that he asked to remove, so they teach the tone and colour curve but not the white balance.",
+  "pairs": [
+    {
+      "name": "postgres",
+      "raw": "/Users/maestro/Downloads/Localsend/Recorded/YT/Can Postgres replace your whole stack/Iphone-2026-11-12 05-10-08.mp4",
+      "graded": "/Users/maestro/Downloads/Localsend/Edited/FInal/Postgres replace stack.mp4",
+      "mode": "audio",
+      "weight": 2,
+      "targets": true
+    },
+    {
+      "name": "llms",
+      "raw": "/Users/maestro/Downloads/Localsend/Recorded/YT/How LLMs are trained/Iphone-2026-11-12 05-45-00.mp4",
+      "graded": "/Users/maestro/Downloads/Localsend/Edited/FInal/How LLMs are trained.mp4",
+      "mode": "audio",
+      "weight": 1,
+      "targets": false
+    },
+    {
+      "name": "sessions-jwt",
+      "raw": "/Users/maestro/Downloads/Localsend/Recorded/YT/Sessions vs JWTs/Iphone-2026-10-31 16-03-40.mp4",
+      "graded": "/Users/maestro/Downloads/Localsend/Edited/FInal/Sessions vs JWTs.mp4",
+      "mode": "audio",
+      "weight": 1,
+      "targets": false
+    },
+    {
+      "name": "undo-git",
+      "raw": "/Users/maestro/Downloads/Localsend/Recorded/YT/Undoing commits in Git/Iphone-2026-10-31 15-34-34.mp4",
+      "graded": "/Users/maestro/Downloads/Localsend/Edited/FInal/How to undo git mistakes.mp4",
+      "mode": "audio",
+      "weight": 1,
+      "targets": false
+    },
+    {
+      "name": "reverse-proxy",
+      "raw": "/Users/maestro/Downloads/Localsend/Recorded/YT/Reverse Proxy, Load Balancer, API Gateway/Iphone-2026-10-24 15-18-48.mp4",
+      "graded": "/Users/maestro/Downloads/Localsend/Edited/FInal/Reverse proxy.mp4",
+      "mode": "audio",
+      "weight": 1,
+      "targets": false
+    },
+    {
+      "name": "frontend-click",
+      "raw": "/Users/maestro/Downloads/Localsend/Recorded/YT/Every frontend technology explained with a click/Iphone-2026-10-17 07-06-53.mp4",
+      "graded": "/Users/maestro/Downloads/Localsend/Edited/FInal/Frontend technologies with a click.mp4",
+      "mode": "audio",
+      "weight": 1,
+      "targets": false
+    },
+    {
+      "name": "backend-click",
+      "raw": "/Users/maestro/Downloads/Localsend/Recorded/YT/Every backend technologies explained with a click/Iphone-2026-10-11 03-24-13.mp4",
+      "graded": "/Users/maestro/Downloads/Localsend/Edited/FInal/Every backend technology explained with a click.mp4",
+      "mode": "audio",
+      "weight": 1,
+      "targets": false
+    },
+    {
+      "name": "localhost-vs-0000-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/localhost-vs-0000/aroll.mp4",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/localhost-vs-0000/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "docker-vs-kubernetes-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/docker-vs-kubernetes/aroll.mp4",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/docker-vs-kubernetes/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "database-indexes-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/database-indexes/aroll.mp4",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/database-indexes/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "race-conditions-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/race-conditions/aroll.mp4",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/race-conditions/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "sql-injection-xss-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/sql-injection-xss/aroll.mp4",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/sql-injection-xss/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "docker-image-size-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/docker-image-size/aroll.mp4",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/docker-image-size/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "jev-decision-model-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/jev-decision-model/aroll.mov",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/jev-decision-model/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "websockets-sse-polling-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/websockets-sse-polling/aroll.mp4",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/websockets-sse-polling/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "ci-cd-pipeline-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/ci-cd-pipeline/aroll.mp4",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/ci-cd-pipeline/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "where-api-keys-live-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/where-api-keys-live/aroll.mp4",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/where-api-keys-live/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "where-to-host-python-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/where-to-host-python/aroll.mov",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/where-to-host-python/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "networking-one-tap-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/networking-one-tap/aroll.mp4",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/networking-one-tap/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "encryption-vs-hashing-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/encryption-vs-hashing/aroll.mp4",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/encryption-vs-hashing/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "why-developers-make-content-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/why-developers-make-content/aroll.mp4",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/why-developers-make-content/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "pip-vs-uv-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/pip-vs-uv/aroll.mov",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/pip-vs-uv/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    },
+    {
+      "name": "vertical-vs-horizontal-scaling-approved",
+      "raw": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/vertical-vs-horizontal-scaling/aroll.mp4",
+      "graded": "/Users/maestro/Documents/content-pipeline/video-content-pipeline/projects/vertical-vs-horizontal-scaling/aroll-graded.mp4",
+      "mode": "exact",
+      "weight": 0.5,
+      "source": "npm run grade --approve"
+    }
+  ]
+}

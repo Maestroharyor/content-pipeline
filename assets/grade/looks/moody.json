@@ -1,0 +1,5 @@
+{
+  "name": "moody",
+  "description": "Low key and muted: darker, more contrast, less colour, slightly cool.",
+  "sliders": { "exposure": -8, "contrast": 16, "saturation": -18, "shadows": -10, "highlights": -10, "temp": -6 }
+}

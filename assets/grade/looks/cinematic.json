@@ -1,0 +1,5 @@
+{
+  "name": "cinematic",
+  "description": "Film-style: deeper contrast with a soft highlight roll-off, teal shadows and warm highlights, skin shielded from the split tone.",
+  "sliders": { "contrast": 14, "highlights": -14, "blacks": -6, "saturation": -6, "split_shadow_hue": 290, "split_shadow_amt": 40, "split_hi_hue": 140, "split_hi_amt": 25 }
+}
