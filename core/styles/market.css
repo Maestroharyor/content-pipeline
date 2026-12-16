@@ -1,0 +1,225 @@
+/* "market" theme (PROJECT.theme 'market', themeBase ['slate']), built for projects/why-developers-make-content from his look
+   pick (2026-12-14, projects/why-developers-make-content/looks): look B "Night market" for scenes (painted dusk street,
+   awnings, neon signs, cream shop-sign boxes, roller shutters) and look D "Riso zine" for data (two-ink riso flyers, halftone
+   dots, Anton numbers, rubber stamps, tape, torn edges). One ground on every slide (core/templates/market.js).
+   Role colours: p neon pink #FF5C8A (the headline accent) · l/a lamp #FFB547 · t teal #3FE0D0 · g green #46E39A ·
+   r red #FF6B6B · b riso blue #3D7BFF · v violet #B79CFF · o orange #FF9D5C. Text: cream #F6EBD2 on the night ground and
+   dark panels; print ink #17161A on cream paper (#F2EEE6 / #F6EBD2), coloured words there in the dark INK tones.
+   Linked after lanes.css (cast + fx: theme trap 3), cafe.css, bistro.css, slate.css. No SVG filters anywhere. */
+@font-face{font-family:Anton;src:url(../../assets/fonts/Anton-Regular.woff2)format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:KoHo;src:url(../../assets/fonts/KoHo-Bold.ttf)format('truetype');font-weight:700;font-display:block}
+
+#stage.theme-market{
+  --bg0:#0E1430; --bg1:#161B3A; --bg2:#1E2448; --bd:#323A6A; --bd2:#4A5486;
+  --tx:#F6EBD2; --tx2:#D7CFBE; --tx3:#A7AECB;
+  --chalk:#F6EBD2;
+  --amber:#FFB547; --teal:#3FE0D0; --green:#46E39A; --rose:#FF6B6B; --blue:#3D7BFF; --violet:#B79CFF; --orange:#FF9D5C;
+  --cyan:#3FE0D0; --pink:#FF5C8A; --lime:#46E39A; --neon:#FF5C8A;
+  --paper:#F2EEE6; --cream:#F6EBD2; --ink:#17161A; --card:#161B3A; --rad:10px;
+  background:#0E1430;
+}
+#stage.theme-market.transparent{background:transparent}   /* theme trap 1: alpha captures */
+#stage.theme-market.transparent .bgfx{display:none}
+#stage.theme-market.transparent .bs-ground{display:none}
+#stage.theme-market .caps{width:max-content}               /* theme trap 2: caption width */
+
+/* ---------- the ground: slate's pieces off, the night market on ---------- */
+.theme-market .bgfx .grid,.theme-market .bgfx .glow,.theme-market .bgfx .vig,.theme-market .sl-pools,.theme-market .sl-gs,
+.theme-market .bs-ground .rt,.theme-market .bs-ground .wm,.theme-market .bs-ground .grain{display:none}
+.theme-market .bgfx{background:#0E1430}
+.theme-market .bs-ground{opacity:1}
+.theme-market .mk-g{position:absolute;inset:0;overflow:hidden}
+.theme-market .mk-g .sky{position:absolute;inset:0;background:linear-gradient(180deg,#0C1132 0%,#151A48 32%,#272060 62%,#3B2868 78%,#1A1640 92%,#0E1430 100%)}
+.theme-market .mk-g svg{position:absolute;inset:0;width:100%;height:100%}
+.theme-market .mk-g .vg{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 44%,transparent 62%,rgba(0,0,0,.32) 100%)}
+.theme-market .mk-g .row{opacity:.78}
+
+/* ---------- heading: KoHo sentence case, the key phrase a neon tube that strikes on ---------- */
+#stage.theme-market .eyebrow{font:700 var(--eb-size) JB,monospace;letter-spacing:.04em;text-transform:none;color:var(--acc,var(--teal));
+  text-shadow:0 2px 0 rgba(0,0,0,.55)}
+#stage.theme-market .eyebrow::before{content:"";display:inline-block;vertical-align:.08em;margin-right:14px;width:12px;height:12px;border-radius:50%;
+  background:currentColor;border:0;box-shadow:0 0 10px currentColor;transform:none}
+#stage.theme-market .eyebrow.a{color:var(--amber)} #stage.theme-market .eyebrow.t{color:var(--teal)} #stage.theme-market .eyebrow.g{color:var(--green)}
+#stage.theme-market .eyebrow.r{color:var(--rose)} #stage.theme-market .eyebrow.b{color:#8FB2FF} #stage.theme-market .eyebrow.v{color:var(--violet)}
+#stage.theme-market .eyebrow.o{color:var(--orange)} #stage.theme-market .eyebrow.p{color:var(--pink)}
+#stage.theme-market .h1{font-family:KoHo,ID,sans-serif;font-weight:700;color:var(--tx);letter-spacing:-.01em}
+#stage.theme-market .h1 em,#stage.theme-market .h1[style] em{font-style:normal;color:#FF7AA0;background:none;
+  text-shadow:0 0 4px rgba(255,92,138,.45),0 0 14px rgba(255,92,138,.22)}
+#stage.theme-market .sub,#stage.theme-market .foot{color:#EDE4CF}
+
+/* ---------- cards and chips (bistro kinds): dark night panels with a cream rim ---------- */
+.theme-market .cf-card{background:linear-gradient(180deg,#1E2448,#151A36);border:2px solid rgba(246,235,210,.32);border-radius:10px;
+  box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.theme-market .cf-card:is(.b,.t,.v,.g,.a,.r,.o){border-color:var(--cc);background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 14%,#1A1F40),#151A36)}
+.theme-market .cf-card.b{--cc:var(--blue)}.theme-market .cf-card.g{--cc:var(--green)}.theme-market .cf-card.a{--cc:var(--amber)}.theme-market .cf-card.t{--cc:var(--teal)}
+.theme-market .cf-card.v{--cc:var(--violet)}.theme-market .cf-card.r{--cc:var(--rose)}.theme-market .cf-card.o{--cc:var(--orange)}
+.theme-market .cf-chip{background:#161B3A;border:2px solid rgba(246,235,210,.4);color:var(--tx);border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.theme-market .cf-chip.g{border-color:var(--green)}.theme-market .cf-chip.r{border-color:var(--rose);color:#FFC2C2}.theme-market .cf-chip.t{border-color:var(--teal)}
+.theme-market .cf-chip.b{border-color:var(--blue)}.theme-market .cf-chip.a{border-color:var(--amber)}.theme-market .cf-chip.v{border-color:var(--violet)}.theme-market .cf-chip.o{border-color:var(--orange)}
+
+/* ---------- scene drawings (folio's scene kind, in market) ---------- */
+.theme-market svg.fo-sc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fo-sc .mk-lab{font:700 26px Inter,sans-serif;fill:#F6EBD2}
+.fo-sc .mk-ink{font:700 26px Inter,sans-serif;fill:#17161A}
+.fo-sc .mk-src{font:700 18px JB,monospace;fill:#E2E6F5}
+.fo-sc .mk-srci{font:700 18px JB,monospace;fill:#45414E}
+.fo-sc .mk-sign{font:700 40px KoHo,sans-serif;fill:#F6EBD2}
+.fo-sc .mk-sign.mk-on-paper{fill:#17161A}
+.fo-sc .mk-num{font:400 120px Anton,sans-serif;letter-spacing:.01em}
+.fo-sc .mk-pill{font:700 22px Inter,sans-serif}
+.fo-sc .mk-shut{pointer-events:none}
+
+/* ---------- the ON overlay: every row a cream shop sign (solid, ink text) with a dark shutter-housing band ---------- */
+.theme-market .sl-ov .tag{background:#F6EBD2;border:0;border-radius:6px;color:#17161A;font-family:JB,monospace;font-weight:700;padding-top:14px;
+  box-shadow:0 6px 0 #CDBF9E,0 12px 24px rgba(0,0,0,.4);overflow:hidden}
+.theme-market .sl-ov .tag::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:#2B2D40}
+.theme-market .sl-ov .tag i{background:#FF4F9A;box-shadow:none}
+#stage.theme-market .sl-ov .ovi{background:#F6EBD2;color:#17161A;border:0;border-radius:6px;overflow:hidden;
+  box-shadow:0 6px 0 #CDBF9E,0 14px 28px rgba(0,0,0,.45)}
+#stage.theme-market .sl-ov .ovi::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:#2B2D40}
+#stage.theme-market .sl-ov .ovi.p{--rc:#B3104A}#stage.theme-market .sl-ov .ovi.a{--rc:#8A4B00}#stage.theme-market .sl-ov .ovi.t{--rc:#0B6B63}#stage.theme-market .sl-ov .ovi.g{--rc:#14713C}
+#stage.theme-market .sl-ov .ovi.r{--rc:#B3261E}#stage.theme-market .sl-ov .ovi.b{--rc:#1F4FBF}#stage.theme-market .sl-ov .ovi.v{--rc:#5B3FB0}#stage.theme-market .sl-ov .ovi.o{--rc:#9A4300}
+#stage.theme-market .sl-ov .ovi:not(.p,.a,.t,.g,.r,.b,.v,.o){--rc:#B3104A}
+/* the 10 px sign band sits over the top padding: each kind keeps its own slate padding plus the band */
+#stage.theme-market .sl-ov .ovi.k-row{padding-top:24px}#stage.theme-market .sl-ov .ovi.k-h,#stage.theme-market .sl-ov .ovi.k-card{padding-top:28px}#stage.theme-market .sl-ov .ovi.k-chips{padding-top:24px}
+#stage.theme-market .sl-ov .k-row{font:700 28px Inter,sans-serif;color:#17161A}
+#stage.theme-market .sl-ov .k-row .tx b{color:var(--rc)}
+#stage.theme-market .sl-ov .k-row .tx code{color:#17161A;background:rgba(23,22,26,.08)}
+#stage.theme-market .sl-ov .ic{border-radius:50%;background:var(--rc);color:#F6EBD2}
+#stage.theme-market .sl-ov .lt{border-radius:50%;background:transparent;box-shadow:inset 0 0 0 2px #17161A}
+#stage.theme-market .sl-ov .lt img{width:62%;height:62%}
+#stage.theme-market .sl-ov .k-h .hh{font-family:KoHo,ID,sans-serif;font-weight:700;color:#17161A;letter-spacing:-.01em}
+#stage.theme-market .sl-ov .k-h .hh em{color:var(--rc)}
+#stage.theme-market .sl-ov .k-h small{color:#45414E}
+#stage.theme-market .sl-ov .k-card{color:#17161A}
+#stage.theme-market .sl-ov .k-chips{background:#F6EBD2;border:0}
+#stage.theme-market .sl-ov .k-chips .ch{background:#F2EEE6;color:#17161A;border-color:#17161A}
+#stage.theme-market .sl-ov .k-img .cp{color:#45414E}
+/* drawn cards, the subscribe bar and the deck kinds carry their own look: no sign box around them */
+#stage.theme-market .sl-ov .ovi:is(.k-scene,.k-sub,.k-iphone,.k-bubble,.k-tracker,.k-term){background:transparent;padding:0;box-shadow:none;overflow:visible}
+#stage.theme-market .sl-ov .ovi:is(.k-scene,.k-sub,.k-iphone,.k-bubble,.k-tracker,.k-term)::before{display:none}
+#stage.theme-market .sub-cta{border:2px solid rgba(246,235,210,.3);box-shadow:0 26px 70px rgba(0,0,0,.55)}
+/* the roller shutter over an ON row while it enters (market.js sets its height from the row's entrance) */
+.theme-market .sl-ov .mk-osh{position:absolute;left:0;right:0;top:10px;height:0;z-index:3;box-sizing:border-box;border-bottom:6px solid #3A3E52;
+  background:repeating-linear-gradient(180deg,#959CB0 0 9px,#6B7186 9px 10px,#5B6075 10px 12px);pointer-events:none}
+
+/* ---------- icon chips are circles ---------- */
+#stage.theme-market .cf-chip img,#stage.theme-market .bs-ov .row img,#stage.theme-market .bs-ov .row .ic{border-radius:50%}
+
+/* split-right: slate ground (2400 px from x -1000) stops short of the divider; widen it so the market runs to the face */
+#stage.theme-market.transparent.canvas-horizontal .slide.split.sr .bs-sg{width:2760px}
+
+/* =====================================================================================================================
+   LOOK ROUND 2 (review 2: "Design and color still the same ... The glow, unreadability, texts touching the border"):
+   --var look=a|b|c puts #stage.mk-look.mk-look-<x> on the stage (core/templates/market.js). With no look var none of the
+   rules below match. One card surface, one accent, a receding ground, no text-shadow anywhere.
+     a "Quiet night"   navy ground, light cards, Inter Display, amber
+     b "Ink and paper" charcoal ground, off-white paper with an ink rule, Newsreader + Inter, red
+     c "Studio glass"  near-black ground with a far colour field, dark cards with a 1 px border, KoHo + JetBrains Mono, lime
+   ===================================================================================================================== */
+@font-face{font-family:Newsreader;src:url(../../assets/fonts/Newsreader-Variable.woff2)format('woff2');font-weight:200 800;font-display:block}
+#stage.theme-market.mk-look-a{--kg:#0B1324;--kp:#F4F6FA;--ki:#0F1A2E;--ki2:#4A5872;--kl:#D6DDE8;--tx:#EEF2F8;--tx2:#AEB9CC;--tx3:#8E9AB2;
+  --ka:#F5A524;--kai:#A65800;--ks:#8DB8FF;--ksi:#1F4FB0;--kr:#FF7B72;--kri:#B42318;--kgr:#5BD68A;--kgri:#14733A;
+  --fh:ID,Inter,sans-serif;--fhw:800;--fs:ID,Inter,sans-serif;--fsw:700;--fn:ID,Inter,sans-serif;--fnw:900;--fl:Inter,sans-serif;--flw:800;--fe:Inter,sans-serif;--few:600;
+  --crx:18px;--cshadow:0 4px 0 rgba(0,0,0,.18),0 9px 0 rgba(0,0,0,.14),0 14px 0 rgba(0,0,0,.10);--cborder:0;background:#0B1324}
+#stage.theme-market.mk-look-b{--kg:#161514;--kp:#F3EFE6;--ki:#151412;--ki2:#57524A;--kl:#151412;--tx:#F3EFE6;--tx2:#BDB6A8;--tx3:#9C958A;
+  --ka:#F0484B;--kai:#C1121F;--ks:#9DB8D6;--ksi:#2C4F7C;--kr:#F0484B;--kri:#C1121F;--kgr:#86C98B;--kgri:#2F6B3A;
+  --fh:Newsreader,serif;--fhw:600;--fs:Newsreader,serif;--fsw:600;--fn:Newsreader,serif;--fnw:700;--fl:Inter,sans-serif;--flw:800;--fe:Inter,sans-serif;--few:600;
+  --crx:4px;--cshadow:6px 6px 0 rgba(0,0,0,.6);--cborder:2px solid #151412;background:#161514}
+#stage.theme-market.mk-look-c{--kg:#07080B;--kp:#15171D;--ki:#F2F4F8;--ki2:#A3AAB8;--kl:#2C313C;--tx:#F2F4F8;--tx2:#A3AAB8;--tx3:#8A92A2;
+  --ka:#C5F82A;--kai:#C5F82A;--ks:#8EA6FF;--ksi:#8EA6FF;--kr:#FF6B6B;--kri:#FF7A7A;--kgr:#3DDC84;--kgri:#3DDC84;
+  --fh:KoHo,ID,sans-serif;--fhw:700;--fs:KoHo,ID,sans-serif;--fsw:700;--fn:KoHo,ID,sans-serif;--fnw:700;--fl:JB,monospace;--flw:700;--fe:JB,monospace;--few:700;
+  --crx:14px;--cshadow:none;--cborder:1.5px solid #2C313C;background:#07080B}
+#stage.theme-market.mk-look-d{--kg:#080D18;--kp:#141B29;--ki:#F2F4F8;--ki2:#A7B0C2;--kl:#2A3446;--tx:#F2F4F8;--tx2:#A7B0C2;--tx3:#8C97AD;
+  --ka:#C5F82A;--kai:#C5F82A;--ks:#8EB4FF;--ksi:#8EB4FF;--kr:#FF6B6B;--kri:#FF7A7A;--kgr:#3DDC84;--kgri:#3DDC84;
+  --fh:KoHo,ID,sans-serif;--fhw:700;--fs:KoHo,ID,sans-serif;--fsw:700;--fn:KoHo,ID,sans-serif;--fnw:700;--fl:JB,monospace;--flw:700;--fe:JB,monospace;--few:700;
+  --crx:14px;--cshadow:none;--cborder:1.5px solid #2A3446;background:#080D18}
+/* d: the hero card is A's light card; its text takes the light card's inks */
+.mk-look-d .mk-hero{--ki:#0F1A2E;--ki2:#4A5872;--kl:#D6DDE8;--kai:#1F4FB0;--ksi:#1F4FB0;--kri:#B42318;--kgri:#14733A}
+#stage.theme-market.mk-look{--chalk:var(--tx);--cream:var(--kp);--card:var(--kp);--amber:var(--ka);--pink:var(--ka);--neon:var(--ka);--teal:var(--ks);--blue:var(--ks);--violet:var(--ks)}
+#stage.theme-market.mk-look.transparent{background:transparent}
+
+/* the ground: base colour + three far, soft fields; the vignette keeps the content box the darkest part */
+#stage.mk-look .bgfx{background:var(--kg)}
+.mk-look .mk-gl{position:absolute;inset:0;overflow:hidden;background:var(--kg)}
+.mk-look .mk-gl i{position:absolute;display:block;border-radius:50%}
+.mk-look .mk-gl .f1{left:-520px;top:-560px;width:1500px;height:1200px}
+.mk-look .mk-gl .f2{right:-560px;bottom:-640px;width:1600px;height:1300px}
+.mk-look .mk-gl .f3{left:520px;top:620px;width:1100px;height:900px}
+.mk-look .mk-gl .sw{left:0;top:-400px;width:520px;height:1900px;border-radius:0;background:linear-gradient(90deg,rgba(140,170,230,0),rgba(140,170,230,.045),rgba(140,170,230,0))}
+.mk-look .mk-gl .mt{left:0;top:0;background:#B8C6E6}
+.mk-look .mk-gl .vg{inset:0;border-radius:0;background:radial-gradient(70% 62% at 50% 48%,rgba(0,0,0,.28),transparent 80%)}
+.mk-look-a .mk-gl{background:linear-gradient(180deg,#0C1528 0%,#0B1324 55%,#0A1020 100%)}
+.mk-look-a .mk-gl .f1{background:radial-gradient(closest-side,rgba(52,86,150,.34),rgba(52,86,150,0))}
+.mk-look-a .mk-gl .f2{background:radial-gradient(closest-side,rgba(40,70,128,.30),rgba(40,70,128,0))}
+.mk-look-a .mk-gl .f3{background:radial-gradient(closest-side,rgba(70,60,120,.16),rgba(70,60,120,0))}
+.mk-look-b .mk-gl{background:linear-gradient(160deg,#1B1A18 0%,#161514 50%,#121110 100%)}
+.mk-look-b .mk-gl .f1{background:radial-gradient(closest-side,rgba(255,244,226,.07),rgba(255,244,226,0))}
+.mk-look-b .mk-gl .f2{background:radial-gradient(closest-side,rgba(255,244,226,.055),rgba(255,244,226,0))}
+.mk-look-b .mk-gl .f3{background:radial-gradient(closest-side,rgba(240,72,75,.05),rgba(240,72,75,0))}
+.mk-look-c .mk-gl{background:#07080B}
+.mk-look-c .mk-gl .f1{background:radial-gradient(closest-side,rgba(88,72,255,.30),rgba(88,72,255,0))}
+.mk-look-c .mk-gl .f2{background:radial-gradient(closest-side,rgba(18,170,160,.22),rgba(18,170,160,0))}
+.mk-look-c .mk-gl .f3{background:radial-gradient(closest-side,rgba(120,60,200,.12),rgba(120,60,200,0))}
+.mk-look-d .mk-gl{background:linear-gradient(180deg,#0A1020 0%,#080D18 55%,#070B14 100%)}
+.mk-look-d .mk-gl .f1{background:radial-gradient(closest-side,rgba(52,86,150,.34),rgba(52,86,150,0))}
+.mk-look-d .mk-gl .f2{background:radial-gradient(closest-side,rgba(40,70,128,.28),rgba(40,70,128,0))}
+.mk-look-d .mk-gl .f3{background:radial-gradient(closest-side,rgba(197,248,42,.05),rgba(197,248,42,0))}
+.mk-look-c .mk-gl .vg,.mk-look-d .mk-gl .vg{background:radial-gradient(64% 58% at 50% 50%,rgba(0,0,0,.45),transparent 85%)}
+
+/* heading: no halos; the key phrase is the accent */
+#stage.theme-market.mk-look .eyebrow{font-family:var(--fe);font-weight:var(--few);color:var(--tx2);text-shadow:none;letter-spacing:.02em}
+#stage.theme-market.mk-look .eyebrow::before{background:var(--ka);box-shadow:none;width:10px;height:10px}
+#stage.theme-market.mk-look .h1{font-family:var(--fh);font-weight:var(--fhw);color:var(--tx);letter-spacing:-.015em}
+#stage.theme-market.mk-look-b .h1{letter-spacing:-.01em}
+#stage.theme-market.mk-look .h1 em,#stage.theme-market.mk-look .h1[style] em{color:var(--ka);text-shadow:none;background:none}
+#stage.theme-market.mk-look .sub,#stage.theme-market.mk-look .foot{color:var(--tx2)}
+
+/* drawn text: on the ground light, on a card (.mk-card) the card's ink */
+.mk-look .fo-sc .mk-lab{fill:var(--tx);font-family:Inter,sans-serif}
+.mk-look .fo-sc .mk-ink{fill:var(--ki);font-family:Inter,sans-serif}
+.mk-look .fo-sc .mk-src{fill:var(--tx2)}
+.mk-look .fo-sc .mk-srci{fill:var(--ki2)}
+.mk-look .fo-sc .mk-sign{font-family:var(--fs);font-weight:var(--fsw);fill:var(--tx)}
+.mk-look .fo-sc .mk-sign.mk-on-paper{fill:var(--ki)}
+.mk-look .fo-sc .mk-num{font-family:var(--fn);font-weight:var(--fnw);letter-spacing:-.01em}
+.mk-look .fo-sc .mk-pill{font-family:Inter,sans-serif;font-weight:700}
+.mk-look .fo-sc .mk-stp{font-family:var(--fl);font-weight:var(--flw);letter-spacing:.06em}
+.mk-look .fo-sc .mk-card .mk-lab,.mk-look .fo-sc .mk-card .mk-sign{fill:var(--ki)}
+.mk-look .fo-sc .mk-card .mk-src{fill:var(--ki2)}
+.mk-look .fo-sc .mk-tn-p{fill:var(--ka)} .mk-look .fo-sc .mk-card .mk-tn-p{fill:var(--kai)}
+.mk-look .fo-sc .mk-tn-s{fill:var(--ks)} .mk-look .fo-sc .mk-card .mk-tn-s{fill:var(--ksi)}
+.mk-look .fo-sc .mk-tn-r{fill:var(--kr)} .mk-look .fo-sc .mk-card .mk-tn-r{fill:var(--kri)}
+.mk-look .fo-sc .mk-tn-g{fill:var(--kgr)} .mk-look .fo-sc .mk-card .mk-tn-g{fill:var(--kgri)}
+
+/* bistro cards and chips: the one card */
+.mk-look .cf-card,.mk-look .cf-card:is(.b,.t,.v,.g,.a,.r,.o){background:var(--kp);border:var(--cborder);border-radius:var(--crx);box-shadow:var(--cshadow);color:var(--ki)}
+.mk-look .cf-chip,.mk-look .cf-chip:is(.g,.r,.t,.b,.a,.v,.o){background:var(--kp);border:var(--cborder);color:var(--ki);box-shadow:none}
+
+/* the ON overlay: every row the same card, ink text, the tone only on the bold words and the icon chip */
+.mk-look .sl-ov .tag{background:var(--kp);color:var(--ki);border:var(--cborder);border-radius:var(--crx);box-shadow:none;padding-top:10px}
+.mk-look .sl-ov .tag::before{display:none}
+.mk-look .sl-ov .tag i{background:var(--kai)}
+#stage.theme-market.mk-look .sl-ov .ovi{background:var(--kp);color:var(--ki);border:var(--cborder);border-radius:var(--crx);box-shadow:var(--cshadow)}
+#stage.theme-market.mk-look .sl-ov .ovi::before{display:none}
+#stage.theme-market.mk-look .sl-ov .ovi.k-row{padding-top:18px}#stage.theme-market.mk-look .sl-ov .ovi:is(.k-h,.k-card){padding-top:24px}#stage.theme-market.mk-look .sl-ov .ovi.k-chips{padding-top:18px}
+#stage.theme-market.mk-look .sl-ov .ovi:is(.p,.a,.o,.t,.g,.r,.b,.v),#stage.theme-market.mk-look .sl-ov .ovi:not(.p,.a,.t,.g,.r,.b,.v,.o){--rc:var(--kai)}
+#stage.theme-market.mk-look .sl-ov .ovi:is(.t,.b,.v){--rc:var(--ksi)} #stage.theme-market.mk-look .sl-ov .ovi.r{--rc:var(--kri)} #stage.theme-market.mk-look .sl-ov .ovi.g{--rc:var(--kgri)}
+#stage.theme-market.mk-look .sl-ov .k-row{font-family:Inter,sans-serif;color:var(--ki)}
+#stage.theme-market.mk-look .sl-ov .k-row .tx code{color:var(--ki);background:color-mix(in srgb,var(--ki) 8%,transparent)}
+#stage.theme-market.mk-look .sl-ov .ic{background:var(--rc);color:var(--kp)}
+#stage.theme-market.mk-look .sl-ov .lt{box-shadow:inset 0 0 0 2px var(--kl)}
+#stage.theme-market.mk-look .sl-ov .k-h .hh{font-family:var(--fh);font-weight:var(--fhw);color:var(--ki)}
+#stage.theme-market.mk-look .sl-ov .k-h small{color:var(--ki2)}
+#stage.theme-market.mk-look .sl-ov .k-card{color:var(--ki)}
+#stage.theme-market.mk-look .sl-ov .k-chips{background:var(--kp)}
+#stage.theme-market.mk-look .sl-ov .k-chips .ch{background:var(--kp);color:var(--ki);border-color:var(--kl)}
+#stage.theme-market.mk-look .sl-ov .k-img .cp{color:var(--ki2)}
+#stage.theme-market.mk-look .sl-ov .ovi:is(.k-scene,.k-sub,.k-iphone,.k-bubble,.k-tracker,.k-term){background:transparent;border:0;box-shadow:none;padding:0}
+#stage.theme-market.mk-look .sub-cta{border:var(--cborder);box-shadow:none}
+.mk-look .sl-ov .mk-osh{top:0}
+/* the split plate: the look's ground, not slate's dotted navy */
+#stage.theme-market.mk-look.transparent.canvas-horizontal .slide.split::before{background:var(--kg);box-shadow:-4px 0 0 var(--tx2)}
+.mk-look .mk-glow{display:none}   /* no glow under a look */
+.mk-look .fo-sc .mk-num{font-variant-numeric:lining-nums}   /* Newsreader's old-style figures dip below the baseline and off their card */
+.mk-look-a .fo-sc .mk-sign{letter-spacing:-.015em}          /* Inter Display runs wider than KoHo: keep bubble lines off their edge */

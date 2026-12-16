@@ -66,6 +66,18 @@ test('takes: a line nobody said is reported missing', () => {
   assert.deepStrictEqual(missing, [2]);
 });
 
+test('takes: "..." at a breath before the rest of the line is no cut-off; "..." then a start-over still is', () => {
+  const S4 = RC.parseScript('Your shop can be the best on the street, but if nobody walks in, it doesn\'t matter.\nFirst sign the request to the server.\n');
+  const { takes } = RC.chooseTakes([
+    { i: 0, a: 0, b: 3.5, text: 'Your shop can be the best on the street, but if nobody walks in...' },
+    { i: 1, a: 3.72, b: 4.7, text: 'It doesn\'t matter.' },                    // 0.22 s later: the same line
+    { i: 2, a: 8, b: 9.5, text: 'First sign the request to...' },
+    { i: 3, a: 9.7, b: 12, text: 'First sign the request to the server.' },  // starts over: 2 stays cut off
+  ], S4);
+  assert.deepStrictEqual(takes.filter(t => t.keep).map(t => t.i), [0, 1, 3]);
+  assert.strictEqual(takes.find(t => t.i === 2).reason, 'cut off');
+});
+
 test('takes without a script: a take repeated by the next island is the one that goes', () => {
   const { takes } = RC.chooseTakes([isl(0, 0, 'The staging area is your car.'), isl(1, 3, 'The staging area is your cart.'), isl(2, 6, 'Git keeps a diary.')], null);
   assert.deepStrictEqual(takes.filter(t => t.keep).map(t => t.i), [1, 2]);
@@ -97,4 +109,90 @@ test('segments: identical to the hand-cut reverse-proxy edit (352 segments)', { 
   const rd = f => JSON.parse(fs.readFileSync(path.join(RP, f), 'utf8'));
   const { edl } = RC.planSegments(rd('islands.json'), rd('edit.json'));
   assert.deepStrictEqual(edl.map(x => [x.i, x.raw, x.cut]), rd('edl.json').map(x => [x.i, x.raw, x.cut]));
+});
+
+test('chunk restarts: the repeats whisper hears once over a whole segment (ci-cd-pipeline review 1)', () => {
+  const w = s => s.split(' ');
+  // a cut-off first try, then the full phrase
+  assert.ok(RC.chunkRestart(w('A con-'), w('a config file lists the steps')));
+  assert.ok(RC.chunkRestart(w("so it's"), w('so it works on my machine')));
+  // one lead-in word before the repeat
+  assert.strictEqual(RC.chunkRestart(w('builds'), w('then builds and pushes the image')).offset, 1);
+  // natural pauses inside a line are not restarts
+  assert.strictEqual(RC.chunkRestart(w('real users,'), w('real money.')), null);
+  assert.strictEqual(RC.chunkRestart(w('then 50,'), w('then 100%.')), null);
+  assert.strictEqual(RC.chunkRestart(w('Why?'), w("Because it's simple.")), null);
+  assert.strictEqual(RC.chunkRestart(w('So,'), w('change databases in small steps')), null);
+  // a stop word as the lead-in never counts ("the / and the")
+  assert.strictEqual(RC.chunkRestart(w('the'), w('and the image')), null);
+  // a repeat the script makes
+  const scriptWords = RC.normWords('Same idea. Same idea, just stricter.');
+  assert.strictEqual(RC.chunkRestart(w('Same idea.'), w('Same idea, just stricter.'), { scriptWords }), null);
+});
+
+test('chunk restarts: connective swapped, and fragments whisper reads only with a prompt (ci-cd-pipeline review 1)', () => {
+  const w = s => s.split(' ');
+  // "and builds" / "then builds": the opening connective swapped on the second try
+  assert.ok(RC.chunkRestart(w('and builds.'), w('then builds and pushes the image.')));
+  assert.strictEqual(RC.chunkRestart(w('and then'), w('so we ship it')), null);
+  // a short word cut off, then said whole after "so": "It's- / so it works" (5:31, review 2)
+  assert.strictEqual(RC.chunkRestart(w("It's-"), w('so it works on my machine')).offset, 1);
+  assert.strictEqual(RC.chunkRestart(w('it'), w('so it works')), null);
+  const next = w('A config file lists the steps.');
+  // prompted, whisper reads the cut-off "A con-" as "a co" one run and "a call" the next: both start like the next words
+  assert.ok(RC.promptedRestart(w('a co'), next));
+  assert.ok(RC.promptedRestart(w('a call'), next));
+  // the prompt read back whole, a lone word, or nothing are not restarts
+  assert.strictEqual(RC.promptedRestart(w('A config file lists the steps'), next), null);
+  assert.strictEqual(RC.promptedRestart(w('a'), next), null);
+  assert.strictEqual(RC.promptedRestart([], next), null);
+  assert.strictEqual(RC.promptedRestart(w('we build'), next), null);
+});
+
+test('comma joins: a join over a cut retake on a script comma gets a pause (ci-cd-pipeline review 2)', () => {
+  const script = RC.parseScript('The runner starts with nothing, so it catches anything that only works on your laptop. The steps run from the top to the bottom.');
+  const I = [
+    { i: 1, text: 'The runner starts with nothing' },
+    { i: 2, text: 'so it catches anything that only works on your laptop.' },
+    { i: 3, text: 'The steps run from the top to the bottom.' },
+  ];
+  assert.deepStrictEqual(RC.commaJoins(I, [1, 2, 3], script), [1]);
+  // a take whisper heard no words in is left alone
+  assert.deepStrictEqual(RC.commaJoins([{ i: 1, text: '' }, I[1]], [1, 2], script), []);
+});
+
+// the verbatim reading picks the takes: whisper writes both takes clean, the verbatim reading hears the second one fluffed
+const heardOf = (o, text) => { let t = o.a; return text.split(/\s+/).map(w => { const x = { w, s: +t.toFixed(3), e: +(t + 0.25).toFixed(3) }; t += 0.3; return x; }); };
+const S3 = RC.parseScript('[00:00] Intro\n\nNobody can read the message on the network.\n\nThat needs about 170 copies.\n');
+
+test('chooseTakes heard: a retake with a restart whisper tidied away loses to the clean take', () => {
+  // whisper writes both takes clean; the verbatim reading hears the second one restart ("nobody can read | nobody can read")
+  const I = [{ i: 0, a: 0, b: 3, text: 'Nobody can read the message on the network.' }, { i: 1, a: 5, b: 9, text: 'Nobody can read the message on the network.' }];
+  const heard = new Map([[0, heardOf(I[0], 'nobody can read the message on the network')], [1, heardOf(I[1], 'nobody can read nobody can read the message on the network')]]);
+  const { takes } = RC.chooseTakes(I, S3, { heard });
+  assert.strictEqual(takes[0].keep, true);
+  assert.strictEqual(takes[1].keep, false);
+  assert.match(takes[1].reason, /speech error in retake \(said twice .*\); take 0 reads clean/);
+  // whisper alone keeps the last take, as before
+  assert.deepStrictEqual(RC.chooseTakes(I, S3).takes.map(t => t.keep), [false, true]);
+});
+
+test('chooseTakes heard: with no clean take the error is flagged for his ear; numbers said in words match', () => {
+  // both readings hear "server": a misread stands only when whisper hears it too (the CTC model alone reads his accent roughly)
+  const I = [{ i: 0, a: 0, b: 3, text: 'Nobody can read the message on the server.' }, { i: 1, a: 5, b: 8, text: 'That needs about 170 copies.' }];
+  const heard = new Map([[0, heardOf(I[0], 'nobody can read the message on the server')], [1, heardOf(I[1], 'that needs about one hundred seventy copies')]]);
+  const { takes } = RC.chooseTakes(I, S3, { heard });
+  assert.strictEqual(takes[0].keep, true);
+  assert.match(takes[0].flag, /speech error/);
+  assert.match(takes[0].reason, /said "server" for "network"/);
+  assert.strictEqual(takes[1].keep, true);
+  assert.strictEqual(takes[1].flag, null);
+  assert.deepStrictEqual(takes[1].lines, [2]);
+});
+
+test('chooseTakes heard: a misread only the verbatim reading hears is CTC spelling noise, not an error', () => {
+  const I = [{ i: 0, a: 0, b: 3, text: 'Nobody can read the message on the network.' }];
+  const { takes } = RC.chooseTakes(I, S3, { heard: new Map([[0, heardOf(I[0], 'nobody can read the massage on the netflix')]]) });
+  assert.strictEqual(takes[0].keep, true);
+  assert.strictEqual(takes[0].flag, null);
 });

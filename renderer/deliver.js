@@ -68,8 +68,9 @@ function plan(slug, R = roots()) {
   }
 
   // the thumbnail: the newest export wins, a tie goes to the JPG (npm run thumb writes a PNG under 2 MB since 2026-11-04; older picks are JPEGs)
-  const td = path.join(R.vid, 'projects', slug + '-thumbs', 'renders');
-  const thumb = ls(td).filter(f => /thumbnail\.(jpg|png)$/.test(f)).sort((a, b) => fs.statSync(path.join(td, b)).mtimeMs - fs.statSync(path.join(td, a)).mtimeMs || (b.endsWith('.jpg') - a.endsWith('.jpg')))[0];   // a tie: the JPG
+  // projects/<slug>/thumbs (the current layout) first, then an older <slug>-thumbs sibling
+  const td = [path.join(vp, 'thumbs', 'renders'), path.join(R.vid, 'projects', slug + '-thumbs', 'renders')].find(d => ls(d).some(f => /thumbnail\.(jpg|png)$/.test(f))) || '';
+  const thumb = !td ? null : ls(td).filter(f => /thumbnail\.(jpg|png)$/.test(f)).sort((a, b) => fs.statSync(path.join(td, b)).mtimeMs - fs.statSync(path.join(td, a)).mtimeMs || (b.endsWith('.jpg') - a.endsWith('.jpg')))[0];   // a tie: the JPG
   if (thumb) add(V(slug + '-thumbnail' + path.extname(thumb)), path.join(td, thumb));
 
   // the vertical cuts, from the nested social project or an older <slug>-social sibling
@@ -78,11 +79,10 @@ function plan(slug, R = roots()) {
     const cutsDir = path.join(sp, 'renders', 'social');
     for (const cut of ls(cutsDir).filter(c => isDir(path.join(cutsDir, c)))) {
       for (const f of ls(path.join(cutsDir, cut))) {
-        const m = f.match(new RegExp('-' + cut.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\.mp4|\\.srt)$'));
+        /* the cut's video only: never an .srt for social (the user, 2026-11-30), so no transcript from one either */
+        const m = f.match(new RegExp('-' + cut.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\.mp4)$'));
         if (!m || DRAFT.test(f)) continue;
-        const src = path.join(cutsDir, cut, f);
-        add(V(`${slug}-vertical-${cut}${m[1]}`), src);
-        if (m[1] === '.srt') text.push({ name: V(`${slug}-vertical-${cut}-transcript.txt`), text: srtToText(fs.readFileSync(src, 'utf8')) });
+        add(V(`${slug}-vertical-${cut}${m[1]}`), path.join(cutsDir, cut, f));
       }
     }
     const md = copyFiles(sp);

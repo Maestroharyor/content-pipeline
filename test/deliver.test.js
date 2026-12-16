@@ -43,9 +43,9 @@ test('plan names every final flat and leaves previews, decks and sources out', (
   const p = D.plan('demo', R), names = p.link.map(x => x.name).sort();
   assert.deepStrictEqual(names, ['posts/0-contact-sheet.png', 'posts/card-one.png', 'posts/card-two.png', 'posts/carousel-01-of-02.png',
     'posts/carousel-02-of-02.png', 'video/demo-copy-video.md', 'video/demo-master-face.mp4', 'video/demo-master.mp4', 'video/demo-master.srt',
-    'video/demo-thumbnail.jpg', 'video/demo-vertical-best-of.mp4', 'video/demo-vertical-best-of.srt']);
-  const tr = p.write.find(x => x.name === 'video/demo-vertical-best-of-transcript.txt');
-  assert.strictEqual(tr.text, 'Hello there world\n');
+    'video/demo-thumbnail.jpg', 'video/demo-vertical-best-of.mp4']);
+  // social cuts never carry an .srt (the user, 2026-11-30): a stray one in the cut folder is left out, with no transcript
+  assert.ok(!p.write.some(x => /vertical-best-of-transcript/.test(x.name)), 'no transcript from a social .srt');
   const posts = p.write.find(x => x.name === 'posts/demo-copy-posts.md').text;
   assert.ok(posts.indexOf('# POST 1: deck-01') < posts.indexOf('# POST 2: one'), 'carousel first');
   assert.match(posts, /Image: carousel-01-of-02\.png to carousel-02-of-02\.png \(2 slides\)/);

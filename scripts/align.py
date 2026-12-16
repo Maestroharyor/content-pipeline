@@ -19,7 +19,8 @@ import sys
 import torch
 from torchaudio.pipelines import MMS_FA as BUNDLE
 
-PAD = 1.5
+# ALIGN_PAD widens the search around whisper's times (networking-one-tap: segments up to 4 s off needed 4.0)
+PAD = float(os.environ.get("ALIGN_PAD", "1.5"))
 
 
 def norm(w):

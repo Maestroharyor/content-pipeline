@@ -35,8 +35,9 @@ const mss = v => { const m = Math.floor(v / 60), s = (v % 60).toFixed(2); return
   const issues = [], quiet = WORDS;
   const tl = buildTimeline({ slides, rows, vo, fps: cfg.fps,
     // PROJECT.transition is the deck's own default so a bare `npm run timeline` keeps it; --xf still wins.
-    xf: { type: val('--xf') || cfg.transition || 'push', dur: val('--xf-dur') != null ? +val('--xf-dur') : 0.4 },
+    xf: { type: val('--xf') || cfg.transition || 'push', dur: val('--xf-dur') != null ? +val('--xf-dur') : cfg.transitionDur != null ? +cfg.transitionDur : 0.4 },   // PROJECT.transitionDur: the deck's own push length
     motion: val('--motion') != null ? +val('--motion') : cfg.dur, tail: val('--tail') != null ? +val('--tail') : cfg.tail != null ? cfg.tail : cfg.dur + cfg.hold,
+    end: cfg.end,
     lead: val('--lead') != null ? +val('--lead') : TL.LEAD,
     voFile: voAudio ? path.relative(cfg.projectDir, voAudio) : null, log: m => { if (!quiet) console.log('  ' + m); }, issues });
   const nBeats = tl.slides.reduce((n, e) => n + Object.keys(e.beats || {}).length, 0);
@@ -70,7 +71,9 @@ const mss = v => { const m = Math.floor(v / 60), s = (v % 60).toFixed(2); return
     .forEach(e => warn.push(`${e.id}: outro runs ${(e.end - e.start).toFixed(2)}s; keep it to 5-6 s (give its row a 5-6 s window, or --tail 5.5 when it is the last row)`));
   warn.forEach(w => console.log('warn', w));
   if (DRY || CHECK) {
-    const bc = checkBeats(tl, slides);
+    const P = cfg.project || {}, rv = typeof P.reveals === 'function' ? P.reveals() : (P.reveals || []);
+    const bc = checkBeats(tl, slides, { faces: rv.filter(r => !r.pip).map(r => [r.at - (r.in || 0), r.to + (r.out || 0)]), splice: P.splice ? P.splice.at : null,
+      ...(P.settle != null ? { settle: +P.settle } : {}), ...(P.endHold != null ? { endHold: +P.endHold } : {}) });
     const errs = issues.filter(i => /not found|no element|placeholder|could not parse/.test(i)).concat(bc.errors);
     bc.warnings.forEach(w => console.log('warn', w));
     errs.forEach(e => console.log('error', e));

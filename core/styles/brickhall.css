@@ -1,0 +1,165 @@
+/* "brickhall" theme (PROJECT.theme = 'brickhall'), built for projects/vertical-vs-horizontal-scaling (look gate 2026-12-15:
+   looks A "Brick build" + C "Server hall", animations SNAP + RACK AND RAIL; projects/vertical-vs-horizontal-scaling/looks).
+   One ground on every slide: a blue-grey data-centre aisle at night, perforated floor tiles in perspective below the
+   content with a slow light sweep running down the aisle, a far row of rack silhouettes, one cool lamp pool drifting.
+   Two kinds of things stand in it, split by content (house rule "two looks, one theme"):
+     - ideas, analogies and the over-face cards are glossy toy BRICKS (studs on top, cream sticker labels) that SNAP:
+       drop in from above, squash 3-5% on landing, spring back;
+     - real infrastructure is RACK HARDWARE (42U frames, chassis with vent grilles and LED columns, a 1U balancer) that
+       moves on RAILS: slides in with a firm ease-out and a small settle, LEDs cascade on, LCDs retype.
+   Headlines Inter Display, labels Inter, specs JetBrains Mono. The drawing code is window.BH in the project's kit.js.
+   Cast and sticker styles are copied from lanes.css (bottom of this file). */
+
+.theme-brickhall{
+  --bg0:#0F151D; --bg1:#141C27; --bg2:#1D2530; --bd:#3A4757; --bd2:#56657A;
+  --tx:#E8EEF5; --tx2:#B8C5D6; --tx3:#9FB1C6;
+  /* accents on the hall (all >= 4.5:1 on #141C27) */
+  --blue:#7DB3FF; --green:#5BE0A0; --red:#FF8A8A; --violet:#C4ADFF; --orange:#FFB547; --amber:#FFB547; --teal:#6FDCD0; --rose:#FF9AB0;
+  /* brick plastics */
+  --kb:#1E5BD8; --kg:#1E8E4E; --kr:#D63A2B; --ky:#F5C518; --kv:#6B4FD8; --ko:#E8782A;
+  /* the cream sticker card and its accents (>= 4.5:1 on #F4F1E8) */
+  --crm:#F4F1E8; --ink:#17203A; --cb:#1A4FC0; --cg:#12733E; --cr:#B42318; --cv:#5B3DB5; --co:#A34A0B;
+}
+#stage.theme-brickhall{background:var(--bg1)}
+#stage.theme-brickhall.transparent{background:transparent}   /* alpha captures (dual's caption layer, over windows) stay clear */
+
+/* ---------- the ground (kit.js installs it into .bgfx; base.css hides .bgfx in alpha captures) ---------- */
+#stage.theme-brickhall .bgfx{background:linear-gradient(#0F151D 0%,#141C27 50%,#18212D 1250px,#10161F 1251px);overflow:hidden}
+#stage.theme-brickhall .bgfx > *,.bh-spg > *{position:absolute;left:0;top:0;pointer-events:none}
+#stage.theme-brickhall .bgfx .grid,#stage.theme-brickhall .bgfx .vig{display:none}
+.bhg-aisle{top:1250px!important;width:1080px;height:670px;perspective:520px;perspective-origin:50% 0;overflow:hidden}
+.bhg-floor{position:absolute;left:-2400px;width:5880px;bottom:0;height:5200px;transform-origin:50% 100%;transform:rotateX(86deg);
+  background-color:#121A24;
+  background-image:linear-gradient(90deg,#26313F 0 4px,transparent 4px),linear-gradient(#26313F 0 4px,transparent 4px),
+    radial-gradient(circle,#0A0F15 0 3px,transparent 3.6px);
+  background-size:150px 150px,150px 150px,18.75px 18.75px;background-position:0 0,0 0,4px 4px}
+.bhg-sweep{position:absolute;left:0;right:0;height:900px;background:linear-gradient(transparent,rgba(150,180,215,.09) 50%,transparent)}
+.bhg-fade{top:1250px!important;width:1080px;height:120px;background:linear-gradient(rgba(24,33,45,.95),rgba(20,28,39,0))}
+.bhg-lamp{width:1300px;height:1300px;border-radius:50%;background:radial-gradient(closest-side,rgba(150,175,235,.10),rgba(150,175,235,.04) 55%,rgba(150,175,235,0))}
+
+/* ---------- headings (deck and pip slides) ---------- */
+#stage.theme-brickhall .caps{width:max-content}   /* the base box wraps a lone word at 540px (caption-box-wrap rule) */
+.bh-eb{position:absolute;left:60px;top:228px;display:inline-block;background:var(--ky);color:#2B2100;border-radius:8px;padding:9px 18px 11px;
+  font:800 28px/1.1 Inter,sans-serif;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35);transform-origin:50% 100%;white-space:nowrap}
+.bh-h1{position:absolute;left:60px;top:300px;width:880px;font:800 80px/1.05 ID,Inter,sans-serif;color:var(--tx);letter-spacing:-.02em;transform-origin:0 100%}
+.bh-h1 em{font-style:normal;color:var(--acc,var(--orange))}
+.bh-h1.narrow{width:760px}
+
+/* ---------- the scale tracker: two embossed rack plates (y 470-560) ---------- */
+.bh-plate{position:absolute;top:478px;width:430px;height:84px;border-radius:8px;background:linear-gradient(#323D4B,#252F3C);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -3px 0 rgba(0,0,0,.35),0 6px 14px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;font:700 30px/1 Inter,sans-serif;color:#9FB1C6;white-space:nowrap}
+.bh-plate span{font-weight:500}
+.bh-plate .q{font:800 46px/1 ID,Inter,sans-serif;color:#9FB1C6}
+.bh-plate.on{color:var(--tx)}
+.bh-plate.lit{background:linear-gradient(#FFC266,#F0A535);color:#1B1406}
+.bh-plate:before,.bh-plate:after{content:'';position:absolute;top:12px;width:10px;height:10px;border-radius:50%;background:#56657A;box-shadow:0 50px 0 #56657A}
+.bh-plate:before{left:12px}.bh-plate:after{right:12px}
+.bh-plate.lit:before,.bh-plate.lit:after{background:#B97A1E;box-shadow:0 50px 0 #B97A1E}
+
+/* ---------- bricks ---------- */
+.bh-b{position:absolute;border-radius:8px;transform-origin:50% 100%;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff) 0,var(--c) 14%,var(--c) 72%,color-mix(in srgb,var(--c) 72%,#000) 100%);
+  box-shadow:inset 0 -7px 0 rgba(0,0,0,.22),inset 0 2px 0 rgba(255,255,255,.3),0 8px 14px rgba(0,0,0,.35)}
+.bh-b::after{content:'';position:absolute;left:12px;top:8px;width:26%;height:5px;border-radius:3px;background:rgba(255,255,255,.32)}
+.bh-studs{position:absolute;left:0;right:0;top:-13px;height:16px;display:flex;justify-content:space-evenly;pointer-events:none}
+.bh-studs i{height:16px;border-radius:8px 8px 3px 3px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 62%,#fff) 0,var(--c) 55%,color-mix(in srgb,var(--c) 75%,#000) 100%);
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.bh-st{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);background:var(--crm);color:var(--ink);border-radius:7px;
+  padding:9px 16px;font:700 28px/1.1 JB,monospace;white-space:nowrap;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.bh-st.ui{font:800 30px/1.1 ID,Inter,sans-serif}
+/* a brick tile with an icon on its face (card rows, small scenes) */
+.bh-tile{position:relative;flex:none;width:96px;height:84px;border-radius:10px;margin-top:12px;display:flex;align-items:center;justify-content:center;transform-origin:50% 100%;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff) 0,var(--c) 14%,var(--c) 72%,color-mix(in srgb,var(--c) 72%,#000) 100%);
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.22),inset 0 2px 0 rgba(255,255,255,.3),0 6px 10px rgba(0,0,0,.25)}
+.bh-tile > svg,.bh-tile > img{position:relative;z-index:1}
+.bh-tile .bh-studs{top:-11px;height:13px}
+.bh-tile .bh-studs i{height:13px}
+
+/* ---------- the over-face card: one solid cream sticker plate, foot at y 1440, studs along its top ---------- */
+.bh-card{position:absolute;left:60px;width:880px;bottom:480px;box-sizing:border-box;padding:22px 30px 24px;background:var(--crm);color:var(--ink);
+  border-radius:16px;box-shadow:inset 0 -7px 0 rgba(0,0,0,.10),0 18px 34px rgba(0,0,0,.45);z-index:5;transform-origin:50% 100%}
+.bh-card > .bh-studs{top:-14px;height:17px;padding:0 28px;justify-content:space-between}
+.bh-card > .bh-studs i{width:44px;height:17px;--c:#E9E4D6;background:linear-gradient(180deg,#FFFFFF 0,#ECE7DA 55%,#D8D2C2 100%)}
+.bh-card .eb{display:inline-block;font:800 28px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cacc,var(--cb))}
+.bh-card .h{font:800 64px/1.04 ID,Inter,sans-serif;margin-top:8px;letter-spacing:-.02em;max-width:820px}
+.bh-card .h em{font-style:normal;color:var(--cacc,var(--cb))}
+.bh-card .row{display:flex;align-items:center;gap:16px;margin-top:14px;min-height:96px;flex-wrap:nowrap}
+.bh-chip{flex:none;font:700 28px/1 Inter,sans-serif;background:var(--ink);color:var(--crm);padding:14px 20px;border-radius:10px;white-space:nowrap}
+.bh-chip.b{background:var(--cb)} .bh-chip.g{background:var(--cg)} .bh-chip.r{background:var(--cr)} .bh-chip.v{background:var(--cv)} .bh-chip.o{background:var(--co)}
+.bh-chip.mono{font:700 28px/1 JB,monospace}
+
+/* ---------- rack hardware ---------- */
+.bh-rack{position:absolute;border-radius:6px;background:#1D2530;border:3px solid #3A4757;box-shadow:0 18px 30px rgba(0,0,0,.45);box-sizing:border-box}
+.bh-rtop{height:52px;margin:6px 6px 0;border-radius:4px;background:linear-gradient(#3E4A5B,#2D3744);box-shadow:inset 0 2px 0 rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:700 28px/1 Inter,sans-serif;color:var(--tx);white-space:nowrap}
+.bh-scr{width:9px;height:9px;border-radius:50%;background:#5E6D82;flex:none}
+.bh-rbody{position:absolute;left:6px;right:6px;top:66px;bottom:6px;padding:0 12px;overflow:hidden;
+  background:linear-gradient(90deg,#2E3946 0 12px,transparent 12px calc(100% - 12px),#2E3946 calc(100% - 12px)),#141B24}
+.bh-rbody:before,.bh-rbody:after{content:'';position:absolute;top:4px;bottom:4px;width:4px;background:repeating-linear-gradient(#0D1218 0 4px,transparent 4px 12px)}
+.bh-rbody:before{left:4px}.bh-rbody:after{right:4px}
+.bh-u{position:relative;height:46px;margin-top:10px;border-radius:3px;background:linear-gradient(#36414F,#2A3441);border-top:1px solid #4B596A;
+  display:flex;align-items:center;gap:8px;padding:0 8px}
+.bh-grill{width:44px;height:28px;background:repeating-linear-gradient(90deg,#141A22 0 3px,transparent 3px 7px);border-radius:2px;flex:none}
+.bh-bay{width:26px;height:30px;border-radius:3px;background:linear-gradient(#232C38,#1B222C);border:2px solid #475569;flex:none}
+.bh-leds{margin-left:auto;display:flex;flex-direction:column;gap:4px}
+.bh-leds i,.bh-lb i.led{display:block;width:10px;height:10px;border-radius:50%;background:#2B3542}
+.bh-lcd{border-radius:6px;background:#0B1F1A;border:3px solid #1E3A31;box-shadow:inset 0 3px 8px rgba(0,0,0,.6);padding:8px 14px;box-sizing:border-box;
+  font:700 28px/36px JB,monospace;color:#9AF2C8;white-space:nowrap}
+.bh-lb{position:absolute;border-radius:8px;background:linear-gradient(#3B4757,#2A3441);border:3px solid #56657A;box-shadow:0 16px 26px rgba(0,0,0,.45);box-sizing:border-box}
+.bh-port{position:absolute;top:8px;width:40px;height:30px;margin-left:-20px;border-radius:3px;background:#0F151C;border:2px solid #5B6B7E}
+.bh-lb i.led{position:absolute;top:14px;margin-left:28px}
+.bh-lbl{position:absolute;left:0;right:0;bottom:14px;display:flex;align-items:center;justify-content:center;gap:12px;font:700 30px/1 Inter,sans-serif;color:var(--tx);white-space:nowrap}
+.bh-panel{position:absolute;border-radius:12px;background:linear-gradient(#202A36,#19212B);border:3px solid #3A4757;box-shadow:0 14px 26px rgba(0,0,0,.4);box-sizing:border-box}
+.bh-lab{font:700 28px/1.1 Inter,sans-serif;color:var(--tx2);white-space:nowrap}
+.bh-val{font:800 56px/1 ID,Inter,sans-serif;color:var(--tx);white-space:nowrap}
+.bh-val small{font:700 28px/1 Inter,sans-serif;color:var(--tx2);margin-left:8px}
+.bh-segs{display:flex;gap:6px;height:44px}
+.bh-segs i{flex:1;border-radius:3px;background:#2A3442}
+.bh-tag{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:8px;background:#1C2531;border:2px solid #3A4757;
+  font:700 28px/1.1 Inter,sans-serif;color:var(--tx);white-space:nowrap;box-sizing:border-box}
+.bh-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+
+/* ---------- over windows: only the card, the subscribe bar and stickers show over the face ---------- */
+#stage.theme-brickhall.transparent .slide.ovs::before{display:none}   /* the card is opaque; base's dark scrim would dim the face */
+#stage.theme-brickhall.transparent .slide.ovs > :not(.bh-card):not(.bh-sp):not(.bh-scene):not(.sub-cta):not(.fx-emoji):not(.fx-burst){visibility:hidden}
+
+/* ---------- split windows: an opaque panel of the hall on top, the face across the foot (kit.js BH.splitFrame) ---------- */
+.bh-sp{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;display:none;z-index:0}
+.bh-spg{position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(#0F151D 0%,#141C27 50%,#18212D 1250px,#10161F 1251px)}
+/* the panel's edge: one brick-yellow ledge with a soft shadow onto the hall, so face and panel read as two planes */
+.bh-spe{position:absolute;left:0;bottom:0;width:1080px;height:10px;background:linear-gradient(#E9B92A,#FFD84A);
+  box-shadow:0 -2px 0 rgba(0,0,0,.25),0 -10px 24px rgba(0,0,0,.45)}
+.slide.bhs .bh-card{z-index:2}
+/* a card slide's deck scene (kit.js BH.scene): above the split panel while the wipe fades it out, under the card */
+.bh-scene{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:1;pointer-events:none}
+/* the pip corner's live panel (kit.js BH.corner): x 60-380, y 1000-1320, shown while the box is out */
+.bh-cn{left:60px;top:1000px;width:320px;height:320px;padding:18px 20px;z-index:7;overflow:hidden}
+.bh-cnh{display:flex;align-items:center;gap:10px;font:700 26px/1 Inter,sans-serif;color:var(--tx2);white-space:nowrap;margin-bottom:14px}
+#stage.theme-brickhall:not(.transparent) .bh-sp{display:none!important}   /* the deck-only master has the hall already */
+
+/* ---------- cast: characters on sticker cards, speech bubbles (copied from lanes.css) ---------- */
+.cst{position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:6;transform-origin:50% 100%}
+.cst-card{border-radius:26px;background:#F4F1EA;border:4px solid var(--cc,#F4F1EA);overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,.55);display:grid;place-items:end center}
+.cst-card img{width:100%;height:100%}
+.cst b{font:700 28px JB;letter-spacing:.06em;color:#0B0D12;background:var(--cc,#F4F1EA);border-radius:5px;padding:5px 10px;
+  white-space:nowrap;margin-top:-26px;position:relative}
+.cst.b{--cc:var(--blue)} .cst.o{--cc:var(--orange)} .cst.v{--cc:var(--violet)} .cst.t{--cc:var(--teal)} .cst.g{--cc:var(--green)}
+.bub{position:absolute;z-index:7;padding:18px 24px;border-radius:20px;background:#FFFFFF;color:#0B0D12;
+  font:700 28px Inter;line-height:1.3;box-shadow:0 16px 36px rgba(0,0,0,.5);opacity:0}
+.bub::after{content:'';position:absolute;width:0;height:0;border:14px solid transparent}
+.bub.tail-l{transform-origin:0 50%} .bub.tail-l::after{left:-22px;top:calc(50% - 14px);border-right-color:#fff;border-left:10px solid transparent}
+.bub.tail-r{transform-origin:100% 50%} .bub.tail-r::after{right:-22px;top:calc(50% - 14px);border-left-color:#fff;border-right:10px solid transparent}
+.bub.tail-d{transform-origin:30% 100%} .bub.tail-d::after{left:36px;bottom:-26px;border-top-color:#fff}
+.bub.tail-u{transform-origin:30% 0} .bub.tail-u::after{left:36px;top:-26px;border-bottom-color:#fff}
+.bub code{font:700 28px JB;background:#EEF1F6;border-radius:4px;padding:1px 6px}
+.bub em{font-style:normal;color:#0A6FA8}
+.bub.o em{color:#C2410C} .bub.v em{color:#6D28D9} .bub.t em{color:#0F766E}
+/* slide fx (core/components/fx.js) */
+.fx-emoji{position:absolute;z-index:50;opacity:0;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.fx-emoji img{width:100%;height:100%;display:block}
+.fx-burst{position:absolute;z-index:49;width:0;height:0;pointer-events:none}
+.fx-burst i{position:absolute;left:-7px;top:-5px;width:14px;height:10px;border-radius:3px;opacity:0}
+.fx-burst b{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;border:4px solid rgba(61,220,151,.9);opacity:0}

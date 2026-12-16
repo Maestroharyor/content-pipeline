@@ -29,8 +29,8 @@ first unmet gate. Never re-scaffold over it.
    theme CSS (the ground and palette come from the video, never the plum default).
 2. **Face**: on, off, or both (cut from the A-roll at expressive moments: `swift scripts/cutout.swift <frame> <out.png>
    --mode subject --crop`; `subject` keeps the mic, `person` leaves a hole where it was). Some videos are faceless by rule (memory).
-3. **Ground**: the video's theme (default), or the theme plus one contrast ground chosen from the research.
-4. **Hooks**: any words the user already wants (otherwise they come from the research).
+3. **Ground**: not asked. Always the video's own ground, rendered for real (its `BS_GROUND`, see house rules); never a contrast or look-alike ground (user, 2026-12-04).
+3b. **Hooks**: any words the user already wants (otherwise they come from the research).
 
 ## Step 1: Research
 

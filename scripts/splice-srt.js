@@ -49,7 +49,9 @@ function main() {
     .map(c => {
       if (c.a >= at) return { ...c, a: c.a + shift, z: c.z + shift };
       return c.z > at ? { ...c, z: at } : c;                   // straddles the join: end it at the cut
-    });
+    })
+    // PROJECT.trimHead: dual-render cuts that much off the opening, so every cue moves up with it
+    .map(c => { const k = +cfg.project.trimHead || 0; return k ? { ...c, a: Math.max(0, c.a - k), z: c.z - k } : c; });
   const out = cues.map((c, i) => `${i + 1}\n${toT(c.a)} --> ${toT(c.z)}\n${c.text}`).join('\n\n') + '\n';
 
   const dir = cfg.finalDir;

@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { clearPreviews } = require('../renderer/previews');
+const { clearPreviews, clearOlderPreviews } = require('../renderer/previews');
 
 function project() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vid-previews-'));
@@ -43,5 +43,23 @@ test('clearPreviews removes an emptied previews folder and copes with a project 
     clearPreviews(cfg, () => {});
     assert.ok(!fs.existsSync(cfg.previewDir));
     assert.deepStrictEqual(clearPreviews(cfg, () => {}), []);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('clearOlderPreviews keeps the new preview and its own cache, removes older drafts and other caches', () => {
+  const { dir, cfg } = project();
+  const put = rel => { const p = path.join(dir, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, 'x'); return p; };
+  put('renders/previews/demo-reveal-preview-v3.mp4');
+  try {
+    const keep = [path.join(dir, 'renders/previews/demo-reveal-preview.mp4')];
+    clearOlderPreviews(cfg, keep, [path.join(dir, 'frames/dual-preview')], () => {});
+    const has = rel => fs.existsSync(path.join(dir, rel));
+    assert.ok(has('renders/previews/demo-reveal-preview.mp4'), 'the new preview stays');
+    assert.ok(!has('renders/previews/demo-reveal-preview-v3.mp4') && !has('renders/previews/demo-preview.mp4') && !has('renders/previews/demo-preview.srt'), 'older drafts go');
+    assert.ok(!has('renders/previews/backgrounds'), 'unused candidate clips go');
+    assert.ok(has('renders/previews/stills/mock.png') && has('renders/final/demo.mp4'), 'stills and the master stay');
+    assert.ok(has('frames/dual-preview/A/0000.mp4'), "this run's cache stays for --resume");
+    assert.ok(!has('frames/news/dual-tight-preview'), 'other preview caches go');
+    assert.ok(has('frames/dual/A/0000.mp4'), "the master's cache stays");
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

@@ -1,0 +1,138 @@
+/* "glass" theme (PROJECT.theme 'glass', themeBase ['slate']), built for projects/ci-cd-pipeline from his look pick
+   (2026-12-02, projects/ci-cd-pipeline-looks: D "Glass & flow", "improve it especially the background"; animation FLOW).
+   Code as liquid: glass tubes, chambers and valves on a calm teal-tinted ink ground with the pipeline's paperwork drifting in the margins. Changes pour in,
+   chambers fill with a moving surface, valves turn a quarter turn open, the test chamber is a filter that catches a red
+   bug bubble, production fizzes. Cards and windows are dark glass with a light rim.
+   Role colours: t cyan #4FE3E0 · b blue #5AB0FF · g green #5BE3A0 · a amber #F7C35F · r red #FF6B78 · v violet #B7A2FF ·
+   o orange #FF9D66. Every text colour passes 4.5:1 on the ground and on the #0A1A24 glass panels. Linked after lanes.css
+   (cast + fx), cafe.css, bistro.css, slate.css. */
+#stage.theme-glass{
+  --bg0:#04101A; --bg1:#0A1A24; --bg2:#10242F; --bd:#24485A; --bd2:#3B6A80;
+  --tx:#EAF8FF; --tx2:#BCD3E0; --tx3:#8FA8B8;
+  --chalk:#EAF8FF;
+  --teal:#4FE3E0; --violet:#B7A2FF; --rose:#FF6B78; --amber:#F7C35F; --green:#5BE3A0; --blue:#5AB0FF; --orange:#FF9D66;
+  --cyan:#4FE3E0; --pink:#B7A2FF; --lime:#5BE3A0;
+  --ink:#04101A; --card:#0A1A24; --rad:18px;
+  background:#04101A;
+}
+#stage.theme-glass.transparent{background:transparent}   /* theme trap 1: alpha captures */
+#stage.theme-glass.transparent .bgfx{display:none}
+#stage.theme-glass.transparent .bs-ground{display:none}
+#stage.theme-glass .caps{width:max-content}               /* theme trap 2: caption width */
+
+/* ---------- the ground: calm teal-tinted ink, soft colour pools, CI/CD schematics drifting in the margins (~7%) ---------- */
+.theme-glass .bgfx .grid,.theme-glass .bgfx .glow,.theme-glass .sl-pools,.theme-glass .bs-ground .rt,.theme-glass .bs-ground .wm,.theme-glass .sl-gs{display:none}
+.theme-glass .bgfx{background:radial-gradient(120% 95% at 50% 38%,#0E1D23 0%,#0A161B 55%,#071014 100%)}
+.theme-glass .bgfx .vig{background:radial-gradient(120% 100% at 50% 45%,transparent 58%,rgba(0,0,0,.42) 100%)}
+.theme-glass .bs-ground{opacity:1}
+.theme-glass .gl-g{position:absolute;inset:0;overflow:hidden}
+.theme-glass .gl-g .pool{position:absolute;border-radius:50%}
+.theme-glass .gl-g .pool.a{left:-240px;top:-380px;width:1150px;height:1000px;background:radial-gradient(closest-side,rgba(79,227,224,.07),transparent)}
+.theme-glass .gl-g .pool.b{left:1080px;top:360px;width:1150px;height:1000px;background:radial-gradient(closest-side,rgba(90,176,255,.06),transparent)}
+.theme-glass .gl-g .pool.c{left:380px;top:520px;width:1200px;height:800px;background:radial-gradient(closest-side,rgba(183,162,255,.035),transparent)}
+.theme-glass .gl-gs{position:absolute;inset:0;width:100%;height:100%}
+.theme-glass .gl-gs :is(rect,path,circle){fill:none;stroke:#D6EEF5;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.theme-glass .gl-gs text{font:500 13px JB,monospace;fill:#D6EEF5;white-space:pre}
+.theme-glass .gl-gs text.mu{fill:#8FA8B8}
+.theme-glass .gl-gs text.t{fill:#4FE3E0}.theme-glass .gl-gs text.g{fill:#5BE3A0}.theme-glass .gl-gs text.r{fill:#FF6B78}
+.theme-glass .gl-gs path.g{stroke:#5BE3A0;stroke-width:2.2}.theme-glass .gl-gs path.r{stroke:#FF6B78;stroke-width:2.2}.theme-glass .gl-gs circle.t{stroke:#4FE3E0}
+.theme-glass .gl-gs g.tape{opacity:.06}
+.theme-glass .gl-gs g.tape text{font-size:14px}
+
+/* ---------- heading: mono eyebrow, Inter Display headline poured in from the left, key phrase in cyan ---------- */
+#stage.theme-glass .eb{font-family:JB,monospace;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+#stage.theme-glass .h1{letter-spacing:-.02em}
+#stage.theme-glass .sub,#stage.theme-glass .foot{color:var(--tx2)}
+
+/* ---------- cards and chips: dark glass with a light rim and a soft top sheen ---------- */
+.theme-glass .cf-card{background:linear-gradient(180deg,rgba(18,44,58,.92),rgba(10,26,36,.95));border:2px solid rgba(190,230,255,.32);border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.theme-glass .cf-card:is(.b,.t,.v,.g,.a,.r,.o){border-color:var(--cc)}
+.theme-glass .cf-card.b{--cc:var(--blue)}.theme-glass .cf-card.g{--cc:var(--green)}.theme-glass .cf-card.a{--cc:var(--amber)}.theme-glass .cf-card.t{--cc:var(--teal)}
+.theme-glass .cf-card.v{--cc:var(--violet)}.theme-glass .cf-card.r{--cc:var(--rose)}.theme-glass .cf-card.o{--cc:var(--orange)}
+.theme-glass .cf-chip{background:rgba(10,26,36,.94);border:2px solid rgba(190,230,255,.38);color:#EAF8FF;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.theme-glass .cf-chip.mono{font-family:JB,monospace}
+.theme-glass .cf-chip.g{border-color:var(--green)}.theme-glass .cf-chip.r{border-color:var(--rose)}.theme-glass .cf-chip.t{border-color:var(--teal)}
+.theme-glass .cf-chip.b{border-color:var(--blue)}.theme-glass .cf-chip.a{border-color:var(--amber)}.theme-glass .cf-chip.v{border-color:var(--violet)}.theme-glass .cf-chip.o{border-color:var(--orange)}
+
+/* ---------- scene drawings (folio's scene kind, in glass) ---------- */
+.theme-glass svg.fo-sc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fo-sc .gl-lab{font:800 28px ID,Inter,sans-serif;fill:#EAF8FF}
+.fo-sc .gl-lab.sm{font-size:22px}
+.fo-sc .gl-sub{font:700 19px JB,monospace;fill:#A9C4D2}
+.fo-sc .gl-m{font:700 22px JB,monospace;fill:#EAF8FF}
+.fo-sc .gl-big{font:800 64px ID,Inter,sans-serif;fill:#EAF8FF;letter-spacing:-.02em}
+.fo-sc .b{fill:#5AB0FF}.fo-sc .t{fill:#4FE3E0}.fo-sc .g{fill:#5BE3A0}.fo-sc .a{fill:#F7C35F}.fo-sc .r{fill:#FF6B78}.fo-sc .v{fill:#B7A2FF}.fo-sc .o{fill:#FF9D66}.fo-sc .mu{fill:#A9C4D2}
+/* glass vessels: a faint tint, a light rim, a sheen stroke */
+.fo-sc .gl-glass{fill:rgba(170,220,255,.05);stroke:rgba(190,230,255,.45);stroke-width:4}
+.fo-sc .gl-glass.lit{stroke:#4FE3E0;filter:drop-shadow(0 0 10px rgba(79,227,224,.5))}
+.fo-sc .gl-glass.r{stroke:#FF6B78;filter:drop-shadow(0 0 12px rgba(255,107,120,.55))}
+.fo-sc .gl-glass.g{stroke:#5BE3A0}
+.fo-sc .gl-sheen{stroke:rgba(255,255,255,.22);stroke-width:8;stroke-linecap:round;fill:none}
+.fo-sc .gl-liq{fill:url(#gl-liq)}
+.fo-sc .gl-liq.g{fill:url(#gl-liq-g)}.fo-sc .gl-liq.r{fill:url(#gl-liq-r)}.fo-sc .gl-liq.a{fill:url(#gl-liq-a)}.fo-sc .gl-liq.v{fill:url(#gl-liq-v)}
+.fo-sc .gl-panel{fill:rgba(10,26,36,.94);stroke:rgba(190,230,255,.32);stroke-width:2.5}
+.fo-sc .gl-panel.b{stroke:#5AB0FF}.fo-sc .gl-panel.t{stroke:#4FE3E0}.fo-sc .gl-panel.g{stroke:#5BE3A0}.fo-sc .gl-panel.a{stroke:#F7C35F}.fo-sc .gl-panel.r{stroke:#FF6B78}.fo-sc .gl-panel.v{stroke:#B7A2FF}.fo-sc .gl-panel.o{stroke:#FF9D66}
+.fo-sc .gl-fill.b{fill:#12304A}.fo-sc .gl-fill.t{fill:#0E3438}.fo-sc .gl-fill.g{fill:#0F3326}.fo-sc .gl-fill.a{fill:#3A2E10}.fo-sc .gl-fill.r{fill:#3D1620}.fo-sc .gl-fill.v{fill:#271F48}
+.fo-sc .gl-ln{fill:none;stroke:#5AB0FF;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.fo-sc .gl-ln.t{stroke:#4FE3E0;filter:drop-shadow(0 0 6px rgba(79,227,224,.55))}.fo-sc .gl-ln.g{stroke:#5BE3A0}.fo-sc .gl-ln.a{stroke:#F7C35F}.fo-sc .gl-ln.r{stroke:#FF6B78}.fo-sc .gl-ln.v{stroke:#B7A2FF}
+.fo-sc .gl-ln.mu{stroke:#5F7A8A}.fo-sc .gl-ln.dash{stroke-dasharray:10 12}.fo-sc .gl-ln.thin{stroke-width:3}.fo-sc .gl-ln.w{stroke:#EAF8FF}
+.fo-sc .gl-x{stroke:#FF6B78;stroke-width:9;stroke-linecap:round}
+.fo-sc .gl-ok{stroke:#5BE3A0;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.fo-sc .gl-valve{fill:#0C1A26;stroke:rgba(190,230,255,.55);stroke-width:4}
+.fo-sc .gl-handle{fill:#C9D8E8}
+.fo-sc .on .gl-lit,.fo-sc .gl-lit.on{fill:#4FE3E0}
+.fo-sc .on.gl-glow,.fo-sc .on .gl-glow{filter:drop-shadow(0 0 14px rgba(79,227,224,.7))}
+
+/* ---------- the line: the pipeline as glass chambers on one tube (kind 'line') ---------- */
+.gl-line{position:absolute;inset:0}
+.gl-line svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gl-line .tube{fill:rgba(170,220,255,.05);stroke:rgba(190,230,255,.4);stroke-width:3}
+.gl-line .flow{fill:#4FE3E0}
+.gl-line .ch{fill:rgba(170,220,255,.05);stroke:rgba(190,230,255,.45);stroke-width:4}
+.gl-line .ch.run{stroke:#4FE3E0;filter:drop-shadow(0 0 10px rgba(79,227,224,.45))}
+.gl-line .ch.fail{stroke:#FF6B78;filter:drop-shadow(0 0 14px rgba(255,107,120,.6))}
+.gl-line .ch.pass{stroke:#5BE3A0}
+.gl-line .sheen{stroke:rgba(255,255,255,.2);stroke-width:7;stroke-linecap:round;fill:none}
+.gl-line .mesh{stroke:rgba(200,240,255,.16);stroke-width:3}
+.gl-line .lab{font:800 26px ID,Inter,sans-serif;fill:#EAF8FF}
+.gl-line .st{font:800 20px JB,monospace;letter-spacing:.12em;fill:#8FA8B8}
+.gl-line .st.run{fill:#4FE3E0}.gl-line .st.pass{fill:#5BE3A0}.gl-line .st.fail{fill:#FF6B78}
+.gl-line .vlv{fill:#0C1A26;stroke:rgba(190,230,255,.55);stroke-width:4}
+.gl-line .hdl{fill:#C9D8E8}
+.gl-line .bug circle.b0{fill:#FF6B78}.gl-line .bug circle.b1{fill:none;stroke:#FFD0D4;stroke-width:3}.gl-line .bug circle.b2{fill:rgba(255,255,255,.6)}
+.gl-line .fz{fill:none;stroke:#DFFBFF;stroke-width:2}
+.gl-line .inl rect{fill:#4FE3E0}.gl-line .inl text{font:700 22px JB,monospace;fill:#04101A}
+.gl-line .ico{color:#EAF8FF}
+
+/* ---------- the made-up brand: Brookpay ---------- */
+.gl-bp{display:inline-flex;align-items:center;gap:12px;font:800 30px ID,Inter,sans-serif;color:#EAF8FF;letter-spacing:-.01em;white-space:nowrap}
+.gl-bp svg{display:block;flex:none}
+.gl-bp em{font-style:normal;color:#4FE3E0}
+
+/* ---------- the ON overlay: transparent wrappers for the custom kinds ---------- */
+.theme-glass .sl-ov .ovi:is(.k-scene,.k-line){background:transparent;border:0;padding:0;box-shadow:none}
+
+/* ---------- the channel page (fresh capture, rebuilt; no views, no dates) ---------- */
+.theme-glass .fo-yt{position:relative;width:100%;height:100%;overflow:hidden;border-radius:14px;background:#0F0F0F;border:2px solid #3F3F3F;box-sizing:border-box}
+.theme-glass .fo-yt .pg{width:1000px;transform:scale(var(--k));transform-origin:0 0;padding:18px 22px;box-sizing:border-box;font-family:Roboto,Inter,sans-serif;color:#F1F1F1}
+.theme-glass .fo-yt .bnr{display:block;width:956px;height:158px;object-fit:cover;border-radius:14px}
+.theme-glass .fo-yt .who{display:flex;gap:24px;margin-top:20px}
+.theme-glass .fo-yt .av{width:130px;height:130px;border-radius:50%}
+.theme-glass .fo-yt .mt{display:flex;flex-direction:column;gap:5px}
+.theme-glass .fo-yt .mt b{font:800 40px Inter;color:#F1F1F1}
+.theme-glass .fo-yt .mt span{font:500 19px Inter;color:#AAAAAA}
+.theme-glass .fo-yt .mt .sb{align-self:flex-start;margin-top:8px;background:#F1F1F1;color:#0F0F0F;font:700 19px Inter;border-radius:999px;padding:10px 20px}
+.theme-glass .fo-yt .tabs{display:flex;gap:34px;margin-top:20px;border-bottom:1px solid #3F3F3F;font:600 20px Inter;color:#AAAAAA}
+.theme-glass .fo-yt .tabs span{padding-bottom:12px} .theme-glass .fo-yt .tabs .on{color:#F1F1F1;border-bottom:3px solid #F1F1F1}
+.theme-glass .fo-yt .chips{display:flex;gap:12px;margin:16px 0}
+.theme-glass .fo-yt .chips span{font:600 18px Inter;background:#272727;border-radius:8px;padding:8px 14px} .theme-glass .fo-yt .chips .on{background:#F1F1F1;color:#0F0F0F}
+.theme-glass .fo-yt .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 14px}
+.theme-glass .fo-yt .th{position:relative} .theme-glass .fo-yt .th img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.theme-glass .fo-yt .th i{position:absolute;right:6px;bottom:6px;font:600 15px Inter;font-style:normal;background:rgba(0,0,0,.8);color:#fff;border-radius:4px;padding:1px 5px}
+.theme-glass .fo-yt .v b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;font:600 17px/1.3 Inter;color:#F1F1F1}
+/* review 1 (ci-cd-pipeline: "since we already include added boxes to everything in the overlay, don't add this
+   gradient"): with no dark fade behind them, the boxes over the face carry their own contrast, so they are near-solid */
+#stage.theme-slate.transparent .slide.ovs:not(.ovfade) .sl-ov .ovi{background:rgba(11,16,22,.97)}
+/* a scene inside an over column draws its own boxes (s53's rows on one scene so they can slide): its wrapper stays bare,
+   or it reads as one big empty card behind the rows (review 2 check) */
+#stage.theme-slate.transparent .slide.ovs:not(.ovfade) .sl-ov .ovi.k-scene,.theme-glass .sl-ov .ovi.k-scene{background:transparent;border-color:transparent;box-shadow:none}

@@ -62,6 +62,9 @@
     (document.body || document.documentElement).insertBefore(svg, (document.body || document.documentElement).firstChild);
   }
   const icon = n => `<svg viewBox="0 0 24 24"><use href="#${/^[dic]-/.test(n) ? n : 'i-' + n}"/></svg>`;
+  /* a brand name → assets/logos/brands/<name>.svg; a file path (ends in an image extension) passes through; ../aws/x style names still resolve under brands/: the official
+     Docker Compose octopus is a project PNG (docker-vs-kubernetes, 2026-11-23) */
+  const lgs = n => /\.(png|svg|jpe?g|webp)$/i.test(n) ? n : logo(n, true);
   /* code lines → token arrays; a plain string is one token */
   const toks = ln => typeof ln === 'string' ? [['', ln]] : ln;
   const lineLen = ln => toks(ln).reduce((n, t) => n + t[1].length, 0);
@@ -86,15 +89,15 @@
     const lab = v => v != null ? v : '';
     const sw = it.swap ? `<span class="s1">${lab(it.label || it.html)}</span><span class="s2">${it.swap.html}</span>` : lab(it.label || it.html);
     switch (it.k) {
-      case 'card': return `${it.logo ? `<span class="mk"><img src="${logo(it.logo, true)}" alt=""></span>` : ''}${it.icon ? `<span class="ic">${icon(it.icon)}</span>` : ''}`
+      case 'card': return `${it.logo ? `<span class="mk"><img src="${lgs(it.logo)}" alt=""></span>` : ''}${it.icon ? `<span class="ic">${icon(it.icon)}</span>` : ''}`
         + `${it.img ? `<img class="ph" src="${it.img}" alt="">` : ''}${it.who ? `<img class="wh" src="${it.who}" alt="">` : ''}`
         + `<span class="tx"><b>${sw}</b>${it.sub ? `<small>${it.sub}</small>` : ''}${it.tag ? `<span class="tg">${it.tag}</span>` : ''}</span>`;
       case 'photo': return `<img src="${it.src}" alt="">${it.cap ? `<span class="cap">${it.cap}</span>` : ''}`;
       case 'cup': return cup(it);
       case 'tile': return `<b>${sw}</b>${it.sub ? `<small>${it.sub}</small>` : ''}`;
-      case 'logo': return `<span class="mk"><img src="${logo(it.logo, true)}" alt="${it.label || ''}"></span>${it.label ? `<b>${it.label}</b>` : ''}`;
+      case 'logo': return `<span class="mk"><img src="${lgs(it.logo)}" alt="${it.label || ''}"></span>${it.label ? `<b>${it.label}</b>` : ''}`;
       case 'who': return `<img src="${it.src}" alt="">${it.name ? `<span class="nm">${it.name}</span>` : ''}`;
-      case 'chip': return `${it.logo ? `<img src="${logo(it.logo, true)}" alt="">` : ''}${it.icon ? icon(it.icon) : ''}<span>${sw}</span>`;
+      case 'chip': return `${it.logo ? `<img src="${lgs(it.logo)}" alt="">` : ''}${it.icon ? icon(it.icon) : ''}<span>${sw}</span>`;
       case 'stamp': case 'txt': return it.count ? `<span class="n" id="${p}${it.id}-n">${it.count.from}</span>${it.html ? `<span>${it.html}</span>` : ''}` : sw;
       case 'bm': return `<span>${it.label || ''}</span>`;
       case 'bar': return `<i id="${p}${it.id}-f"></i>${it.label ? `<b>${it.label}</b>` : ''}`;
@@ -133,6 +136,10 @@
        restates only where things go and keeps every id and beat (core/registry.js has already merged data.v) */
     check: d => {
       req(d, ['eyebrow', 'h1', 'items'], 'cafe');
+      /* p + 'ft' is the footer element footIn() animates every frame: an item with that id enters at the footer's 0.88
+         fraction instead of its own beat (localhost review 3: the hook's second terminal arrived 6 s late) */
+      const clash = d.items.find(it => it && it.id === 'ft');
+      if (clash) throw new Error("cafe: item id 'ft' is reserved for the footer; rename it");
       /* pos.pts (a walking item, bistro's packet): the new path, keeping the walk's beat, speed and loop */
       if (d.pos) {
         const pos = d.pos; delete d.pos;
@@ -158,9 +165,20 @@
         const gap = it.k === 'row' ? `;gap:${it.gap != null ? it.gap : 28}px${it.w ? ';justify-content:' + (it.justify || 'space-between') : ''}` : '';
         return `<div class="cf-${it.k} ${it.cls || ''}${it.swap ? ' swp' : ''}${it.tail ? ' t-' + it.tail : ''}" id="${p}${it.id}" style="${box}${gap}">${inner(it, p)}${kids}</div>`;
       };
-      const items = d.items.filter(it => !it.row).map(one).join('');
+      /* ghosts (PROJECT.ghosts, localhost review 4 after postgres-for-everything): every boxed item stands as a dashed "?"
+         slot from the first frame until its word, so no slide opens on an empty frame. Only where nothing else ever sits
+         (a box that overlaps another item is a later state of the scene and gets no slot) */
+      const boxed = d.items.filter(it => !it.row && it.w && it.h && it.k !== 'html' && it.k !== 'packet' && it.k !== 'txt');
+      const hits = (a, b) => a !== b && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+      const ghosts = window.PROJECT && PROJECT.ghosts && d.ghosts !== false
+        ? boxed.filter(it => !it.pre && !it.noGhost && it.w >= 200 && it.h >= 120 && !boxed.some(o => hits(it, o)) && !d.items.some(o => o !== it && o.w && o.h && !o.row && hits(it, o)))
+          .map(it => `<div class="cf-ghost" id="${p}${it.id}-gh" style="left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px"><span style="font-size:${Math.round(Math.min(72, it.h * .42, it.w * .3))}px;line-height:1">?</span></div>`).join('') : '';
+      const items = ghosts + d.items.filter(it => !it.row).map(one).join('');
       const SEC = window.CF_SECTIONS, sec = SEC && d.sec ? `<div class="cf-sec" id="${p}sec">${SEC.map((l, i) => `<span class="${i + 1 === d.sec ? 'on' : i + 1 < d.sec ? 'done' : ''}"><i></i>${i + 1 === d.sec ? l : ''}</span>`).join('')}</div>` : '';
-      return `${heading(p, d)}${sec}<div class="content"><div class="rel"><div class="cf-world" style="left:0;top:0;width:${W}px;height:${H}px">
+      /* PROJECT.fitWide (ci-cd-pipeline): a world drawn wider than the content column (data.w 1640 in a 1540 column) is scaled
+         down uniformly to fit it, so nothing reaches past the safe edge (x 1730). Opt-in: older decks keep their geometry. */
+      const CWD = (window.GRID && GRID.cw) || 1540, zw = window.PROJECT && PROJECT.fitWide && W > CWD ? CWD / W : 1;
+      return `${heading(p, d)}${sec}<div class="content"><div class="rel"><div class="cf-world" id="${p}world" style="left:0;top:0;width:${W}px;height:${H}px${zw < 1 ? `;transform:scale(${zw.toFixed(4)});transform-origin:0 0` : ''}">
         <svg class="cf-edges" viewBox="0 0 ${W} ${H}" style="width:${W}px;height:${H}px"><defs><marker id="${p}ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 11 6 1 11z"/></marker></defs>${edges}</svg>
         ${items}${d.sub ? `<div class="sub cf-sub" id="${p}sub" style="left:0;top:${H + 20}px;width:${W}px">${d.sub}</div>` : ''}</div></div></div>`;
     },
@@ -175,16 +193,25 @@
         [it.count, it.swap, it.type].concat(it.moves || [], it.on || [], it.states || []).forEach(m => { if (m && m.b && !alias[m.b]) alias[m.b] = it.id; });
         const fa = it.at != null ? it.at : .12 + .62 * i / Math.max(1, n);
         const q = it.pre ? 1 : B.p(nm, fa, fa + .14, it.fx === 'stamp' || it.k === 'stamp' ? 'pop' : 'enter');
-        const fx = it.fx || ENTER_FX[it.k] || 'up';
-        let o = 1, tx = 0, ty = 0, s = 1, r = it.r || 0;
-        if (q < 1) {
+        /* a theme's own entrances (window.CF_FX = {name: {pose(q, e, it, c) → {o, tx, ty, s}, style?(q, e, it, c)}}) and its
+           defaults per kind (window.CF_FXMAP): interchange's mask-and-snap and drive-by */
+        const fx = it.fx || (window.CF_FXMAP && CF_FXMAP[it.k]) || ENTER_FX[it.k] || 'up', TFX = window.CF_FX && CF_FX[fx];
+        let o = 1, tx = 0, ty = 0, s = 1, r = it.r || 0, rx = 0;
+        if (TFX && TFX.style) TFX.style(q, e, it, c);
+        // rx: a theme pose may tip the item back about its top edge (tracer's flip reveal)
+        if (q < 1 && TFX) { const r0 = TFX.pose(q, e, it, c); o = r0.o != null ? r0.o : 1; tx = r0.tx || 0; ty = r0.ty || 0; s = r0.s != null ? r0.s : 1; rx = r0.rx || 0; }
+        else if (q < 1) {
           if (fx === 'up') { const k = eo4(q); o = k; ty = (1 - k) * 34; }
           else if (fx === 'pop') { const k = bk(q); o = cl(q * 2.2, 0, 1); s = .82 + .18 * k; }
           else if (fx === 'sx' || fx === 'sxr') { const k = eo4(q); o = k; tx = (1 - k) * (fx === 'sx' ? -90 : 90); }
           else if (fx === 'fd') o = q;
           else if (fx === 'drop') { const k = bk(q); o = cl(q * 2.5, 0, 1); ty = (1 - k) * -60; }
           else if (fx === 'stamp') { const k = eo4(q); o = cl(q * 3, 0, 1); s = 1.9 - .9 * k; r += (1 - k) * -10; }
+          else if (fx === 'tune') { const k = eo4(q); o = cl(q * 1.8, 0, 1); s = 1.04 - .04 * k; }   // broadcast: out of blur, locking sharp (filter below)
+          else if (fx === 'pour') o = cl(q * 3, 0, 1);   // glass: fills in from the left behind a soft liquid edge (mask below)
         }
+        if (fx === 'tune') e.style.filter = q < 1 ? `blur(${(10 * (1 - eo4(q))).toFixed(1)}px)` : '';
+        if (fx === 'pour') { const m = q < 1 ? `linear-gradient(90deg,#000 ${(-14 + 128 * eo4(q)).toFixed(1)}%,transparent ${(-2 + 128 * eo4(q)).toFixed(1)}%)` : ''; e.style.maskImage = m; e.style.webkitMaskImage = m; }
         // later poses, each from the previous one
         let x = it.x, y = it.y;
         (it.moves || []).forEach((m, j) => {
@@ -197,9 +224,10 @@
         });
         if (it.out) { const oq = eio(B.p(it.out.b, .9, .98, 'enter', { len: .5, focal: false })); tx += (it.out.dx || 0) * oq; ty += (it.out.dy || 0) * oq; o *= 1 - oq; }
         if (it.dim) o *= 1 - .55 * eo(B.p(it.dim, .9, .95, 'enter', { len: BEAT.dim, focal: false }));
-        if (!it.row) { e.style.left = x.toFixed(1) + 'px'; e.style.top = y.toFixed(1) + 'px'; }
+        if (!it.row) { e.style.left = (x + (+e.dataset.ax || 0)).toFixed(1) + 'px'; e.style.top = y.toFixed(1) + 'px'; }
         e.style.opacity = o.toFixed(3);
-        e.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(4)}) rotate(${r.toFixed(2)}deg)`;
+        const gh = el(id + '-gh'); if (gh) gh.style.opacity = (q >= 1 ? 0 : 1 - eo(q)).toFixed(3);
+        e.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(4)}) rotate(${r.toFixed(2)}deg)` + (Math.abs(rx) > .05 ? ` perspective(1200px) rotateX(${rx.toFixed(2)}deg)` : '');
         (it.on || []).forEach(sw => cls(id, sw.cls, B.p(sw.b, .9, .95, 'pop', { focal: false }) > .5 && !(sw.until && B.p(sw.until, .96, .99, 'pop', { focal: false }) > .5)));
         if (it.swap) cls(id, 'sw', B.p(it.swap.b, .9, .95, 'pop', { focal: false }) > .5);
         if (it.count) tick(id + '-n', B.p(it.count.b, .5, .7, 'tick', { focal: false }), it.count.from, it.count.to,
@@ -217,7 +245,7 @@
         if (it.k === 'sub') {
           const r0 = B.at(nm, fa, fa + .1, 'enter', { focal: false });
           // t0: seconds the bar already ran on the previous slide (a cut carries its click tour across)
-          SUB.frame(p, it.done ? 30 : Math.max(0, c.local + (it.t0 || 0) - (it.pre ? 0 : r0.s)), { x: 0, y: 0, k: it.kk || 1, name: it.name || 'LifeTechFacts', handle: it.handle || '@lifetechfacts', menuAt: it.menuAt });
+          SUB.frame(p, it.done ? 30 : Math.max(0, c.local + (it.t0 || 0) - (it.pre ? 0 : r0.s)), { x: 0, y: 0, k: it.kk || 1, name: it.name || 'LifeTechFacts', handle: it.handle || '@lifetechfacts', menuAt: it.menuAt }, it.done ? null : ((c.T != null ? c.T : c.local) - c.local) - (it.t0 || 0) + (it.pre ? 0 : r0.s));
         }
         if (it.reveal) {
           const rv = B.at(it.reveal.b, fa, fa + .3, 'enter', { focal: false }), kids = e.querySelectorAll(it.reveal.sel || '.rr');
@@ -257,6 +285,36 @@
         if (pe.dataset.mk) pe.setAttribute('marker-end', q > .93 ? pe.dataset.mk : 'none');
       });
       if (d.sub) up(p + 'sub', B.p('sub', .8, .92));
+      /* PROJECT.fit (localhost review 4: "wasted space"): the scene is measured once (layout boxes, no transforms) and
+         scaled up to fill the world box, centred, at most fitMax. A slide opts out with data.fit === false. */
+      /* PROJECT.alignChips (the probe's ALIGN rule, docker-vs-kubernetes review 1): once per slide, a chip sitting under one
+         block (most of its width over it, within 160 px) snaps its left edge, centre or right edge, whichever is nearest,
+         onto that block's. Layout boxes only (offsetLeft/Width), so entrances and moves are untouched. */
+      const wa = window.PROJECT && PROJECT.alignChips && document.getElementById(p + 'world');
+      if (wa && !wa.dataset.al) {
+        wa.dataset.al = '1';
+        const kids = [...wa.children].filter(k => k.offsetWidth && k.tagName !== 'svg' && !k.classList.contains('cf-ghost'));
+        kids.filter(k => k.classList.contains('cf-chip') && !k.classList.contains('cx')).forEach(ch => {   // a 'cx' chip is centred by hand
+          const L = ch.offsetLeft, R = L + ch.offsetWidth, T = ch.offsetTop; let best = null, bg = 1e9;
+          kids.forEach(o => { if (o === ch) return; const oL = o.offsetLeft, oR = oL + o.offsetWidth, gap = T - (o.offsetTop + o.offsetHeight), ov = Math.min(R, oR) - Math.max(L, oL);
+            if (gap >= -2 && gap < 160 && ov > .5 * Math.min(R - L, oR - oL) && gap < bg) { bg = gap; best = [oL, oR]; } });
+          if (!best) return;
+          const opts = [best[0] - L, (best[0] + best[1] - L - R) / 2, best[1] - R];
+          const dx = opts.reduce((a, b) => Math.abs(b) < Math.abs(a) ? b : a);
+          if (Math.abs(dx) > 2) { ch.dataset.ax = dx.toFixed(1); ch.style.left = (parseFloat(ch.style.left) + dx).toFixed(1) + 'px'; }   // this frame too: a capture may open mid-slide
+        });
+      }
+      const wd = window.PROJECT && PROJECT.fit && d.fit !== false && document.getElementById(p + 'world');
+      if (wd && !wd.dataset.fit) {
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        [...wd.children].forEach(k => { if (k.tagName === 'svg' || !k.offsetWidth) return;
+          x0 = Math.min(x0, k.offsetLeft); y0 = Math.min(y0, k.offsetTop); x1 = Math.max(x1, k.offsetLeft + k.offsetWidth); y1 = Math.max(y1, k.offsetTop + k.offsetHeight); });
+        const W = d.w || 1540, H = d.h || 600, bw = x1 - x0, bh = y1 - y0;
+        const z = bw > 0 && bh > 0 ? Math.max(1, Math.min(PROJECT.fitMax || 1.25, W / bw, H / bh)) : 1;
+        wd.dataset.fit = z.toFixed(4);
+        // PROJECT.fitCentre (laravel-rust-go): a scene too big to grow is still centred in a world wider than it was drawn for
+        if (z > 1.01 || (PROJECT.fitCentre && bw > 0)) { wd.style.transformOrigin = '0 0'; wd.style.transform = wd.dataset.fitT = `translate(${((W - bw * z) / 2 - x0 * z).toFixed(1)}px,${((H - bh * z) / 2 - y0 * z).toFixed(1)}px) scale(${z.toFixed(4)})`; }
+      }
       footIn(B, p); holdLife(B, p, d, { alias });
     },
   });

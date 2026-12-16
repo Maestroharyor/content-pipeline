@@ -1,0 +1,177 @@
+/* "keyring" theme (PROJECT.theme 'keyring', themeBase ['slate']), built for projects/where-api-keys-live from his look pick
+   (2026-12-03, projects/where-api-keys-live-looks): a MIX of A "Locksmith bench" (cut and swing) and B "Hotel night desk"
+   (swipe and click). Two grounds chosen per slide (data.ground 'shop' | 'lobby', core/templates/keyring.js): the green
+   pegboard workshop for the copy-the-key world, the navy hotel lobby for the managed world, an elevator-door wipe where
+   the story crosses between them. Brass keys and paper tags, plastic key cards and LED readers, all solid shapes.
+   Role colours: a amber #FFB347 (the deck accent) · t neon cyan #5ED3E6 · g LED green #3DDC97 · r red #FF6B6B ·
+   b blue #7AB8FF · v violet #C3A6FF · o orange #FF9D5C; brass #D4A752, paper #EFE6D2. Text: cream #F5F0E3 on both grounds
+   and on the #151A22 panels (every role colour passes 4.5:1 there). Linked after lanes.css (cast + fx: theme trap 3; the
+   sticker and character CSS lives there, as for slate), cafe.css, bistro.css, slate.css. No SVG filters anywhere. */
+#stage.theme-keyring{
+  --bg0:#0F1A15; --bg1:#151A22; --bg2:#1C222B; --bd:#2E3540; --bd2:#47505E;
+  --tx:#F5F0E3; --tx2:#CFC8B6; --tx3:#9EA3AD;
+  --chalk:#F5F0E3;
+  --amber:#FFB347; --teal:#5ED3E6; --green:#3DDC97; --rose:#FF6B6B; --blue:#7AB8FF; --violet:#C3A6FF; --orange:#FF9D5C;
+  --cyan:#5ED3E6; --pink:#C3A6FF; --lime:#3DDC97;
+  --brass:#D4A752; --brass-d:#7A5A22; --paper:#EFE6D2; --peg:#14231C; --navy:#0B1330; --neon:#7FE7FF;
+  --ink:#0B0F14; --card:#151A22; --rad:16px;
+  background:#0F1A15;
+}
+#stage.theme-keyring.transparent{background:transparent}   /* theme trap 1: alpha captures */
+#stage.theme-keyring.transparent .bgfx{display:none}
+#stage.theme-keyring.transparent .bs-ground{display:none}
+#stage.theme-keyring .caps{width:max-content}               /* theme trap 2: caption width */
+
+/* ---------- the ground: slate's pieces off, ours on ---------- */
+.theme-keyring .bgfx .grid,.theme-keyring .bgfx .glow,.theme-keyring .bgfx .vig,.theme-keyring .sl-pools,.theme-keyring .sl-gs,
+.theme-keyring .bs-ground .rt,.theme-keyring .bs-ground .wm,.theme-keyring .bs-ground .grain{display:none}
+.theme-keyring .bgfx{background:#0F1A15}
+.theme-keyring .bs-ground{opacity:1}
+.theme-keyring .kr-g{position:absolute;inset:0;overflow:hidden}
+.theme-keyring .kr-g > div{position:absolute;inset:0;overflow:hidden}
+.theme-keyring .kr-g svg{position:absolute;inset:0;width:100%;height:100%}
+.theme-keyring .kr-g .kr-lobby{display:none}
+.theme-keyring .kr-g.lob .kr-shop{display:none}
+.theme-keyring .kr-g.lob .kr-lobby{display:block}
+.theme-keyring .kr-g .vg{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 44%,transparent 56%,rgba(0,0,0,.5) 100%)}
+
+/* shop: the pegboard wall at night, a work lamp, spares on hooks in the margins, the bench */
+.theme-keyring .kr-shop{background:linear-gradient(180deg,#16271F 0%,#10201A 55%,#0C1612 100%)}
+.theme-keyring .kr-shop .peg{position:absolute;left:0;top:0;width:1920px;height:944px;
+  background:radial-gradient(circle at 20px 20px,rgba(4,10,7,.72) 0 3.6px,transparent 4.2px) 0 0/40px 40px,
+    radial-gradient(circle at 20px 21.6px,rgba(70,112,90,.3) 0 4.2px,transparent 4.8px) 0 0/40px 40px}
+.theme-keyring .kr-shop .pool{position:absolute;left:-200px;top:-180px;width:2320px;height:1300px;
+  background:radial-gradient(48% 52% at 47% 34%,rgba(255,213,138,.17) 0%,rgba(255,179,71,.065) 46%,transparent 74%)}
+.theme-keyring .kr-sv .lamp .cord{stroke:#08100C;stroke-width:5}
+.theme-keyring .kr-sv .lamp .shade{fill:#1D2A23;stroke:#3C5246;stroke-width:3}
+.theme-keyring .kr-sv .lamp .bulb{fill:#FFE2A6;opacity:.8}
+.theme-keyring .kr-sv .hang{opacity:.11}
+.theme-keyring .kr-sv .hang :is(path,circle,rect){fill:none;stroke:#E8DCC0;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.theme-keyring .kr-sv .hang text{font:600 13px JB,monospace;fill:#E8DCC0;stroke:none}
+.theme-keyring .kr-sv .bench .top{fill:#1A120B}
+.theme-keyring .kr-sv .bench .edge{stroke:#5A4129;stroke-width:4;opacity:.8}
+.theme-keyring .kr-sv .blanks{opacity:.22}
+.theme-keyring .kr-sv .blanks :is(path,circle){fill:none;stroke:#D4A752;stroke-width:5;stroke-linejoin:round}
+
+/* lobby = look B from the look round (projects/where-api-keys-live-looks, 02-night-desk; preview 2: "the background is still
+   not changed to the previous one"): the night gradient from navy down to plum, two warm sconce pools high in the corners
+   (they drift slowly), the purple floor with its perspective lines */
+.theme-keyring .kr-lobby{background:linear-gradient(180deg,#0B1330 0%,#161A3D 45%,#25163A 78%,#1C1030 100%)}
+.theme-keyring .kr-lobby .glow{position:absolute;left:-110px;top:-170px;width:760px;height:620px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,217,160,.2),rgba(255,217,160,.07) 55%,transparent)}
+.theme-keyring .kr-lobby .glow.g2{left:1270px;top:-170px;width:760px;height:620px;
+  background:radial-gradient(closest-side,rgba(255,217,160,.2),rgba(255,217,160,.07) 55%,transparent)}
+.theme-keyring .kr-lv .seams path{stroke:#232A52;stroke-width:2;opacity:.7}
+.theme-keyring .kr-lv .floor .fl{fill:#120C24}
+.theme-keyring .kr-lv .floor .hl{fill:#2E2A52;opacity:1}
+.theme-keyring .kr-lv .floor .persp path{stroke:#241D44;stroke-width:2;opacity:.8}
+.theme-keyring .kr-lv .floor .sheen{fill:#3A4A86;fill-opacity:.12}
+.theme-keyring .kr-lv .floor .refl{fill:#9DB4FF;fill-opacity:.07}
+
+/* ---------- heading: Inter Display 800 in sentence case, a key-ring eyebrow, the key phrase in amber ---------- */
+#stage.theme-keyring .eyebrow{font:800 var(--eb-size) ID,Inter,sans-serif;letter-spacing:.005em;text-transform:none;color:var(--acc,var(--amber))}
+#stage.theme-keyring .eyebrow::before{content:"";display:inline-block;vertical-align:-.04em;margin-right:14px;width:13px;height:13px;border-radius:50%;
+  border:3.5px solid currentColor;background:none;box-shadow:none;transform:none}
+#stage.theme-keyring .eyebrow.a{color:var(--amber)} #stage.theme-keyring .eyebrow.t{color:var(--teal)} #stage.theme-keyring .eyebrow.g{color:var(--green)}
+#stage.theme-keyring .eyebrow.r{color:var(--rose)} #stage.theme-keyring .eyebrow.b{color:var(--blue)} #stage.theme-keyring .eyebrow.v{color:var(--violet)}
+#stage.theme-keyring .eyebrow.o{color:var(--orange)}
+#stage.theme-keyring .h1{color:var(--tx);letter-spacing:-.022em;font-weight:800}
+#stage.theme-keyring .h1 em,#stage.theme-keyring .h1[style] em{color:var(--amber);background-image:linear-gradient(var(--amber),var(--amber));
+  background-repeat:no-repeat;background-size:calc(var(--ul,0) * 100%) .085em;background-position:0 98%}
+#stage.theme-keyring .sub,#stage.theme-keyring .foot{color:var(--tx2)}
+/* the cutting wheel that rides a shop headline's cut, the slot a lobby headline feeds out of */
+.theme-keyring .kr-hd{display:none}
+.theme-keyring .kr-hw{position:absolute;left:0;top:0;width:160px;height:160px;margin:-80px 0 0 -80px;z-index:12;display:none;pointer-events:none}
+.theme-keyring .kr-hw svg{display:block;overflow:visible}
+.theme-keyring .kr-hs{position:absolute;left:0;top:0;height:12px;margin-top:-4px;border-radius:6px;background:#05070F;border:2.5px solid #C9A15A;
+  box-sizing:border-box;z-index:12;display:none;pointer-events:none}
+
+/* ---------- the crossing: elevator doors (two brushed-steel panels meet in the middle and part) ---------- */
+.theme-keyring .kr-doors{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:90;display:none;pointer-events:none;overflow:hidden}
+.theme-keyring .kr-doors i{position:absolute;top:0;width:960px;height:1080px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 2px,transparent 2px 9px),linear-gradient(90deg,#28314E 0%,#46527A 52%,#2B3453 100%);
+  box-shadow:0 0 50px rgba(0,0,0,.65)}
+.theme-keyring .kr-doors i::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:linear-gradient(180deg,#E2C27E,#B48C45)}
+.theme-keyring .kr-doors i::after{content:"";position:absolute;top:22px;bottom:0;width:3px;background:rgba(214,224,255,.16)}
+.theme-keyring .kr-doors i.l{left:0;border-right:3px solid #121729}
+.theme-keyring .kr-doors i.l::after{right:26px}
+.theme-keyring .kr-doors i.r{left:960px;border-left:3px solid #121729}
+.theme-keyring .kr-doors i.r::after{left:26px}
+.theme-keyring .kr-doors.shut i.l{border-right-color:#9AA6C4}
+
+/* ---------- cards and chips: solid dark panels with a cream rim and a warm top sheen ---------- */
+.theme-keyring .cf-card{background:linear-gradient(180deg,#1C222B,#13171E);border:2px solid rgba(245,240,227,.3);border-radius:16px;
+  box-shadow:0 16px 36px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,236,200,.08)}
+.theme-keyring .cf-card:is(.b,.t,.v,.g,.a,.r,.o){border-color:var(--cc);background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 14%,#171C24),#13171E)}
+.theme-keyring .cf-card.b{--cc:var(--blue)}.theme-keyring .cf-card.g{--cc:var(--green)}.theme-keyring .cf-card.a{--cc:var(--amber)}.theme-keyring .cf-card.t{--cc:var(--teal)}
+.theme-keyring .cf-card.v{--cc:var(--violet)}.theme-keyring .cf-card.r{--cc:var(--rose)}.theme-keyring .cf-card.o{--cc:var(--orange)}
+.theme-keyring .cf-chip{background:#151A22;border:2px solid rgba(245,240,227,.36);color:var(--tx);border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.theme-keyring .cf-chip.mono{font-family:JB,monospace}
+.theme-keyring .cf-chip.g{border-color:var(--green)}.theme-keyring .cf-chip.r{border-color:var(--rose);color:#FFC2C2}.theme-keyring .cf-chip.t{border-color:var(--teal)}
+.theme-keyring .cf-chip.b{border-color:var(--blue)}.theme-keyring .cf-chip.a{border-color:var(--amber)}.theme-keyring .cf-chip.v{border-color:var(--violet)}.theme-keyring .cf-chip.o{border-color:var(--orange)}
+.theme-keyring .cf-logo .mk{border-color:rgba(245,240,227,.85)}
+
+/* ---------- scene drawings (folio's scene kind, in keyring) ---------- */
+.theme-keyring svg.fo-sc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fo-sc .kr-lab{font:800 26px ID,Inter,sans-serif;fill:#F5F0E3}
+.fo-sc .kr-sub{font:700 20px JB,monospace;fill:#CFC8B6}
+.fo-sc .kr-m{font:700 22px JB,monospace;fill:#F5F0E3}
+.fo-sc .kr-big{font:800 56px ID,Inter,sans-serif;fill:#F5F0E3;letter-spacing:-.02em}
+.fo-sc .kr-tag{font:700 22px JB,monospace;fill:#2A1E08}
+.fo-sc .kr-cab{font:800 26px ID,Inter,sans-serif;fill:#F7EEDC}
+.fo-sc .kr-cabs{font:700 18px JB,monospace;fill:#E0CFAE}
+.fo-sc .kr-card{font:700 22px JB,monospace;fill:#101728}
+.fo-sc .kr-cards{font:600 18px JB,monospace;fill:#39425A}
+.fo-sc .kr-plate{font:700 19px JB,monospace;fill:#1A1420}
+.fo-sc .kr-disp{font:700 20px JB,monospace}
+.fo-sc .kr-enc{font:700 16px Inter,sans-serif;fill:#B3C0DA}
+.fo-sc .kr-neon{font:800 34px Inter,sans-serif;letter-spacing:.34em;fill:#7FE7FF}
+.fo-sc .kr-neon-g{fill:none;stroke:#7FE7FF;stroke-width:10;stroke-opacity:.16;stroke-linejoin:round}
+.fo-sc .kr-plq{font:800 22px Inter,sans-serif;fill:#1A1420}
+.fo-sc .kr-num{font:700 16px JB,monospace;fill:#D2AC62}
+.fo-sc .kr-num.on{fill:#1A1206}
+.fo-sc .kr-cell .lt{fill:#FFB347;opacity:0}
+.fo-sc .kr-cell.lit .lt{opacity:.9}
+.fo-sc .kr-cell.lit .kr-num{fill:#1A1206}
+.fo-sc .kr-bh{font:800 18px Inter,sans-serif;fill:#0B1124;letter-spacing:.02em}
+.fo-sc .kr-role{font:700 22px JB,monospace;fill:#0E1426}
+.fo-sc .kr-err{font:600 19px JB,monospace;fill:#FF9A90;white-space:pre}
+.fo-sc .kr-err .k{fill:#FFD0CA;font-weight:800}
+.fo-sc .kr-mask{font:700 22px JB,monospace;fill:#F5F0E3}
+.fo-sc .kr-mask .l{fill:#DCD5C4}
+.fo-sc .kr-pill{font:700 22px Inter,sans-serif;fill:#F5F0E3}
+.fo-sc .kr-pill.mono{font-family:JB,monospace}
+.fo-sc .kr-ln{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke:#FFB347}
+.fo-sc .kr-ln.b{stroke:#D4A752}.fo-sc .kr-ln.t{stroke:#5ED3E6}.fo-sc .kr-ln.g{stroke:#3DDC97}.fo-sc .kr-ln.r{stroke:#FF6B6B}
+.fo-sc .kr-ln.w{stroke:#F5F0E3}.fo-sc .kr-ln.mu{stroke:#7D8798}.fo-sc .kr-ln.v{stroke:#C3A6FF}
+.fo-sc .kr-ln.dash{stroke-dasharray:14 11}
+.fo-sc .kr-ring circle{fill:none;stroke-width:4}
+.fo-sc .kr-wheel{pointer-events:none}
+
+/* ---------- the made-up brand: Pennyloop ---------- */
+.kr-pl{display:inline-flex;align-items:center;gap:12px;font:800 30px ID,Inter,sans-serif;color:#F5F0E3;letter-spacing:-.01em;white-space:nowrap}
+.kr-pl svg{display:block;flex:none}
+.kr-pl em{font-style:normal;color:#FFB347}
+
+/* ---------- the ON overlay: every row on its own solid box, amber tag ---------- */
+.theme-keyring .sl-ov .tag{background:rgba(16,20,26,.96);border:2px solid rgba(245,240,227,.5);border-radius:12px;color:var(--tx)}
+.theme-keyring .sl-ov .tag i{background:var(--amber);box-shadow:none}
+#stage.theme-keyring .sl-ov .ovi{background:rgba(16,20,26,.96);border:2px solid rgba(245,240,227,.42);border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+#stage.theme-keyring .sl-ov .ovi:is(.b,.t,.v,.g,.a,.r,.o){border-color:var(--rc)}
+.theme-keyring .sl-ov .ovi.a{--rc:var(--amber)}.theme-keyring .sl-ov .ovi.t{--rc:var(--teal)}.theme-keyring .sl-ov .ovi.g{--rc:var(--green)}
+.theme-keyring .sl-ov .ovi.r{--rc:var(--rose)}.theme-keyring .sl-ov .ovi.b{--rc:var(--blue)}.theme-keyring .sl-ov .ovi.v{--rc:var(--violet)}
+#stage.theme-keyring .sl-ov .ovi.k-scene{background:transparent;border:0;padding:0;box-shadow:none}
+/* the subscribe bar carries its own border: no ON box around it (preview 1: "two borders"), and one crisp rim on the bar
+   itself (base.css's inset top highlight read as a second line inside the border) */
+#stage.theme-keyring .sl-ov .ovi.k-sub{background:transparent;border:0;padding:0;box-shadow:none}
+#stage.theme-keyring .sub-cta{border:2px solid rgba(245,240,227,.3);box-shadow:0 26px 70px rgba(0,0,0,.55)}
+
+/* ---------- icon chips are circles everywhere (preview 1): pills, rows, chips, tags ---------- */
+#stage.theme-keyring .cf-chip img,#stage.theme-keyring .sl-ov .ic,#stage.theme-keyring .sl-ov .k-chips .ch img,
+#stage.theme-keyring .bs-ov .row img,#stage.theme-keyring .bs-ov .row .ic{border-radius:50%}
+.theme-keyring .sl-ov .k-h .hh em{color:var(--amber)}
+
+/* KR.cursor: the pointing hand replaces the arrow while any .kr-cur around it is on (hovering something clickable) */
+.kr-cur .hd{opacity:0}
+.kr-cur.on .ar{opacity:0}
+.kr-cur.on .hd{opacity:1}

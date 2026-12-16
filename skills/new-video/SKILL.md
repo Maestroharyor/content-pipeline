@@ -64,10 +64,20 @@ Parse the whole invocation before doing anything else. Flags pre-answer the ques
    itself still being asked, put both resolution lists in this question's options and keep the one that matches.
 3. **Voiceover** — do they have the recording (path) or only text? With a recording the video is timed to it and captions are
    possible; with text only, the timing comes from `(m:ss)` markers or is estimated.
-   **Whenever a recording or video is given (never skipped):** "Is this the raw recording (retakes, false starts, long
-   pauses still in it) or already edited?" If raw: "Paste the script or give its path (txt, md, rtf, docx, a prompter
-   export), or cut without one." Raw footage goes through **Step 1a** before anything else (house rule: never cut before
-   the take list is approved).
+   **Whenever camera footage is given, the first two questions of the first call are, in this order (never skipped):**
+   a. **Colour grade first**: grade this footage? House grade (natural, temp -20 / tint +7, skin capped; recommended),
+      another look (neutral, warm, clean-bright, cinematic, moody, a reference), or no grade; any notes in his words.
+      Screen recordings skip it. The answer is Step 1b's "ask first": Step 1b does not ask again.
+   b. **Then cutting**: "Is this the raw recording (retakes, false starts, long pauses still in it) or already edited?"
+      If raw: "Paste the script or give its path (txt, md, rtf, docx, a prompter export), or cut without one."
+   **Approvals follow the same order** (user, 2026-11-22: "color grade confirmation first, then cut confirmation, then
+   the full edits with animation"):
+   1. **Grade confirmation**: the grade review runs on a lens clip of the recording as handed over, raw included
+      (`npm run grade -- --project <slug> --review --input <raw>`), and he picks a variant (`--pick`).
+   2. **Cut confirmation** (uncut footage only): take list approved, then a pacing picked, then `--stage cut`.
+   3. The full grade applies the approved pick to the cut (`npm run grade -- --project <slug> --input projects/<slug>/aroll.mp4`;
+      `--input` is not a grade flag, so the pick stands), then denoise.
+   4. Only then the full edit with animation: transcribe, storyboard, build.
 4. **Title position, captions & transition** — horizontal only: where the slide title sits, **top** (default: heading centred
    across the top, content under it) or **left** (heading column left, content right). Never pick it silently; it is
    `--layout` on `npm run new` and `layout` in `project.js`. Then burned-in captions on/off (default on for vertical) and
@@ -129,14 +139,21 @@ The finished video is `projects/<slug>/renders/final/<slug>.mp4` (+ `.srt`); the
 
 ```bash
 npm run rough-cut -- --project <slug> --raw <file> --script <file>      # or --no-script: islands + take match, then stops
+npm run rough-cut -- --project <slug> --stage review                   # after the take list: house / tight / relaxed on one stretch
+npm run rough-cut -- --project <slug> --pace house|tight|relaxed        # his pick
 npm run rough-cut -- --project <slug> --stage cut [--audio-only]       # only after the user approves source/takes.md
+npm run pace -- --project <slug>                                        # after transcribing the cut: must read IN BAND
 ```
+
+This step is the **`/cut-pacing`** skill (skills/cut-pacing/SKILL.md): follow it. Pacing is his edits' pause spread
+(sentence pauses ~0.31 s, varied, never over 0.6 s); the voice is never sped up.
 
 Show the user `source/takes.md` (the "Needs your eye" list first: incomplete takes, fluffed retakes where an earlier take was
 kept, stutters, ad-libs, missing lines). Apply their overrides to `source/edit.json` (`keep` island numbers, `trim`), then cut.
 The cut writes `aroll.mp4` + `vo.wav`; Step 1 transcribes that cut.
 
-**Gate:** the user has approved the take list. Never run `--stage cut` before that.
+**Gate:** with camera footage, the grade pick (Step 1b's review, run on the raw) comes first; then the user has approved the
+take list, then picked a pacing in the review. Never run `--stage cut` before that.
 
 ## Step 1 — Read the script (or transcribe the audio)
 
@@ -147,6 +164,30 @@ With a recording: copy it to `projects/<slug>/vo.<ext>` and run `npm run transcr
 
 **Gate:** rubric answered in your notes; VO windows table produced (transcribed, marked, or estimated).
 
+## Step 1b: Colour grade (camera footage only)
+
+**Read:** [references/color-grading.md](references/color-grading.md). This step is the **`/color-grade`** skill
+(skills/color-grade/SKILL.md): follow it.
+
+1. **Asked first, at setup**: the grade question is the first question of the first call (Questions 3a), before the
+   raw/edited one. Use that answer here; ask only if it was never asked (resuming an older project).
+2. Review on a clip where he talks to the lens, never on the whole video. **This review and his pick come before the cut
+   confirmation**: on uncut footage it runs on the raw (`--input <raw>`), and the full grade waits for the cut.
+
+```bash
+npm run grade -- --project <slug> --review [--input <raw>] [--at m:ss] [--len 30]   # lens clip + 8 variants → renders/grade/review/
+npm run grade -- --project <slug> --pick <n> [--note "…"]           # approve n; with --note: re-render n, approve later
+npm run grade -- --project <slug> [--input projects/<slug>/aroll.mp4]                # after --pick (and the cut): the full A-roll → <stem>-graded.mp4
+```
+
+Show `lens.png` first (is he on the lens? if not, `--at`), then the variant table, `all-looks.png`, the recommended video
+(1) first, then the others. Only videos and PNGs go in the review folder (no .cube files). After the full grade: set
+`source`, `--approve`. Order: grade pick → cut confirmation → full grade on the cut → denoise → storyboard and animation;
+screen recordings are never graded.
+
+**Gate:** he has approved a variant with `--pick`; the full grade refuses without one. `source` points at the graded copy
+before the first preview.
+
 ## Step 2 — Storyboard
 
 **Read:** [references/step-2-storyboard.md](references/step-2-storyboard.md), [references/templates.md](references/templates.md) and, unless the kit is off, [references/alive-kit.md](references/alive-kit.md)
@@ -155,12 +196,23 @@ Scaffold with `npm run new -- --slug <slug> --title "…" --canvas <format> --la
 `projects/<slug>/cue-sheet.md`: one row per slide with VO window, template, eyebrow, headline, visual, accent, interaction,
 **beats** (element → spoken words, derived from `npm run timeline -- --project <slug> --words`) and line.
 
+Every face window names its view (overlay-fade, split-left, pip, …) in the storyboard, and the views are mixed: three or
+more windows use at least three views (house-rules "Mix the views"). Every user-facing event (email, failed login,
+pop-up, alert) is planned as a real UI, and a made-up brand gets a designed logo before any slide is built.
+
 **Gate: the user approves the storyboard** (stop, show the table, ask; do not write slides before approval) **and**
 `npm run timeline -- --project <slug> --dry` reports 0 errors.
 
 ## Step 3 — Build and review
 
 **Read:** [references/step-3-build.md](references/step-3-build.md), [references/design-rules.md](references/design-rules.md), [references/pitfalls.md](references/pitfalls.md), [references/alive-kit.md](references/alive-kit.md)
+
+**Gate before any build work: the theme + animation prompt.** List every shipped theme (`grep -H "theme:" projects/*/project.js`),
+suggest 3-4 directions that differ from all of them in look AND animation language (nearest past theme named for each,
+any overlap flagged), render them as look variants FIRST (a nested project inside the video's own folder, `projects/<slug>/looks/`, rendered with
+`--project <slug>/looks`; never a sibling `projects/<slug>-looks`), pbcopy the looks folder, then ask with AskUserQuestion (look and animation as separate
+questions) with the variants' folder path in the same turn. Never skip it, never start a theme or build worker before
+the answer (house rules, "Every video looks different").
 
 One slide file per row using templates (`custom` html/frame only when no template fits). Fetch logos (`npm run assets -- --project <slug>`)
 and the alive kit (`npm run kit -- --project <slug> --character … / --emoji …`),
@@ -185,6 +237,12 @@ hours. Hand the user the path and wait. A full-resolution pass costs hours and e
 
 **Gate 4a:** the user has watched the preview and approved it. **Do not start the master before that**, even when the deck looks
 finished and every earlier gate is green.
+
+**Tidy as you go** (house rule "Delete unused resources and clips"): after every pick (grade, cut, look, option clips)
+and after every new preview, `npm run tidy -- --project <slug> --yes`: only the final A-roll, the voiceover and the newest
+preview stay (plus the pauses inputs while project.js has a `pauses` block). Scratch projects of a look round are deleted when the round's pick is made.
+A new preview deletes the older ones itself (`dual --preview` and `assemble --preview`: renderer/previews.js
+clearOlderPreviews, "Always delete the old previews to save space or unused assets"): never keep `-vN` copies of drafts.
 
 **4b — the master.** `npm run assemble -- --project <slug>`, ffprobe the final MP4, look at 8 consecutive frames around two cuts
 (no end-pose flash), frames at three beats and one caption group, finish the cue sheet (Beat map), summarize. **With an intro or

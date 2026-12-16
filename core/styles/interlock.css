@@ -1,0 +1,91 @@
+/* "interlock" theme (PROJECT.theme 'interlock'), built for projects/jev-decision-model from his look round
+   (projects/jev-decision-model-looks, 2026-11-30): "I like signal box and kinetic", animation 1 (mechanical).
+   Kinetic's ground and type: near-black #0B0C0B under a faint 80 px baseline grid that drifts down, Inter Display Black
+   set huge with the key phrase in acid lime, JetBrains Mono for every label and number. Signal box's hardware for the
+   decisions, redrawn in that palette: graphite frames (#2C302B), lime segments in a train-describer window, a signal lamp
+   whose amber and red keep their railway meaning (wait / stop), a lever frame and an arc gauge.
+   Motion (projects/jev-decision-model/kit.js): headlines rise through a baseline mask, hardware runs in on rails and snaps
+   with a short overshoot, levers throw on a pivot, answers slam. Slides push between each other (registry push).
+   Over the face (dual-render alpha captures) only .il-ov shows: a solid card (look box) or text on a dark fade (look fade). */
+.theme-interlock{--il-bg:#0B0C0B;--il-ink:#F4F4F0;--il-mu:#9A9C96;--il-lime:#C6FF3D;--il-amb:#FFB020;--il-red:#FF5A47;--il-blue:#6CB6FF;
+  --il-vio:#B9A2FF;--il-fr:#2C302B;--il-pn:#141613;--il-lcd:#06100A}
+.theme-interlock{background:var(--il-bg)}
+#stage.theme-interlock.transparent{background:transparent}
+.il{position:absolute;inset:0;background:var(--il-bg);font-family:Inter;color:var(--il-ink);overflow:hidden}
+.il-grid{position:absolute;left:0;right:0;top:-80px;bottom:-80px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 80px)}
+.il-glow{position:absolute;inset:0;background:radial-gradient(60% 34% at 85% 8%,rgba(198,255,61,.06),transparent 70%),radial-gradient(70% 40% at 10% 95%,rgba(108,182,255,.05),transparent 70%)}
+.il-eb{position:absolute;left:80px;top:236px;font:700 28px JB;letter-spacing:.14em;color:var(--il-lime);text-transform:uppercase;white-space:nowrap}
+.il-l{position:absolute;left:76px;font:900 96px/1 ID;letter-spacing:-.025em;white-space:nowrap}
+.il-l em{font-style:normal;color:var(--il-lime)}
+.il-l.sm{font-size:80px}
+/* hardware */
+.il-pn{position:absolute;border-radius:16px;background:var(--il-pn);border:4px solid var(--il-fr)}
+.il-lcd{position:absolute;border-radius:14px;background:var(--il-lcd);border:6px solid var(--il-fr);box-shadow:inset 0 0 40px rgba(198,255,61,.07)}
+.il-lcd .lb{position:absolute;left:28px;font:600 28px JB;color:#6f8d45;letter-spacing:.14em;white-space:nowrap}
+.il-lcd .r{position:absolute;left:28px;line-height:1;font:700 32px JB;color:var(--il-lime);text-shadow:0 0 12px rgba(198,255,61,.3);white-space:nowrap}
+.il-lcd .r.amb{color:var(--il-amb);text-shadow:0 0 12px rgba(255,176,32,.4)}
+.il-sig{position:absolute;width:150px;height:240px}
+.il-sig .hd{position:absolute;left:0;top:0;width:150px;height:200px;border-radius:75px 75px 18px 18px;background:#121411;border:5px solid var(--il-fr)}
+.il-sig .lp{position:absolute;left:35px;width:80px;height:80px;border-radius:50%}
+.il-sig .post{position:absolute;left:65px;top:200px;width:20px;height:40px;background:var(--il-fr)}
+.il-lv{position:absolute;width:26px;border-radius:13px;transform-origin:50% 100%}
+.il-lv .k{position:absolute;left:-9px;top:-12px;width:44px;height:44px;border-radius:50%;background:inherit}
+.il-nm{position:absolute;text-align:center;font:700 18px JB;letter-spacing:.1em;color:var(--il-mu);white-space:nowrap}
+/* type rows, chips, tiles */
+.il-row{position:absolute;display:flex;justify-content:space-between;align-items:center;border-top:2px solid rgba(255,255,255,.12);padding-top:14px;font:700 32px JB;white-space:nowrap}
+.il-row .k{color:var(--il-mu);font-weight:400}
+.il-chip{position:absolute;display:flex;align-items:center;gap:14px;padding:10px 22px 10px 10px;border-radius:16px;background:#1A1D19;border:2px solid var(--il-fr);font:700 30px Inter;white-space:nowrap;color:var(--il-ink)}
+.il-chip .ic{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--ac,var(--il-lime));color:#0B0C0B;flex:none}
+.il-chip .ic svg{width:30px;height:30px}
+.il-chip.cx{transform-origin:50% 50%}
+.il-tl{position:absolute;border-radius:18px;background:#151714;border:3px solid var(--il-fr);overflow:hidden}
+.il-tl .tt{position:absolute;left:26px;top:22px;font:700 28px JB;letter-spacing:.14em;color:var(--il-mu);text-transform:uppercase;white-space:nowrap}
+.il-tl.on{border-color:var(--ac,var(--il-lime))}
+.il-x{position:absolute;height:8px;border-radius:4px;background:var(--il-red);transform-origin:left center;box-shadow:0 0 12px rgba(255,90,71,.45)}
+.il-ic{display:inline-grid;place-items:center}
+.il-ic svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.il-big{position:absolute;font:900 200px/1 ID;letter-spacing:-.04em;transform-origin:0 100%;white-space:nowrap}
+.il-tag{position:absolute;padding:10px 20px;border-radius:12px;font:700 28px JB;letter-spacing:.06em;white-space:nowrap;border:2px solid currentColor}
+.il-q{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:12px;background:#1f221e;color:var(--il-mu);font:900 30px ID}
+/* the face card: hidden in the opaque deck capture unless the slide shows it as its own content (.il-ov.deck) */
+.il-ov{position:absolute;left:60px;width:880px;display:none;flex-direction:column;gap:6px}
+.il-ov.deck{display:flex}
+#stage.transparent .slide.ovs > :not(.il-ov):not(.il-fd):not(.fx-emoji):not(.fx-burst){visibility:hidden}
+#stage.transparent .slide.ovs > .il-ov{display:flex;visibility:visible}
+#stage.transparent .slide.ovs::before{display:none}
+.il-ov .eb{font:700 28px JB;letter-spacing:.14em;color:var(--il-lime);text-transform:uppercase}
+.il-ov .h{font:900 54px/1.06 ID;letter-spacing:-.025em;color:var(--il-ink)}
+.il-ov .h em{font-style:normal;color:var(--il-lime)}
+.il-ov .ill{display:flex;align-items:flex-start;gap:18px;margin-top:14px;flex-wrap:nowrap}
+.il-ov .it{display:flex;flex-direction:column;align-items:center;gap:8px}
+.il-ov .it .tl{position:relative;width:88px;height:88px;border-radius:20px;background:var(--ac,var(--il-lime));color:#0B0C0B;display:grid;place-items:center}
+.il-ov .it .tl svg{width:50px;height:50px}
+.il-ov .it .tl img{width:56px;height:56px}
+.il-ov .it small{font:800 28px JB;color:var(--il-ink);white-space:nowrap}
+.il-ov .sep{font:900 50px/88px ID;color:var(--il-mu)}
+.il-ov.box{padding:26px 32px 30px;border-radius:24px;background:rgba(11,12,11,.94);border:4px solid var(--il-fr);box-shadow:0 12px 0 rgba(0,0,0,.45)}
+.il-ov.fade{padding:0 20px}
+.il-fd{position:absolute;left:0;right:0;bottom:0;height:1000px;display:none;background:linear-gradient(transparent,rgba(6,7,6,.78) 34%,rgba(6,7,6,.9))}
+#stage.transparent .slide.ovs > .il-fd{display:block;visibility:visible}
+/* VS Code (Dark Modern) */
+.il-vsc{position:absolute;border-radius:14px;overflow:hidden;background:#1F1F1F;border:1px solid #3c3c3c;box-shadow:0 20px 40px rgba(0,0,0,.5);font:400 22px/1.55 JB}
+.il-vsc .tb{height:44px;background:#181818;border-bottom:1px solid #2b2b2b;display:flex;align-items:center;gap:10px;padding:0 16px;color:#ccc;font:500 18px Inter}
+.il-vsc .tb i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.il-vsc .tab{height:40px;background:#181818;display:flex;align-items:flex-end}
+.il-vsc .tab span{display:flex;align-items:center;gap:8px;height:40px;padding:0 18px;background:#1F1F1F;border-top:2px solid #0078D4;color:#fff;font:500 18px Inter}
+.il-vsc .tab svg{width:18px;height:18px}
+.il-vsc .cd{position:absolute;left:0;right:0;top:84px;bottom:30px;overflow:hidden}
+.il-vsc .ln{position:absolute;left:0;right:0;height:34px;white-space:pre;color:#CCCCCC}
+.il-vsc .ln b{display:inline-block;width:58px;text-align:right;padding-right:18px;color:#6E7681;font-weight:400}
+.il-vsc .ln.hl{background:rgba(198,255,61,.09)}
+.il-vsc .sb{position:absolute;left:0;right:0;bottom:0;height:30px;background:#181818;border-top:1px solid #2b2b2b;display:flex;gap:22px;align-items:center;padding:0 16px;color:#ccc;font:400 16px Inter;white-space:nowrap}
+.il-vsc .k{color:#569CD6}.il-vsc .s{color:#CE9178}.il-vsc .n{color:#B5CEA8}.il-vsc .t{color:#4EC9B0}.il-vsc .f{color:#DCDCAA}.il-vsc .c{color:#6A9955}.il-vsc .v{color:#9CDCFE}.il-vsc .ctl{color:#C586C0}
+/* iPhone + apps */
+.il-ph{position:absolute;border-radius:62px;background:#1c1c1e;padding:11px;box-shadow:inset 0 0 0 2px #4a4a4e,0 0 0 2px #2a2a2c,0 30px 60px rgba(0,0,0,.6)}
+.il-ph .sc{position:relative;width:100%;height:100%;border-radius:52px;overflow:hidden;background:#F2F2F7;color:#000;font-family:-apple-system,'SF Pro Text',system-ui,Inter;-webkit-font-smoothing:antialiased}
+.il-ph .di{position:absolute;left:50%;top:12px;width:122px;height:36px;margin-left:-61px;border-radius:20px;background:#000;z-index:3}
+.il-ph .hi{position:absolute;left:50%;bottom:8px;width:140px;height:5px;margin-left:-70px;border-radius:3px;background:#000;z-index:3}
+.il-ph .ic3{display:flex;gap:6px;align-items:center}.il-ph .ic3 svg{fill:currentColor}
+.il-ph .st{position:absolute;left:0;right:0;top:17px;height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 34px 0 46px;font:600 18px -apple-system,'SF Pro Text',system-ui;letter-spacing:-.01em;z-index:2}
+.il-ph .side{position:absolute;right:-6px;top:200px;width:5px;height:90px;border-radius:3px;background:#3a3a3c}
+.il-cw{position:absolute;border-radius:18px;overflow:hidden;background:#212121;border:1px solid #333;box-shadow:0 20px 40px rgba(0,0,0,.5);color:#ECECEC;font-family:Inter}

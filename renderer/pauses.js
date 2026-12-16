@@ -62,4 +62,25 @@ function pieces(gaps) {
   return out;
 }
 
-module.exports = { normalise, shiftTime, shiftWord, gapStart, shiftVo, pieces };
+/* paused time → recording time, the inverse of shiftTime (positive gaps): a time inside a gap lands on the gap's start.
+   Re-running pauses with a different list maps every authored time (the cue sheet's VO windows) old paused → recording →
+   new paused (ci-cd-pipeline preview 2: the holds were re-tuned, and the cue sheet had been written in the old paused time). */
+function unshiftTime(t, gaps) {
+  let back = 0;
+  for (const g of gaps) {
+    if (g.dur <= 0) continue;
+    const gs = g.at + back;               // where this gap starts in paused time
+    if (t < gs) break;
+    if (t < gs + g.dur) return g.at;      // inside the hold
+    back += g.dur;
+  }
+  return t - back;
+}
+/* re-time a cue sheet's VO windows (column 4, "[=]m:ss.ss-[=]m:ss.ss") from one gap list to another */
+function retimeCueSheet(md, fromGaps, toGaps) {
+  const toS = x => { const p = x.split(':'); return +p[0] * 60 + +p[1]; };
+  const fmt = t => { const m = Math.floor(t / 60); return m + ':' + (t - m * 60).toFixed(2).padStart(5, '0'); };
+  return md.split('\n').map(l => { const c = l.split('|'); if (c.length < 5 || !/^ \d+[a-z]? $/.test(c[1])) return l;
+    c[3] = c[3].replace(/(=?)(\d+:\d+(?:\.\d+)?)/g, (m, eq, t) => eq + fmt(shiftTime(unshiftTime(toS(t), fromGaps), toGaps) + 1e-9)); return c.join('|'); }).join('\n');
+}
+module.exports = { normalise, shiftTime, unshiftTime, retimeCueSheet, shiftWord, gapStart, shiftVo, pieces };

@@ -32,6 +32,8 @@ function resolve(o = {}) {
     fps: o.fps || (o.preview ? DEFAULTS.previewFps : project.fps || DEFAULTS.fps), hold: pick(o.hold, project.hold, DEFAULTS.hold),
     dur: project.dur != null ? project.dur : DEFAULTS.dur,
     transition: project.transition || null,   // the deck's default slide transition; scripts/timeline.js uses it unless --xf is given
+    transitionDur: project.transitionDur != null ? +project.transitionDur : null,   // the deck's push length in seconds (scripts/timeline.js; default 0.4)
+    end: project.end != null ? +project.end : null,   // the video's last second when it is earlier than the voiceover's end (the last slide is cut there)
     tail: project.tail != null ? +project.tail : null,   // the last slide's length (scripts/timeline.js; --tail wins): the outro, 5-6 s
     crf: pick(o.crf, project.crf, DEFAULTS.crf), preset: o.preset || project.preset || DEFAULTS.preset,
     /* 9:16 (vertical masters, social cuts): never above 512 MB, whatever project.js or --max-size asks (the user's rule,

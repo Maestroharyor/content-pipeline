@@ -16,7 +16,10 @@ function beats(c) {
   let focal = 0;                                                                        // start of the last focal beat (dwell chaining)
   /* → {p, s, e, fa, fb, beat}: p = progress 0..1 for the fx helper; s/e seconds; fa/fb the fraction window (fallback schedule) */
   function at(name, a, b, kind, o) {
-    o = o || {}; const bt = M && M[name]; let len = o.len || BEAT[kind || 'enter'], s = null;
+    o = o || {}; let bt = M && M[name];
+    // "name+0.4" / "name-0.2": a cue-sheet beat shifted by seconds (a stagger that follows a spoken word)
+    if (!bt && M && typeof name === 'string') { const m = /^(.+?)([+-][\d.]+)$/.exec(name); if (m && M[m[1]]) bt = { s: M[m[1]].s + +m[2], e: M[m[1]].e + +m[2] }; }
+    let len = o.len || BEAT[kind || 'enter'], s = null;
     if (bt) { s = bt.s; if (kind === 'tick') len = cl(bt.e - bt.s, .3, BEAT.tick); }
     else if (on && o.after) s = o.after.s + (o.delay != null ? o.delay : BEAT.stagger);
     else if (on && o.chain !== false) s = Math.max(a * base, focal + BEAT.dwell);

@@ -1,0 +1,339 @@
+/* "quay" theme (PROJECT.theme 'quay', PROJECT.themeBase ['slate']), built for projects/docker-vs-kubernetes: his two picks of
+   four rendered looks, Harbour (an inked night port, KoHo lettering, warm sodium lights, moving water) for the analogies and
+   Control room (rounded dark monitors, header bars with LEDs, JetBrains Mono, a status board and a log ticker) for the tech.
+   Colours: Docker blue (b), Kubernetes / healthy green (g), Compose / one machine amber (a), failure red (r), runtimes and the
+   standard violet (v), the container box orange (o). Every text colour passes 4.5:1 on its panel. Linked after slate.css. */
+@font-face{font-family:KoHo;src:url(../../assets/fonts/KoHo-Bold.ttf) format("truetype");font-weight:700;font-display:block}
+#stage.theme-quay{
+  --bg0:#0A0F1E; --bg1:#121A29; --bg2:#172131; --bd:#2C3A50; --bd2:#41557A;
+  --tx:#EEF3FB; --tx2:#C9D6EA; --tx3:#93A6C4;
+  --chalk:#EEF3FB;
+  --teal:#5FE0EA; --violet:#B49CFF; --rose:#FF6B6B; --amber:#FFC94D; --green:#55D6A0; --blue:#6EA8FF; --orange:#FF9A5C;
+  --cyan:#5FE0EA; --pink:#B49CFF; --lime:#55D6A0;
+  --card:#121A26; --rad:18px;
+  background:#0A0F1E;
+}
+.theme-quay{--bg0:#0A0F1E}
+#stage.theme-quay.transparent{background:transparent}   /* theme trap 1: alpha captures */
+#stage.theme-quay.transparent .bgfx{display:none}
+#stage.theme-quay .caps{width:max-content}               /* theme trap 2: caption width */
+
+/* ---------- the ground: a night port (quay.js) ---------- */
+.theme-quay .bgfx .grid,.theme-quay .sl-pools,.theme-quay .bs-ground .rt,.theme-quay .bs-ground .wm,.theme-quay .sl-gs{display:none}
+.theme-quay .bgfx{background:radial-gradient(120% 90% at 50% 30%,#13203A 0%,#0A0F1E 62%,#070A14 100%)}
+.theme-quay .bgfx .vig{background:radial-gradient(130% 100% at 50% 40%,transparent 55%,rgba(3,5,12,.6))}
+.theme-quay .bs-ground{opacity:1}
+.theme-quay .qy-g{position:absolute;inset:0;overflow:hidden}
+.theme-quay .qy-g svg{position:absolute;inset:0;width:100%;height:100%}
+.theme-quay .qy-g .glow{position:absolute;left:-10%;top:-20%;width:120%;height:70%;filter:blur(70px);opacity:.5;
+  background:radial-gradient(30% 40% at 25% 50%,rgba(76,125,255,.22),transparent 70%),radial-gradient(28% 40% at 75% 40%,rgba(85,214,160,.14),transparent 70%)}
+.theme-quay .qy-g .star{fill:#EEF3FB}
+.theme-quay .qy-g .gc{fill:none;stroke:#1E2A44;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.theme-quay .qy-g .al{fill:#FF6B6B}
+.theme-quay .qy-g .sea{fill:#080D1C}
+.theme-quay .qy-g .wv{fill:none;stroke:#4C7DFF;stroke-opacity:.12;stroke-width:3}
+.theme-quay .qy-g .beam{fill:#FFE9B8;opacity:.025}
+
+/* ---------- heading: mono eyebrow, KoHo headline ---------- */
+#stage.theme-quay .eyebrow{font:700 var(--eb-size) JB;letter-spacing:.22em;color:#93A6C4}
+#stage.theme-quay .eyebrow::before{width:14px;height:14px;border-radius:50%;margin-right:12px;vertical-align:.05em;box-shadow:0 0 10px currentColor}
+#stage.theme-quay .eyebrow.b::before{background:var(--blue)} #stage.theme-quay .eyebrow.g::before{background:var(--green)} #stage.theme-quay .eyebrow.a::before{background:var(--amber)}
+#stage.theme-quay .eyebrow.t::before{background:var(--teal)} #stage.theme-quay .eyebrow.v::before{background:var(--violet)} #stage.theme-quay .eyebrow.r::before{background:var(--rose)} #stage.theme-quay .eyebrow.o::before{background:var(--orange)}
+#stage.theme-quay .h1{font-family:KoHo,ID,sans-serif;font-weight:700;letter-spacing:-.005em;color:var(--tx);text-shadow:0 5px 0 rgba(3,6,16,.5)}
+#stage.theme-quay .h1 em{color:var(--amber);background-image:none}
+#stage.theme-quay .sub,#stage.theme-quay .foot{color:var(--tx2)}
+
+/* ---------- cards and chips: control-room panels ---------- */
+.theme-quay .cf-card{background:var(--card);border:2px solid var(--bd);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.theme-quay .cf-card:is(.b,.t,.v,.g,.a,.r,.o){border-color:var(--cc)}
+.theme-quay .cf-card.b{--cc:var(--blue)} .theme-quay .cf-card.g{--cc:var(--green)} .theme-quay .cf-card.a{--cc:var(--amber)} .theme-quay .cf-card.t{--cc:var(--teal)}
+.theme-quay .cf-card.v{--cc:var(--violet)} .theme-quay .cf-card.r{--cc:var(--rose)} .theme-quay .cf-card.o{--cc:var(--orange)}
+.theme-quay .cf-chip{background:#172131;border:2px solid var(--bd2);border-radius:999px;font-family:JB,monospace}
+.theme-quay .cf-chip.g{border-color:var(--green)} .theme-quay .cf-chip.r{border-color:var(--rose)} .theme-quay .cf-chip.t{border-color:var(--teal)} .theme-quay .cf-chip.o{border-color:var(--orange)}
+.theme-quay .cf-chip.b{border-color:var(--blue)} .theme-quay .cf-chip.a{border-color:var(--amber)} .theme-quay .cf-chip.v{border-color:var(--violet)}
+
+/* ---------- hb: harbour drawings ---------- */
+.theme-quay svg.qy-hb{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.qy-hb .ol{stroke:#0B0F24;stroke-width:5;stroke-linejoin:round}
+.qy-hb .rib{stroke:#0B0F24;stroke-opacity:.32;stroke-width:4}
+.qy-hb .door{fill:none;stroke:#0B0F24;stroke-width:4}
+.qy-hb .sea{fill:#0A1028} .qy-hb .wv{fill:none;stroke:#7FA7FF;stroke-opacity:.2;stroke-width:4}
+.qy-hb .bed{fill:#3A4170} .qy-hb .cab{fill:#4C7DFF} .qy-hb .win{fill:#BFE0FF} .qy-hb .tyre{fill:#1A1F3A} .qy-hb .hub{stroke:#8A93C2;stroke-width:5}
+.qy-hb .hull{fill:#C2413B}
+.qy-hb .gantry{fill:none;stroke:#F2C14E;stroke-width:12;stroke-linecap:round;stroke-linejoin:round} .qy-hb .boom{fill:#F2C14E}
+.qy-hb .rope{stroke:#C9D2F7;stroke-width:4}
+.qy-hb .sign{fill:#FFB454} .qy-hb .sign2{fill:#FFF6E6}
+.qy-hb .hb-sg{font:700 30px KoHo,sans-serif;fill:#0B0F24;text-anchor:middle} .qy-hb .hb-sg2{font:700 28px KoHo,sans-serif;fill:#0B0F24;text-anchor:middle}
+.qy-hb .shed{fill:#2E3670} .qy-hb .shdoor{fill:#1C2456} .qy-hb .slat{stroke:#41557A;stroke-width:4}
+.qy-hb .twr{fill:#2E3670} .qy-hb .cab2{fill:#4C7DFF} .qy-hb .twin{fill:#FFE9B8;stroke:#0B0F24;stroke-width:4} .qy-hb .beacon{fill:#FF6B6B;stroke:#0B0F24;stroke-width:4}
+.qy-hb .trw{fill:#1C2456;stroke:#5B6B98;stroke-width:3} .qy-hb .trow.on .trw{stroke:#55D6A0;fill:#123A35}
+.qy-hb .hb-tr{font:700 24px KoHo,sans-serif;fill:#EEF3FB;text-anchor:middle}
+.qy-hb .dock{fill:#5A4636}
+.qy-hb .podw{fill:none;stroke:#7DE3C3;stroke-width:5;stroke-dasharray:12 8} .qy-hb .hb-pod{font:700 26px KoHo,sans-serif;fill:#7DE3C3;text-anchor:middle}
+.qy-hb .room{fill:#1C2456} .qy-hb .rwin{fill:#0D1330} .qy-hb .tdev{fill:#EEF3FB} .qy-hb .hb-rd{font:700 64px KoHo,sans-serif;fill:#0B0F24;text-anchor:middle}
+.qy-hb .hb-rd.cold{fill:#2F6BFF} .qy-hb .hb-set{font:700 22px JB,monospace;fill:#41557A;text-anchor:middle}
+.qy-hb .heater{fill:#8A93C2} .qy-hb .fin{stroke:#0B0F24;stroke-opacity:.35;stroke-width:4} .qy-hb .fl1{fill:#FF9A5C} .qy-hb .fl2{fill:#FFE9B8}
+.qy-hb .flame{transform-box:fill-box;transform-origin:50% 100%}
+.qy-hb .dsk{fill:#5A4636} .qy-hb .scr{fill:#1C2456} .qy-hb .scrg{fill:#55D6A0;opacity:.6}
+.qy-hb .skin{fill:#9A6A4A} .qy-hb .hair{fill:#1A1F3A} .qy-hb .shirt{fill:#4C7DFF} .qy-hb .ink{fill:#0B0F24} .qy-hb .lids{stroke:#0B0F24;stroke-width:4;stroke-linecap:round;opacity:0}
+.qy-hb .hb-z{font:700 40px KoHo,sans-serif;fill:#BFE0FF;opacity:0} .qy-hb .hb-z.s2{font-size:50px} .qy-hb .hb-z.s3{font-size:62px}
+.qy-hb .vsb{fill:#FFD27A} .qy-hb .hb-vs{font:700 50px KoHo,sans-serif;fill:#0B0F24;text-anchor:middle}
+.qy-hb .vsx{fill:none;stroke:#FF5D5D;stroke-width:12;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.qy-hb .stp rect{fill:rgba(11,15,36,.55);stroke-width:7} .qy-hb .stp text{font:700 46px KoHo,sans-serif;text-anchor:middle;letter-spacing:.08em}
+.qy-hb .hb-st rect{fill:rgba(11,15,36,.35);stroke:#0B0F24;stroke-width:5} .qy-hb .hb-st text{font:700 34px KoHo,sans-serif;fill:#0B0F24;text-anchor:middle;letter-spacing:.1em}
+.qy-hb .hb-st{transform-box:fill-box;transform-origin:50% 50%;opacity:0}
+.qy-hb .hb-tag{font:700 30px JB,monospace;fill:#0B0F24;text-anchor:middle}
+.qy-hb .bbg{fill:#FFF6E6} .qy-hb .bbt{fill:#FFF6E6;stroke:#0B0F24;stroke-width:4;stroke-linejoin:round} .qy-hb .hb-bb{font:700 32px KoHo,sans-serif;fill:#0B0F24;text-anchor:middle}
+.qy-hb .hb-t{font:700 46px KoHo,sans-serif;fill:#FFF6E6;text-anchor:middle} .qy-hb .hb-t.sm{font-size:30px;fill:#B9C4F5} .qy-hb .hb-t.tag{font:700 26px JB,monospace;fill:#FFC94D}
+.qy-hb .hb-t.big{font-size:64px}
+
+/* ---------- mon: control-room monitors ---------- */
+.qy-mon{position:absolute;inset:0;border-radius:18px;background:#121A26;border:2px solid #2C3A50;box-shadow:0 14px 40px rgba(0,0,0,.4);overflow:hidden}
+.qy-mon .hd{height:44px;display:flex;align-items:center;gap:12px;padding:0 18px;background:#1B2636;font:700 19px/1 JB,monospace;letter-spacing:.12em;color:#9DB0CC;white-space:nowrap}
+.qy-mon .hd em{margin-left:auto;font-style:normal;color:#6F84A6;letter-spacing:.06em}
+.qy-mon .hd .rec{color:#FF6B6B;font-weight:700;letter-spacing:.08em}
+.qy-mon .led{width:14px;height:14px;border-radius:50%;background:#55D6A0;box-shadow:0 0 10px #55D6A0;flex:none}
+.qy-mon.bad{border-color:#FF6B6B;box-shadow:0 0 0 6px rgba(255,107,107,.18),0 14px 40px rgba(0,0,0,.4)} .qy-mon.bad .led{background:#FF6B6B;box-shadow:0 0 12px #FF6B6B}
+.qy-mon.warn{border-color:#FFC94D} .qy-mon.warn .led{background:#FFC94D;box-shadow:0 0 12px #FFC94D}
+.qy-mon.ok{border-color:#55D6A0}
+.qy-mon.off{filter:grayscale(1) brightness(.55)} .qy-mon.off .led{background:#5B6B88;box-shadow:none}
+
+/* ---------- board: the cluster status board ---------- */
+.qy-board{position:absolute;inset:0}
+.qy-cp,.qy-node{position:absolute;border-radius:18px;background:#121A26;border:2px solid #2C3A50;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.qy-cp{left:0;top:0;bottom:66px}
+.qy-cp .hd,.qy-node .hd{height:44px;display:flex;align-items:center;gap:12px;padding:0 18px;background:#1B2636;font:700 19px/1 JB,monospace;letter-spacing:.12em;color:#9DB0CC;white-space:nowrap}
+.qy-cp .led,.qy-node .led{width:14px;height:14px;border-radius:50%;background:#5B6B88;flex:none} .qy-cp .led.on,.qy-node .led.on{background:#55D6A0;box-shadow:0 0 10px #55D6A0}
+.qy-cp .row{display:flex;align-items:center;gap:16px;margin:14px 18px 0;padding:0 18px;height:62px;border-radius:12px;background:#172131;font:700 26px/1 JB,monospace;color:#EEF3FB}
+.qy-cp .row .dot{width:20px;height:20px;border-radius:50%;background:#2C3A50;flex:none} .qy-cp .row.on .dot{background:#55D6A0;box-shadow:0 0 10px #55D6A0}
+.qy-cp .row em{margin-left:auto;font:400 20px JB,monospace;color:#55D6A0;font-style:normal;opacity:0} .qy-cp .row.on em{opacity:1}
+.qy-cp .cnt{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;font:400 22px JB,monospace;color:#93A6C4;opacity:0}
+.qy-cp .cnt b{font-weight:700;color:#EEF3FB;font-size:30px;margin-left:8px} .qy-cp .cnt b.miss{color:#FF6B6B}
+.qy-nodes{position:absolute;top:0;right:0;bottom:66px;display:flex;flex-direction:column;gap:18px}
+.qy-node{position:relative;left:auto;top:auto}
+.qy-node .cpu{margin-left:auto;font-style:normal;color:#93A6C4;letter-spacing:.04em}
+.qy-node .nb{display:flex;align-items:center;gap:22px;padding:0 22px;height:calc(100% - 44px)}
+.qy-node .kl{display:flex;align-items:center;gap:12px;font:700 26px JB,monospace;color:#EEF3FB;flex:none}
+.qy-node .kl .dot{width:18px;height:18px;border-radius:50%;background:#2C3A50} .qy-node .kl .dot.on{background:#55D6A0;box-shadow:0 0 10px #55D6A0}
+.qy-node .pods{display:flex;flex-wrap:wrap;gap:12px}
+.qy-node .pod{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:14px;background:#10302C;border:2px solid #7DE3C3;font:700 22px/1 JB,monospace;color:#7DE3C3;transform-origin:50% 50%}
+.qy-node .pod i{width:14px;height:14px;border-radius:4px;background:#7DE3C3}
+.qy-node .pod .ver{font-style:normal;font-weight:400;color:#C9D6EA} .qy-node .pod.v2{border-color:#6EA8FF;background:#122542;color:#9CC2FF} .qy-node .pod.v2 i{background:#6EA8FF}
+.qy-node .pod.bad{background:#3A1420;border-color:#FF6B6B;color:#FF9A9A} .qy-node .pod.bad i{background:#FF6B6B}
+.qy-node .pod.new{box-shadow:0 0 0 6px rgba(125,227,195,.25)}
+.qy-node .down{position:absolute;right:22px;bottom:16px;font:700 22px JB,monospace;color:#FF6B6B;letter-spacing:.1em;opacity:0}
+.qy-log{position:absolute;left:0;right:0;bottom:0;height:52px;border-radius:14px;background:#0B1119;border:2px solid #1F2B3C;display:flex;align-items:center;gap:12px;padding:0 20px;font:400 21px JB,monospace;color:#8FE3B8;white-space:nowrap;overflow:hidden}
+.qy-log .pr{color:#5B6B88} .qy-log .crs{width:11px;height:24px;background:#8FE3B8}
+.qy-log .clk,.qy-log .tmr{margin-left:auto;font:700 24px JB,monospace;color:#FFC94D;letter-spacing:.06em;opacity:0} .qy-log .tmr{margin-left:18px;color:#FF9A5C}
+
+/* ---------- stack: docker CLI → daemon → containerd → containers ---------- */
+.qy-stack{position:absolute;inset:0}
+.qy-ly{position:absolute;left:60px;right:60px;border-radius:16px;background:#121A26;border:2px solid #41557A;display:flex;align-items:center;gap:22px;padding:0 30px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.qy-ly b{font:700 34px/1 JB,monospace;color:#EEF3FB;white-space:nowrap} .qy-ly em{margin-left:auto;font:400 22px JB,monospace;color:#93A6C4;font-style:normal;white-space:nowrap}
+.qy-ly.b{border-color:#6EA8FF} .qy-ly.v{border-color:#B49CFF} .qy-ly.g{border-color:#55D6A0} .qy-ly.o{border-color:#FF9A5C}
+.qy-ly.kube{border-color:#55D6A0;background:#10302C;opacity:0} .qy-ly.kube b{color:#7DE3C3}
+.qy-la,.qy-ka{position:absolute;left:50%;width:4px;margin-left:-2px;background:#6F84A6;transform-origin:50% 0}
+.qy-la::after,.qy-ka::after{content:"";position:absolute;left:-9px;bottom:-2px;border:11px solid transparent;border-top:14px solid #6F84A6;border-bottom:0}
+.qy-ka{background:#55D6A0;opacity:0} .qy-ka::after{border-top-color:#55D6A0}
+.qy-desk{position:absolute;left:14px;right:14px;border:3px dashed #FFC94D;border-radius:22px}
+.qy-desk span{position:absolute;right:28px;bottom:-22px;padding:6px 16px;border-radius:999px;background:#FFC94D;font:700 24px/1 KoHo,sans-serif;color:#0B0F24}
+.qy-walk{position:absolute;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#FF9A5C;box-shadow:0 0 16px #FF9A5C;opacity:0}
+
+/* ---------- socket: the kubelet's CRI plug ---------- */
+.qy-sock{position:absolute;inset:0}
+.qy-sock .kb{position:absolute;left:0;top:0;width:330px;height:100%;border-radius:18px;background:#10302C;border:2px solid #55D6A0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px}
+.qy-sock .kb b{font:700 34px JB,monospace;color:#7DE3C3}
+.qy-sock .hole{padding:14px 26px;border-radius:12px;background:#0B1119;border:3px solid #7DE3C3;font:700 30px JB,monospace;color:#EEF3FB;letter-spacing:.1em}
+.qy-sock .plug{position:absolute;left:350px;width:420px;height:96px;border-radius:16px;background:#121A26;border:2px solid #B49CFF;display:flex;align-items:center;gap:16px;padding:0 22px;box-sizing:border-box}
+.qy-sock .plug img{width:50px;height:50px;object-fit:contain} .qy-sock .plug b{font:700 30px JB,monospace;color:#EEF3FB}
+.qy-sock .plug .pin{position:absolute;left:-26px;top:38px;width:26px;height:20px;border-radius:4px 0 0 4px;background:#B49CFF}
+.qy-sock .plug.nofit{border-color:#FF6B6B} .qy-sock .plug.nofit .pin{background:#FF6B6B;height:36px;top:30px;border-radius:12px 0 0 12px}
+.qy-sock .plug .mk{margin-left:auto;font:700 38px/1 KoHo,sans-serif;color:#55D6A0;font-style:normal;opacity:0} .qy-sock .plug.nofit .mk{color:#FF6B6B}
+
+/* ---------- tmap: the three-row tool map ---------- */
+.qy-tmap{position:absolute;inset:0;display:flex;flex-direction:column;gap:22px}
+.qy-tmap .tr{flex:none;display:flex;align-items:center;gap:26px;padding:16px 24px;border-radius:18px;background:#121A26;border:2px solid #2C3A50;opacity:0}
+.qy-tmap .tl{width:330px;flex:none;font:700 30px/1.15 KoHo,sans-serif;color:#EEF3FB}
+.qy-tmap .cs{display:flex;flex-wrap:wrap;gap:14px}
+.qy-tmap .ch{position:relative;display:inline-flex;align-items:center;gap:12px;height:68px;padding:0 22px;border-radius:14px;background:#172131;border:2px dashed #41557A;font:700 26px/1 JB,monospace;color:#EEF3FB}
+.qy-tmap .ch img{width:40px;height:40px;object-fit:contain} .qy-tmap .ch em{font:400 19px JB,monospace;color:#FFC94D;font-style:normal;opacity:0}
+.qy-tmap .ch > i{display:none;font:700 30px KoHo,sans-serif;color:#6F84A6;font-style:normal}
+.qy-tmap .ch:not(.named){width:110px;justify-content:center} .qy-tmap .ch:not(.named) > *:not(i){display:none} .qy-tmap .ch:not(.named) > i{display:inline}
+.qy-tmap .ch.named{border-style:solid;border-color:#6EA8FF}
+.qy-tmap .und{flex:none;height:70px;border-radius:16px;background:repeating-linear-gradient(135deg,#1B2636 0 18px,#172131 18px 36px);border:2px solid #FFC94D;display:flex;align-items:center;justify-content:center;opacity:0}
+.qy-tmap .und b{font:700 28px JB,monospace;color:#FFC94D}
+
+/* ---------- gauge + loop ---------- */
+.qy-gauge{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center}
+.qy-gauge svg{width:100%;height:72%} .qy-gauge .trk{fill:none;stroke:#2C3A50;stroke-width:22;stroke-linecap:round}
+.qy-gauge .val{fill:none;stroke:#55D6A0;stroke-width:22;stroke-linecap:round} .qy-gauge.hot .val{stroke:#FF9A5C}
+.qy-gauge .ndl path{stroke:#EEF3FB;stroke-width:7;stroke-linecap:round} .qy-gauge .ndl circle{fill:#EEF3FB}
+.qy-gauge .pc{font:700 44px/1 JB,monospace;color:#EEF3FB} .qy-gauge em{font:700 22px JB,monospace;color:#93A6C4;font-style:normal;letter-spacing:.14em;margin-top:6px}
+.qy-loop{position:absolute;inset:0}
+.qy-loop svg{position:absolute;inset:0;width:100%;height:100%} .qy-loop .ring{fill:none;stroke:#2C3A50;stroke-width:16}
+.qy-loop .run{fill:none;stroke:#55D6A0;stroke-width:16;stroke-dasharray:22 78;stroke-linecap:round;transform:rotate(-90deg)}
+.qy-loop b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-150px) rotate(calc(-1 * var(--a)));padding:8px 16px;border-radius:999px;background:#121A26;border:2px solid #41557A;font:700 22px/1 JB,monospace;color:#C9D6EA;white-space:nowrap}
+.qy-loop b.on{border-color:#55D6A0;color:#7DE3C3;box-shadow:0 0 14px rgba(85,214,160,.45)}
+
+/* ---------- strike + brand marks ---------- */
+.qy-strike{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 34px;border-radius:18px;background:#121A26;border:2px solid #41557A}
+.qy-strike .tx{position:relative;align-self:flex-start;font:700 46px/1.1 KoHo,sans-serif;color:#EEF3FB}
+.qy-strike .sk{position:absolute;left:-6px;right:-6px;top:52%;height:7px;border-radius:4px;background:#FF6B6B;transform-origin:0 50%;transform:scaleX(0)}
+.qy-strike.struck .tx{color:#93A6C4} .qy-strike em{font:400 24px JB,monospace;color:#93A6C4;font-style:normal}
+.qy-strike.r{border-color:#FF6B6B} .qy-strike.a{border-color:#FFC94D} .qy-strike.g{border-color:#55D6A0}
+.theme-quay img.mono{filter:brightness(0) invert(1)}
+.theme-quay .qy-big{font:700 60px/1 KoHo,sans-serif;color:#B49CFF}
+.theme-quay .sl-trk-n span em{font-size:26px} .theme-quay .sl-trk-n span b{width:52px;height:52px;font-size:24px}
+.theme-quay .qy-json{margin:0;padding:28px;font:500 28px/1.4 JB,monospace;color:#1F2328;white-space:pre-wrap}
+/* probe fixes: terminals fit their longest command (no WRAP), pills keep 10 px of padding, mono labels pass 4.5:1 */
+.theme-quay .bs-term .bd{font-size:17px}
+.qy-node .pod{padding:14px 20px}
+.qy-log .pr{color:#8193B2}
+.qy-mon .hd em{color:#93A6C4}
+.qy-desk span{padding:10px 22px}
+.qy-loop b{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-128px) rotate(calc(-1 * var(--a)))}
+.qy-mon .hd{height:48px}
+.qy-cp .hd,.qy-node .hd{height:48px}
+.theme-quay .cf-chip{white-space:nowrap}
+.theme-quay .cf-chip,.theme-quay .cf-chip span{white-space:nowrap!important;max-width:none!important}
+.qy-tmap img[src*="buildah"],.cf-chip img[src*="buildah"]{background:#F4F7FF;border-radius:8px;padding:4px 8px;width:auto!important;height:36px;filter:none}
+.qy-tmap.cmp{gap:14px}
+.qy-tmap.cmp .tr{flex-direction:column;align-items:flex-start;gap:10px;padding:12px 16px}
+.qy-tmap.cmp .tl{width:auto;font-size:22px}
+.qy-tmap.cmp .cs{gap:8px}
+.qy-tmap.cmp .ch{height:44px;padding:0 12px;gap:8px;font-size:17px}
+.qy-tmap.cmp .ch img{width:24px;height:24px}
+.qy-tmap.cmp .ch img[src*="buildah"]{height:26px}
+
+/* ---------- review 1 (2026-11-22) ---------- */
+/* hb: the cast character at the desk (light outline so black hair reads on the night), question badges, insets, frames */
+.qy-hb image.who{filter:drop-shadow(0 0 2px #EEF3FB) drop-shadow(0 0 1px #EEF3FB)}
+.qy-hb .qd{fill:#FFC94D} .qy-hb .hb-q{font:700 58px KoHo,sans-serif;fill:#0B0F24;text-anchor:middle}
+.qy-hb .pnl{fill:#121A26;stroke:#41557A;stroke-width:4} .qy-hb .pnt{fill:#FFC94D} .qy-hb .hb-pt{font:700 28px KoHo,sans-serif;fill:#0B0F24}
+.qy-hb .frm{fill:rgba(85,214,160,.05);stroke:#55D6A0;stroke-width:5;stroke-dasharray:18 12} .qy-hb .frt{fill:#55D6A0} .qy-hb .hb-ft{font:700 26px JB,monospace;fill:#0B0F24}
+/* stack: the request pill that hops layer to layer */
+.qy-pk{position:absolute;left:50%;top:48px;display:flex;align-items:center;gap:10px;padding:12px 24px;border-radius:999px;background:#2A1A10;border:3px solid #FF9A5C;
+  box-shadow:0 0 22px rgba(255,154,92,.55);font:700 24px/1 JB,monospace;color:#FFD2B0;white-space:nowrap;opacity:0;z-index:3;transform:translate(-50%,-50%)}
+.qy-pk i{width:14px;height:14px;border-radius:50%;background:#FF9A5C;box-shadow:0 0 10px #FF9A5C}
+.qy-pk.done{background:#10302C;border-color:#55D6A0;color:#B8F2DA;box-shadow:0 0 22px rgba(85,214,160,.55)} .qy-pk.done i{background:#55D6A0}
+.qy-ly{transition:none} .qy-ly.lit{background:#162236} .qy-ly.hit{box-shadow:0 0 0 6px rgba(255,154,92,.35),0 12px 30px rgba(0,0,0,.35)}
+.qy-la{transform:scaleY(0)}
+/* steps: the top-down agenda */
+.qy-steps{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px}
+.qy-steps .st{display:flex;align-items:center;gap:16px;height:62px;padding:0 18px 0 10px;border-radius:16px;background:rgba(18,26,38,.92);border:2px solid #41557A}
+.qy-steps .n{flex:none;width:44px;height:44px;border-radius:12px;background:#2C3A50;color:#C9D6EA;font:700 24px/44px JB,monospace;text-align:center}
+.qy-steps .lb{position:relative;flex:1;height:40px} .qy-steps .lb > *{position:absolute;left:0;top:0;font:700 28px/40px KoHo,sans-serif;font-style:normal;white-space:nowrap}
+.qy-steps .lb i{color:#6F84A6} .qy-steps .lb em{color:#EEF3FB}
+.qy-steps u{flex:none;text-decoration:none;font:700 28px/1 KoHo,sans-serif;color:#55D6A0;opacity:0}
+.qy-steps .st.now{border-color:#5FE0EA;box-shadow:0 0 0 5px rgba(95,224,234,.2)} .qy-steps .st.now .n{background:#5FE0EA;color:#0B0F24}
+.qy-steps .st.done .n{background:#55D6A0;color:#0B0F24} .qy-steps .st.done u{opacity:1} .qy-steps .st.done .lb em{color:#C9D6EA}
+/* balance: the cost of Kubernetes on a beam scale */
+.qy-bal{position:absolute;inset:0}
+.qy-bal .post{position:absolute;width:18px;border-radius:9px;background:#41557A}
+.qy-bal .base{position:absolute;width:220px;height:26px;border-radius:13px;background:#41557A}
+.qy-bal .beam{position:absolute;height:18px;border-radius:9px;background:#C9D6EA;transform-origin:50% 50%;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.qy-bal .piv{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:#FFC94D;border:4px solid #0B0F24}
+.qy-bal .pan{position:absolute;width:460px;height:300px}
+.qy-bal .str{position:absolute;left:229px;top:0;width:3px;height:110px;background:#93A6C4}
+.qy-bal .dish{position:absolute;left:0;right:0;top:250px;height:22px;border-radius:0 0 30px 30px;background:#93A6C4}
+.qy-bal .pile{position:absolute;left:0;right:0;top:0;height:250px}
+.qy-bal .bc{position:absolute;width:132px;height:44px;border-radius:999px;background:#172131;border:2px solid #41557A;box-sizing:border-box;
+  font:700 17px/40px JB,monospace;color:#EEF3FB;text-align:center;white-space:nowrap}
+.qy-bal .bc.b{border-color:#6EA8FF} .qy-bal .bc.g{border-color:#55D6A0} .qy-bal .bc.v{border-color:#B49CFF} .qy-bal .bc.a{border-color:#FFC94D}
+.qy-bal .crate{position:absolute;left:70px;right:70px;top:110px;height:140px;border-radius:12px;background:#E8743B;border:5px solid #0B0F24;transform-origin:50% 100%;
+  display:flex;align-items:center;justify-content:center;background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(11,15,36,.28) 46px 50px)}
+.qy-bal .crate span{padding:12px 20px;border-radius:10px;background:#0B0F24;font:700 26px/1.1 KoHo,sans-serif;color:#FFE2CF;white-space:nowrap}
+.qy-bal .pl{position:absolute;left:0;right:0;top:290px;text-align:center;font:700 32px/1 KoHo,sans-serif}
+.qy-bal .pl.r{color:#FF8F8F} .qy-bal .pl.g{color:#7DE3C3}
+/* the channel page (fresh capture 2026-11-22, no view counts or dates), rebuilt like projects/localhost-vs-0000 */
+.theme-quay .qy-yt{position:relative;width:100%;height:100%;overflow:hidden;border-radius:14px;background:#0F0F0F;border:2px solid #3F3F3F;box-sizing:border-box}
+.theme-quay .qy-yt .pg{width:1000px;transform:scale(var(--k));transform-origin:0 0;padding:18px 22px;box-sizing:border-box;font-family:Roboto,Inter,sans-serif;color:#F1F1F1}
+.theme-quay .qy-yt .bnr{display:block;width:956px;height:158px;object-fit:cover;border-radius:14px}
+.theme-quay .qy-yt .who{display:flex;gap:24px;margin-top:20px}
+.theme-quay .qy-yt .av{width:130px;height:130px;border-radius:50%}
+.theme-quay .qy-yt .mt{display:flex;flex-direction:column;gap:5px}
+.theme-quay .qy-yt .mt b{font:800 40px Inter;color:#F1F1F1}
+.theme-quay .qy-yt .mt span{font:500 19px Inter;color:#AAAAAA} .theme-quay .qy-yt .mt .lk{color:#F1F1F1;font-weight:600}
+.theme-quay .qy-yt .mt .sb{align-self:flex-start;margin-top:8px;background:#F1F1F1;color:#0F0F0F;font:700 19px Inter;border-radius:999px;padding:10px 20px}
+.theme-quay .qy-yt .tabs{display:flex;gap:34px;margin-top:20px;border-bottom:1px solid #3F3F3F;font:600 20px Inter;color:#AAAAAA}
+.theme-quay .qy-yt .tabs span{padding-bottom:12px} .theme-quay .qy-yt .tabs .on{color:#F1F1F1;border-bottom:3px solid #F1F1F1}
+.theme-quay .qy-yt .chips{display:flex;gap:12px;margin:16px 0}
+.theme-quay .qy-yt .chips span{font:600 18px Inter;background:#272727;border-radius:8px;padding:8px 14px} .theme-quay .qy-yt .chips .on{background:#F1F1F1;color:#0F0F0F}
+.theme-quay .qy-yt .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 14px}
+.theme-quay .qy-yt .th{position:relative} .theme-quay .qy-yt .th img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.theme-quay .qy-yt .th i{position:absolute;right:6px;bottom:6px;font:600 15px Inter;font-style:normal;background:rgba(0,0,0,.8);color:#fff;border-radius:4px;padding:1px 5px}
+.theme-quay .qy-yt .v b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;font:600 17px/1.3 Inter;color:#F1F1F1}
+.theme-quay .sl-ov .qy-chov{padding:0;overflow:hidden}
+.theme-quay .sl-ov .ovi.k-steps{background:transparent;border:0;padding:0;box-shadow:none}
+.theme-quay .sl-ov .ovi:is(.k-strike,.k-board){background:transparent;border:0;padding:0;box-shadow:none}
+.theme-quay .cf-world > .cf-chip{width:max-content}
+/* stack with a flow: the layers leave a lane on the right; the request pill travels down it beside the layer it is in */
+.qy-stack.flow .qy-ly{right:220px} .qy-stack.flow .qy-la{left:calc(50% - 80px)} .qy-stack.flow .qy-desk{right:206px}
+.qy-stack.flow .qy-pk{left:calc(100% - 110px)}
+.qy-lane{position:absolute;right:108px;top:48px;height:390px;border-left:3px dashed #41557A}
+.theme-quay .sl-ov .qy-strike .tx{font-size:34px}
+.qy-desk{z-index:3}   /* review 2: the "front desk" label sits in front of the layer under it */
+/* tstat: reconciliation as a real thermostat + a live temperature chart (review 2) */
+.qy-ts{position:absolute;inset:0;display:flex;gap:40px}
+.qy-ts .wall{flex:none;width:560px;height:100%;border-radius:22px;background:linear-gradient(160deg,#E9E3D6,#CFC6B4);box-shadow:inset 0 0 0 2px rgba(0,0,0,.08),0 14px 40px rgba(0,0,0,.4);position:relative}
+.qy-ts .dial{position:absolute;left:50%;top:36px;width:450px;height:450px;margin-left:-225px;border-radius:50%;box-shadow:0 22px 40px rgba(0,0,0,.35)}
+.qy-ts .dial svg{position:absolute;inset:0;width:100%;height:100%}
+.qy-ts .tk{stroke:#4A5568;stroke-width:5;stroke-linecap:round} .qy-ts .tk.rdk{stroke:#EEF3FB;stroke-width:7}
+.qy-ts .tk.setk{stroke:#EEF3FB;stroke-width:9} .qy-ts .tk.hot{stroke:#FF8A3D;stroke-width:7}
+.qy-ts .rd{position:absolute;left:0;right:0;top:120px;text-align:center;color:#EEF3FB;font:700 150px/1 KoHo,sans-serif}
+.qy-ts .rd i{font-style:normal;font-size:70px;vertical-align:top;margin-left:4px}
+.qy-ts .mode{position:absolute;left:0;right:0;top:84px;text-align:center;font:700 24px/1 JB,monospace;letter-spacing:.14em;text-transform:uppercase;color:#FF8A3D;opacity:0}
+.qy-ts.heat .mode{opacity:1}
+.qy-ts .set{position:absolute;left:0;right:0;top:296px;text-align:center;font:700 26px/1 JB,monospace;letter-spacing:.1em;text-transform:uppercase;color:#93A6C4}
+.qy-ts .cap{position:absolute;left:0;right:0;bottom:26px;text-align:center;font:700 30px/1 KoHo,sans-serif;color:#2B2F3A}
+.qy-ts .chart{position:relative;height:100%;border-radius:22px;background:#121A26;border:2px solid #2C3A50;box-shadow:0 14px 40px rgba(0,0,0,.4);overflow:hidden}
+.qy-ts .hd{height:64px;display:flex;align-items:center;gap:22px;padding:0 24px;background:#1B2636}
+.qy-ts .hd b{font:700 26px/1 KoHo,sans-serif;color:#EEF3FB;margin-right:auto}
+.qy-ts .lg{display:flex;align-items:center;gap:10px;font:400 20px/1 JB,monospace;color:#C9D6EA}
+.qy-ts .lg::before{content:"";width:30px;height:0;border-top:4px dashed #FFC94D} .qy-ts .lg.a::before{border-top:4px solid #6EA8FF}
+.qy-ts .ht{padding:8px 16px;border-radius:999px;border:2px solid #41557A;font:700 20px/1 JB,monospace;color:#C9D6EA}
+.qy-ts.heat .ht{border-color:#FF8A3D;color:#FFB27F;box-shadow:0 0 16px rgba(255,138,61,.4)}
+.qy-ts .pl{position:absolute;left:0;top:64px}
+.qy-ts .gl{stroke:#22304A;stroke-width:2} .qy-ts .ax{font:400 20px JB,monospace;fill:#93A6C4;text-anchor:end}
+.qy-ts .want{fill:none;stroke:#FFC94D;stroke-width:4;stroke-dasharray:14 10} .qy-ts .wl{font:700 22px JB,monospace;fill:#FFC94D;text-anchor:end}
+.qy-ts .act{fill:none;stroke:#6EA8FF;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.qy-ts .gapf{fill:#FF8A3D;fill-opacity:.28} .qy-ts .gt{font:700 26px KoHo,sans-serif;fill:#FFB27F}
+.qy-ts .now{fill:#6EA8FF;stroke:#EEF3FB;stroke-width:4}
+.qy-bal .str{display:none}
+.qy-bal .strs{position:absolute;left:0;top:-6px;width:460px;height:262px;overflow:visible}
+.qy-bal .strs path{fill:none;stroke:#93A6C4;stroke-width:3;stroke-linecap:round} .qy-bal .strs circle{fill:none;stroke:#C9D6EA;stroke-width:4}
+/* review 4: longer strings so the pile sits inside the triangle under the hook */
+.qy-bal .strs{height:342px} .qy-bal .dish{top:330px} .qy-bal .pile{height:330px} .qy-bal .pl{top:370px} .qy-bal .crate{top:190px}
+/* review 5 ("too high. I said slightly and not the complete top"): face columns stay top-anchored (a growing list never
+   jumps) but start 160 px down the band, a little above where centring put them */
+.theme-quay .sl-ov .ovc.v-top{padding-top:160px}
+
+/* ---------- 9:16 (the vertical social cuts): the board stacks (control plane on top, its rows 2x2, the nodes under it)
+   and the control-room mono type grows so it still reads at phone size after vfit (~1.3x); the 16:9 master never sees these */
+.theme-quay.canvas-vertical .qy-mon .hd,.theme-quay.canvas-vertical .qy-cp .hd,.theme-quay.canvas-vertical .qy-node .hd{font-size:23px;height:50px}
+.theme-quay.canvas-vertical .qy-cp{right:0;bottom:auto;height:270px;width:auto!important;display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:0}
+.theme-quay.canvas-vertical .qy-cp .hd{grid-column:1/-1}
+.theme-quay.canvas-vertical .qy-cp .row{margin:12px 9px 0;padding:0 14px;height:56px;font-size:24px}
+.theme-quay.canvas-vertical .qy-cp .row:nth-of-type(odd){margin-left:18px} .theme-quay.canvas-vertical .qy-cp .row:nth-of-type(even){margin-right:18px}
+.theme-quay.canvas-vertical .qy-cp .row em{font-size:22px}
+.theme-quay.canvas-vertical .qy-cp .cnt{font-size:23px}
+.theme-quay.canvas-vertical .qy-nodes{left:0!important;top:294px}
+.theme-quay.canvas-vertical .qy-node .nb{flex-wrap:wrap;align-content:center;row-gap:10px}
+.theme-quay.canvas-vertical .qy-node .pod{font-size:23px}
+.theme-quay.canvas-vertical .qy-log{font-size:23px}
+/* the Docker stack in a 640 column: each layer's caption goes under its name instead of beside it */
+.theme-quay.canvas-vertical .qy-ly{left:40px;right:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:0 24px}
+.theme-quay.canvas-vertical .qy-ly em{margin-left:0}
+/* the 2x2 control plane has no room for "ready": the lit dot carries the state on the phone */
+.theme-quay.canvas-vertical .qy-cp .row em{display:none}
+.theme-quay.canvas-vertical .qy-cp .row b{white-space:nowrap}
+.theme-quay.canvas-vertical .qy-mon .hd,.theme-quay.canvas-vertical .qy-cp .hd,.theme-quay.canvas-vertical .qy-node .hd{height:58px}
+.theme-quay.canvas-vertical .qy-node .down{font-size:25px}
+.theme-quay.canvas-vertical .qy-ly em{font-size:25px}
+.theme-quay.canvas-vertical :is(#s18,#s36) .bs-term .ln{font-size:15px}   /* the whole command on one line in the 640 column */
+.theme-quay.canvas-vertical #s36 .bs-term .ln{font-size:13px}   /* docker build -t docker.io/ivyshop/api:1.0 . on one line */
+.theme-quay.canvas-vertical #s36 .cf-card .tx{gap:0} .theme-quay.canvas-vertical #s36 .cf-card b{line-height:1.1}   /* the sub line sat on the card border in the 9:16 cut */
+.theme-quay.canvas-vertical .qy-ly{padding:10px 24px}
+.theme-quay.canvas-vertical #s12 .qy-mon .hd{font-size:28px}   /* s12 stacks the whole compose.yaml above it, so vfit lands near 1x */
+.theme-quay.canvas-vertical .qy-desk{left:26px;right:-14px}   /* the layers run left 40 to right 0 here: bracket them by 14 px each side (the right edge cut through them) */
+.theme-quay.canvas-vertical .qy-stack.flow .qy-ly{right:200px} .theme-quay.canvas-vertical .qy-stack.flow .qy-desk{right:186px}   /* s11: keep the request pill its lane on the right (the portrait layers otherwise run under it) */

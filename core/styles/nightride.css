@@ -1,0 +1,79 @@
+/* "nightride" theme (PROJECT.theme 'nightride', themeBase ['slate']), built for projects/networking-one-tap from his look
+   pick (2026-12-08, projects/networking-one-tap/looks): a MIX of A "Night city, isometric" (BUILD UP) and C "Ride map"
+   (FLY-TO), and the 75-concept counter. One ground: the RideNow night map panning slowly (core/templates/nightride.js).
+   Role colours on the #161B3D panels (all pass 4.5:1): b blue #6EA8FF (the deck accent) · a amber #FFC85C · t teal #4FE0D0 ·
+   g green #46E39A · r red #FF6B7A · v violet #B79CFF · o orange #FF9D5C; RideNow blue #2F6BFF (brand fills only, white on it).
+   Text #F4F6FF / #C3C9EA / #8F97C4 (the last for 22 px+ only). Linked after lanes.css, cafe.css, bistro.css, slate.css,
+   folio.css. No SVG filters. */
+#stage.theme-nightride{
+  --bg0:#0A0D27; --bg1:#161B3D; --bg2:#1E2450; --bd:#323A72; --bd2:#4A5394;
+  --tx:#F4F6FF; --tx2:#C3C9EA; --tx3:#8F97C4;
+  --chalk:#F4F6FF;
+  --amber:#FFC85C; --teal:#4FE0D0; --green:#46E39A; --rose:#FF6B7A; --blue:#6EA8FF; --violet:#B79CFF; --orange:#FF9D5C;
+  --cyan:#4FE0D0; --pink:#B79CFF; --lime:#46E39A;
+  --ink:#0A0D22; --card:#161B3D; --rad:18px;
+  background:#0A0D27;
+}
+#stage.theme-nightride.transparent{background:transparent}   /* theme trap 1: alpha captures */
+#stage.theme-nightride.transparent .bgfx,#stage.theme-nightride.transparent .bs-ground,#stage.theme-nightride.transparent .nr-hud{display:none}
+#stage.theme-nightride .caps{width:max-content}               /* theme trap 2: caption width */
+
+/* ---------- the ground: slate's pieces off, ours on ---------- */
+.theme-nightride .bgfx .grid,.theme-nightride .bgfx .glow,.theme-nightride .bgfx .vig,.theme-nightride .sl-pools,.theme-nightride .sl-gs,
+.theme-nightride .bs-ground .rt,.theme-nightride .bs-ground .wm,.theme-nightride .bs-ground .grain{display:none}
+.theme-nightride .bgfx{background:#0A0D27}
+.theme-nightride .bs-ground{opacity:1}
+.theme-nightride .nr-g{position:absolute;inset:0;overflow:hidden;background:#0A0D27}
+.theme-nightride .nr-g svg{position:absolute;inset:0;width:100%;height:100%}
+.theme-nightride .nr-sv .b{fill:#0C1031}
+.theme-nightride .nr-sv .b.p{fill:#0B142D}
+.theme-nightride .nr-sv .st{stroke:#0E1338;stroke-width:10;fill:none}
+.theme-nightride .nr-sv .av{stroke:#131A44;stroke-width:20;fill:none}
+.theme-nightride .nr-sv .riv{stroke:#0B1636;stroke-width:90;fill:none;opacity:.8}
+.theme-nightride .nr-sv .cars circle{fill:#9EC2FF;opacity:.4}
+.theme-nightride .nr-g .glow{position:absolute;left:260px;top:-260px;width:1400px;height:900px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(110,120,255,.13),rgba(110,120,255,0))}
+.theme-nightride .nr-g .vg{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 42%,rgba(9,12,36,.5) 25%,rgba(5,7,22,.9) 100%)}
+
+/* ---------- headings ---------- */
+.theme-nightride .h1{font-family:ID,Inter,sans-serif;font-weight:800;color:var(--tx)}
+.theme-nightride .h1 em{font-style:normal;color:var(--blue)}
+
+/* ---------- scene text + parts ---------- */
+.theme-nightride .nr-lab{font:600 26px Inter,sans-serif;fill:#F4F6FF}
+.theme-nightride .nr-m{font:600 22px JB,monospace;fill:#C3C9EA}
+.theme-nightride .nr-maplab{font:600 22px Inter,sans-serif;fill:#8F97C4;letter-spacing:.04em}
+.theme-nightride .nr-pre{fill:#5B6478;font-weight:600}
+.theme-nightride .nr-win{fill:#2A2F5E;transition:none}
+.theme-nightride .nr-win.lit{fill:#FFD27A}
+.theme-nightride .nr-map{pointer-events:none}
+
+/* ---------- the term counter ---------- */
+.nr-hud{position:absolute;inset:0;z-index:40;pointer-events:none}
+.nr-tab{position:absolute;right:48px;top:20px;display:flex;align-items:center;gap:12px;height:56px;padding:0 18px 0 10px;border-radius:16px;
+  background:#161B3D;border:2px solid #323A72;box-shadow:0 8px 24px rgba(0,0,0,.45);transform-origin:100% 50%}
+.nr-tab.done{border-color:#46E39A}
+.nr-tic{display:grid;place-items:center}
+.nr-n{display:flex;align-items:center;gap:0;line-height:36px;font:800 30px ID,Inter,sans-serif;color:#F4F6FF}
+.nr-n em{margin-left:3px;font:700 22px JB,monospace;color:#8F97C4;font-style:normal}
+.nr-roll{display:flex;flex-direction:column;line-height:36px}
+.nr-clip{height:36px;overflow:hidden;display:inline-block}   /* the 36px window the digit column rolls through */
+.nr-roll b{display:block;height:36px;text-align:right;min-width:36px}
+.nr-cap{font:600 18px Inter,sans-serif;color:#C3C9EA;letter-spacing:.06em}
+.nr-bar{position:absolute;left:0;top:0;width:1920px;height:5px;background:rgba(50,58,114,.5)}
+.nr-bar i{position:absolute;inset:0;background:linear-gradient(90deg,#2F6BFF,#6EA8FF);transform-origin:0 50%;transform:scaleX(0)}
+.nr-flash{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 34px 18px;border-radius:22px;
+  background:#1A3A9A;border:3px solid #9EC2FF;box-shadow:0 14px 40px rgba(0,0,0,.55);white-space:nowrap;transform-origin:50% 50%}
+.nr-flash em{font:700 22px JB,monospace;color:#DCE8FF;font-style:normal;letter-spacing:.06em}
+.nr-flash b{font:800 84px/1 ID,Inter,sans-serif;color:#FFFFFF;letter-spacing:-.01em}
+/* 9:16 (the social cuts): the tab inside the phone's safe column (x <= 940), under the cut's hook band (0-124); the cut
+   draws its own progress line, so the term bar goes; the tab and its type grow for a phone */
+#stage.canvas-vertical .nr-tab{right:140px;top:140px;height:66px;transform-origin:100% 50%}
+#stage.canvas-vertical .nr-n{font-size:36px}
+#stage.canvas-vertical .nr-n em{font-size:28px}
+#stage.canvas-vertical .nr-cap{font-size:28px}
+#stage.canvas-vertical .nr-bar{display:none}
+/* KR.cursor in nightride decks: the arrow alone, the pointing hand replaces it only while hovering something clickable (networking-one-tap master review: both were drawn at once) */
+.theme-nightride .kr-cur .hd{opacity:0}
+.theme-nightride .kr-cur.on .ar{opacity:0}
+.theme-nightride .kr-cur.on .hd{opacity:1}

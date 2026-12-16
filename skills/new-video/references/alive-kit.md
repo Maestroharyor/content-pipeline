@@ -80,7 +80,8 @@ track at the outro's start, so `npm run dual` renders end on it like `assemble` 
 handle pops (`outroFx: false` drops it).
 | Sound | Plays on |
 |---|---|
-| rise (soft whoosh) | 0.3 s before each slide, except the first, the outro and `noRise` (scenes that continue each other) |
+| whoosh (recorded, default) | every view change (face <-> deck, pip in/out) and every scene push, onset on the first moving frame (renderer/transitions.js); an arrow whoosh on a card change over the face; none on the first frame, `xf: 'cut'`, `noRise` continuations or a window handing straight over to the next. Never hand-placed in `sfx.extra` |
+| rise (soft whoosh) | only with `sfx.transitions: false`: 0.3 s before each slide, except the first, the outro and `noRise` |
 | type (key clicks) | terminal commands typing: `c<n>`, `tc<n>`, `w<n>c<n>` |
 | pop | reveals: `a b q k t x bd<n>`, `la ra meter fill`, map fills |
 | blip | tick-box items `li/ri<n>` on the `tick` slides |

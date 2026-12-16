@@ -1,0 +1,211 @@
+/* "sediment" theme (PROJECT.theme 'sediment', PROJECT.themeBase ['slate']), built for projects/docker-image-size: his pick of
+   eight rendered looks (projects/docker-image-size-looks, round 2, look H "Dig site", 2026-11-28). A night dig site: a deep
+   indigo sky with a few stars, and the subject drawn as a cross-section of the ground where every Dockerfile step is a
+   sediment layer with a survey stake, files are finds buried in the layers, and the image size is a core-sample gauge.
+   Animation: layers pour in as grains and settle; the camera sinks through the ground. Real apps (VS Code, Terminal,
+   Docker Desktop, Dive) sit on the same ground. Linked after lanes.css (cast + fx), cafe.css, bistro.css and slate.css.
+   Colours: Docker blue (b), the size falling / healthy green (g), sand amber (a), the waste red (r), base layers violet (v),
+   finds orange (o). Every text colour passes 4.5:1 on its panel. */
+#stage.theme-sediment{
+  --bg0:#0B1024; --bg1:#121833; --bg2:#182040; --bd:#2D3760; --bd2:#45518A;
+  --tx:#F3ECDD; --tx2:#D5CCBA; --tx3:#A9A3B8;
+  --chalk:#F3ECDD;
+  --teal:#5FE0EA; --violet:#B49CFF; --rose:#FF6B5E; --amber:#FFB347; --green:#5BE3A0; --blue:#6EA8FF; --orange:#FF9A5C;
+  --cyan:#5FE0EA; --pink:#FF8FB1; --lime:#5BE3A0;
+  --card:#141A33; --rad:16px;
+  background:#0B1024;
+}
+.theme-sediment{--bg0:#0B1024}
+#stage.theme-sediment.transparent{background:transparent}   /* theme trap 1: alpha captures */
+#stage.theme-sediment.transparent .bgfx{display:none}
+#stage.theme-sediment .caps{width:max-content}               /* theme trap 2: caption width */
+
+/* ---------- the ground: a night dig site (sediment.js) ---------- */
+.theme-sediment .bgfx .grid,.theme-sediment .sl-pools,.theme-sediment .bs-ground .rt,.theme-sediment .bs-ground .wm,.theme-sediment .sl-gs{display:none}
+.theme-sediment .bgfx{background:linear-gradient(#0A0F22 0%,#121834 55%,#1A1A30 100%)}
+.theme-sediment .bgfx .vig{background:radial-gradient(130% 100% at 50% 40%,transparent 55%,rgba(4,5,14,.55))}
+.theme-sediment .bs-ground{opacity:1}
+.theme-sediment .sd-g{position:absolute;inset:0;overflow:hidden}
+.theme-sediment .sd-g svg{position:absolute;inset:0;width:100%;height:100%}
+.theme-sediment .sd-g .star{fill:#E8ECFF}
+.theme-sediment .sd-g .hz{fill:#141A30}
+.theme-sediment .sd-g .earth{fill:#1C1626}
+.theme-sediment .sd-g .strat{fill:none;stroke:#3A2C35;stroke-width:3;opacity:.7}
+.theme-sediment .sd-g .grain{fill:#8C6744;opacity:.35}
+.theme-sediment .sd-g .silh{fill:#10152A}
+.theme-sediment .sd-g .lmp{fill:#FFE29A}
+.theme-sediment .sd-g .halo{fill:#FFE29A;opacity:.08}
+
+/* ---------- heading: mono eyebrow, Inter Display headline, sand em ---------- */
+#stage.theme-sediment .eyebrow{font:700 var(--eb-size) JB;letter-spacing:.22em;color:#A9A3B8}
+#stage.theme-sediment .eyebrow::before{width:14px;height:14px;border-radius:3px;margin-right:12px;vertical-align:.05em;transform:rotate(45deg)}
+#stage.theme-sediment .eyebrow.b::before{background:var(--blue)} #stage.theme-sediment .eyebrow.g::before{background:var(--green)} #stage.theme-sediment .eyebrow.a::before{background:var(--amber)}
+#stage.theme-sediment .eyebrow.t::before{background:var(--teal)} #stage.theme-sediment .eyebrow.v::before{background:var(--violet)} #stage.theme-sediment .eyebrow.r::before{background:var(--rose)} #stage.theme-sediment .eyebrow.o::before{background:var(--orange)}
+#stage.theme-sediment .h1{font-family:ID,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;color:var(--tx);text-shadow:0 4px 0 rgba(4,5,14,.45)}
+#stage.theme-sediment .h1 em{color:var(--amber);background-image:none}
+#stage.theme-sediment .sub,#stage.theme-sediment .foot{color:var(--tx2)}
+
+/* ---------- cards and chips: survey tags (cream card, ink text) and dark field panels ---------- */
+.theme-sediment .cf-card{background:var(--card);border:2px solid var(--bd);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.theme-sediment .cf-card:is(.b,.t,.v,.g,.a,.r,.o){border-color:var(--cc)}
+.theme-sediment .cf-card.b{--cc:var(--blue)} .theme-sediment .cf-card.g{--cc:var(--green)} .theme-sediment .cf-card.a{--cc:var(--amber)} .theme-sediment .cf-card.t{--cc:var(--teal)}
+.theme-sediment .cf-card.v{--cc:var(--violet)} .theme-sediment .cf-card.r{--cc:var(--rose)} .theme-sediment .cf-card.o{--cc:var(--orange)}
+.theme-sediment .cf-chip{background:#182040;border:2px solid var(--bd2);border-radius:12px;font-family:JB,monospace}
+.theme-sediment .cf-chip.g{border-color:var(--green)} .theme-sediment .cf-chip.r{border-color:var(--rose)} .theme-sediment .cf-chip.t{border-color:var(--teal)} .theme-sediment .cf-chip.o{border-color:var(--orange)}
+.theme-sediment .cf-chip.b{border-color:var(--blue)} .theme-sediment .cf-chip.a{border-color:var(--amber)} .theme-sediment .cf-chip.v{border-color:var(--violet)}
+
+/* ---------- sect: the cross-section ---------- */
+.theme-sediment svg.sd-sect{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sd-sect .ly path.fill{stroke:none}
+.sd-sect .ly .gr{fill:#000;opacity:.16}
+.sd-sect .ly .edge{fill:none;stroke:rgba(255,240,215,.22);stroke-width:2}
+.sd-sect .ly.hl .edge{stroke:#FFB347;stroke-width:5;filter:drop-shadow(0 0 8px rgba(255,179,71,.8))}
+.sd-sect .ly .redw{fill:#FF4D3D;opacity:0}
+.sd-sect .stk{stroke:#C9B48A;stroke-width:5;stroke-linecap:round}
+.sd-sect .tagc{fill:#F3ECDD}
+.sd-sect .tagt{font:700 22px JB,monospace;fill:#2A1E12}
+.sd-sect .tagn{font:700 18px JB,monospace;fill:#7A6448}
+.sd-sect .find text{font:800 22px ID,Inter,sans-serif;fill:#FFF6EA;paint-order:stroke;stroke:#2A140C;stroke-width:0}
+.sd-sect .find .ol{stroke:#2A140C;stroke-width:4;stroke-linejoin:round}
+.sd-sect .find .lbl{font:700 20px JB,monospace;fill:#2A140C}
+.sd-sect .bd rect{rx:12px}
+.sd-sect .bd text{font:700 20px JB,monospace}
+.sd-sect .grass{stroke:#3E7A4A;stroke-width:12;stroke-linecap:round}
+.sd-sect .tent{fill:#E8913B;stroke:#2A140C;stroke-width:4;stroke-linejoin:round}
+.sd-sect .lpost{stroke:#8B93A8;stroke-width:6}
+.sd-sect .lbulb{fill:#FFE29A}
+.sd-sect .lhalo{fill:#FFE29A;opacity:.12}
+.sd-sect .pour circle{fill:#B0885A}
+.sd-sect .lock path{fill:none;stroke:#F3ECDD;stroke-width:4;stroke-linecap:round}
+.sd-sect .lock rect{fill:#F3ECDD}
+.sd-sect .ttl{font:700 20px JB,monospace;fill:#A9A3B8;letter-spacing:.14em}
+
+/* ---------- core: the core-sample size gauge ---------- */
+.theme-sediment .sd-core{position:absolute;inset:0}
+.sd-core .tube{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:78px;border:4px solid #F3ECDD;border-radius:12px 12px 4px 4px;background:rgba(243,236,221,.06);overflow:hidden}
+.sd-core .fill{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(180deg,#8C6744 0 16px,#7C5A3C 16px 30px,#9A734B 30px 44px)}
+.sd-core .val{position:absolute;left:0;right:0;text-align:center;font:800 44px JB,monospace;white-space:nowrap}
+.sd-core .lab{position:absolute;left:0;right:0;text-align:center;font:700 18px JB,monospace;letter-spacing:.16em;color:#A9A3B8;text-transform:uppercase}
+
+/* ---------- rbar: horizontal bars (receipt, scale, scoreboard) ---------- */
+.theme-sediment .sd-rb{position:absolute;inset:0}
+.sd-rb .row{position:absolute;left:0;right:0;display:flex;align-items:center}
+.sd-rb .lb{flex:none;font:700 24px JB,monospace;color:#F3ECDD;text-align:right;padding-right:22px;white-space:nowrap;overflow:hidden}
+.sd-rb .lb small{display:block;font:400 18px JB,monospace;color:#A9A3B8}
+.sd-rb .tr{position:relative;flex:1;height:100%}
+.sd-rb .bar{position:absolute;left:0;top:14%;bottom:14%;border-radius:8px;background:repeating-linear-gradient(180deg,#8C6744 0 12px,#7C5A3C 12px 22px);box-shadow:inset 0 0 0 3px rgba(42,20,12,.5)}
+.sd-rb .row.v .bar{background:repeating-linear-gradient(180deg,#7A63C9 0 12px,#6A55B3 12px 22px)}
+.sd-rb .row.r .bar{background:repeating-linear-gradient(180deg,#E25B45 0 12px,#C94A36 12px 22px)}
+.sd-rb .row.g .bar{background:repeating-linear-gradient(180deg,#3FBF85 0 12px,#33A673 12px 22px)}
+.sd-rb .row.b .bar{background:repeating-linear-gradient(180deg,#4C7DFF 0 12px,#3E6BE0 12px 22px)}
+.sd-rb .num{position:absolute;top:50%;transform:translateY(-50%);font:800 28px JB,monospace;color:#F3ECDD;white-space:nowrap;padding-left:16px}
+
+/* ---------- dd: Docker Desktop (rebuilt, dark theme) ---------- */
+.theme-sediment .sd-dd{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:#1A1D24;border:1px solid #393E49;box-shadow:0 24px 60px rgba(0,0,0,.5);font-family:Inter,sans-serif;color:#E6E8EC;display:flex;flex-direction:column}
+.sd-dd .top{height:48px;flex:none;display:flex;align-items:center;gap:14px;padding:0 16px;background:#1D63ED}
+.sd-dd .top .dots{display:flex;gap:8px}.sd-dd .top .dots i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.35)}
+.sd-dd .top .brand{display:flex;align-items:center;gap:10px;font:700 19px Inter,sans-serif;color:#fff}
+.sd-dd .top .brand img{width:30px;height:30px;filter:brightness(0) invert(1)}
+.sd-dd .top .srch{margin-left:auto;width:300px;height:32px;border-radius:6px;background:rgba(0,0,0,.22);color:rgba(255,255,255,.75);font:400 15px Inter,sans-serif;display:flex;align-items:center;padding:0 12px}
+.sd-dd .body{flex:1;display:flex;min-height:0}
+.sd-dd .nav{width:200px;flex:none;background:#1A1D24;border-right:1px solid #2B2F38;padding:14px 10px}
+.sd-dd .nav div{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:6px;font:500 17px Inter,sans-serif;color:#C4C8D0}
+.sd-dd .nav div.on{background:#24314F;color:#fff}
+.sd-dd .nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.sd-dd .main{flex:1;padding:22px 26px;min-width:0;background:#202329}
+.sd-dd h3{margin:0 0 4px;font:700 26px Inter,sans-serif;color:#fff}
+.sd-dd .hint{font:400 15px Inter,sans-serif;color:#9AA0AB;margin-bottom:16px}
+.sd-dd table{width:100%;border-collapse:collapse;font:400 18px Inter,sans-serif}
+.sd-dd th{text-align:left;font:600 14px Inter,sans-serif;color:#9AA0AB;text-transform:none;padding:8px 10px;border-bottom:1px solid #353A45}
+.sd-dd td{padding:12px 10px;border-bottom:1px solid #2B2F38;white-space:nowrap}
+.sd-dd td.nm{color:#5C9DFF;font-weight:600}
+.sd-dd td.sz{font:700 19px JB,monospace;text-align:right}
+.sd-dd th.sz{text-align:right}
+.sd-dd tr.hl td{background:#24314F}
+.sd-dd tr .up{color:#FF6B5E;font-size:16px;margin-left:6px}
+.sd-dd .sbar{height:34px;flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;background:#1A1D24;border-top:1px solid #2B2F38;font:500 14px Inter,sans-serif;color:#9AA0AB}
+.sd-dd .sbar i{width:10px;height:10px;border-radius:50%;background:#3FBF7F}
+.sd-dd .scout{display:flex;gap:16px;margin-top:6px}
+.sd-dd .vb{flex:1;border-radius:10px;padding:16px;background:#262A32;border:1px solid #353A45}
+.sd-dd .vb b{display:block;font:800 40px JB,monospace}
+.sd-dd .vb span{font:600 15px Inter,sans-serif;color:#C4C8D0}
+.sd-dd .vb.c b{color:#FF5B5B}.sd-dd .vb.h b{color:#FF9A5C}.sd-dd .vb.m b{color:#FFC94D}.sd-dd .vb.l b{color:#9AA0AB}
+.sd-dd .pk{margin-top:16px;font:400 16px Inter,sans-serif;color:#C4C8D0}
+
+/* ---------- dive: the Dive terminal UI ---------- */
+.theme-sediment .sd-dive{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:#0C0E12;border:1px solid #3A3F4B;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.sd-dive .bar{height:40px;background:#2A2D33;display:flex;align-items:center;gap:8px;padding:0 14px}
+.sd-dive .bar i{width:13px;height:13px;border-radius:50%}
+.sd-dive .bar span{margin-left:auto;margin-right:auto;font:500 15px Inter,sans-serif;color:#C4C8D0}
+.sd-dive pre{margin:0;padding:12px 16px;font:400 var(--fs,20px)/1.38 JB,monospace;color:#D7DEE8;white-space:pre}
+.sd-dive .k{color:#57C7FF;font-weight:700}.sd-dive .s{background:#57C7FF;color:#0C0E12;font-weight:700}.sd-dive .y{color:#F3F99D}.sd-dive .r{color:#FF5C57;font-weight:700}
+.sd-dive .g{color:#5AF78E}.sd-dive .d{color:#6B7486}
+
+/* ---------- small things ---------- */
+.theme-sediment .sd-gauge{position:absolute;inset:0}
+.sd-gauge text{font:700 22px JB,monospace;fill:#F3ECDD}
+.theme-sediment svg.sd-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sd-art .ol{stroke:#0B0D14;stroke-width:4;stroke-linejoin:round}
+.sd-art text{font:700 22px JB,monospace;fill:#F3ECDD}
+.sd-art .k{font:700 30px KoHo,ID,sans-serif;fill:#F3ECDD}
+
+/* the docked fix tracker: a fix not reached yet shows "Fix n ?" only, never its name (curiosity gap, house rule) */
+.theme-sediment .sl-dock{counter-reset:fx}
+.theme-sediment .sl-dock .sc{counter-increment:fx}
+.theme-sediment .sl-dock .sc.later .lb{display:none}
+.theme-sediment .sl-dock .sc.later .tx::before{content:"Fix " counter(fx);font:700 20px JB,monospace;color:#A9A3B8}
+
+/* the channel page (rebuilt from the fresh capture in assets/pages/channel, quay's .qy-yt markup reused) */
+.theme-sediment .qy-yt{position:relative;width:100%;height:100%;overflow:hidden;border-radius:14px;background:#0F0F0F;border:2px solid #3F3F3F;box-sizing:border-box}
+.theme-sediment .qy-yt .pg{width:1000px;transform:scale(var(--k));transform-origin:0 0;padding:18px 22px;box-sizing:border-box;font-family:Roboto,Inter,sans-serif;color:#F1F1F1}
+.theme-sediment .qy-yt .bnr{display:block;width:956px;height:158px;object-fit:cover;border-radius:14px}
+.theme-sediment .qy-yt .who{display:flex;gap:24px;margin-top:20px}
+.theme-sediment .qy-yt .av{width:130px;height:130px;border-radius:50%}
+.theme-sediment .qy-yt .mt{display:flex;flex-direction:column;gap:5px}
+.theme-sediment .qy-yt .mt b{font:800 40px Inter;color:#F1F1F1}
+.theme-sediment .qy-yt .mt span{font:500 19px Inter;color:#AAAAAA} .theme-sediment .qy-yt .mt .lk{color:#F1F1F1;font-weight:600}
+.theme-sediment .qy-yt .mt .sb{align-self:flex-start;margin-top:8px;background:#F1F1F1;color:#0F0F0F;font:700 19px Inter;border-radius:999px;padding:10px 20px}
+.theme-sediment .qy-yt .tabs{display:flex;gap:34px;margin-top:20px;border-bottom:1px solid #3F3F3F;font:600 20px Inter;color:#AAAAAA}
+.theme-sediment .qy-yt .tabs span{padding-bottom:12px} .theme-sediment .qy-yt .tabs .on{color:#F1F1F1;border-bottom:3px solid #F1F1F1}
+.theme-sediment .qy-yt .chips{display:flex;gap:12px;margin:16px 0}
+.theme-sediment .qy-yt .chips span{font:600 18px Inter;background:#272727;border-radius:8px;padding:8px 14px} .theme-sediment .qy-yt .chips .on{background:#F1F1F1;color:#0F0F0F}
+.theme-sediment .qy-yt .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 14px}
+.theme-sediment .qy-yt .th{position:relative} .theme-sediment .qy-yt .th img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.theme-sediment .qy-yt .th i{position:absolute;right:6px;bottom:6px;font:600 15px Inter;font-style:normal;background:rgba(0,0,0,.8);color:#fff;border-radius:4px;padding:1px 5px}
+.theme-sediment .qy-yt .v b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;font:600 17px/1.3 Inter;color:#F1F1F1}
+.theme-sediment .sl-ov .qy-chov{padding:0;overflow:hidden}
+
+/* a compact Terminal for long real output (docker history, the exec error): smaller rows, nothing wraps or clips */
+.theme-sediment .sd-tc .bs-term .bd{font-size:16px !important;line-height:1.3 !important}
+.theme-sediment .sd-tc .bs-term .bd .ln{white-space:pre}
+/* the 9:16 cut (slides' data.v): docker image ls is 66 columns; at 19px it fits the 800px column on one row each, no "SI / ZE" wraps */
+.theme-sediment.canvas-vertical .sd-tv .bs-term .bd{font-size:19px !important;line-height:1.3 !important}
+.theme-sediment.canvas-vertical .sd-tv .bs-term .bd .ln{white-space:pre}
+/* preview 1 review: moving ground (shooting star, brighter drifting grains) */
+.theme-sediment .sd-g .shoot{stroke:#E8ECFF;stroke-width:2.5;stroke-linecap:round;opacity:0}
+.theme-sediment .sd-g .grain{opacity:.5}
+/* dive rebuilt from the real capture: terminal default colours, bold titles, reverse-video selection, Cmp blocks, key bar */
+.sd-dive pre b{font-weight:700;color:#E6EAF0}
+.sd-dive .s{background:#D7DEE8;color:#0C0E12;font-weight:700}
+.sd-dive .cg{background:#3FBF6F}.sd-dive .cm{background:#C051C8}
+.sd-dive .g{color:#5BD17E}
+.sd-dive .kb{background:#D7DEE8;color:#0C0E12}.sd-dive .kb b{color:#0C0E12}.sd-dive .kb .kt{background:#C051C8;color:#fff}.sd-dive .kb .kt b{color:#fff}
+.sd-dive pre{line-height:1.3;padding:10px 16px}
+
+/* twin: two running containers with the same live load (docker-image-size preview 2) */
+.theme-sediment .sd-twin{position:absolute;inset:0;overflow:visible}
+.sd-twin .tw-bg{fill:#121A33;stroke:#2D3760;stroke-width:2}
+.sd-twin .tw-run{fill:#5BE3A0}
+.sd-twin .tw-name{font:700 26px Inter;fill:#F3ECDD}
+.sd-twin .tw-img{font:500 21px JB,monospace;fill:#B9C0D4}
+.sd-twin .tw-track{fill:#1E2747}
+.sd-twin .tw-size{fill:#E8584A}.sd-twin .tw-size.g{fill:#5BE3A0}
+.sd-twin .tw-mb{font:700 24px JB,monospace;fill:#FF8A7D}.sd-twin .tw-mb.g{fill:#7CF0B5}
+.sd-twin .tw-lbl{font:700 22px JB,monospace;fill:#DDE3F3;letter-spacing:.04em}
+.sd-twin .tw-plot{fill:#0B1024;stroke:#26305A;stroke-width:1.5}
+.sd-twin .tw-grid{stroke:#1E2747;stroke-width:1.5;fill:none}
+.sd-twin .tw-line{fill:none;stroke-width:3.5;stroke-linejoin:round}
+.sd-twin .tw-line.mem{stroke:#6FA8FF}.sd-twin .tw-area.mem{fill:rgba(111,168,255,.18)}
+.sd-twin .tw-line.cpu{stroke:#F2C14E}.sd-twin .tw-area.cpu{fill:rgba(242,193,78,.16)}
+.sd-twin .tw-eq circle{fill:#1B2448;stroke:#5BE3A0;stroke-width:3}
+.sd-twin .tw-eq text{font:800 46px Inter;fill:#7CF0B5}

@@ -7,6 +7,7 @@ window.PROJECT = {
   fps: __FPS__,                 // 60 for smooth motion; 30 halves the render time
   dur: __DUR__,                 // default motion seconds per slide (a hold is added when encoding)
   hold: __HOLD__,               // seconds the final frame is held
+  transitionDur: 0.25,        // house rule: fast 0.25 s pushes; every view change and push gets a whoosh (renderer/transitions.js)
   layout: '__LAYOUT__',   // horizontal: 'top' (heading centred across the top, content under it) | 'left' (heading column left, content right)
   captions: { on: __CAPS__ },   // burned-in word-highlight captions from vo.json (needs a voiceover); y: override the band
   vcenter: true,           // centre each slide's block in the content box…

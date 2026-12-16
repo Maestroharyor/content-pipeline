@@ -55,3 +55,13 @@ test('a negative length cuts that much silence out of the recording', () => {
   assert.strictEqual(PZ.shiftTime(10.2, g), 12);     // inside the cut: on the cut point
   assert.strictEqual(PZ.shiftTime(11, g), 12.5);     // after both: +2 - 0.5
 });
+test('unshiftTime inverts shiftTime; retimeCueSheet moves VO windows from one hold list to another', () => {
+  const P = require('../renderer/pauses');
+  const g = P.normalise([[10, 1], [20, .5]]);
+  for (const t of [5, 10, 10.5, 15, 20, 30]) assert.strictEqual(+P.unshiftTime(P.shiftTime(t, g), g).toFixed(6), t);
+  assert.strictEqual(P.unshiftTime(10.4, g), 10);   // inside a hold → the hold's recording time
+  const md = '| # | File | VO window |\n| 05 | 05-a | =0:57.47-1:10.88 |\n| 06 | 06-b | 1:10.88-1:20.00 |';
+  const out = P.retimeCueSheet(md, g, P.normalise([[10, .2]]));
+  assert.match(out, /\| 05 \| 05-a \| =0:56\.17-1:09\.58 \|/);
+  assert.match(out, /\| 06 \| 06-b \| 1:09\.58-1:18\.70 \|/);
+});

@@ -1,0 +1,78 @@
+/* "drafting" theme (PROJECT.theme 'drafting', PROJECT.themeBase 'slate'), built for projects/localhost-vs-0000: the
+   building analogy drawn as a dark architectural plan. Graphite ground (#14161A) under a two-weight drafting grid
+   (24 px minor, 120 px major), warm chalk ink (#E9E6DF), crisp ruled linework (core/templates/drafting.js replaces slate's
+   hand-drawn boxes), JetBrains Mono lettering for every label, Inter Display headlines. One colour per door, the same in
+   every scene: loopback / staff door green (g), Wi-Fi / main entrance blue (b), Ethernet / side door amber (a); the request
+   orange (o); refused red (r); names and lookups cyan (t); Docker violet (v).
+   Linked after lanes.css, cafe.css, bistro.css and slate.css: every slate rule applies (the stage carries theme-slate too)
+   and the variables below override its palette. Every role colour passes 4.5:1 on the ground (blue 6.4:1 the lowest). */
+#stage.theme-drafting{
+  --bg0:#14161A; --bg1:#1B1E24; --bg2:#22262D; --bd:#353B45; --bd2:#4A515C;
+  --tx:#E9E6DF; --tx2:#B8B5AE; --tx3:#8A939E;
+  --chalk:#E9E6DF;
+  --teal:#5CD6E0; --violet:#B99CFF; --rose:#FF5D6C; --amber:#F2A640; --green:#3FD68F; --blue:#4EA1FF; --orange:#FF6B4A;
+  --cyan:#5CD6E0; --pink:#B99CFF; --lime:#3FD68F;
+  --ink:#0E1013;
+  --card:#1B1E24;
+  --rad:8px;
+  background:#14161A;
+}
+#stage.theme-drafting.transparent{background:transparent}   /* theme trap 1 */
+#stage.theme-drafting.transparent .bgfx{display:none}
+#stage.theme-drafting .caps{width:max-content}               /* theme trap 2 */
+
+/* ---------- the ground: a drafting grid, the margin glyphs, a vignette ---------- */
+.theme-drafting .bgfx .grid{inset:0;opacity:1;background:
+  linear-gradient(rgba(140,160,185,.055) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,rgba(140,160,185,.055) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(rgba(140,160,185,.10) 1px,transparent 1px) 0 0/120px 120px,
+  linear-gradient(90deg,rgba(140,160,185,.10) 1px,transparent 1px) 0 0/120px 120px}
+.theme-drafting .bgfx .vig{background:radial-gradient(120% 95% at 50% 45%,transparent 55%,rgba(0,0,0,.55))}
+.theme-drafting .sl-pools{display:none}
+.theme-drafting .dr-gs{position:absolute;inset:0;width:100%;height:100%}
+.theme-drafting .dr-gs rect,.theme-drafting .dr-gs path{fill:none;stroke:#E9E6DF;stroke-width:1.6}
+.theme-drafting .dr-gs path.ds{stroke-dasharray:3 6}
+.theme-drafting .dr-gs text{font:500 13px JB;fill:#E9E6DF}
+.theme-drafting .dr-gs text.mu{fill:#8A939E;letter-spacing:.12em}
+.theme-drafting .dr-gs g.tint rect,.theme-drafting .dr-gs g.tint path{stroke:#3FD68F}
+.theme-drafting .dr-gs g.tint text{fill:#3FD68F}
+
+/* ---------- heading: mono eyebrow in the slide colour, Inter Display headline ---------- */
+.theme-drafting .slide .eb{font-family:JB,ui-monospace,monospace;letter-spacing:.22em}
+
+/* ---------- ruled boxes (drafting.js), annotations in mono lettering instead of marker ---------- */
+.theme-drafting svg.ck.dr .s2{display:none}
+.theme-drafting svg.ck.dr .s1{stroke-width:3}
+.theme-drafting .sl-arroww .al,.theme-drafting .f-marker{font-family:JB,ui-monospace,monospace!important;font-weight:600;letter-spacing:.06em;transform:none!important}
+
+/* ---------- plan ---------- */
+.theme-drafting svg.plan{position:absolute;left:0;top:0;overflow:visible}
+.theme-drafting svg.plan .pw{stroke:var(--wall,#E9E6DF);stroke-width:18;stroke-linecap:square;fill:none}
+.theme-drafting svg.plan .pr .rf{fill:var(--c);opacity:0}
+.theme-drafting svg.plan .rt{font:700 34px/1 JB,ui-monospace,monospace;fill:#E9E6DF}
+.theme-drafting svg.plan .pr .rt{fill:var(--c)}
+.theme-drafting svg.plan .rs{font:500 18px/1 JB,ui-monospace,monospace;letter-spacing:.14em;fill:#9AA3AE;text-transform:uppercase}
+.theme-drafting svg.plan .pd .pa{fill:none;stroke:var(--c);stroke-width:3;stroke-dasharray:6 7}
+.theme-drafting svg.plan .pd .pl{stroke:var(--c);stroke-width:8;stroke-linecap:round}
+.theme-drafting svg.plan .pd.lit .pl{stroke-width:10;filter:drop-shadow(0 0 10px var(--c))}
+.theme-drafting svg.plan .pd .px{stroke:#FF5D6C;stroke-width:7;stroke-linecap:round;fill:none;opacity:0}
+.theme-drafting svg.plan .pk rect{fill:none;stroke:#E9E6DF;stroke-width:4}
+.theme-drafting svg.plan .pk.lit rect{stroke:#FF6B4A;filter:drop-shadow(0 0 8px rgba(255,107,74,.6))}
+.theme-drafting svg.plan .ps>rect:first-child{fill:#20242B;stroke:#E9E6DF;stroke-width:3}
+.theme-drafting svg.plan .ps .led{fill:#3FD68F}
+.theme-drafting .pp{position:absolute;padding:12px 18px;border-radius:999px;font:600 21px/1 JB,ui-monospace,monospace;color:#0E1013;white-space:nowrap}
+
+/* ---------- arrows: the request is orange and heavier; refused red ---------- */
+.theme-drafting .sl-arroww.o{--ac:var(--orange)}
+.theme-drafting .sl-arroww.o .ct,.theme-drafting .sl-arroww.o .chd{stroke-width:6.5}
+.theme-drafting .sl-arroww.mute{--ac:rgba(138,147,158,.55)}
+
+/* ---------- omni: the address bar types (drafting.js) ---------- */
+.dr-omni .omni .cr{display:inline-block;width:2px;height:1.1em;background:#1a73e8;vertical-align:middle;margin-left:1px}
+.dr-omni .page{position:relative}
+.dr-omni .pg0,.dr-omni .pg1{position:absolute;inset:0}
+.dr-omni .pg0{background:#202124}
+.dr-omni .omni{gap:0}.dr-omni .omni .lk{margin-right:10px}
+
+.theme-drafting .sl-arroww.mute .al{color:var(--tx3)}
+.theme-drafting .dr-note{font:600 24px/1.3 Inter,sans-serif;color:var(--tx);text-align:center;padding:0 16px}

@@ -8,6 +8,7 @@
    2. <out>: the footage cut at each pause, the frame before the gap held for its length, the voice from vo-unpaused.wav
       with digital silence in the gap (the deck covers the frame there, so the hold is never seen)
    3. vo.wav and vo.json in paused time; point project.js → source at <out>
+   The cue sheet's VO windows are re-timed to the new holds (pauses-applied.json keeps the list they were written for).
    Re-run `npm run timeline` and `npm run sfx` afterwards: every slide after a pause moves. A new `npm run denoise` writes an
    unpaused vo.wav, so run this again after it. */
 const fs = require('fs');
@@ -20,6 +21,56 @@ const a = process.argv.slice(2), val = k => { const i = a.indexOf(k); return i >
 const slug = val('--project') || process.env.VID_PROJECT;
 if (!slug) throw new Error('usage: npm run pauses -- --project <slug> [--dry]');
 const { dir, project: P } = loadProject(slug);
+
+/* --suggest [--dwell 1.2]: every slide whose finished state stays on screen for less than `dwell` seconds before its push
+   (docker-vs-kubernetes review 1: "all of the end animation frames … are all showing for just a frame") gets a hold in the
+   silence before the next line. The end state counts from the last beat + .6 s (the element has landed) to the push (.4 s
+   before the slide ends). Holds inside a face window are left out (a held face reads as a freeze; there the overlay owns
+   the moment). Prints the PROJECT.pauses.at list in recording time: run it on the unpaused timeline. */
+function quietest(wav, a, b) {
+  const raw = execFileSync('ffmpeg', ['-v', 'error', '-ss', String(a), '-t', String(Math.max(.02, b - a)), '-i', wav, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], { maxBuffer: 1 << 26 });
+  const x = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4), win = 480;
+  let best = 1e9, at = 0;
+  for (let i = 0; i + win <= x.length; i += 48) { let s = 0; for (let j = 0; j < win; j++) s += x[i + j] * x[i + j]; const r = Math.sqrt(s / win); if (r < best) { best = r; at = i + win / 2; } }
+  return { t: a + at / 48000, db: 20 * Math.log10(best + 1e-9) };
+}
+if (a.includes('--suggest')) {
+  if (fs.existsSync(path.join(dir, 'vo-unpaused.json'))) console.warn('pauses --suggest: this timeline is already paused; times printed are paused time, map them back before adding');
+  const T = JSON.parse(fs.readFileSync(path.join(dir, 'timeline.json'), 'utf8'));
+  const W = JSON.parse(fs.readFileSync(path.join(dir, 'vo.json'), 'utf8')).words;
+  const want = +(val('--dwell') || P.endHold || 1.0), settle = +(P.settle != null ? P.settle : .6), xf = (T.xf && T.xf.dur) || .4;
+  const faces = (typeof P.reveals === 'function' ? P.reveals() : P.reveals || []).filter(r => !r.pip);   // splits too: a held frame freezes the face third
+  const inFace = t => faces.some(r => t >= r.at - (r.in || 0) - 1e-3 && t < r.to + (r.out || 0) - 1e-3);   // ramps included: a held frame there freezes the face as it fades
+  const out = [];
+  T.slides.forEach((s, i) => {
+    const nx = T.slides[i + 1]; if (!nx) return;
+    const b = Object.values(s.beats || {}).map(x => x[0]), last = b.length ? Math.max(...b) : s.start;
+    const dwell = s.end - xf - (last + Math.max(.4, settle));   // the same measure as timeline --check endHold (landed = beat + settle)
+    if (dwell >= want) return;
+    const prev = W.filter(w => w.s < s.end), lastW = prev[prev.length - 1], nextW = W.find(w => w.s >= s.end - 1e-3);
+    if (!lastW || !nextW) return;
+    let at = Math.round(Math.min((lastW.e + nextW.s) / 2, nextW.s - .12) * 1000) / 1000;
+    if (inFace(at) || inFace(s.end - .05)) { console.log(`  ${s.id.padEnd(5)} dwell ${dwell.toFixed(2)}s  skipped: face window`); return; }
+    /* the aligner can squeeze a word (docker-vs-kubernetes review 3: "3 AM." aligned 319.23-319.45, voiced to 319.85, so a
+       hold placed "after" it split "A" and "M"): measure the 30 ms at the chosen point; voiced → take the quietest point
+       in reach instead */
+    if (at > lastW.e) {
+      const here = quietest(path.join(dir, T.vo || 'vo.wav'), at - .015, at + .015);
+      if (here.db > -42) { const q = quietest(path.join(dir, T.vo || 'vo.wav'), at - .4, at + .4); if (q.db <= -42) at = Math.round(q.t * 1000) / 1000; }
+    }
+    /* a tight join (the rough cut butted the two lines): the quietest 10 ms around it, if it is near the room floor */
+    if (at <= lastW.e) {
+      const q = quietest(path.join(dir, T.vo || 'vo.wav'), lastW.e - .08, Math.min(nextW.s + .06, s.end - .01));
+      if (q.db > -40) { console.log(`  ${s.id.padEnd(5)} dwell ${dwell.toFixed(2)}s  skipped: no quiet point before "${nextW.w}" (${q.db.toFixed(1)} dB)`); return; }
+      at = Math.round(q.t * 1000) / 1000;
+    }
+    const len = Math.ceil(Math.min(.7, want - dwell) * 20 - 1e-6) / 20;   // up, so the hold always clears the check   // review 2: "I didn't ask for pause everywhere"; ci-cd-pipeline preview 2: "the pauses durations need to be adjusted" (target .75 s, holds <= .7 s)
+    out.push([at, Math.max(.2, len)]);
+    console.log(`  ${s.id.padEnd(5)} dwell ${dwell.toFixed(2)}s  → hold ${Math.max(.2, len).toFixed(2)}s at ${at} (after "${lastW.w}")`);
+  });
+  console.log(`pauses --suggest: ${out.length} hold(s), +${out.reduce((n, g) => n + g[1], 0).toFixed(1)}s\n  at: ${JSON.stringify(out)}`);
+  process.exit(0);
+}
 if (!P.pauses || !P.pauses.from || !P.pauses.out) throw new Error('project.js needs pauses: { from, out, at: [[seconds, length], …] }');
 const gaps = PZ.normalise(P.pauses.at);
 const at = f => path.join(dir, f);
@@ -77,3 +128,10 @@ fs.renameSync(tmpWav, at('vo.wav'));
 const fillWords = gaps.map(g => g.fill && g.fill.words ? JSON.parse(fs.readFileSync(at(g.fill.words), 'utf8')).words : []);
 fs.writeFileSync(at('vo.json'), JSON.stringify(PZ.shiftVo(JSON.parse(fs.readFileSync(voJson, 'utf8')), gaps, fillWords)));
 console.log(`pauses: → ${path.relative(process.cwd(), out)}, vo.wav, vo.json (point project.js → source at '${P.pauses.out}')`);
+/* the cue sheet's VO windows follow the new holds (ci-cd-pipeline preview 2): pauses-applied.json remembers the list the
+   cue sheet was last written for, so re-tuning holds never needs a hand remap; pinned (=) times move with it. Reveals and
+   other times in project.js should be written in recording time and mapped there (shiftTime). */
+{ const applied = at('pauses-applied.json'), cue = at('cue-sheet.md');
+  const before = fs.existsSync(applied) ? PZ.normalise(JSON.parse(fs.readFileSync(applied, 'utf8'))) : [];
+  if (fs.existsSync(cue) && JSON.stringify(before) !== JSON.stringify(gaps)) { fs.writeFileSync(cue, PZ.retimeCueSheet(fs.readFileSync(cue, 'utf8'), before, gaps)); console.log('pauses: cue-sheet.md VO windows re-timed to the new holds'); }
+  fs.writeFileSync(applied, JSON.stringify(P.pauses.at)); }

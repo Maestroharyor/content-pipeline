@@ -1,0 +1,63 @@
+/* "doorway" theme (PROJECT.theme 'doorway', PROJECT.themeBase ['slate', 'drafting']), built for projects/localhost-vs-0000
+   review 1 ("change the overall theme and the design and the animation"; "Always try not to just use grid lines for the
+   background. We want something dynamic"). The floor-plan engine stays (drafting.js plan kind, slate's split / ON pushes,
+   VS Code / Terminal / Chrome / iPhone, the tracker); the look changes completely, and the ground MOVES: no grid lines.
+   Four looks for his pick, one class each (--var look=iso|neon|paper|aurora, PROJECT.look for the build):
+     iso     an isometric city at night: the building plan tilted into 2.5D with raised walls, iso blocks drifting past
+             in the margins with windows lighting on and off
+     neon    black glass: light trails running along network paths behind everything, neon-edged panels and walls
+     paper   layered paper cut-outs: three warm parallax layers of torn shapes drifting, cream walls with a soft lift
+     aurora  a moving aurora gradient mesh, frosted-glass cards and walls with a glow
+   Every look keeps the one-colour-per-door code (loopback green, Wi-Fi blue, Ethernet amber, request orange, refused red,
+   names cyan, Docker violet) and the role colours pass 4.5:1 on its ground. */
+#stage.theme-doorway{background:var(--bg0)}
+#stage.theme-doorway.transparent{background:transparent}
+#stage.theme-doorway.transparent .bgfx{display:none}
+#stage.theme-doorway .caps{width:max-content}
+.theme-doorway .bgfx .grid{display:none}
+.theme-doorway .dw-g{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.theme-doorway .dw-g svg{position:absolute;inset:0;width:100%;height:100%}
+.theme-doorway .bs-ground{opacity:1}
+
+/* ================= iso ================= */
+#stage.theme-doorway.look-iso{--bg0:#0F1226;--bg1:#171B36;--bg2:#1F2444;--bd:#323A66;--card:#171B36;--tx:#EEF0FF;--tx2:#C3C8EE;--tx3:#9AA2D6;--wall:#E7E9FF;--chalk:#EEF0FF;
+  --green:#45E0A0;--blue:#62AEFF;--amber:#FFB54D;--orange:#FF7A57;--rose:#FF6B7A;--teal:#5FE0EA;--violet:#C2A8FF}
+.theme-doorway.look-iso .bgfx .vig{background:radial-gradient(130% 100% at 50% 30%,#1C2150 0,#0F1226 55%,#090B18 100%)}
+.theme-doorway.look-iso .dw-g .blk .t{fill:#3A428A}.theme-doorway.look-iso .dw-g .blk .l{fill:#2A3070}.theme-doorway.look-iso .dw-g .blk .r{fill:#1F2456}
+.theme-doorway.look-iso .dw-g .blk .w{fill:#FFD27A}
+.theme-doorway.look-iso .dw-g .road{stroke:#3B4380;stroke-width:2;stroke-dasharray:14 16;fill:none}
+/* the plan tilts into 2.5D: walls get a raised top face (an offset copy) and the floor a soft shadow */
+.theme-doorway.look-iso .cf-world:has(> .sl-planw){transform:perspective(2600px) rotateX(34deg) rotateZ(-7deg);transform-origin:50% 55%}
+.theme-doorway.look-iso svg.plan .pw{stroke:#E7E9FF;filter:drop-shadow(0 -9px 0 #9AA3E8) drop-shadow(0 18px 18px rgba(0,0,0,.55))}
+.theme-doorway.look-iso .cf-card,.theme-doorway.look-iso .sl-boxw .ck .fl{box-shadow:0 18px 0 -6px #0A0C1E}
+.theme-doorway.look-iso .sl-boxw .ck .fl{fill:#1C2148}
+
+/* ================= neon ================= */
+#stage.theme-doorway.look-neon{--bg0:#05060B;--bg1:#0C0F1A;--bg2:#121626;--bd:#263048;--card:#0C0F1A;--tx:#F1F5FF;--tx2:#B9C3DA;--tx3:#8E9AB6;--wall:#7FE7FF;--chalk:#F1F5FF;
+  --green:#39F5A6;--blue:#4DB2FF;--amber:#FFC24A;--orange:#FF7048;--rose:#FF5277;--teal:#3FF0FF;--violet:#C49BFF}
+.theme-doorway.look-neon .bgfx .vig{background:radial-gradient(120% 100% at 50% 45%,transparent 40%,rgba(0,0,0,.8))}
+.theme-doorway.look-neon .dw-g path.tr{fill:none;stroke-width:2.5;stroke-linecap:round;opacity:.5}
+.theme-doorway.look-neon .dw-g path.tr.hd{stroke-width:4;opacity:1;filter:drop-shadow(0 0 8px currentColor)}
+.theme-doorway.look-neon .dw-g path.bed{fill:none;stroke:#141B2E;stroke-width:2}
+.theme-doorway.look-neon svg.plan .pw{stroke:#7FE7FF;stroke-width:9;filter:drop-shadow(0 0 7px rgba(127,231,255,.8))}
+.theme-doorway.look-neon .cf-card{background:rgba(10,14,26,.82);border:1.5px solid rgba(127,231,255,.35);box-shadow:0 0 24px rgba(63,240,255,.12)}
+.theme-doorway.look-neon .sl-boxw .ck .s1{filter:drop-shadow(0 0 6px var(--kc,#7FE7FF))}
+
+/* ================= paper ================= */
+#stage.theme-doorway.look-paper{--bg0:#1C1714;--bg1:#28211C;--bg2:#322A23;--bd:#4D4035;--card:#2B231E;--tx:#F7EDDC;--tx2:#D7C8B0;--tx3:#B3A389;--wall:#F4E9D4;--chalk:#F7EDDC;
+  --green:#5BD69A;--blue:#6FB3FF;--amber:#F4B860;--orange:#FF8A5C;--rose:#FF7B84;--teal:#73D9D1;--violet:#C7AEFF}
+.theme-doorway.look-paper .bgfx .vig{background:radial-gradient(120% 100% at 50% 40%,transparent 50%,rgba(10,6,4,.55))}
+.theme-doorway.look-paper .dw-g .ly path{stroke:none}
+.theme-doorway.look-paper .dw-g .ly{filter:drop-shadow(0 -6px 10px rgba(0,0,0,.45))}
+.theme-doorway.look-paper svg.plan .pw{stroke:#F4E9D4;stroke-linecap:round;filter:drop-shadow(4px 7px 0 rgba(0,0,0,.45))}
+.theme-doorway.look-paper .cf-card{border-radius:18px;box-shadow:6px 8px 0 rgba(0,0,0,.42)}
+.theme-doorway.look-paper .sl-boxw .ck{filter:drop-shadow(6px 8px 0 rgba(0,0,0,.42))}
+
+/* ================= aurora ================= */
+#stage.theme-doorway.look-aurora{--bg0:#090B19;--bg1:rgba(255,255,255,.06);--bg2:rgba(255,255,255,.10);--bd:rgba(255,255,255,.16);--card:rgba(20,24,48,.55);--tx:#F4F5FF;--tx2:#C9CCEA;--tx3:#A3A8CF;--wall:#F4F5FF;--chalk:#F4F5FF;
+  --green:#4BE3A4;--blue:#6BB6FF;--amber:#FFBE5C;--orange:#FF8160;--rose:#FF6F86;--teal:#62E4EE;--violet:#C9AEFF}
+.theme-doorway.look-aurora .dw-g .ab{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
+.theme-doorway.look-aurora .bgfx .vig{background:radial-gradient(120% 100% at 50% 45%,transparent 45%,rgba(4,5,12,.7))}
+.theme-doorway.look-aurora .cf-card{background:rgba(22,26,52,.5);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);border-radius:20px}
+.theme-doorway.look-aurora .sl-boxw .ck .fl{fill:rgba(22,26,52,.55)}
+.theme-doorway.look-aurora svg.plan .pw{stroke:#F4F5FF;stroke-width:12;filter:drop-shadow(0 0 12px rgba(201,174,255,.55))}

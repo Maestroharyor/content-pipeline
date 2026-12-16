@@ -99,6 +99,11 @@ and STUB files fail the run until `--allow-unchecked`, and each one is raised wi
   has no approved image: it runs on the local cluster against a stub with the README's exact `cron.schedule` signatures
   (the stub runs the scheduled command once) and reports STUB. Without Docker, pgmq also runs on a stub (STUB) and a
   pgvector file is UNCHECKED.
+- **Containers and Kubernetes are checked too** (docker-vs-kubernetes): a `Dockerfile` by `docker build --check`
+  (BuildKit's linter, any warning fails), `compose.yaml` by `docker compose config -q`, a manifest (`kind:`) by kubeconform
+  -strict in its image, or, where ghcr.io refuses that pull, by `kubectl apply --dry-run=server` on a throwaway k3s
+  (rancher/k3s, `--rm`; a misspelled field fails with "strict decoding error"). Both need the Docker daemon: ask before
+  starting Docker Desktop.
 - **What a file needs lives in `code/_check.json`, never in the shown file** (every shown line is on screen): `setup`
   (files like `_setup.sql` with the tables and sample rows), `extensions`, `params` (typed values for `$1..$n`, run as
   PREPARE/EXECUTE), `expect` (rows a statement must return) and `capture` (with `--capture`, a statement's real psql output

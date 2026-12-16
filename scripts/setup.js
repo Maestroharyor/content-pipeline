@@ -85,6 +85,16 @@ async function chromeCheck() {
 (async () => {
 await chromeCheck();
 
+/* ---- align venv (optional: words.json force alignment, the rough cut's repeat checks and its verbatim reading); reported, never installed here ---- */
+const ALIGN_PY = path.join(ROOT, 'assets', '.cache', 'align-venv', 'bin', 'python');
+if (fs.existsSync(ALIGN_PY)) ok('align venv ' + path.relative(ROOT, ALIGN_PY));
+else warn('no align venv: the rough cut skips its verbatim checks (repeats, clipped words, join pauses) without it. Once: python3 -m venv assets/.cache/align-venv && assets/.cache/align-venv/bin/pip install torch==2.8.0 torchaudio==2.8.0');
+
+/* ---- colour grade venv (optional, needed for `npm run grade`); reported, never installed here (≈400 MB of wheels) ---- */
+const GRADE_PY = path.join(ROOT, 'assets', '.cache', 'grade-venv', 'bin', 'python');
+if (fs.existsSync(GRADE_PY)) ok('grade venv ' + path.relative(ROOT, GRADE_PY));
+else warn('no grade venv: only needed for `npm run grade`. Once: /opt/miniconda3/bin/python3.12 -m venv assets/.cache/grade-venv && assets/.cache/grade-venv/bin/pip install numpy scipy opencv-python-headless mediapipe colour-science');
+
 /* ---- whisper (optional, needed for `npm run transcribe`) ---- */
 if (!which('whisper-cli')) install('whisper-cli');
 const whisper = which('whisper-cli');

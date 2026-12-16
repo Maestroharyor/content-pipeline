@@ -1,6 +1,6 @@
 # Best practices: official specs, then heuristics
 
-Last checked 2026-11-04. Re-check the official pages at the start of each thumbnail (Step 1) and update this file when
+Last checked 2026-12-04. Re-check the official pages at the start of each thumbnail (Step 1) and update this file when
 they change.
 
 ## Official (YouTube Help)
@@ -14,6 +14,7 @@ they change.
     (usually 1920-2560 wide) is well above the 1280 most screens show.
 - **[Test & compare thumbnails](https://support.google.com/youtube/answer/13861714)**:
   - Up to **3 thumbnails** per video, tested after publishing.
+  - If any test thumbnail is under 720p, all of them are downscaled to 480p (our PNGs are 1280+ wide, so fine).
   - The winner is chosen by **watch time share**, not CTR: a clickbait thumbnail that loses viewers early loses the test.
   - Not available for made-for-kids, mature-audience or private videos.
   - Pipeline: offer a trio (the pick plus two real alternates).

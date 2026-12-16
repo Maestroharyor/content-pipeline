@@ -144,7 +144,7 @@ function bdLaptops(p, d) {
       <div class="scr"><b>${l.name}</b></div><div class="base"></div></div>
     <div class="bd-tag" id="${p}tg${i + 1}" style="left:${xs[i] + 20}px;top:${h + 24}px;width:${w - 40}px"><span>${l.tag}</span><small>${l.small || ''}</small></div>`).join('');
   const eq = d.eq ? `<div class="bd-eq${d.eqText ? ' txt' : ''}" id="${p}eq" style="left:${w}px;top:70px;width:${BD.W - 2 * w}px">${d.eqText || '='}<i class="x" id="${p}x1"></i></div>` : '';
-  return laps + eq;
+  return laps + eq + ((d.chips || []).length ? bdChips(p, Object.assign({}, d, { chipRow: true }), 382 + BD.gap) : '');
 }
 /* ---------- part 2 (projects/what-makes-laptop-faster-2): three more modes on the same board family ----------
    bottle: his water-bottle analogy, drawn. Two bottles upside down over two bowls: the body is the RAM (how much water),
@@ -189,8 +189,10 @@ function btHtml(p, d) {
   return `<div class="bt" style="position:absolute;left:0;top:0;width:${BTL.W}px;height:${BTL.H}px">${svgs}
     ${d.parts ? btParts(p, d) : lbl('ram', 230, 'RAM', '--teal') + lbl('cpu', BTL.sh + 2, 'CPU', '--blue')}
     ${d.eq ? `<b class="bt-eq" id="${p}eq" style="top:${BTL.bowlY + 92}px">${d.eq}</b>` : ''}
-    ${d.pill ? `<span class="bd-part2" id="${p}pill" style="left:0;top:40px">${d.pill.text}</span>` : ''}
-    ${(d.wait || []).map((a, j) => `<span class="bd-app" id="${p}wt${j}" style="left:${BTL.W - 70}px;top:${110 + j * 104}px"><img src="${a.src}" alt=""></span>`).join('')}
+    ${d.pill ? `<span class="bd-part2" id="${p}pill" style="left:${d.solo ? 18 : 0}px;top:40px">${d.pill.text}</span>` : ''}
+    ${(d.wait || []).map((a, j) => a.text ? `<span class="bt-wtx" id="${p}wt${j}" style="left:${BTL.W - 236}px;top:${76 + j * 104}px">${a.icon ? p4Ic(a.icon) : ''}${a.text}</span>`
+      : `<span class="bd-app" id="${p}wt${j}" style="left:${BTL.W - 70}px;top:${110 + j * 104}px"><img src="${a.src}" alt=""></span>`).join('')}
+    ${d.strike ? `<div class="bd-chip rc-st" id="${p}x1" style="left:${BTL.W - 250}px;top:${BTL.bowlY + 10}px;width:250px;height:96px;justify-content:center;font-size:36px"><span>${d.strike.text}</span><i class="rc-line" id="${p}x1l"></i></div>` : ''}
     ${(d.wait || []).length ? `<span class="bd-qm" id="${p}wq" style="left:${BTL.W - 160}px;top:${110 + d.wait.length * 104}px">?</span>` : ''}</div>`;
 }
 // part 5: the body drawn as a memory stick (chips + gold pins behind the water), the mouth as a processor
@@ -201,8 +203,8 @@ function btDimm(p, cx, top, bw) {
 }
 function btParts(p, d) {
   const cx = BTL.W / 2, top = BTL.bot - BTL.bodyH[1], bw = BTL.bodyW[1];
-  const part = (k, y, to, acc) => { const q = d.parts[k]; return `<div class="bt-part" id="${p}lb${k}" style="top:${y - 34}px;--acc:var(${acc})">
-    <div class="rw" style="width:${to}px"><b>${q.text}</b><i class="ld"></i></div><small>${q.small || ''}</small></div>`; };
+  const part = (k, y, to, acc) => { const q = d.parts[k]; return `<div class="bt-part" id="${p}lb${k}" style="left:18px;top:${y - 34}px;--acc:var(${acc})">
+    <div class="rw" style="width:${to - 18}px"><b>${q.text}</b><i class="ld"></i></div><small>${q.small || ''}</small></div>`; };
   const pins = Array.from({ length: 4 }, (_, j) => `<i style="top:${10 + j * 14}px"></i>`).join('');
   return part('ram', (top + BTL.bot) / 2, cx - bw / 2 - 6, '--teal') + part('cpu', (BTL.sh + BTL.neck) / 2, cx - 62, '--blue') +
     `<div class="bt-chip" id="${p}chip" style="left:${cx - 54}px;top:${(BTL.sh + BTL.neck) / 2 - 38}px"><span class="pl">${pins}</span><span class="pr">${pins}</span><b>CPU</b></div>`;
@@ -247,6 +249,13 @@ function btFrame(B, c, p, d) {
       st(p + 'wt' + j, { opacity: String(cl(q * 3, 0, 1)), transform: `translateY(${(bob + (1 - eo4(q)) * 40).toFixed(1)}px)` });
     });
     pp(p + 'wq', seg(t, w.s + .5, w.s + .5 + BEAT.pop), .4);
+  }
+  if (on.spill) { const sp = B.at(on.spill, .5, .6, 'pop'); (d.bottles || [{}]).forEach((_, i) => { cls(p + 'bl' + i, 'bad', t >= sp.s); }); }
+  if (d.strike) {
+    const x = B.at(d.strike.on || 'x1', .8, .9, 'pop');
+    up(p + 'x1', seg(t, x.s - .5, x.s - .1), 16);
+    st(p + 'x1l', { transform: 'scaleX(' + eo(seg(t, x.s, x.s + .35)).toFixed(4) + ')' });
+    dim(p + 'x1', seg(t, x.s + .5, x.s + .9), .55);
   }
 }
 const BDDR = { W: 880, rowH: 170, rowStep: 200, dimW: 300 };
@@ -464,22 +473,25 @@ function arHtml(p, d) {
   const rows = (d.chips || []).map((ch, i) => `<div class="ar-row" id="${p}k${i + 1}" style="top:${i * BAR_.step}px;height:${BAR_.rowH}px">
       <div class="ltile ar-logo"><img src="${ch.logo}" alt=""></div>
       <div class="ar-nm">${ch.name}<small>${ch.small || ''}</small></div><div class="ar-die">${arDie(ch.die)}</div></div>`).join('');
-  const neq = (d.chips || []).slice(1).map((_, i) => `<span class="ar-neq" id="${p}nq${i}" style="top:${(i + 1) * BAR_.step - (BAR_.step - BAR_.rowH) / 2 - 36}px">≠</span>`).join('');
+  const neq = (d.chips || []).slice(1).map((_, i) => `<span class="ar-neq${d.neq ? ' eq' : ''}" id="${p}nq${i}" style="top:${(i + 1) * BAR_.step - (BAR_.step - BAR_.rowH) / 2 - 36}px">${d.neq || '≠'}</span>`).join('');
   return rows + neq;
 }
 function arFrame(B, c, p, d) {
-  (d.chips || []).forEach((_, i) => up(p + 'k' + (i + 1), B.p('k' + (i + 1), .1 + i * .2, .22 + i * .2, 'enter'), 30));
+  const R = (d.chips || []).map((_, i) => B.at('k' + (i + 1), .1 + i * .2, .22 + i * .2, 'enter'));
+  R.forEach((r, i) => { up(p + 'k' + (i + 1), r.p, 30); if (d.chips[i].hi) cls(p + 'k' + (i + 1), 'hi', c.local >= r.s + .3); });
   const x = B.at('x1', .8, .9, 'pop');
-  (d.chips || []).slice(1).forEach((_, i) => pp(p + 'nq' + i, seg(c.local, x.s + i * .12, x.e + i * .12), .3));
+  (d.chips || []).slice(1).forEach((_, i) => { const s = Math.max(x.s + i * .12, d.neq ? R[i + 1].s + .35 : -9); pp(p + 'nq' + i, seg(c.local, s, s + BEAT.pop), .3); });
 }
 const BRC = { W: 880, rowY: 150, rowStep: 100, rowH: 86 };
+const rcRowY = d => d.rowY != null ? d.rowY : (d.struck || []).length ? BRC.rowY : 0;
 function rcHtml(p, d) {
   const sx = (d.struck || []).map((s, i) => `<div class="bd-chip rc-st" id="${p}x${i + 1}" style="left:${i * 450}px;top:0;width:430px;height:104px;justify-content:center">
       <span>${s}</span><i class="rc-line" id="${p}xl${i + 1}"></i></div>`).join('');
-  const rows = (d.terms || []).map((tm, i) => `<div class="rc-row" id="${p}t${i + 1}" style="top:${BRC.rowY + i * BRC.rowStep}px;height:${BRC.rowH}px;--acc:var(${tm.c || '--blue'})">
+  const rows = (d.terms || []).map((tm, i) => `<div class="rc-row" id="${p}t${i + 1}" style="top:${rcRowY(d) + i * BRC.rowStep}px;height:${BRC.rowH}px;--acc:var(${tm.c || '--blue'})">
       <span class="ck">${bdUse('check')}</span><b>${tm.text}</b><small>${tm.small || ''}</small></div>
-    <div class="rc-flash" id="${p}fl${i}" style="--acc:var(${tm.c || '--blue'})">${tm.text}</div>`).join('');
-  return sx + rows;
+    <div class="rc-flash" id="${p}fl${i}" style="--acc:var(${tm.c || '--blue'});font-size:${Math.min(120, Math.floor(780 / (tm.text.length * .56)))}px">${tm.text}</div>`).join('');
+  const y0 = rcRowY(d) + (d.terms || []).length * BRC.rowStep - (BRC.rowStep - BRC.rowH) + BD.gap;
+  return sx + rows + (d.tag ? bdChips(p, { chips: [Object.assign({ beat: 'k1' }, d.tag)], chipRow: true, accent: d.accent }, y0) : '');
 }
 function rcFrame(B, c, p, d) {
   const t = c.local;
@@ -493,10 +505,11 @@ function rcFrame(B, c, p, d) {
   (d.terms || []).forEach((_, i) => {
     const r = B.at('t' + (i + 1), .4 + i * .1, .5 + i * .1, 'pop'), s = r.s;
     const big = seg(t, s, s + .22), fly = eio(seg(t, s + .3, s + .75));
-    const y = lerp(300, BRC.rowY + i * BRC.rowStep + BRC.rowH / 2, fly), sc = lerp(1, .38, fly) * (.7 + .3 * bk(big));
+    const y = lerp(300, rcRowY(d) + i * BRC.rowStep + BRC.rowH / 2, fly), sc = lerp(1, .38, fly) * (.7 + .3 * bk(big));
     st(p + 'fl' + i, { opacity: String((cl(big * 3, 0, 1) * (1 - seg(fly, .85, 1))).toFixed(3)), transform: `translate(-50%,-50%) translateY(${y.toFixed(1)}px) scale(${sc.toFixed(4)})` });
     st(p + 't' + (i + 1), { opacity: String(seg(fly, .7, 1).toFixed(3)) });
   });
+  if (d.tag) up(p + 'k1', B.p('k1', .9, .95, 'enter'), 20);
 }
 /* board mode, part 3: a cache block on the CPU's edge with quick hits, the long RAM trip greyed, a fan by the CPU */
 function bdP3Html(p, d) {
@@ -798,11 +811,209 @@ function chFrame(B, c, p, d) {
   pp(p + 'zap', seg(t, e2.s + 1, e2.s + 1.3), .6);
   const zp = el(p + 'zap'); if (zp && t > e2.s + 1.3) zp.style.transform = 'rotate(' + (8 * Math.sin((t - e2.s) * 7)).toFixed(2) + 'deg)';
 }
+/* ---------- part 6 (projects/what-makes-laptop-faster-6): Apple Silicon, two more modes ----------
+   soc: the Apple package. A header (Apple tile + "System on a chip" on `soc`, an "ARM-based" pill on `arm`) over four
+     tiles that light as named (t1..t4: data.tiles [{name, small, c, icon}]); from k2 gold traces in the gaps between
+     the tiles carry pulses. data.chips under it in one row (k1, k2).
+   pools: CPU and GPU over memory. data.stage:
+     'unify' (default): each chip over its own pool; a bubble from the CPU (bb, second line on fe) while its arrow
+       draws (fe), the GPU's on gp, a "separate" pill on sep; on sh the pools slide into one Unified memory block.
+     'copy': opens on the unified pose. A data block rides a straight arrow from the CPU into the pool on d1, the GPU
+       asks on g1, a dashed copy to another pool is drawn and struck on x1, the GPU's own straight arrow reaches the
+       same block on acc.
+     'bench': opens on the unified pose; on w the pool becomes part 4's workbench (data.tag = the analogy tag), the
+       Neural Engine joins on ne. Chips under it: data.chips (beats from chip.beat or k1, k2). */
+/* soc, part 6 preview 2 ("use something that actually depicts apple silicon architecture"): data.mem {text, small} puts the
+   unified memory on the package beside a narrower die (as on M-series chips: LPDDR packages next to the SoC die);
+   data.os {text, small} adds the software layer under the package on `os`, joined to it by gold links that pulse from
+   `trace`; data.pre: the package is already built (header, tiles, links lit) when the slide opens. */
+const BSOC = { W: 880, pkgH: 580, osH: 104 };
+// with memory on the package the tiles are shorter, so the package, the macOS layer and the chips clear the caption band
+const socTh = d => d.mem ? 170 : 200, socPkgH = d => 120 + 2 * socTh(d) + 20 + 40;
+const socOsY = d => socPkgH(d) + BD.gap;
+const socChipY = d => socPkgH(d) + BD.gap + (d.os ? BSOC.osH + BD.gap : 0);
+function socHtml(p, d) {
+  const T = d.tiles || [], M = !!d.mem, tw = M ? 265 : 390, x2 = M ? 325 : 450, die = M ? 590 : 840, th = socTh(d), y2 = 120 + th + 20, my = 120 + th + 7;
+  const pos = [[40, 120], [x2, 120], [40, y2], [x2, y2]];
+  const tiles = T.map((tl, i) => `<div class="soc-tile${M ? ' sm' : ''}" id="${p}t${i + 1}" style="left:${pos[i][0]}px;top:${pos[i][1]}px;width:${tw}px;height:${th}px;--acc:var(${tl.c || '--blue'})">
+      <span class="ic">${tl.icon && P4_ICON[tl.icon] ? p4Ic(tl.icon) : bdUse(tl.icon || 'grid')}</span><b>${tl.name}</b><small>${tl.small || ''}</small></div>`).join('');
+  const lines = `<i class="soc-ln v" id="${p}lnv" style="left:${x2 - 13}px;top:120px;height:${2 * th + 20}px"></i><i class="soc-ln h" id="${p}lnh" style="left:40px;top:${my}px;width:${die - 40}px"></i>` +
+    (M ? `<i class="soc-ln h" id="${p}lnm" style="left:${die}px;top:${my}px;width:40px"></i>` : '');
+  const mem = M ? `<div class="soc-mem" id="${p}mem" style="left:630px;top:120px;width:210px;height:${2 * th + 20}px"><b>${d.mem.text || 'Unified memory'}</b>
+      <i class="dram" style="top:96px"></i><i class="dram" style="top:190px"></i><small>${d.mem.small || 'On the package'}</small></div>` : '';
+  const os = d.os ? `<div class="soc-os" id="${p}os" style="left:0;top:${socOsY(d)}px;width:${BSOC.W}px;height:${BSOC.osH}px">
+      <span class="ic">${bdUse('gear')}</span><b>${d.os.text || 'macOS'}</b><small>${d.os.small || ''}</small></div>
+      ${[220, 440, 660].map((x, i) => `<i class="soc-link" id="${p}lk${i}" style="left:${x - 4}px;top:${socPkgH(d)}px;height:${BD.gap}px"></i><i class="bd-pulse" id="${p}lp${i}"></i>`).join('')}` : '';
+  const pulses = Array.from({ length: 6 }, (_, i) => `<i class="bd-pulse" id="${p}sp${i}"></i>`).join('');
+  const head = `<div class="ltile soc-logo"><img src="${d.logo || logo('apple', true)}" alt=""></div>
+    <div class="soc-hd" id="${p}soc">${d.socText || 'System on a chip'}<small>${d.socSmall || 'SoC'}</small></div>
+    <span class="soc-arm" id="${p}arm">${d.armText || 'ARM-based'}</span>`;
+  return `<div class="soc-pkg" id="${p}pkg" style="left:0;top:0;width:${BSOC.W}px;height:${socPkgH(d)}px">${head}${lines}${tiles}${mem}${pulses}</div>${os}` +
+    bdChips(p, Object.assign({}, d, { chipRow: true }), socChipY(d));
+}
+function socFrame(B, c, p, d) {
+  const t = c.local;
+  const P = !!d.pre;
+  up(p + 'pkg', B.p('board', .02, .1, 'enter', { focal: false }), 30);
+  pp(p + 'soc', P ? 1 : B.p('soc', .2, .3, 'pop'), .7);
+  pp(p + 'arm', P ? 1 : B.p('arm', .3, .4, 'pop'), .5);
+  if (d.mem) st(p + 'mem', { opacity: '1' });
+  if (d.os) {
+    // the links wait for the macOS layer they join to the chip
+    const o = B.at('os', .3, .4, 'enter'), tr0 = B.at('trace', .5, .6, 'enter'), tr = { s: Math.max(tr0.s, o.s + .4) };
+    up(p + 'os', o.p, 24);
+    [0, 1, 2].forEach(i => {
+      cls(p + 'lk' + i, 'lit', t >= tr.s + i * .1);
+      const id = p + 'lp' + i, x = [220, 440, 660][i];
+      if (t < tr.s) { st(id, { opacity: '0' }); return; }
+      // pulses both ways between the software and the chip: down on even links, up on the middle one
+      const q = (((t - tr.s) / 1.2 - i / 3) % 1 + 1) % 1, k = i === 1 ? 1 - q : q;
+      st(id, { opacity: String((Math.min(1, seg(t, tr.s, tr.s + .3)) * (1 - seg(q, .85, 1))).toFixed(3)), left: x + 'px', top: lerp(socPkgH(d) - 10, socPkgH(d) + BD.gap + 10, k).toFixed(1) + 'px' });
+    });
+  }
+  (d.tiles || []).forEach((_, i) => {
+    const r = P ? { s: -9, p: 1 } : B.at('t' + (i + 1), .4 + i * .1, .5 + i * .1, 'pop');
+    cls(p + 't' + (i + 1), 'lit', t >= r.s);
+    st(p + 't' + (i + 1), { transform: 'scale(' + (1 + .06 * Math.sin(Math.PI * cl(r.p, 0, 1))).toFixed(4) + ')' });
+  });
+  const k2 = P ? { s: -9 } : B.at('k2', .85, .95, 'enter');
+  ['lnv', 'lnh', 'lnm'].forEach(k => cls(p + k, 'lit', t >= k2.s));
+  // pulses out from the centre of the die along the gaps, so every part is fed from the same place
+  // the gaps follow the die's own width: with memory on the package, the right-hand run carries on into it
+  const cx = d.mem ? 315 : 440, rx = d.mem ? 650 : 830, cy = 120 + socTh(d) + 10, by = 120 + 2 * socTh(d) + 10;
+  const route = [[[cx, cy], [cx, 130]], [[cx, cy], [cx, by]], [[cx, cy], [50, cy]], [[cx, cy], [rx, cy]], [[cx, cy], [cx, 130]], [[cx, cy], [rx, cy]]];
+  route.forEach((r, i) => {
+    const id = p + 'sp' + i;
+    if (t < k2.s) { st(id, { opacity: '0' }); return; }
+    const q = (((t - k2.s) / 1.6 - i / 6) % 1 + 1) % 1, xy = bdAlong(r, q);
+    st(id, { opacity: String((Math.min(1, seg(t, k2.s, k2.s + .3)) * (1 - seg(q, .85, 1))).toFixed(3)), left: xy[0].toFixed(1) + 'px', top: xy[1].toFixed(1) + 'px' });
+  });
+  (d.chips || []).forEach((ch, i) => { const n = ch.beat || 'k' + (i + 1); up(p + n, B.p(n, .1 + i * .7, .2 + i * .7, 'enter'), 20); });
+}
+const BPL = { W: 880, chipY: 0, chipH: 150, poolY: 330, poolH: 280, cx: [150, 730, 440] };
+const plStage = d => d.stage || 'unify';
+function plHtml(p, d) {
+  const S = plStage(d);
+  const chip = (id, x, name, c) => `<div class="pl-chip" id="${p}${id}" style="left:${x}px;top:0;width:260px;height:${BPL.chipH}px;--acc:var(${c})"><div class="die">${name}</div></div>`;
+  // two-way: data is read from memory and written back, so each arrow carries a head at both ends
+  const arrow = (id, cx) => `<div class="p4-arw v bi" id="${p}${id}" style="left:${cx - 12}px;top:${BPL.chipH + 8}px;height:${BPL.poolY - BPL.chipH - 14}px"><i class="sh"></i><i class="hd"></i><i class="hd2" id="${p}${id}h2"></i></div>`;
+  const cells = n => Array.from({ length: n }, (_, j) => `<i style="left:${24 + j * 54}px"></i>`).join('');
+  const pools = `<div class="pl-pool" id="${p}pl0" style="left:20px;top:${BPL.poolY}px;width:260px;height:${BPL.poolH}px;--acc:var(--teal)">
+      <span class="ttl t0" id="${p}pt0">CPU memory</span><span class="ttl t1" id="${p}pt1">${d.poolText || 'Unified memory'}</span>
+      <span class="ttl t2" id="${p}pt2">${d.benchText || 'Shared workspace'}</span><div class="cells">${cells(14)}</div><i class="top"></i></div>
+    <div class="pl-pool" id="${p}pl1" style="left:600px;top:${BPL.poolY}px;width:260px;height:${BPL.poolH}px;--acc:var(--violet)">
+      <span class="ttl t0">GPU memory</span><div class="cells">${cells(4)}</div></div>`;
+  let h = chip('pc', 20, 'CPU', '--blue') + chip('pg', 600, 'GPU', '--violet') + pools + arrow('ac', BPL.cx[0]) + arrow('ag', BPL.cx[1]);
+  // data icons riding the arrows: two per arrow, one on its way down while the other comes back up
+  h += Array.from({ length: 6 }, (_, i) => `<span class="pl-dt" id="${p}pp${i}">${p4Ic('file')}</span>`).join('');
+  if (S === 'unify') {
+    const bb = d.bubble || {};
+    h += `<div class="pl-bub" id="${p}bb" style="left:296px;top:12px;width:290px"><span>${bb.a || 'I need this data.'}</span><span class="l2" id="${p}fe">${bb.b || 'Fetch me this data.'}</span></div>
+      <span class="pl-sep" id="${p}sep" style="left:300px;top:${BPL.poolY + 66}px;width:280px">${d.sepText || 'Separate pools'}</span>`;
+  }
+  if (S === 'copy') {
+    h += `<style>#${p}pl0 .cells{opacity:0} #${p}pl0 .ttl{top:auto;bottom:20px}</style><div class="p4-arw h pl-dg" id="${p}dc"><i class="sh"></i><i class="hd"></i></div><div class="p4-arw h pl-dg" id="${p}dg"><i class="sh"></i><i class="hd"></i></div>
+      <div class="pl-blk" id="${p}blk">${p4Ic('file')}<b>${d.dataText || 'Data'}</b></div>
+      <div class="pl-blk ghost" id="${p}gh">${p4Ic('file')}<b>${d.copyText || 'Copy'}</b></div>
+      <div class="pl-cp" id="${p}cp"><i class="ln"></i><i class="hd"></i></div>
+      <span class="pl-cpl" id="${p}cpl">${d.copyLabel || 'A second copy'}</span>
+      <i class="pl-x" id="${p}x1"></i><span class="bd-qm pl-q" id="${p}g1">?</span>`;
+  }
+  if (S === 'bench') {
+    h += chip('pn', 310, 'Neural Engine', '--green') + arrow('an', BPL.cx[2]) +
+      `<span class="pl-tag" id="${p}tag">${d.tag || 'Workbench = RAM'}</span>`;
+  }
+  return h + bdChips(p, Object.assign({}, d, { chipRow: true }), BPL.poolY + BPL.poolH + BD.gap);
+}
+/* the icons on one arrow from s0: a triangle wave down and back up, the pair half a cycle apart */
+function plRide(p, i0, cx, s0, t, on) {
+  [0, 1].forEach(j => {
+    const id = p + 'pp' + (i0 + j);
+    if (!on || t < s0) { st(id, { opacity: '0' }); return; }
+    const q = (((t - s0) / 2.6 + j * .5) % 1 + 1) % 1, y = q < .5 ? q * 2 : 2 - q * 2;
+    const edge = Math.min(1, seg(t, s0 + j * .4, s0 + j * .4 + .3));
+    st(id, { opacity: String(edge.toFixed(3)), left: cx + 'px', top: lerp(BPL.chipH + 34, BPL.poolY - 34, eio(y)).toFixed(1) + 'px' });
+    cls(id, 'up', q >= .5);
+  });
+}
+/* a straight arrow from a to b: a p4-arw.h laid along the segment, drawn to fraction k */
+function plDiag(id, a, b, k) {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+  st(id, { left: a[0].toFixed(1) + 'px', top: a[1].toFixed(1) + 'px', width: L.toFixed(1) + 'px', opacity: String(cl(k * 4, 0, 1)),
+    transform: 'rotate(' + ang.toFixed(2) + 'deg)', transformOrigin: '0 50%' });
+  p4K(id, k);
+}
+function plFrame(B, c, p, d) {
+  const t = c.local, S = plStage(d), pre = S !== 'unify';
+  const arw = (id, k) => { st(p + id, { opacity: String(cl(k * 4, 0, 1)) }); p4K(p + id, k); st(p + id + 'h2', { opacity: String(seg(k, .8, 1).toFixed(3)) }); };
+  // chips and pools: in at the start (unify), or already there (copy, bench continue the unified pose)
+  ['pc', 'pg'].forEach((k, i) => up(p + k, pre ? 1 : seg(t, .05 + i * .15, .45 + i * .15), 30));
+  const sh = pre ? { s: -9, p: 1 } : B.at('sh', .7, .8, 'enter');
+  const m = pre ? 1 : eio(seg(t, sh.s, sh.s + .9));
+  up(p + 'pl0', pre ? 1 : seg(t, .25, .65), 24);
+  const pw = lerp(260, 840, m);
+  st(p + 'pl0', { width: pw.toFixed(1) + 'px' });
+  // the cells stay centred in the pool as it widens (14 cells span 742 px from a 24 px margin)
+  const ce = el(p + 'pl0') && el(p + 'pl0').querySelector('.cells'); if (ce) ce.style.left = Math.max(0, (pw - 790) / 2).toFixed(1) + 'px';
+  st(p + 'pl1', { opacity: String((pre ? 0 : cl(seg(t, .4, .8) * 1, 0, 1) * (1 - seg(m, .55, .95))).toFixed(3)), left: lerp(600, 520, m).toFixed(1) + 'px' });
+  st(p + 'pt0', { opacity: String((1 - seg(m, 0, .4)).toFixed(3)) });
+  const wb = S === 'bench' ? B.at('w', .2, .3, 'pop') : { s: 1e9, p: 0 };
+  st(p + 'pt1', { opacity: String((seg(m, .5, 1) * (1 - seg(t, wb.s, wb.s + .3))).toFixed(3)) });
+  st(p + 'pt2', { opacity: String(seg(t, wb.s + .15, wb.s + .45).toFixed(3)) });
+  cls(p + 'pl0', 'bench', t >= wb.s);
+  if (S === 'bench') { st(p + 'pl0', { transform: 'scale(' + (1 + .04 * Math.sin(Math.PI * cl(wb.p, 0, 1))).toFixed(4) + ')' }); pp(p + 'tag', seg(t, wb.s + .35, wb.s + .65), .5); }
+  // the two straight arrows down into memory
+  const fe = pre ? { s: -9 } : B.at('fe', .3, .4, 'enter'), gp = pre ? { s: -9 } : B.at('gp', .45, .55, 'enter');
+  arw('ac', eo(seg(t, fe.s, fe.s + .45))); arw('ag', eo(seg(t, gp.s, gp.s + .45)));
+  cls(p + 'pg', 'on', !pre && t >= gp.s && t < sh.s + .6);
+  // data rides every drawn arrow, down into memory and back up (not in 'copy': the block is the story there)
+  plRide(p, 0, BPL.cx[0], pre ? 0 : fe.s + .45, t, S !== 'copy');
+  plRide(p, 2, BPL.cx[1], pre ? .2 : gp.s + .45, t, S !== 'copy');
+  if (S === 'unify') {
+    const bb = B.at('bb', .2, .3, 'pop');
+    pp(p + 'bb', bb.p * (1 - seg(t, sh.s, sh.s + .3)), .6);
+    up(p + 'fe', seg(t, fe.s - .1, fe.s + .25), 8);
+    const sp = B.at('sep', .6, .7, 'pop');
+    pp(p + 'sep', sp.p * (1 - seg(t, sh.s, sh.s + .3)), .5);
+    cls(p + 'pl0', 'sep', t >= sp.s && t < sh.s); cls(p + 'pl1', 'sep', t >= sp.s && t < sh.s);
+  }
+  if (S === 'copy') {
+    const blkC = [440, BPL.poolY + 130], d1 = B.at('d1', .1, .2, 'enter');
+    // the CPU's arrow straight to the block, the block riding it in
+    const A = [BPL.cx[0] + 30, BPL.chipH + 6], Bt = [blkC[0] - 60, blkC[1] - 50];
+    const kd = eo(seg(t, d1.s, d1.s + .45)); plDiag(p + 'dc', A, Bt, kd);
+    const mv = eio(seg(t, d1.s + .3, d1.s + .9));
+    st(p + 'blk', { opacity: String(cl(mv * 4, 0, 1)), left: lerp(A[0], blkC[0], mv).toFixed(1) + 'px', top: lerp(A[1] + 40, blkC[1], mv).toFixed(1) + 'px' });
+    dim(p + 'ac', seg(t, d1.s, d1.s + .3), .25); dim(p + 'ag', seg(t, d1.s, d1.s + .3), .25);
+    const g1 = B.at('g1', .3, .4, 'pop'); cls(p + 'pg', 'on', t >= g1.s);
+    const acc = B.at('acc', .8, .9, 'enter');
+    pp(p + 'g1', g1.p * (1 - seg(t, acc.s, acc.s + .3)), .4);
+    // the copy that never has to happen: drawn dashed to a second pool, then struck
+    const x1 = B.at('x1', .55, .65, 'pop');
+    const cpk = eo(seg(t, x1.s - .5, x1.s - .05));
+    st(p + 'cp', { opacity: String(cl(cpk * 4, 0, 1)) }); p4K(p + 'cp', cpk);
+    up(p + 'gh', seg(t, x1.s - .25, x1.s + .05), 10); up(p + 'cpl', seg(t, x1.s - .4, x1.s - .05), 10);
+    st(p + 'x1', { opacity: String(cl(x1.p * 3, 0, 1)), transform: 'rotate(-4deg) scaleX(' + eo(x1.p).toFixed(4) + ')' });
+    ['cp', 'gh', 'cpl', 'x1'].forEach(k => dim(p + k, seg(t, x1.s + .5, x1.s + .9), .3));
+    const G = [BPL.cx[1] - 30, BPL.chipH + 6], Gt = [blkC[0] + 60, blkC[1] - 50];
+    plDiag(p + 'dg', G, Gt, eo(seg(t, acc.s, acc.s + .45)));
+    cls(p + 'blk', 'both', t >= acc.s + .4);
+  }
+  if (S === 'bench') {
+    const ne = B.at('ne', .4, .5, 'enter');
+    up(p + 'pn', ne.p, 30); arw('an', eo(seg(t, ne.s + .3, ne.s + .75)));
+    plRide(p, 4, BPL.cx[2], ne.s + .75, t, true);
+  }
+  (d.chips || []).forEach((ch, i) => {
+    const n = ch.beat || 'k' + (i + 1), r = ch.after ? B.at(ch.after, .8, .9, 'enter') : null;
+    up(p + n, r ? seg(t, r.s + (ch.delay || .5), r.s + (ch.delay || .5) + .4) : B.p(n, .6 + i * .15, .72 + i * .15, 'enter'), 20);
+  });
+}
 const P3_MODES = { clock: [ckHtml, ckFrame], ipc: [ipHtml, ipFrame], cores: [coHtml, coFrame], arch: [arHtml, arFrame], recap: [rcHtml, rcFrame],
-  drives: [drHtml, drFrame], speeds: [spHtml, spFrame], swap: [swHtml, swFrame], chain: [chHtml, chFrame] };
+  drives: [drHtml, drFrame], speeds: [spHtml, spFrame], swap: [swHtml, swFrame], chain: [chHtml, chFrame], soc: [socHtml, socFrame], pools: [plHtml, plFrame] };
 /* laptops: 270 + 24 + 88; board: the board + gap + chips/cases */
 function bdHeight(d) {
-  if (d.mode === 'laptops') return 382 + ((d.cast || []).length ? 260 : 0);
+  if (d.mode === 'laptops') return 382 + ((d.cast || []).length ? 260 : 0) + ((d.chips || []).length ? BD.gap + BD.chipH : 0);
   if (d.mode === 'bottle') return BTL.H;
   if (d.mode === 'ddr') return (d.rows || []).length * BDDR.rowStep + 40 + BD.chipH;
   if (d.mode === 'dual') return (d.panels || []).length * BDU.step + (d.tag ? 110 : 0);
@@ -814,7 +1025,9 @@ function bdHeight(d) {
   if (d.mode === 'speeds') return spHeight(d);
   if (d.mode === 'swap') return d.lanes ? d.lanes.length * BSL.step - (BSL.step - BSL.h) + ((d.cast || []).length ? 260 : 0) : BSW.ph + ((d.chips || []).length ? BD.gap + BD.chipH : 0);
   if (d.mode === 'chain') return 2 * BCH.step + BCH.rowH + (d.detour ? BD.gap + BD.chipH : 0);
-  if (d.mode === 'recap') return BRC.rowY + (d.terms || []).length * BRC.rowStep - (BRC.rowStep - BRC.rowH);
+  if (d.mode === 'recap') return rcRowY(d) + (d.terms || []).length * BRC.rowStep - (BRC.rowStep - BRC.rowH) + (d.tag ? BD.gap + BD.chipH : 0);
+  if (d.mode === 'soc') return socChipY(d) - BD.gap + ((d.chips || []).length ? BD.gap + BD.chipH : 0);
+  if (d.mode === 'pools') return BPL.poolY + BPL.poolH + ((d.chips || []).length ? BD.gap + BD.chipH : 0);
   const n = (d.chips || []).length, row = n === 3 || d.chipRow;
   return BD.H + ((d.cases || []).length ? BD.gap + 120 : n ? BD.gap + (row ? BD.chipH : n * BD.chipStep - 16) : 0);
 }
@@ -822,7 +1035,8 @@ defineTemplate('board', {
   check: d => req(d, ['eyebrow', 'h1'], 'board'),
   beats: d => baseBeats(d).concat(['board', 's1', 's2', 's3', 'cpu', 'ram', 'ssd', 'trace', 'ops', 't1', 'ap', 'os', 'lock', 'f1',
     'lap1', 'lap2', 'r0', 'r1', 'r2', 'bar', 'one', 'two', 'lanes', 'wave', 'n', 'heat', 'q', 'die', 'w', 'eight', 'cache', 'pulse', 't2', 't3', 't4', 't5', 'x1', 'x2', 'x3', 'c1', 'c2', 'c3', 'k1', 'k2', 'k3', 'em',
-    'hdd', 'spin', 'arm', 'seek', 'cells', 'race', 'win', 'n1', 'g3', 'g4', 'g5', 'full', 'sw', 'l1', 'w1', 'w2', 'w3', 'e1', 'e2', 'psto'], castBeats(d.cast, d.bubbles)),
+    'hdd', 'spin', 'arm', 'seek', 'cells', 'race', 'win', 'n1', 'g3', 'g4', 'g5', 'full', 'sw', 'l1', 'w1', 'w2', 'w3', 'e1', 'e2', 'psto',
+    'soc', 'um', 'bb', 'fe', 'gp', 'sep', 'sh', 'd1', 'g1', 'acc', 'ne', 'wl', 'k4'], castBeats(d.cast, d.bubbles)),
   html: (d, c) => {
     const p = c.p, H = bdHeight(d);
     let body;
@@ -850,7 +1064,8 @@ defineTemplate('board', {
       up(p + 'lap1', l1.p, 40);
       const l2 = B.at('lap2', .14, .28, 'enter', { focal: false, after: l1, delay: .2 });
       up(p + 'lap2', l2.p, 40);
-      const k = B.at('k1', .3, .4, 'pop');
+      const k = B.at(d.tagsOn || 'k1', .3, .4, 'pop');
+      if (d.tagsOn) (d.chips || []).forEach((ch, i) => { const n = ch.beat || 'k' + (i + 1); up(p + n, B.p(n, .5 + i * .12, .62 + i * .12, 'enter'), 20); });
       pp(p + 'tg1', k.p, .6); pp(p + 'tg2', seg(t, k.s + .12, k.e + .12), .6);
       pp(p + 'eq', seg(t, k.s + .3, k.e + .3), .4);
       if (d.eq && !d.eqText) {   // an OR between two options is a question, never struck

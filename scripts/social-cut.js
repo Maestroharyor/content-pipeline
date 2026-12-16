@@ -3,7 +3,8 @@
      npm run social-cut -- --project <slug> --plan                     every cut's spans snapped to speech, with lengths (no render)
      npm run social-cut -- --project <slug> --faces                    find the talking-head windows (mean luma) → cuts.json "faces"
      npm run social-cut -- --project <slug> --cut <name|all> [--preview] [--force]
-   Output: renders/social/<cut>/<slug>-<cut>[-preview].mp4 (+ .srt), 1080x1920 at the project's fps, ending on a 4s
+     npm run social-cut -- --project <slug> --cut <name> --timeline        write the cut's deck timeline.json only (then npm run review)
+   Output: renders/social/<cut>/<slug>-<cut>[-preview].mp4 (never an .srt: captions are burned in), 1080x1920 at the project's fps, ending on a 4s
    "watch the full video on YouTube" card with the video's own thumbnail.
 
    cuts.json: { source (the published 16:9 master), deck (the horizontal project whose slides, cue sheet and timeline the
@@ -40,7 +41,8 @@
                 audio (optional: another master with the same splice to take the sound from, e.g. the deck-only master
                 when the reveal master's CTA sting would play under a span with no subscribe bar on screen),
                 cuts: [{name, hook, spans [[from,to]], next? (a parts series: the end card's "Next: …" line),
-                        labels? [[a,b,text,y]] (cut seconds: a chip at stage y, e.g. bridging a jump between spans)}] }
+                        labels? [[a,b,text,y]] (cut seconds: a chip at stage y, e.g. bridging a jump between spans),
+                        deckData? {…} (handed to the deck pass as TIMELINE.cut, for the deck's theme)}] }
    Spans are VO time ("this line .. the next line"), snapped to word edges (renderer/socialcut.js). The master is cut by
    the same spans moved past its spliced intro, so the sting and the end screen never appear in a cut.
 
@@ -57,14 +59,16 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync, spawn } = require('child_process');
 const { projectDir } = require('../renderer/project');
-const { buildCaptions, srt } = require('../renderer/captions');
+const { buildCaptions } = require('../renderer/captions');
 const { parseCueSheet, buildTimeline, slidesFromRows } = require('../renderer/timeline');
 const SC = require('../renderer/socialcut');
 const { run: deliver } = require('../renderer/deliver');
 
 const a = process.argv.slice(2), val = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };
 const CARD = 4;                // the "watch the full video" end card after the last word
-const MAX = 140 - CARD;        // 2:20 is the cap for the whole file, card included
+/* 2:20 is the cap for the whole file, card included; cuts.json cut "max" (seconds) lifts it for one cut the user okayed longer (docker-vs-kubernetes
+   best-of: "you can increase the duration slightly"); past 2:20 it no longer fits X without Premium */
+const maxOf = cut => (cut.max || 140) - CARD;
 // the cut's footage is built at the project's output size: vertical 1080p 1080x1920, 2k 1440x2560
 const OUT = { '1080p': [1080, 1920], '2k': [1440, 2560], '4k': [2160, 3840] };
 let W = 1080, H = 1920;
@@ -75,6 +79,21 @@ const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, '0')}`
 const ffmpeg = args => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: 'inherit' });
 const COLOR = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
 const even = x => 2 * Math.round(x / 2);
+/* Each span's picture and sound must last the same time, or concat starts the next span after the longer of the two and
+   the voice slips a few ms behind the deck at every edit (+0.09 s by the end of an 11-edit cut). The frame count comes
+   from the cumulative cut clock, so the rounding never adds up; the sound is padded or trimmed to that exact length. */
+function spanFrames(laid, fps) {
+  let cum = 0;
+  return laid.map(s => { const a = Math.round(cum * fps); cum += s.to - s.from; const n = Math.round(cum * fps) - a; return { n, d: n / fps }; });
+}
+const spanV = (i, j, fps, n, tag) => `[${i}:v]fps=${fps},setpts=PTS-STARTPTS,trim=end_frame=${n},setpts=PTS-STARTPTS,setsar=1[${tag}${j}]`;
+/* face windows ([a, b, x]) less the stretches an over slide covers ({at, to}): where the cut shows the face and no card */
+function quietWins(faceWins, overs) {
+  let out = faceWins.map(([a, b]) => [a, b]);
+  for (const o of overs || []) out = out.flatMap(([a, b]) => [[a, Math.min(b, o.at)], [Math.max(a, o.to), b]]).filter(([a, b]) => b - a > 0.1);
+  return out;
+}
+const spanA = (i, j, d) => `[${i}:a]asetpts=PTS-STARTPTS,apad,atrim=duration=${d.toFixed(6)},afade=t=in:d=0.04,afade=t=out:st=${(d - 0.04).toFixed(3)}:d=0.04[a${j}]`;
 
 /* where assemble left its file: a --preview draft goes to renders/previews/ (renderer/config.js previewDir), a master to renders/final/ */
 const assembled = (dir, slug, tag) => path.join(dir, 'renders', tag ? 'previews' : 'final', `${slug}${tag}.mp4`);
@@ -83,6 +102,56 @@ function loadSpec(dir) {
   const words = JSON.parse(fs.readFileSync(path.resolve(dir, spec.words), 'utf8')).words;
   return { spec, words, source: path.resolve(dir, spec.source), deck: path.resolve(dir, spec.deck), audio: spec.audio ? path.resolve(dir, spec.audio) : null };
 }
+/* The face behind an over slide, on the 1080x1920 stage: one frame from the middle of its first piece (cut time) is
+   pulled from the picture the cut shows there (cuts.json faceSource on the VO clock, else the master), measured with
+   Vision (scripts/face-box.swift) and mapped through the face window's crop (SC.faceStageBox). null off macOS or when
+   no face is found: the slide then keeps its plain 9:16 over layout. */
+function faceBoxAt(pieces, faceWins, r, spec, dir, frame, work) {
+  if (process.platform !== 'darwin') return null;
+  const t = (pieces[0][0] + pieces[0][1]) / 2, win = faceWins.find(([a, b]) => t >= a && t < b);
+  const onVo = !!spec.faceSource, spans = onVo ? SC.layout(r.vo) : r.laid;
+  const s = spans.find(x => t >= x.at && t < x.at + (x.to - x.from));
+  if (!win || !s) return null;
+  const file = path.resolve(dir, onVo ? spec.faceSource : spec.source), jpg = path.join(work, 'face-box.jpg');
+  ffmpeg(['-ss', (s.from + t - s.at).toFixed(3), '-i', file, '-frames:v', '1', '-vf', 'scale=960:-2', jpg]);
+  const [, x, y, w, h] = execFileSync('swift', [path.join(__dirname, 'face-box.swift'), jpg]).toString().trim().split(',');
+  if (!w) { console.warn('  ⚠ face-box: no face found; the over slide keeps its plain layout'); return null; }
+  return SC.faceStageBox({ x: +x, y: +y, w: +w, h: +h }, probe(file), win[2], frame);
+}
+
+/* An over slide's alpha clip must leave the face clear: frames at 2 fps inside the pieces it shows (clip time), the share
+   of the face box covered by near-opaque pixels (alpha > 90%: cards, rows, text; the soft reading fades stay under
+   that). Over 2% refuses the cut (where-api-keys-live best-of preview 1: "Overlay should never cover my face"). */
+function checkFaceClear(file, box, id, pieces) {
+  const bw = even(box.x1 - box.x0), bh = even(box.y1 - box.y0);
+  const sel = pieces.map(([a, b]) => `between(t,${Math.max(0, a).toFixed(2)},${b.toFixed(2)})`).join('+');
+  const raw = execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-i', file, '-vf',
+    `fps=2,select='${sel}',scale=1080:1920,format=yuva420p,alphaextract,crop=${bw}:${bh}:${Math.max(0, box.x0)}:${Math.max(0, box.y0)}`,
+    '-fps_mode', 'passthrough', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], { maxBuffer: 1 << 30 });
+  const n = bw * bh, frames = Math.floor(raw.length / n);
+  let worst = 0, at = 0;
+  for (let f = 0; f < frames; f++) {
+    let c = 0;
+    for (let i = f * n; i < (f + 1) * n; i++) if (raw[i] > 230) c++;
+    if (c / n > worst) { worst = c / n; at = f; }
+  }
+  if (worst > 0.02) throw new Error(`overFace ${id} covers the face: ${(worst * 100).toFixed(1)}% of the face box (y ${box.y0}-${box.y1}, x ${box.x0}-${box.x1}) under a card at frame ${at} (2 fps). Lower the face band (cuts.json faceY) or trim the slide's over rows.`);
+  console.log(`  face clear: ${id} covers ${(worst * 100).toFixed(1)}% of the face box (y ${box.y0}-${box.y1})`);
+}
+
+/* The files a cut's deck is drawn from (the deck's slides, project.js, the cut project's project.js and every core/ file),
+   newest change time first: the deck pass re-renders when any of them changes, not only when the cut's timeline does
+   (where-api-keys-live best-of preview 3 kept five slides' old 16:9 layout after their portrait data.v was written). */
+function deckSources(deck, dir) {
+  const newest = d => { let m = 0; if (!fs.existsSync(d)) return m;
+    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, f.name);
+      m = Math.max(m, f.isDirectory() ? newest(p) : fs.statSync(p).mtimeMs);
+    } return m; };
+  const mt = f => (fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0);
+  return [newest(path.join(deck, 'slides')), mt(path.join(deck, 'project.js')), mt(path.join(dir, 'project.js')), newest(path.join(__dirname, '..', 'core'))];
+}
+
 function probe(file) {
   const [w, h, dur] = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration', '-of', 'csv=p=0:s=,', file])
     .toString().trim().split(/[\n,]/).filter(Boolean).map(Number);
@@ -102,9 +171,9 @@ function plan(dir) {
   let bad = 0;
   for (const cut of spec.cuts) {
     const r = resolveCut(spec, words, cut);
-    const over = r.length > MAX;
+    const over = r.length > maxOf(cut);
     bad += over;
-    console.log(`\n${cut.name}  ${fmt(r.length)} + ${CARD}s card = ${fmt(r.length + CARD)}  (${r.vo.length - 1} edit${r.vo.length === 2 ? '' : 's'})${over ? `  ⚠ OVER ${MAX}s of content` : ''}`);
+    console.log(`\n${cut.name}  ${fmt(r.length)} + ${CARD}s card = ${fmt(r.length + CARD)}  (${r.vo.length - 1} edit${r.vo.length === 2 ? '' : 's'})${over ? `  ⚠ OVER ${maxOf(cut)}s of content` : ''}`);
     for (const s of r.vo) {
       const txt = words.filter(w => w.e > s.from + 0.05 && w.s < s.to - 0.05).map(w => w.w).join(' ');   // whisper's edges are loose, the span's are measured
       console.log(`  ${fmt(s.from)}-${fmt(s.to)}  ${(s.to - s.from).toFixed(1).padStart(5)}s  ${txt.length > 110 ? txt.slice(0, 50) + ' … ' + txt.slice(-55) : txt}`);
@@ -168,23 +237,25 @@ function paneClip(file, pieces, f, fps, out) {
 function buildSource(deck, source, r, faceWins, out, fps, screen, mute, audio, overs, facePush, faceSrc, frame) {
   const inputs = ['-i', deck], parts = [`[0:v]fps=${fps},setpts=PTS-STARTPTS,scale=${W}:${H},setsar=1[dv]`], m = r.laid.length;
   const nIn = () => inputs.filter(x => x === '-i').length;
+  const fr = spanFrames(r.laid, fps);
   r.laid.forEach((s, j) => {
-    const i = nIn(), d = (s.to - s.from).toFixed(3);
+    const i = nIn(), d = (fr[j].d + 0.1).toFixed(3);
     inputs.push('-ss', String(s.from), '-t', d, '-i', source);
     // the sound from `audio` when cuts.json names one (same master clock, so the same span)
     const ai = audio ? nIn() : i;
     if (audio) inputs.push('-ss', String(s.from), '-t', d, '-vn', '-i', audio);
     // setsar=1: a chunked master (scripts/dual-render.js) can flag its SAR differently per chunk (0:1 vs 4096:4095 on
     // ai-concepts) and concat refuses mismatched inputs; the pixels are square either way
-    parts.push(`[${i}:v]fps=${fps},setpts=PTS-STARTPTS,setsar=1[m${j}]`, `[${ai}:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st=${(d - 0.04).toFixed(3)}:d=0.04[a${j}]`);
+    parts.push(spanV(i, j, fps, fr[j].n, 'm'), spanA(ai, j, fr[j].d));
   });
   /* cuts.json "faceSource": the speaker from the clean A-roll (VO clock, cut by the VO spans) rather than from the
      master, whose face windows can be splits or carry its own cards */
   let faceIn = 'mv';
   if (faceSrc && faceWins.length) {
     const k0 = nIn();
-    r.vo.forEach((s, j) => { inputs.push('-ss', String(s.from), '-t', (s.to - s.from).toFixed(3), '-an', '-i', faceSrc);
-      parts.push(`[${k0 + j}:v]fps=${fps},setpts=PTS-STARTPTS,setsar=1[fa${j}]`); });
+    const ff = spanFrames(r.vo, fps);
+    r.vo.forEach((s, j) => { inputs.push('-ss', String(s.from), '-t', (ff[j].d + 0.1).toFixed(3), '-an', '-i', faceSrc);
+      parts.push(spanV(k0 + j, j, fps, ff[j].n, 'fa')); });
     faceIn = 'fsrc';
   }
   const S = probe(faceSrc || source), cw = even(S.h * 9 / 16), n = faceWins.length;
@@ -260,10 +331,16 @@ function buildSource(deck, source, r, faceWins, out, fps, screen, mute, audio, o
            and rows clear of the face */
         const cwz = Math.min(S.w, even(cw / zoom)), bh = even(H * zoom), by = Math.round((frame.y != null ? frame.y : (H - bh) / 2 * 1080 / W) * W / 1080);
         const push = facePush > 0 ? `scale=w='${W}*(1+${facePush}*t/${len.toFixed(3)})':h=-2:eval=frame:flags=bicubic,crop=${W}:${bh},` : '';
+        /* the band's top and bottom edges feather into the blurred copy (postgres best-of preview 1: "slight gradient
+           covering so there isn't a sharp edge dividing"): a cosine alpha ramp over 16% of the band each side, drawn once
+           and looped */
+        const fe = Math.max(8, Math.round(bh * .16));
         parts.push(`[s${k}]trim=start=${a}:end=${b},setpts=PTS-STARTPTS,split[z${k}a][z${k}b]`,
-          `[z${k}a]crop=${cwz}:ih:${SC.faceCropPx(x, S.w, cwz)}:0,scale=${W}:${bh}:flags=lanczos,${push}setsar=1[z${k}f]`,
+          `[z${k}a]crop=${cwz}:ih:${SC.faceCropPx(x, S.w, cwz)}:0,scale=${W}:${bh}:flags=lanczos,${push}setsar=1,format=yuva420p[z${k}f0]`,
+          `color=c=white:s=${W}x${bh}:r=${fps},format=gray,trim=end_frame=1,geq=lum='255*(0.5-0.5*cos(PI*clip(min(Y,${bh - 1}-Y)/${fe},0,1)))',loop=loop=-1:size=1,trim=duration=${len.toFixed(3)},setpts=N/(${fps}*TB)[z${k}m]`,
+          `[z${k}f0][z${k}m]alphamerge[z${k}f]`,
           `[z${k}b]crop=${cw}:ih:${SC.faceCropPx(x, S.w, cw)}:0,scale=${even(W / 8)}:${even(H / 8)},boxblur=8:2,scale=${W}:${H}:flags=bicubic,eq=brightness=-0.22:saturation=0.75,setsar=1[z${k}g]`,
-          `[z${k}g][z${k}f]overlay=0:${by},` + fades);
+          `[z${k}g][z${k}f]overlay=0:${by}:format=auto,` + fades);
       }
       parts.push(`[${k ? `o${k - 1}` : base}][f${k}]overlay=eof_action=pass:enable='between(t,${a},${b})'${k === n - 1 ? '[vb]' : `[o${k}]`}`);
     });
@@ -278,6 +355,24 @@ function buildSource(deck, source, r, faceWins, out, fps, screen, mute, audio, o
     top = `ox${k}`;
   });
   parts.push(`[${top}]format=yuv420p[v]`);
+  /* a face shot with no card over it plays the clean voice, not the master's sound: the master's effects there belong to
+     slides the cut never shows (where-api-keys-live best-of: "no points being shown but I can hear the sound effects").
+     The master's voice IS faceSource's audio upmixed to stereo (measured 0.0 dB, 3 ms), so the swap is seamless; a
+     50 ms ramp at each edge. Over-face windows keep the master's sound: their cards are on screen. */
+  const bare = faceSrc && !(screen && screen.wins.length) ? quietWins(faceWins, overs) : [];
+  if (bare.length) {
+    const k0 = nIn(), ff = spanFrames(r.vo, fps);
+    r.vo.forEach((s, j) => {
+      inputs.push('-ss', String(s.from), '-t', (ff[j].d + 0.1).toFixed(3), '-vn', '-i', faceSrc);
+      parts.push(`[${k0 + j}:a]aformat=sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS,apad,atrim=duration=${ff[j].d.toFixed(6)},afade=t=in:d=0.04,afade=t=out:st=${(ff[j].d - 0.04).toFixed(3)}:d=0.04[va${j}]`);
+    });
+    const w = bare.map(([a, b]) => `clip(min(t-${a.toFixed(3)},${b.toFixed(3)}-t)/0.05,0,1)`).join('+');
+    parts.push(r.vo.map((_, j) => `[va${j}]`).join('') + `concat=n=${r.vo.length}:v=0:a=1[vau]`,
+      `[${aOut}]aformat=sample_rates=48000:channel_layouts=stereo,volume='1-(${w})':eval=frame[mq]`,
+      `[vau]volume='${w}':eval=frame[vq]`, '[mq][vq]amix=inputs=2:duration=first:normalize=0[dry]');
+    aOut = 'dry';
+    console.log(`  clean voice under ${bare.length} face shot(s) with no card: ${bare.map(([a, b]) => `${a.toFixed(2)}-${b.toFixed(2)}`).join(', ')}`);
+  }
   // cuts.json "mute": silence, for footage held past the last word (the result of an edit landing after the line)
   if (mute && mute.length) { parts.push(`[${aOut}]volume=0:enable='${mute.map(([a, b]) => `between(t,${a},${b})`).join('+')}'[mu]`); aOut = 'mu'; }
   ffmpeg([...inputs, '-filter_complex', parts.join(';'), '-map', '[v]', '-map', `[${aOut}]`,
@@ -345,15 +440,16 @@ function stackSource({ spec, dir, deck, r, fps, work, tag, src, t0, revWins, for
   if (!force && fs.existsSync(src) && fs.existsSync(stampFile) && fs.readFileSync(stampFile, 'utf8') === stamp) return;
   console.log(`stack ${path.basename(work)}: ${r.laid.length} span(s), ${keys.length} framing key(s), opening face ${openEnd ? openEnd.toFixed(2) + 's' : 'none'}`);
   const inputs = [], parts = [];
+  const fr = spanFrames(r.laid, fps);
   r.laid.forEach((s, j) => {
-    const d = (s.to - s.from).toFixed(3);
-    inputs.push('-ss', String(s.from), '-t', d, '-i', source);
-    parts.push(`[${j}:v]fps=${fps},setpts=PTS-STARTPTS,setsar=1[m${j}]`, `[${j}:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st=${(d - 0.04).toFixed(3)}:d=0.04[a${j}]`);
+    inputs.push('-ss', String(s.from), '-t', (fr[j].d + 0.1).toFixed(3), '-i', source);
+    parts.push(spanV(j, j, fps, fr[j].n, 'm'), spanA(j, j, fr[j].d));
   });
   const k0 = r.laid.length;
+  const ff = spanFrames(r.vo, fps);
   r.vo.forEach((s, j) => {
-    inputs.push('-ss', String(s.from), '-t', (s.to - s.from).toFixed(3), '-an', '-i', face);
-    parts.push(`[${k0 + j}:v]fps=${fps},setpts=PTS-STARTPTS,setsar=1[f${j}]`);
+    inputs.push('-ss', String(s.from), '-t', (ff[j].d + 0.1).toFixed(3), '-an', '-i', face);
+    parts.push(spanV(k0 + j, j, fps, ff[j].n, 'f'));
   });
   parts.push(r.laid.map((_, j) => `[m${j}][a${j}]`).join('') + `concat=n=${r.laid.length}:v=1:a=1[mv][ma]`);
   parts.push(r.vo.map((_, j) => `[f${j}]`).join('') + `concat=n=${r.vo.length}:v=1:a=0[fv]`);
@@ -373,7 +469,7 @@ function stackSource({ spec, dir, deck, r, fps, work, tag, src, t0, revWins, for
 
 /* 1. the deck for this cut: the source deck's slide windows and beats rebuilt on the aligned words (its own timeline.json
    was timed on whisper's, which drift up to 0.6s), then cut down and re-timed to the cut by SC.cutTimeline */
-function deckTimeline(deckDir, words, r, cutWords, fps, minKeep) {
+function deckTimeline(deckDir, words, r, cutWords, fps, minKeep, schedule) {
   const rows = parseCueSheet(fs.readFileSync(path.join(deckDir, 'cue-sheet.md'), 'utf8'));
   const own = JSON.parse(fs.readFileSync(path.join(deckDir, 'timeline.json'), 'utf8'));
   const base = buildTimeline({ slides: slidesFromRows(rows), rows, vo: { words, duration: words[words.length - 1].e }, fps, xf: own.xf, motion: own.motion, lead: own.lead });
@@ -381,7 +477,7 @@ function deckTimeline(deckDir, words, r, cutWords, fps, minKeep) {
   base.slides.forEach(e => { const o = own.slides.find(x => x.id === e.id); if (o) for (const k of ['xf', 'motion', 'audio']) if (o[k] != null) e[k] = o[k]; });
   // cuts.json "minKeep": seconds a source slide must keep to stay in a cut; raise it when a part opens on the previous
   // slide's closing line, which otherwise shows that slide for a beat before the part's own first slide
-  return SC.cutTimeline({ tl: base, rows, laid: SC.layout(r.vo), words: cutWords, total: r.length, minKeep });
+  return SC.cutTimeline({ tl: base, rows, laid: SC.layout(r.vo), words: cutWords, total: r.length, minKeep, schedule: schedule || [] });
 }
 const assemble = (slug, extra) => execFileSync('node', [path.join(__dirname, '..', 'renderer', 'assemble.js'), '--project', slug, ...extra], { stdio: 'inherit' });
 const writeJson = (f, o, pretty) => fs.writeFileSync(f, JSON.stringify(o, null, pretty ? 1 : 0) + '\n');
@@ -397,7 +493,7 @@ async function render(dir, cutName, o) {
   srcCrf = Math.min(14, P.crf == null ? 14 : P.crf);
   const fps = P.fps || 30, slug = P.slug || path.basename(dir);   // P.slug: a nested projects/<video>/social is named for its video
   const r = resolveCut(spec, words, cut);
-  if (r.length > MAX) throw new Error(`${cut.name} is ${fmt(r.length)}, over ${MAX}s`);
+  if (r.length > maxOf(cut)) throw new Error(`${cut.name} is ${fmt(r.length)}, over ${maxOf(cut)}s (cuts.json "max" raises it)`);
   const work = path.join(dir, 'renders', 'social', cut.name);
   fs.mkdirSync(work, { recursive: true });
 
@@ -407,12 +503,18 @@ async function render(dir, cutName, o) {
   const Pd = JSON.parse(execFileSync('node', ['-e', `global.window={};require(${JSON.stringify(path.join(deck, 'project.js'))});console.log(JSON.stringify(window.PROJECT))`]).toString());
   /* a deck with one set of windows per look (PROJECT.revealSets, e.g. ai-can-clone-apps) names the master's look in
      cuts.json "revealSet" */
+  /* named views (overlay-box, overlay-fade …) become the plain reveal flags first, as renderer/project.js does for a
+     render: overSlides reads `over`, and a deck authored with views only (networking-one-tap) otherwise lost every over
+     slide, leaving its face windows bare */
+  require('../core/views').normalizeProject(Pd);
   if (!Pd.reveals && Pd.revealSets) Pd.reveals = Pd.revealSets[spec.revealSet] || Object.values(Pd.revealSets)[0];
   const t0 = r.master[0].from, rv = spec.reveals || 'open';
   const revWins = rv === 'off' ? [] : SC.revealFaces(Pd.reveals, spec.splice, Pd.cta).filter(([a, b]) => rv === 'all' || (t0 >= a - 0.05 && t0 < b));
   const revVo = (Pd.reveals || []).filter(w => revWins.some(([a]) => Math.abs(a - SC.toMaster(w.at, spec.splice)) < 0.001));
   // a face shot the cut keeps less than a second of would only flash past at an edit
-  let faceWins = SC.widenDeckGaps(SC.mapWindows(SC.mergeFaces(spec.faces, revWins), r.laid).filter(([a, b]) => b - a >= 1), spec.minDeck);
+  /* cuts.json cut "faces" (master time) adds face windows for that cut alone: docker-vs-kubernetes docker-oci-face opens
+     on the speaker over a stretch the master shows as deck only, so the global list (and every other cut) stays as is */
+  let faceWins = SC.widenDeckGaps(SC.mapWindows(SC.mergeFaces([...(spec.faces || []), ...(cut.faces || [])], revWins), r.laid).filter(([a, b]) => b - a >= 1), spec.minDeck);
   // screen windows are authored in VO time (the recording's own clock), so they map over the VO spans, not the master's
   const screenWins = SC.mapWindows(spec.screens || [], SC.layout(r.vo)).filter(([a, b]) => b - a >= 1);
   const dryWins = SC.mapWindows(spec.dry || [], SC.layout(r.vo));
@@ -430,7 +532,16 @@ async function render(dir, cutName, o) {
   if (spec.stack) stackSource({ spec, dir, deck, r, fps, work, tag, src, t0, revWins, force: o.force });
   else {
     // 1. the deck, built for this cut
-    const { tl: deckTl, issues } = deckTimeline(deck, words, r, cutWords, fps, cut.minKeep);
+    const { tl: deckTl, issues } = deckTimeline(deck, words, r, cutWords, fps, cut.minKeep, cut.listFallback);
+    /* cuts.json cut "xf": {slideId: 'cut'|'push'|…}, the transition INTO that slide in this cut (postgres best-of: the
+       scorecard's columns 46-48 share one canvas, so the push between them "blinks"; they cut instead) */
+    if (cut.xf) deckTl.slides.forEach(e => { if (cut.xf[e.id]) e.xf = cut.xf[e.id]; });
+    /* cuts.json cut "deckData": what this cut tells the deck's own theme, read as TIMELINE.cut (networking-one-tap's
+       best-of: { terms: false } hides the 75-concept counter, which would jump from 3 to 72 across its edits) */
+    deckTl.cut = { name: cut.name, ...(cut.deckData || {}) };
+    /* --timeline: write the cut's deck timeline and stop, so `npm run review` checks the cut's slides on its own clock before
+       any render (a render's last pass leaves timeline.json holding only the hook and the end card) */
+    if (o.timeline) { writeJson(path.join(dir, 'timeline.json'), deckTl, true); console.log(`timeline ${cut.name}: ${deckTl.slides.length} slide(s) → timeline.json (no render)`); return; }
     /* the opening face shot is the cover, not the hook: it holds about cuts.json "openFace" seconds (default 10, 0 = the
        whole window) and hands over to the full-frame deck on the slide boundary nearest that, so no slide changes layout
        mid-build; the deck and the face then alternate on the face windows as usual */
@@ -439,7 +550,7 @@ async function render(dir, cutName, o) {
       const cuts = deckTl.slides.map(e => e.start).filter(t => t > 1 && t < faceWins[0][1]);
       if (cuts.length) faceWins[0] = [faceWins[0][0], cuts.reduce((m, t) => Math.abs(t - openFace) < Math.abs(m - openFace) ? t : m), ...faceWins[0].slice(2)];
     }
-    const deckFile = path.join(work, `deck${tag}.mp4`), deckStamp = path.join(work, `.deck${tag}.json`), dStamp = JSON.stringify(deckTl);
+    const deckFile = path.join(work, `deck${tag}.mp4`), deckStamp = path.join(work, `.deck${tag}.json`), dStamp = JSON.stringify({ tl: deckTl, src: deckSources(deck, dir) });
     if (o.force || !fs.existsSync(deckFile) || !fs.existsSync(deckStamp) || fs.readFileSync(deckStamp, 'utf8') !== dStamp) {
       console.log(`deck ${cut.name}: ${deckTl.slides.length} slide(s) re-timed to the cut${issues.length ? `, ${issues.length} beat(s) on the fraction fallback (words cut)` : ''}`);
       writeJson(path.join(dir, 'timeline.json'), deckTl, true);
@@ -452,26 +563,29 @@ async function render(dir, cutName, o) {
     writeJson(path.join(dir, 'timeline.json'), deckTl, true);
     const own = JSON.parse(fs.readFileSync(path.join(deck, 'timeline.json'), 'utf8')).slides;
     const overIds = [...new Set([...(spec.overFace || []).map(id => 's' + String(id).replace(/^s/, '')), ...SC.overSlides(revVo, own)])];
+    const frame = { zoom: spec.faceZoom, y: spec.faceY };
     const overs = overIds.map(id => {
       const e = deckTl.slides.find(x => x.id === id);
       if (!e) return null;
       const pieces = SC.clampOvers(e.start, e.end, faceWins);   // only where the face is behind it; elsewhere the deck pass has the slide
       if (!pieces.length) return null;
+      // the face behind this slide, measured on the frame the cut shows there: the slide lays its column out above it
+      const face = faceBoxAt(pieces, faceWins, r, spec, dir, frame, work);
       const log = execFileSync('node', [path.join(__dirname, '..', 'renderer', 'cli.js'), '--project', dir, '--slide', e.slug, '--format', 'mov',
         // no captions in this layer (pass 3 burns them in once); --force: the clip cache keys on the timeline, not the CSS
-        '--transparent', '--timed', '--captions', 'off', '--force', ...(o.preview ? ['--preview'] : [])]).toString();
+        '--transparent', '--timed', '--captions', 'off', '--force', ...(face ? ['--var', `faceTop=${face.y0}`, '--var', `faceBot=${face.y1}`] : []), ...(o.preview ? ['--preview'] : [])]).toString();
       // a fresh capture prints its path; a cached one is already where renderer/video.js mov() puts it (renders/webm)
       const m = log.match(/->\s+(\S+\.mov)/);
       const file = m ? path.resolve(path.join(__dirname, '..'), m[1]) : path.join(dir, 'renders', 'webm', `${e.slug}.mov`);
       if (!fs.existsSync(file)) throw new Error(`overFace ${id}: no alpha clip at ${file}`);
+      if (face) checkFaceClear(file, face, id, pieces.map(([at, to]) => [at - e.start, to - e.start]));
       return pieces.map(([at, to]) => ({ file, start: e.start, at, to, m: fs.statSync(file).mtimeMs }));
     }).filter(Boolean).flat();
 
     // 2. the talking head and the voice over it
     src = path.join(work, `source${tag}.mp4`);
     const facePush = spec.facePush != null ? spec.facePush : 0.06;
-    const frame = { zoom: spec.faceZoom, y: spec.faceY };
-    const stamp = JSON.stringify({ faceSrc: spec.faceSource || null, vo: r.vo, laid: r.laid, faceWins, screenWins, dryWins, muteWins, source, audio, overs, deck: fs.statSync(deckFile).mtimeMs, fps, srcCrf, facePush, frame });
+    const stamp = JSON.stringify({ faceSrc: spec.faceSource || null, cleanFaceAudio: 1, vo: r.vo, laid: r.laid, faceWins, screenWins, dryWins, muteWins, source, audio, overs, deck: fs.statSync(deckFile).mtimeMs, fps, srcCrf, facePush, frame });
     const stampFile = path.join(work, `.source${tag}.json`);
     if (o.force || !fs.existsSync(src) || !fs.existsSync(stampFile) || fs.readFileSync(stampFile, 'utf8') !== stamp) {
       console.log(`source ${cut.name}: ${r.vo.length} span(s), ${faceWins.length} face window(s), ${screenWins.length} screen window(s), ${fmt(r.length)}`);
@@ -495,10 +609,10 @@ async function render(dir, cutName, o) {
   caps.groups.forEach(g => { g.end = Math.min(g.end, total); });   // a caption's linger never reaches onto the end card
   fs.writeFileSync(path.join(dir, 'captions.json'), JSON.stringify(caps) + '\n');
 
-  assemble(dir, ['--over', src, ...(o.preview ? ['--preview'] : [])]);
+  assemble(dir, ['--over', src, '--no-srt', ...(o.preview ? ['--preview'] : [])]);
   const out = path.join(work, `${slug}-${cut.name}${tag}.mp4`);
   fs.renameSync(assembled(dir, slug, tag), out);
-  fs.writeFileSync(out.replace(/\.mp4$/, '.srt'), srt(caps.groups));
+  /* no .srt beside a social cut, ever (the user, 2026-11-30: "For social, never include srt"): the captions are burned in */
   console.log(`→ ${path.relative(process.cwd(), out)}  ${fmt(total + CARD)}`);
   /* the user (2026-11-04): "once you're done with the main render, delete the preview". The cut's draft, its
      deck/source drafts and their cache stamps go once the full cut is written */
@@ -517,6 +631,6 @@ async function main() {
   if (!cutArg) throw new Error('pass --plan, --faces, or --cut <name|all>');
   const { spec } = loadSpec(dir);
   const cuts = cutArg === 'all' ? spec.cuts.map(c => c.name) : cutArg.split(',');
-  for (const c of cuts) await render(dir, c, { preview: a.includes('--preview'), force: a.includes('--force') });
+  for (const c of cuts) await render(dir, c, { preview: a.includes('--preview'), force: a.includes('--force'), timeline: a.includes('--timeline') });
 }
 if (require.main === module) main().catch(e => { console.error(e.message || e); process.exit(1); });

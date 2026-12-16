@@ -46,7 +46,10 @@ const SUB = {
      clock so that instant lands on the spoken word "subscribe". Everything else is derived from the voiceover
      around it — "like," is spoken 0.92s before "subscribe", which is exactly LIKE to CLICK. */
   LIKE: 2.06, CLICK: 2.98, BELL: 3.52, NOTIFY: 4.06,
-  frame: (p, T, o) => {
+  /* t0 = the deck second this clock's zero sits on: when given, the four presses go to window.GL_CLICKS so npm run sfx
+     clicks on each (laravel-rust-go preview 1: the subscribe bar pressed in silence, "NO sound effects") */
+  frame: (p, T, o, t0) => {
+    if (t0 != null && isFinite(t0)) (window.GL_CLICKS = window.GL_CLICKS || {})[p + 'sb'] = [SUB.LIKE, SUB.CLICK, SUB.BELL, SUB.NOTIFY].map(x => +(t0 + x).toFixed(3));
     const k = o.k || 1, L = SUB.L, S = (a, b) => seg(T, a, b), K = v => v * k;
     const mid = b => ({ x: K(b.x + b.w / 2), y: K(b.y + b.h / 2) });
     up(p + 'sb', eo(S(0, .40)), 40 * k);
@@ -56,7 +59,8 @@ const SUB = {
     const press = t0 => pulse(S(t0 - .04, t0 + .10));
     const enter = (id, a, b, dip) => { const e = cl(S(a, b), 0, 1);
       fd(id, cl(e * 2.2, 0, 1));
-      return s2 => st(id, { transform: 'scale(' + ((.8 + .2 * bk(e)) * (1 + dip + (s2 || 0))).toFixed(4) + ')' }); };
+      const pop = window.SUB_CALM ? eo(e) : bk(e);   // SUB_CALM (tracer): no overshoot
+      return s2 => st(id, { transform: 'scale(' + ((.8 + .2 * pop) * (1 + dip + (s2 || 0))).toFixed(4) + ')' }); };
     const flip = (t0, id) => { const f = eo(S(t0 + .02, t0 + .32)); cls(id, 'done', f > .5);
       st(id + '1', { opacity: (1 - f).toFixed(3) }); st(id + '2', { opacity: f.toFixed(3) }); };
     enter(p + 'sblk', .30, .56, -.07 * press(SUB.LIKE))();
@@ -66,7 +70,10 @@ const SUB = {
     /* The menu opens on the bell click and closes once "All" is picked. Scaled from its bottom edge, which is
        where the bell is, so it reads as coming out of the button rather than floating in. */
     // the close waits until the tick has finished drawing, so the chosen row is actually readable
-    const mo = eo(S(SUB.BELL + .02, SUB.BELL + .20)), mc = eo(S(SUB.NOTIFY + .26, SUB.NOTIFY + .46));
+    /* o.hold (an over-the-face bar, localhost review 4: "the arrows disappear mid way. Popups do not show"): the menu stays
+       open ~1 s after "All" is ticked and the cursor comes to rest beside the bell instead of flying off the frame */
+    const H = o.hold ? .7 : 0;
+    const mo = eo(S(SUB.BELL + .02, SUB.BELL + .20)), mc = eo(S(SUB.NOTIFY + .26 + H, SUB.NOTIFY + .46 + H));
     const m = cl(mo - mc, 0, 1);
     st(p + 'sbmn', { opacity: m.toFixed(3), transform: 'translateY(' + (K(16) * (1 - m)).toFixed(1) + 'px) scale(' + (.9 + .1 * m).toFixed(3) + ')' });
     const picked = S(SUB.NOTIFY, SUB.NOTIFY + .12);
@@ -77,7 +84,7 @@ const SUB = {
     const on = S(SUB.NOTIFY + .08, SUB.NOTIFY + .28), rg = S(SUB.NOTIFY + .08, SUB.NOTIFY + .94);
     cls(p + 'sbbl', 'on', on > .5);
     bellScale(.10 * pulse(on));
-    st(p + 'sbbli', { transform: 'rotate(' + (rg > 0 && rg < 1 ? 16 * Math.sin(rg * 30) * (1 - rg) : 0).toFixed(2) + 'deg)' });
+    st(p + 'sbbli', { transform: 'rotate(' + (rg > 0 && rg < 1 && !window.SUB_CALM ? 16 * Math.sin(rg * 30) * (1 - rg) : 0).toFixed(2) + 'deg)' });
 
     /* Cursor: one leg per stop, each easing in and out, so it visibly travels between the four buttons instead of
        teleporting. The waypoint times are the click times; it sets off far enough ahead to arrive on the beat. */
@@ -86,10 +93,13 @@ const SUB = {
       [SUB.LIKE + .12, SUB.CLICK, mid(L.like), mid(L.btn)],
       [SUB.CLICK + .12, SUB.BELL, mid(L.btn), mid(L.bell)],
       [SUB.BELL + .10, SUB.NOTIFY, mid(L.bell), mr1],
-      [SUB.NOTIFY + .24, SUB.NOTIFY + .74, mr1, { x: K(1500), y: K(330) }]];
+      o.hold ? [SUB.NOTIFY + .3 + H, SUB.NOTIFY + .9 + H, mr1, { x: K(L.bell.x + L.bell.w + 30), y: K(L.bell.y + L.bell.h + 10) }]
+        : [SUB.NOTIFY + .24, SUB.NOTIFY + .74, mr1, { x: K(1500), y: K(330) }]];
     const leg = legs.filter(g => T >= g[0]).pop() || legs[0];
-    cursor(p + 'sbc', S(1.14, 1.32) - S(SUB.NOTIFY + .58, SUB.NOTIFY + .74), eio(S(leg[0], leg[1])), leg[2].x, leg[2].y, leg[3].x, leg[3].y);
+    cursor(p + 'sbc', S(1.14, 1.32) - (o.hold ? S(SUB.NOTIFY + 1.9, SUB.NOTIFY + 2.2) : S(SUB.NOTIFY + .58, SUB.NOTIFY + .74)), eio(S(leg[0], leg[1])), leg[2].x, leg[2].y, leg[3].x, leg[3].y);
 
+    // the hand while it rests on a button (from just before each press until it sets off again)
+    pointerHand(p + 'sbc', [SUB.LIKE, SUB.CLICK, SUB.BELL, SUB.NOTIFY].some(t => T >= t - .22 && T < t + .12));
     // one ripple element, one click at a time
     const rips = [[SUB.LIKE, mid(L.like)], [SUB.CLICK, mid(L.btn)], [SUB.BELL, mid(L.bell)], [SUB.NOTIFY, mr1]];
     const hit = rips.filter(r => T >= r[0] && T < r[0] + .40)[0];
