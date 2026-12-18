@@ -16,6 +16,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { loadProject } = require('../renderer/project');
 const PZ = require('../renderer/pauses');
+const { arollEncoder } = require('../renderer/video');
 
 const a = process.argv.slice(2), val = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };
 const slug = val('--project') || process.env.VID_PROJECT;
@@ -72,6 +73,11 @@ if (a.includes('--suggest')) {
   process.exit(0);
 }
 if (!P.pauses || !P.pauses.from || !P.pauses.out) throw new Error('project.js needs pauses: { from, out, at: [[seconds, length], …] }');
+if (!fs.existsSync(path.join(dir, P.pauses.from))) {
+  // tidy may clear the unpaused A-roll of a finished video; the paused one is then final and cannot be rebuilt
+  console.error(`pauses: input ${P.pauses.from} was cleared by tidy; ${P.pauses.out} is final`);
+  process.exit(1);
+}
 const gaps = PZ.normalise(P.pauses.at);
 const at = f => path.join(dir, f);
 
@@ -120,7 +126,7 @@ fills.forEach(f => args.push('-i', f));
 fc.push(parts.map((_, i) => `[v${i}][a${i}]`).join('') + `concat=n=${parts.length}:v=1:a=1[v][a]`);
 const out = path.join(dir, P.pauses.out), tmpWav = at('vo-paused.tmp.wav');
 args.push('-filter_complex', fc.join(';'), '-map', '[v]', '-map', '[a]',
-  '-c:v', 'h264_videotoolbox', '-b:v', '80M', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
+  ...arollEncoder('40M', 16), '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
   '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', out);
 execFileSync('ffmpeg', args, { stdio: 'inherit' });
 execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', out, '-vn', '-ac', '1', '-ar', '48000', tmpWav], { stdio: 'inherit' });

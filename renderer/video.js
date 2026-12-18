@@ -26,6 +26,12 @@ function x264Args(cfg, seconds, audioBps = 0) {
   const r = bitrateCeiling(cfg.maxSize || 2e9, seconds, audioBps);
   return ['-c:v', 'libx264', '-crf', String(cfg.crf), '-preset', cfg.preset, '-maxrate', String(r), '-bufsize', String(2 * r), ...COLOR];
 }
+/* Camera footage (the A-roll: rough cut, grade, pauses) is an intermediate that is encoded again into the master, so it is
+   kept near-lossless: the hardware HEVC encoder on macOS at a fixed rate, libx264 at a low crf elsewhere. One place, so the
+   three steps cannot drift apart again (pauses wrote H.264 at 80 Mbps, double the others, and failed off macOS). */
+const arollEncoder = (rate, crf, platform = process.platform) => platform === 'darwin'
+  ? ['-c:v', 'hevc_videotoolbox', '-b:v', String(rate), '-tag:v', 'hvc1']
+  : ['-c:v', 'libx264', '-crf', String(crf), '-preset', 'medium'];
 const frameCount = dir => fs.readdirSync(dir).filter(f => f.endsWith('.png')).length;
 
 function mp4(dir, slug, cfg, audio) {
@@ -100,4 +106,4 @@ function assembleMp4(dir, cfg, o) {
   run(args);
   return o.out;
 }
-module.exports = { mp4, webm, mov, assembleMp4, holdFilter, input, bitrateCeiling, x264Args, toYuv };
+module.exports = { mp4, webm, mov, assembleMp4, holdFilter, input, bitrateCeiling, x264Args, toYuv, arollEncoder };

@@ -12,8 +12,9 @@ so locate it first: the checkout that contains this skill (`git rev-parse --show
 If `npm run doctor` reports something missing, run `npm run setup` (installs ffmpeg / whisper-cli, links the skill).
 
 **Read [references/house-rules.md](references/house-rules.md) before the first question.** It holds the user's standing decisions
-(always ask the outro, 5-6 s outros, title position, unique theme, safe zones, face only on lens contact, preview first, LifeTech
-Facts handles and links, never delete a render without explicit approval) and overrides any default in the step references.
+(always ask the outro, how a video ends, title position, unique theme, safe zones, face on every lens moment, preview first,
+LifeTech Facts handles and links, never delete a render without explicit approval) and overrides any default in the step
+references. Its dated history is in references/house-rules-log.md: not read by default, and the rules file wins over it.
 
 ## Invocation dispatch (must happen first)
 
@@ -91,7 +92,7 @@ Parse the whole invocation before doing anything else. Flags pre-answer the ques
    storyboard shows the slide boundaries, not here. Saved as `PROJECT.splice = {at, head, tail}` and delivered by
    `npm run dual` + `npm run srt`, never by `npm run assemble`.
 6. **Outro & audio bed** (never skipped: ask it on every run, also for overlay decks on talking-head footage and when
-   resuming a project; default suggestion is the subscribe overlay with NO music (music only when he asks); **the outro is 5-6 s, never longer**) — reuse the saved brand (handles, link-in-bio box from `core/brand.js`), edit it, or none; and
+   resuming a project; default suggestion is the subscribe overlay with NO music (music only when he asks); a 16:9 video on footage ends ~0.2 s after the last word, then the end screen, with no outro card (house rules "Video ending"); where an outro slide is used (deck only, 9:16) **it is 5-6 s, never longer**) — reuse the saved brand (handles, link-in-bio box from `core/brand.js`), edit it, or none; and
    the outro's sound: the pop + shimmer bed (`outro.wav`, default) or outro music (`brand.audio:
    'outro-music-tropicorp.wav'`, 9s, CC0). **The outro is 5-6 s whatever the bed:** give the row a 5-6 s window (`npm run timeline -- --tail 5.5`
    when it is the last row); `npm run sfx` trims longer music and fades it out on the outro's last beat, and `npm run timeline`
@@ -197,7 +198,7 @@ Scaffold with `npm run new -- --slug <slug> --title "…" --canvas <format> --la
 **beats** (element → spoken words, derived from `npm run timeline -- --project <slug> --words`) and line.
 
 Every face window names its view (overlay-fade, split-left, pip, …) in the storyboard, and the views are mixed: three or
-more windows use at least three views (house-rules "Mix the views"). Every user-facing event (email, failed login,
+more windows use at least three views (house rules "Which view"). Every user-facing event (email, failed login,
 pop-up, alert) is planned as a real UI, and a made-up brand gets a designed logo before any slide is built.
 
 **Gate: the user approves the storyboard** (stop, show the table, ask; do not write slides before approval) **and**

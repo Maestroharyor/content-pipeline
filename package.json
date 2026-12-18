@@ -34,6 +34,7 @@
     "srt": "node scripts/splice-srt.js",
     "yt-research": "node scripts/yt-research.js",
     "photos": "node scripts/fetch-photos.js",
+    "music": "node scripts/fetch-music.js",
     "capture": "node scripts/capture-pages.js",
     "sfx": "node scripts/sfx.js",
     "typed": "node scripts/typed.js",
