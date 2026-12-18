@@ -71,3 +71,17 @@ test('mapTimes: a word keeps its place on the spliced clock, a time inside a cut
   assert.strictEqual(V.mapTimes(3.25, segs), 1.25);
   assert.strictEqual(V.mapTimes(9, segs), 2);
 });
+
+test('stripTags / dropTagLines: ElevenLabs audio tags are never words; section and shot markers stay', () => {
+  const tagged = "[curious] Has your AI assistant ever told you? [short pause] It couldn't.\n\n[pause]\n\n[0:30] Next part\n[SHOT] Back on the lens. [long pause]\n";
+  assert.strictEqual(V.stripTags(tagged), "Has your AI assistant ever told you? It couldn't.\n\n\n[0:30] Next part\n[SHOT] Back on the lens.\n");
+  assert.strictEqual(V.dropTagLines(tagged), "[curious] Has your AI assistant ever told you? [short pause] It couldn't.\n\n\n[0:30] Next part\n[SHOT] Back on the lens. [long pause]\n");
+  const { lines } = RC.parseScript(V.dropTagLines('[excited] Today we build one.\n\n[pause]\n\nThen we open it up.'));
+  assert.deepStrictEqual(lines.map(l => l.text), ['[excited] Today we build one.', 'Then we open it up.']);
+});
+
+test('scriptErrors: a tagged script read clean has no errors; a real slip still counts', () => {
+  const script = "[serious] And that one red test means nobody can log in. [pause] It cannot press Enter. [chuckles] Don't just tell me.";
+  assert.deepStrictEqual(V.scriptErrors(script, "And that one red test means nobody can log in. It cannot press enter. Don't just tell me."), []);
+  assert.deepStrictEqual(V.scriptErrors(script, "And that one red test means nobody can log in. It can press enter. Don't just tell me.").map(V.errorText), ['said "can" for "cannot"']);
+});

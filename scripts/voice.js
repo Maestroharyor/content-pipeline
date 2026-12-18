@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 /* A script read in the cloned voice (ElevenLabs PVC), checked against the script and paced like the house band.
      npm run voice -- --script <file> [--project <slug> [--force] | --out <dir>] [--pace house|tight|relaxed] [--dry]
-     npm run voice -- --script <file> --audio <generation>   steps 2-4 on a reading made elsewhere (the ElevenLabs site): no key, no credits
+     npm run voice -- --audio <reading> [--script <file>] [--project <slug> --force | --out <dir>] [--pace …]
+                                         steps 2-4 on a reading made elsewhere (the ElevenLabs site): no key, no credits.
+                                         Without --script the words are not checked, only paced. Output: <reading's folder>/<stem>-trimmed/
+     npm run voice -- --audio <reading> --script <file> --check   the word check alone: no WAV, nothing written
+   Scripts may carry ElevenLabs audio tags ("[curious]", "[pause]"): lines holding only tags are dropped, inline tags are
+   sent with the request (v4 acts on them) and never counted by the word check (renderer/voice.js stripTags).
    1. the script's spoken lines (renderer/roughcut.js parseScript) in requests of whole sentences (assets/voice/profile.json
       chunkChars), each sent with the text around it
    2. every request read back by whisper and compared word for word with its text; a misread, skipped or added word
@@ -33,7 +38,7 @@ const ALIGN_PY = path.join(ROOT, 'assets', '.cache', 'align-venv', 'bin', 'pytho
 const SR = 48000;
 
 const argv = process.argv.slice(2);
-const KNOWN = new Set(['--script', '--project', '--out', '--pace', '--dry', '--force', '--audio']);
+const KNOWN = new Set(['--script', '--project', '--out', '--pace', '--dry', '--force', '--audio', '--check']);
 for (const a of argv) if (a.startsWith('--') && !KNOWN.has(a)) throw new Error(`voice: unknown flag ${a} (known: ${[...KNOWN].join(' ')})`);
 const val = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
 const has = k => argv.includes(k);
@@ -113,37 +118,62 @@ function loudnorm(srcWav, outWav, lufs) {
 }
 
 async function main() {
-  const scriptFile = val('--script');
-  if (!scriptFile) throw new Error('voice: --script <file> is required');
+  const scriptFile = val('--script') && path.resolve(val('--script'));
+  const audioFile = val('--audio') && path.resolve(val('--audio'));
+  if (!scriptFile && !audioFile) throw new Error('voice: --script <file> is required (or --audio <file> to pace a reading made elsewhere)');
+  if (has('--check') && !(scriptFile && audioFile)) throw new Error('voice: --check needs both --audio and --script');
+  for (const f of [scriptFile, audioFile]) if (f && !fs.existsSync(f)) throw new Error('voice: no such file ' + f);
   const profile = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'voice', 'profile.json'), 'utf8'));
   const house = P.loadHouse();
   const pace = val('--pace') || profile.pace || 'house';
   if (!(pace in house.variants)) throw new Error(`voice: --pace must be one of ${Object.keys(house.variants).join(', ')}`);
-  const script = RC.parseScript(fs.readFileSync(path.resolve(scriptFile), 'utf8'));
-  const chunks = V.chunkLines(script.lines, profile.chunkChars);
-  if (!chunks.length) throw new Error('voice: no spoken lines found in ' + scriptFile);
-  const chars = chunks.reduce((s, c) => s + c.text.length, 0);
-  if (!val('--audio')) console.log(`${chunks.length} request(s), ${chars} characters (up to ${chars * (1 + profile.retries)} with every retry), ${profile.model_id}, voice "${profile.voice}"`);
-  if (has('--dry')) { chunks.forEach(c => console.log(`  ${String(c.i + 1).padStart(2)} [${c.text.length}] ${c.text}`)); return; }
 
-  const stem = path.basename(scriptFile).replace(/\.[^.]+$/, '');
+  let chunks = [];
+  if (scriptFile) {
+    // a line that is only "[pause]" would otherwise become a request of its own
+    const script = RC.parseScript(V.dropTagLines(fs.readFileSync(scriptFile, 'utf8')));
+    chunks = V.chunkLines(script.lines, profile.chunkChars);
+    if (!chunks.length) throw new Error('voice: no spoken lines found in ' + scriptFile);
+    const chars = chunks.reduce((s, c) => s + c.text.length, 0);
+    if (!audioFile) console.log(`${chunks.length} request(s), ${chars} characters (up to ${chars * (1 + profile.retries)} with every retry), ${profile.model_id}, voice "${profile.voice}"`);
+    if (has('--dry')) { chunks.forEach(c => console.log(`  ${String(c.i + 1).padStart(2)} [${c.text.length}] ${c.text}`)); return; }
+  }
+
+  const stem = path.basename(audioFile || scriptFile).replace(/\.[^.]+$/, '');
   let outWav, reportFile;
   if (val('--project')) {
     const dir = projectDir(val('--project'));
     outWav = path.join(dir, 'vo.wav');
     reportFile = path.join(dir, 'source', 'voice-report.md');
     const existing = ['wav', 'm4a', 'mp3', 'flac', 'ogg'].map(e => path.join(dir, 'vo.' + e)).filter(f => fs.existsSync(f));
-    if (existing.length && !has('--force')) throw new Error(`voice: ${existing.map(f => path.relative(ROOT, f)).join(', ')} exists; --force replaces vo.wav`);
+    if (existing.length && !has('--force') && !has('--check')) throw new Error(`voice: ${existing.map(f => path.relative(ROOT, f)).join(', ')} exists; --force replaces vo.wav`);
   } else {
-    const dir = path.resolve(val('--out') || path.join(os.homedir(), 'Downloads', 'voice', stem));
+    // a reading made elsewhere is trimmed into a folder beside it; a generation goes to ~/Downloads/voice/<script>/
+    const dir = path.resolve(val('--out') || (audioFile ? path.join(path.dirname(audioFile), `${stem}-trimmed`) : path.join(os.homedir(), 'Downloads', 'voice', stem)));
     outWav = path.join(dir, `${stem}.wav`);
     reportFile = path.join(dir, `${stem}-report.md`);
   }
 
-  const work = path.join(CACHE, 'work', crypto.createHash('sha1').update(path.resolve(scriptFile)).digest('hex').slice(0, 12));
+  // keyed by every input, so two readings of one script never share raw.json
+  const work = path.join(CACHE, 'work', crypto.createHash('sha1').update([scriptFile, audioFile].filter(Boolean).join('\n')).digest('hex').slice(0, 12));
   fs.mkdirSync(work, { recursive: true });
-  const { picked, spent } = val('--audio') ? checkAudio(path.resolve(val('--audio')), chunks, work) : await generateAll(chunks, profile, work);
-  finish({ picked, spent, profile, house, pace, work, stem, outWav, reportFile });
+  const { picked, spent } = audioFile
+    ? (scriptFile ? checkAudio(audioFile, chunks, work) : { picked: [{ i: 0, text: '', sectionStart: true, file: audioFile, errors: [], tries: 1 }], spent: 0 })
+    : await generateAll(chunks, profile, work);
+  if (has('--check')) {
+    const report = checkLines(picked, true).join('\n');
+    console.log(`\n${report}`);
+    if (picked.some(c => c.errors.length)) process.exitCode = 2;
+    return;
+  }
+  finish({ picked, spent, checked: !!scriptFile, profile, house, pace, work, stem, outWav, reportFile });
+}
+
+/* the report's script-check section */
+function checkLines(picked, checked) {
+  if (!checked) return ['## Script check', '', 'No script given: the words were not checked, only paced.'];
+  const left = picked.filter(c => c.errors.length);
+  return ['## Script check', '', ...(left.length ? left.map(c => `- request ${c.i + 1} (best of ${c.tries}): ${c.errors.map(V.errorText).join('; ')}\n  > ${c.text}`) : ['Every request reads as written.'])];
 }
 
 /* a reading made elsewhere, checked as one piece */
@@ -188,7 +218,7 @@ async function generateAll(chunks, profile, work) {
   return { picked, spent };
 }
 
-function finish({ picked, spent, profile, house, pace, work, stem, outWav, reportFile }) {
+function finish({ picked, spent, checked, profile, house, pace, work, stem, outWav, reportFile }) {
   // 3. join, align, pace
   const parts = picked.map(c => trimEdges(decode(c.file, SR, profile.output_format)));
   const gap = new Float32Array(Math.round(0.8 * SR));   // a placeholder pause between requests; the pacing re-times it
@@ -220,8 +250,7 @@ function finish({ picked, spent, profile, house, pace, work, stem, outWav, repor
     `# Voice: ${stem}`, '',
     `${profile.model_id}, voice "${profile.voice}", ${JSON.stringify(profile.voice_settings)}, pace ${pace}`,
     `${(raw.length / SR).toFixed(1)} s generated → ${(out.length / SR).toFixed(1)} s after pacing, ${plan.joins.filter(j => j.raw - j.out >= 0.02).length} pauses shortened; ${spent} characters spent this run`, '',
-    '## Script check', '',
-    ...(left.length ? left.map(c => `- request ${c.i + 1} (best of ${c.tries}): ${c.errors.map(V.errorText).join('; ')}\n  > ${c.text}`) : ['Every request reads as written.']), '',
+    ...checkLines(picked, checked), '',
     '## Pace', '', ...paceLines.map(l => `- ${l}`), '',
   ].join('\n');
   fs.mkdirSync(path.dirname(reportFile), { recursive: true });

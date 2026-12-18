@@ -1,5 +1,7 @@
 /* The cloned-voice voiceover (scripts/voice.js, npm run voice): the pure parts, unit-tested.
      readEnv(text)                         KEY=VALUE lines of the key file
+     stripTags(text)                       ElevenLabs audio tags ("[curious]", "[pause]") out of a script; [0:00] and [SHOT] stay
+     dropTagLines(text)                    lines holding only tags removed, inline tags kept (they direct the API's reading)
      chunkLines(lines, max)                parseScript lines grouped into requests, never across a section
      spoken(text)                          the words as they are said: "$1,600" → one thousand six hundred dollars
      scriptErrors(script, heard)           where a generation departs from its script, short words included
@@ -21,6 +23,17 @@ function readEnv(text) {
     out[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
   }
   return out;
+}
+
+/* ElevenLabs v3/v4 audio tags are lower-case words in brackets. They direct the reading and are never said, so the word
+   check must not count them; section markers ([0:00]) and upper-case shot markers ([SHOT]) do not match. */
+const TAG_RE = /\[[a-z][a-z' -]*\]/g;
+const TAG_LINE_RE = /^\s*(?:\[[a-z][a-z' -]*\]\s*)+$/;
+function stripTags(text) {
+  return dropTagLines(text).replace(TAG_RE, ' ').replace(/[ \t]{2,}/g, ' ').replace(/^[ \t]+|[ \t]+$/gm, '');
+}
+function dropTagLines(text) {
+  return String(text).split('\n').filter(l => !TAG_LINE_RE.test(l)).join('\n');
 }
 
 /* lines = parseScript(text).lines; each request carries whole sentences up to `max` characters (a longer sentence goes
@@ -58,7 +71,7 @@ const isNumberish = w => NUMWORDS.has(w) || w === 'a' || w === 'and';
    the same words split or joined ("back end" / "backend", "no sql" / "nosql") or only a number said another way
    ("a thousand" / "one thousand"). Returns [{ script, said, at }] (at = script word index where the run starts). */
 function scriptErrors(scriptText, heardText) {
-  const S = spoken(scriptText), H = spoken(heardText);
+  const S = spoken(stripTags(scriptText)), H = spoken(heardText);
   const n = S.length, m = H.length;
   const Dm = Array.from({ length: n + 1 }, () => new Float64Array(m + 1));
   const T = Array.from({ length: n + 1 }, () => new Uint8Array(m + 1));
@@ -151,4 +164,4 @@ function mapTimes(t, segs) {
   return +off.toFixed(4);
 }
 
-module.exports = { readEnv, chunkLines, spoken, scriptErrors, errorText, requestBody, pausePlan, mapTimes };
+module.exports = { readEnv, stripTags, dropTagLines, chunkLines, spoken, scriptErrors, errorText, requestBody, pausePlan, mapTimes };
