@@ -25,7 +25,7 @@ function plan(cfg, filter = {}) {
       /* the layout decides the bucket, not idea.role: `role` is also carousel-ish metadata that a
          non-carousel idea may legitimately carry (the gallery fixture sets it on all twelve). */
       /* a pop slide that carries a slide number belongs to its carousel, in the same ordered folder */
-      const carousel = layout === 'carousel' || (layout === 'pop' && !!idea.slide);
+      const carousel = layout === 'carousel' || ((layout === 'pop' || layout === 'trace') && !!idea.slide);
       const dir = path.join(cfg.outDir, carousel ? 'carousel' : 'design');
       /* The name still carries every dimension the old nested path did, so the matrix cannot
          collide once it is flattened. */
@@ -70,7 +70,8 @@ async function one(cfg, browser, j) {
 
   const rec = { idea: j.idea.id, layout: j.layout, ratio: j.ratio.slug,
     w: j.ratio.w * cfg.scale, h: j.ratio.h * cfg.scale,
-    png: path.relative(cfg.root, png), html: path.relative(cfg.root, html) };
+    png: path.relative(cfg.root, png) };
+  if (cfg.keepHtml) rec.html = path.relative(cfg.root, html);
 
   let page;
   try {
@@ -113,6 +114,7 @@ async function one(cfg, browser, j) {
     rec.reason = String(e && e.message || e);
   } finally { if (page) await page.close().catch(() => {}); }
 
+  /* A failed render keeps its page so it can be opened and debugged; a good one keeps it only on --html. */
   if (!cfg.keepHtml && rec.ok) fs.unlinkSync(html);
   return rec;
 }
