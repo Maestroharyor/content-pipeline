@@ -28,22 +28,22 @@
 
 /* the term counter tab (kit.js .tc-tab): the red breakpoint dot, n / 40 in amber, the term after a divider; green when
    full. The bug's status chip beside it: the endpoint and its state in the line's colour */
-.tr-count{flex:none;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.tr-ctab{display:flex;align-items:center;height:62px;padding:0 22px 0 12px;border-radius:12px;background:rgba(17,21,28,.94);
+.deco-debugger .tr-count{flex:none;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.deco-debugger .tr-ctab{display:flex;align-items:center;height:62px;padding:0 22px 0 12px;border-radius:12px;background:rgba(17,21,28,.94);
   border:1.5px solid #2C3646;box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 -4px 0 #FFD166}
-.tr-ctab i{width:40px;height:40px;border-radius:9px;background:#1F2A40;margin-right:14px;display:grid;place-items:center}
-.tr-ctab i::after{content:"";width:14px;height:14px;border-radius:50%;background:#F14C4C;box-shadow:0 0 10px rgba(241,76,76,.9)}
-.tr-ctab b{font:700 32px JB;color:#FFD166;padding-right:14px}
-.tr-ctab b em{font-style:normal;color:#8592A8;font-size:24px;margin-left:2px}
-.tr-ctab span{font:700 26px/38px JB;color:#E6EDF7;padding-left:16px;border-left:1.5px solid #2C3646;white-space:nowrap}
-.tr-ctab.done{border-color:#A5E07A;background:rgba(22,32,18,.95);box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 -4px 0 #A5E07A}
-.tr-ctab.done b{color:#A5E07A}
-.tr-ctab.done i{background:#24361B} .tr-ctab.done i::after{background:#A5E07A;box-shadow:0 0 10px rgba(165,224,122,.9)}
-.tr-bug{display:flex;align-items:center;gap:12px;height:62px;padding:0 22px;border-radius:12px;box-sizing:border-box;
+.deco-debugger .tr-ctab i{width:40px;height:40px;border-radius:9px;background:#1F2A40;margin-right:14px;display:grid;place-items:center}
+.deco-debugger .tr-ctab i::after{content:"";width:14px;height:14px;border-radius:50%;background:#F14C4C;box-shadow:0 0 10px rgba(241,76,76,.9)}
+.deco-debugger .tr-ctab b{font:700 32px JB;color:#FFD166;padding-right:14px}
+.deco-debugger .tr-ctab b em{font-style:normal;color:#8592A8;font-size:24px;margin-left:2px}
+.deco-debugger .tr-ctab span{font:700 26px/38px JB;color:#E6EDF7;padding-left:16px;border-left:1.5px solid #2C3646;white-space:nowrap}
+.deco-debugger .tr-ctab.done{border-color:#A5E07A;background:rgba(22,32,18,.95);box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 -4px 0 #A5E07A}
+.deco-debugger .tr-ctab.done b{color:#A5E07A}
+.deco-debugger .tr-ctab.done i{background:#24361B} .deco-debugger .tr-ctab.done i::after{background:#A5E07A;box-shadow:0 0 10px rgba(165,224,122,.9)}
+.deco-debugger .tr-bug{display:flex;align-items:center;gap:12px;height:62px;padding:0 22px;border-radius:12px;box-sizing:border-box;
   background:color-mix(in srgb,var(--lc) 12%,#0E1116);border:1.5px solid color-mix(in srgb,var(--lc) 60%,transparent);
   font:700 26px JB;color:#E6EDF7;white-space:nowrap}
-.tr-bug i{width:14px;height:14px;border-radius:50%;background:var(--lc);box-shadow:0 0 12px var(--lc)}
-.tr-bug em{font-style:normal;color:var(--lc)}
+.deco-debugger .tr-bug i{width:14px;height:14px;border-radius:50%;background:var(--lc);box-shadow:0 0 12px var(--lc)}
+.deco-debugger .tr-bug em{font-style:normal;color:var(--lc)}
 
 /* headline: the video's mono heading, the key phrase in its syntax colour with the thick underline; the eyebrow a comment */
 .deco-debugger .tr-eb{font:700 22px JB;letter-spacing:.02em;text-transform:none;color:var(--lc)}
@@ -117,14 +117,14 @@
 .deco-debugger .tr-ring b{font-family:JB}
 
 /* nested rings: each field a rounded panel inside the last, its name at the top in its colour, the innermost lit */
-.tr-rings{position:absolute}
-.tr-rg{position:absolute;border-radius:40px;border:2px solid color-mix(in srgb,var(--lc) 60%,transparent);
+.deco-debugger .tr-rings{position:absolute}
+.deco-debugger .tr-rg{position:absolute;border-radius:40px;border:2px solid color-mix(in srgb,var(--lc) 60%,transparent);
   background:color-mix(in srgb,var(--lc) 6%,rgba(14,17,22,.75));display:flex;flex-direction:column;align-items:center;padding-top:22px;gap:4px;box-sizing:border-box}
-.tr-rg b{font:700 34px JB;letter-spacing:-.02em;color:var(--lc);white-space:nowrap}
-.tr-rg span{font:500 22px Inter;color:#A3AFC2;white-space:nowrap}
-.tr-rg.hot{border-width:3px;background:color-mix(in srgb,var(--lc) 16%,#151A22);justify-content:center;padding-top:0;
+.deco-debugger .tr-rg b{font:700 34px JB;letter-spacing:-.02em;color:var(--lc);white-space:nowrap}
+.deco-debugger .tr-rg span{font:500 22px Inter;color:#A3AFC2;white-space:nowrap}
+.deco-debugger .tr-rg.hot{border-width:3px;background:color-mix(in srgb,var(--lc) 16%,#151A22);justify-content:center;
   box-shadow:0 0 0 6px color-mix(in srgb,var(--lc) 14%,transparent),0 0 70px color-mix(in srgb,var(--lc) 25%,transparent)}
-.tr-rg.hot b{font-size:44px}
+.deco-debugger .tr-rg.hot b{font-size:44px}
 
 /* the line under the scene, the swipe and next chips */
 .deco-debugger .tr-note{font-family:Inter;color:#A3AFC2}

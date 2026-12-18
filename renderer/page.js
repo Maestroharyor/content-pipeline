@@ -24,8 +24,12 @@ function layoutFiles() {
 }
 
 function styles() {
-  /* look-*.css: one file per light design direction, each scoped to its own .style-<name> */
-  const looks = fs.readdirSync(path.join(ROOT, 'core/styles')).filter(f => /^look-.*\.css$/.test(f)).sort();
+  /* look-*.css: one file per design direction, each scoped to its own .style-<name> or .deco-<name>.
+     trace.css: the trace layout's own pieces (.tr-*), shared by every look drawn with it. It loads in the slot it
+     held when it lived inside look-trace.css (after the looks that sort before it), because those looks were tuned
+     against that cascade: loading it first shifts the debugger and diner cards. */
+  const looks = fs.readdirSync(path.join(ROOT, 'core/styles')).filter(f => /^look-.*\.css$/.test(f)).sort()
+    .flatMap(f => f === 'look-trace.css' ? ['trace.css', f] : [f]);
   return ['tokens.css', 'base.css', 'console.css', 'deco.css', 'pop.css'].concat(looks)
     .filter(f => fs.existsSync(path.join(ROOT, 'core/styles', f)))
     .map(f => read('core/styles/' + f))

@@ -19,8 +19,8 @@
 /* the red on-air lamp on every eyebrow (the video's) */
 .deco-studio .tr-eb::before{border-radius:3px !important;background:#FF5F56 !important;box-shadow:0 0 12px #FF5F56 !important}
 .deco-studio .c-v{--lc:#B39DFF;--pc:#B39DFF}
-   Scoped to .deco-studio. */
-.deco-studio .c-b{--lc:#5CB8FF;--pc:#5CB8FF}.deco-studio .c-r{--lc:#FF6B6B;--pc:#FF6B6B}.deco-studio .c-g{--lc:#7BD88F;--pc:#7BD88F}
+/* no .c-b override: a stray comment fragment kept one from ever applying, and the approved cards were drawn without it */
+.deco-studio .c-r{--lc:#FF6B6B;--pc:#FF6B6B}.deco-studio .c-g{--lc:#7BD88F;--pc:#7BD88F}
 .deco-studio .c-a{--lc:#F2A33A;--pc:#F2A33A}.deco-studio .c-v{--lc:#B39DFF;--pc:#B39DFF}.deco-studio .c-t{--lc:#2DD4BF;--pc:#2DD4BF}
 
 /* ground */
