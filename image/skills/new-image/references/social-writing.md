@@ -1,0 +1,1 @@
+../../social-copy/references/writing-rules.md
