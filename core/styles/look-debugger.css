@@ -1,0 +1,205 @@
+/* debugger (core/layouts/trace.js + the `debugger` style): the ai-concepts video's IDE
+   (video-content-pipeline/core/styles/debugger.css + projects/ai-concepts/kit.js) redrawn for a 4:5 post. Charcoal
+   editor ground with a faint line-number gutter, JetBrains Mono headlines with the key phrase underlined in a syntax
+   colour, every card an editor pane with a tab strip, the breakpoint red on the hot line, the term counter tab and the
+   bug's status chip at the top. It reuses trace's pieces (.tr-*) and only reskins them. Scoped to .deco-debugger. */
+.deco-debugger .c-b{--lc:#7BA7FF}.deco-debugger .c-r{--lc:#F47174}.deco-debugger .c-g{--lc:#A5E07A}
+.deco-debugger .c-a{--lc:#FFD166}.deco-debugger .c-v{--lc:#C792EA}.deco-debugger .c-t{--lc:#5FD7D0}
+
+/* ground: the editor's charcoal, a blue glow up top, the gutter of line numbers with two breakpoints, code ghosts */
+#stage.deco-debugger{background:#0E1116}
+.deco-debugger .deco{background:#0E1116}
+.deco-debugger .deco .glow{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 26%,rgba(123,167,255,.07),transparent 70%),
+  radial-gradient(70% 40% at 60% 100%,rgba(199,146,234,.06),transparent 70%)}
+.deco-debugger .deco .cur{position:absolute;left:0;right:0;top:1004px;height:40px;background:linear-gradient(90deg,rgba(255,209,102,.05),transparent 60%)}
+.deco-debugger .deco .gut{position:absolute;left:0;top:-6px;width:58px;display:flex;flex-direction:column;align-items:flex-end;
+  font:500 20px/40px JB;color:#232B38;border-right:1.5px solid #141920;padding-right:12px;box-sizing:border-box}
+.deco-debugger .deco .gut span{position:relative}
+.deco-debugger .deco .gut span.bp::before{content:"";position:absolute;left:-28px;top:13px;width:14px;height:14px;border-radius:50%;
+  background:#F14C4C;opacity:.3}
+.deco-debugger .deco .gh{position:absolute;font:700 120px JB;line-height:1;color:#E6EDF7;opacity:.03}
+.deco-debugger .deco .gh.sm{font-size:56px}
+.deco-debugger .deco .vig{background:radial-gradient(120% 100% at 50% 45%,transparent 60%,rgba(0,0,0,.45))}
+
+/* chrome: a hairline footer, the topic chip as an editor tab */
+.deco-debugger .ftr{background:transparent !important;border-top:1.5px solid #232B38}
+.deco-debugger .hdr .topic{background:#151A22;box-shadow:inset 0 0 0 1.5px #2C3646,inset 0 3px 0 #7BA7FF;border-radius:8px}
+.deco-debugger .hdr.slim > b{font:700 28px JB;letter-spacing:-.01em;color:#A3AFC2}
+
+/* the term counter tab (kit.js .tc-tab): the red breakpoint dot, n / 40 in amber, the term after a divider; green when
+   full. The bug's status chip beside it: the endpoint and its state in the line's colour */
+.tr-count{flex:none;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tr-ctab{display:flex;align-items:center;height:62px;padding:0 22px 0 12px;border-radius:12px;background:rgba(17,21,28,.94);
+  border:1.5px solid #2C3646;box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 -4px 0 #FFD166}
+.tr-ctab i{width:40px;height:40px;border-radius:9px;background:#1F2A40;margin-right:14px;display:grid;place-items:center}
+.tr-ctab i::after{content:"";width:14px;height:14px;border-radius:50%;background:#F14C4C;box-shadow:0 0 10px rgba(241,76,76,.9)}
+.tr-ctab b{font:700 32px JB;color:#FFD166;padding-right:14px}
+.tr-ctab b em{font-style:normal;color:#8592A8;font-size:24px;margin-left:2px}
+.tr-ctab span{font:700 26px/38px JB;color:#E6EDF7;padding-left:16px;border-left:1.5px solid #2C3646;white-space:nowrap}
+.tr-ctab.done{border-color:#A5E07A;background:rgba(22,32,18,.95);box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 -4px 0 #A5E07A}
+.tr-ctab.done b{color:#A5E07A}
+.tr-ctab.done i{background:#24361B} .tr-ctab.done i::after{background:#A5E07A;box-shadow:0 0 10px rgba(165,224,122,.9)}
+.tr-bug{display:flex;align-items:center;gap:12px;height:62px;padding:0 22px;border-radius:12px;box-sizing:border-box;
+  background:color-mix(in srgb,var(--lc) 12%,#0E1116);border:1.5px solid color-mix(in srgb,var(--lc) 60%,transparent);
+  font:700 26px JB;color:#E6EDF7;white-space:nowrap}
+.tr-bug i{width:14px;height:14px;border-radius:50%;background:var(--lc);box-shadow:0 0 12px var(--lc)}
+.tr-bug em{font-style:normal;color:var(--lc)}
+
+/* headline: the video's mono heading, the key phrase in its syntax colour with the thick underline; the eyebrow a comment */
+.deco-debugger .tr-eb{font:700 22px JB;letter-spacing:.02em;text-transform:none;color:var(--lc)}
+.deco-debugger .tr-eb::before{content:"//";width:auto;height:auto;border:0;border-radius:0;background:none;color:#4E5A6E}
+.deco-debugger .tr-h{font-family:JB;font-weight:700;font-size:calc(70px * var(--fit));line-height:1.08;letter-spacing:-.035em;color:#E6EDF7;margin:0;text-wrap:balance}
+.deco-debugger .tr-h em{font-style:normal;color:var(--lc);text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}
+.deco-debugger .tr-h code{font:inherit;color:var(--lc)}
+.deco-debugger .tr-k{font-family:Inter;color:#A3AFC2}
+.deco-debugger .tr-k b,.deco-debugger .tr-k em{color:#E6EDF7}
+.deco-debugger .tr-part .tr-h{font-size:calc(50px * var(--fit))}
+.deco-debugger .tr-sep{background:#232B38}
+
+/* station: an editor card, the line's colour as the active tab's top edge, the icon on a tinted tile */
+.deco-debugger .tr-st{border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 40%),#151A22;
+  border:1.5px solid #2C3646;box-shadow:0 22px 50px rgba(0,0,0,.5),inset 0 4px 0 var(--lc)}
+.deco-debugger .tr-st.hot{border-color:var(--lc);box-shadow:0 0 0 5px color-mix(in srgb,var(--lc) 16%,transparent),0 22px 50px rgba(0,0,0,.5),
+  0 0 70px color-mix(in srgb,var(--lc) 18%,transparent),inset 0 4px 0 var(--lc)}
+.deco-debugger .tr-tile{border-radius:14px;background:color-mix(in srgb,var(--lc) 13%,#1A202B);box-shadow:none;
+  border:1.5px solid color-mix(in srgb,var(--lc) 55%,transparent)}
+.deco-debugger .tr-tile .tr-g[style*="var("]{color:var(--lc) !important}
+.deco-debugger .tr-tile:has(img.lg),.deco-debugger .tr-tile:has(> .tr-g:not([style*="var("])){background:#F3F6FB;border:0}
+.deco-debugger .tr-tile.who{background:#1A202B;border:3px solid var(--lc)}
+.deco-debugger .tr-tile.who img{object-position:50% 50%}
+.deco-debugger .tr-st-t b{font:700 30px JB;letter-spacing:-.02em;color:#E6EDF7}
+.deco-debugger .tr-st-t span{font:500 23px Inter;color:#A3AFC2}
+
+/* ticket: an editor pane, the file as its active tab, the tag right; code panes number their lines in the gutter and
+   the hl line is the breakpoint: the red dot, the amber edge, the current-line wash */
+.deco-debugger .tr-tk{background:#151A22;color:#C9D4E5;border:1.5px solid #2C3646;border-radius:14px;padding:0 0 16px;gap:4px;
+  box-shadow:0 24px 54px rgba(0,0,0,.55);overflow:hidden}
+.deco-debugger .tr-tk-h{background:#11151C;border-bottom:1.5px solid #2C3646;padding:0 20px 0 0;height:54px;align-items:stretch;margin-bottom:8px;
+  font:500 23px JB;letter-spacing:0;text-transform:none;color:#8592A8;justify-content:space-between}
+.deco-debugger .tr-tk-h span:first-child{display:flex;align-items:center;padding:0 24px;background:#151A22;color:#E6EDF7;
+  box-shadow:inset 0 3px 0 var(--lc);border-right:1.5px solid #2C3646;white-space:nowrap}
+.deco-debugger .tr-tk-h span+span{display:flex;align-items:center;font:700 19px JB;letter-spacing:.12em;text-transform:uppercase;color:#8592A8}
+.deco-debugger .tr-tk-l{position:relative;color:#C9D4E5;font:500 28px/1.35 JB;padding:3px 22px;letter-spacing:-.01em}
+.deco-debugger .tr-tk-l.hl{background:rgba(255,209,102,.11);box-shadow:inset 4px 0 0 #FFD166}
+.deco-debugger .tr-tk-l.hl span{background:none;padding:0;margin:0}
+.deco-debugger .tr-tk-l.strike{background:rgba(244,113,116,.09)}
+.deco-debugger .tr-tk-l.strike span{text-decoration-color:rgba(244,113,116,.75);color:#8592A8}
+.deco-debugger .tr-tk-l i.ok{background:#24361B;color:#A5E07A;box-shadow:inset 0 0 0 2px #A5E07A}
+.deco-debugger .tr-tk-l i.no{background:#2C1718;color:#F47174;box-shadow:inset 0 0 0 2px #F47174}
+/* syntax (rich() passes b, em, code): b keyword blue, code string green, em function teal; a no line reads as an error */
+.deco-debugger .tr-tk-l b{color:#7BA7FF;font-weight:600}
+.deco-debugger .tr-tk-l code{font:inherit;background:none;border:0;padding:0;color:#A5E07A}
+.deco-debugger .tr-tk-l em{font-style:normal;color:#5FD7D0}
+.deco-debugger .tr-tk-l:has(i.no){color:#F47174}
+.deco-debugger .tr-tk.code{counter-reset:ln}
+.deco-debugger .tr-tk.code .tr-tk-l{counter-increment:ln;padding-left:0}
+.deco-debugger .tr-tk.code .tr-tk-l::before{content:counter(ln);flex:none;width:64px;text-align:right;padding-right:22px;color:#4A5568;font-weight:400;font-size:.8em}
+.deco-debugger .tr-tk.code .tr-tk-l.hl::after{content:"";position:absolute;left:12px;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;
+  background:#F14C4C;box-shadow:0 0 10px rgba(241,76,76,.9)}
+
+/* pills: chips as highlighted tokens tinted with their colour, badges as diagnostics, the edge label a tab */
+.deco-debugger .tr-chip{border-radius:10px;background:color-mix(in srgb,var(--lc) 12%,#1A202B);border:1.5px solid color-mix(in srgb,var(--lc) 55%,transparent);
+  color:#E6EDF7;font:700 27px JB;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.deco-debugger .tr-chip .tr-g{color:var(--lc) !important;width:32px;height:32px}
+.deco-debugger .tr-badge{border-radius:10px;border-width:2px;font:700 27px JB;background:color-mix(in srgb,var(--lc) 13%,#0E1116)}
+.deco-debugger .tr-ride{background:#1A202B;color:#E6EDF7;border:1.5px solid #2C3646;border-top:4px solid var(--lc);border-radius:8px;font:700 23px JB}
+.deco-debugger .tr-edges .edge{stroke-width:6}
+.deco-debugger .tr-edges .edge.dash{stroke-dasharray:12 12}
+
+/* stamp: the linter verdict; bubble: a hover tooltip; number in its colour */
+.deco-debugger .tr-stamp{font:800 48px JB;letter-spacing:.02em;text-transform:none;border-width:5px;border-radius:10px;background:rgba(14,17,22,.85)}
+.deco-debugger .tr-bub{background:#1A202B;color:#E6EDF7;border:1.5px solid #2C3646;font:700 28px JB;border-radius:12px}
+.deco-debugger .tr-bub::before{border-right-color:#2C3646}
+.deco-debugger .tr-bub em{color:#FFD166}
+.deco-debugger .tr-big b{font-family:JB;font-weight:800;letter-spacing:-.06em}
+.deco-debugger .tr-big span{color:#A3AFC2}
+.deco-debugger .tr-ring{background:rgba(14,17,22,.6);border-width:8px}
+.deco-debugger .tr-ring b{font-family:JB}
+
+/* nested rings: each field a rounded panel inside the last, its name at the top in its colour, the innermost lit */
+.tr-rings{position:absolute}
+.tr-rg{position:absolute;border-radius:40px;border:2px solid color-mix(in srgb,var(--lc) 60%,transparent);
+  background:color-mix(in srgb,var(--lc) 6%,rgba(14,17,22,.75));display:flex;flex-direction:column;align-items:center;padding-top:22px;gap:4px;box-sizing:border-box}
+.tr-rg b{font:700 34px JB;letter-spacing:-.02em;color:var(--lc);white-space:nowrap}
+.tr-rg span{font:500 22px Inter;color:#A3AFC2;white-space:nowrap}
+.tr-rg.hot{border-width:3px;background:color-mix(in srgb,var(--lc) 16%,#151A22);justify-content:center;padding-top:0;
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--lc) 14%,transparent),0 0 70px color-mix(in srgb,var(--lc) 25%,transparent)}
+.tr-rg.hot b{font-size:44px}
+
+/* the line under the scene, the swipe and next chips */
+.deco-debugger .tr-note{font-family:Inter;color:#A3AFC2}
+.deco-debugger .tr-note b{color:#E6EDF7}
+.deco-debugger .tr-note code{font-family:JB;color:#E6EDF7;background:#1A202B;border:1.5px solid #2C3646;border-radius:6px;padding:0 8px}
+.deco-debugger .tr-next{background:#151A22;border:1.5px solid #2C3646;border-radius:10px;font-size:22px;padding:13px 24px}
+.deco-debugger .tr-next span{color:#8592A8}
+.deco-debugger .tr-next b{color:#E6EDF7}
+.deco-debugger .tr-next i{color:#FFD166}
+.deco-debugger .tr-next.swipe{background:#FFD166;border-color:#FFD166}
+.deco-debugger .tr-next.swipe b,.deco-debugger .tr-next.swipe i{color:#0E1116}
+
+/* the video card that closes the set */
+.deco-debugger .tr-img{border-radius:16px;box-shadow:0 0 0 2px #2C3646,0 30px 60px rgba(0,0,0,.55)}
+
+/* the recap rows: editor cards with the colour down the left edge */
+.deco-debugger .tr-rt.box .tr-rt-r{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 40%),#151A22;border:1.5px solid #2C3646;border-radius:12px}
+.deco-debugger .tr-rt-r b{font-family:JB;font-weight:700;letter-spacing:-.02em;color:#E6EDF7}
+.deco-debugger .tr-rt-r span,.deco-debugger .tr-rt.box .tr-rt-r span{color:#A3AFC2}
+.deco-debugger .tr-rt-c::before{background:#232B38}
+
+/* layout: a single with no counter is one centred group; the scene centred in the column */
+.deco-debugger .tr-wrap{align-self:center}
+.deco-debugger .tr-foot{margin-top:calc(8px * var(--fit))}
+.deco-debugger #body:not(:has(.tr-count)):has(.tr-wrap){justify-content:center;gap:calc(var(--gap) * 1.3 * var(--fit))}
+
+/* a part's scene is drawn at ~70%: its small type is set large enough to survive that and a feed-size preview */
+.deco-debugger .tr-part .tr-st-t b{font-size:34px}
+.deco-debugger .tr-part .tr-st-t span{font-size:26px}
+.deco-debugger .tr-part .tr-tile{width:104px;height:104px}
+.deco-debugger .tr-part .tr-chip{font-size:34px;padding:14px 24px}
+.deco-debugger .tr-part .tr-chip .tr-g{width:38px;height:38px}
+.deco-debugger .tr-part .tr-badge{font-size:32px}
+.deco-debugger .tr-part .tr-ride{font-size:30px}
+.deco-debugger .tr-part .tr-tk-h{font-size:28px;height:60px}
+.deco-debugger .tr-part .tr-tk-h span+span{font-size:24px}
+.deco-debugger .tr-part .tr-tk-l{font-size:31px}
+.deco-debugger .tr-part .tr-rg b{font-size:40px}
+.deco-debugger .tr-part .tr-rg span{font-size:28px}
+.deco-debugger .tr-part .tr-note{font-size:calc(28px * var(--fit))}
+
+/* the probe's 22px floor: the pane's tag, a part's eyebrow, the recap's numbers */
+.deco-debugger .tr-tk-h span+span{font-size:22px}
+.deco-debugger .tr-part .tr-eb{font-size:24px}
+.deco-debugger .tr-rt.num .tr-rt-r>i{font-size:24px}
+
+/* v2 (user review: "I don't like the design and the texts"): monospace stays for code, headlines and term cards move to
+   Inter Display, bigger and brighter; the key phrase is coloured, not underlined; a term card is the term in bold over
+   its plain-English meaning */
+.deco-debugger .tr-h{font-family:ID;font-weight:800;font-size:calc(78px * var(--fit));line-height:1.04;letter-spacing:-.03em;color:#F3F6FB}
+.deco-debugger .tr-h em{text-decoration:none;color:var(--lc)}
+.deco-debugger .tr-eb{font:600 24px JB;letter-spacing:.01em}
+.deco-debugger .tr-k{font-size:30px;line-height:1.35;color:#B4BFD0}
+.deco-debugger .tr-note{font-size:calc(30px * var(--fit));line-height:1.4;color:#B4BFD0}
+.deco-debugger .tr-st-t b{font:800 34px ID;letter-spacing:-.015em;color:#F3F6FB}
+.deco-debugger .tr-st-t span{font:500 25px/1.32 Inter;color:#B4BFD0}
+.deco-debugger .tr-st.row{gap:24px;padding:20px 26px;align-items:center}
+.deco-debugger .tr-st.row .tr-tile{width:84px;height:84px;border-radius:18px}
+.deco-debugger .tr-st.row .tr-tile .tr-g{width:46px;height:46px}
+.deco-debugger .tr-chip{font-family:Inter;font-weight:700}
+.deco-debugger .tr-next{font-family:Inter}
+.deco-debugger .tr-chip{font-size:30px;padding:14px 24px}
+.deco-debugger .tr-st:not(.row) .tr-st-t span{font-size:24px}
+/* v3: the dev's question bubble reads as speech, not code */
+.deco-debugger .tr-bub{font:700 34px Inter;letter-spacing:-.01em;padding:20px 28px;border-radius:20px;background:#F3F6FB;color:#0E1116;border:0}
+.deco-debugger .tr-bub::before{border-right-color:#F3F6FB}
+.deco-debugger .tr-bub em{color:#B45309}
+/* v4 (review: "should be on same line to manage space better"): the term counter rides the header row, right of
+   "AI terms" and left of the brand mark, instead of taking a row of its own */
+.deco-debugger .tr-count{position:fixed;top:var(--safe-t);height:calc(var(--hdr) - var(--safe-t));
+  right:calc(var(--gx) + (var(--hdr) - var(--safe-t)) * .74 + 28px);display:flex;align-items:center;z-index:5}
+.deco-debugger .tr-ctab{height:56px}
+/* rings: names in the headline face, and a smaller label block so it clears the next ring's border */
+.deco-debugger .tr-rg{padding-top:14px;gap:0}
+.deco-debugger .tr-rg b{font:800 30px/1.15 ID;letter-spacing:-.01em}
+.deco-debugger .tr-rg span{font-size:21px;line-height:1.25}
+.deco-debugger .tr-rg.hot b{font-size:44px}
+.deco-debugger .tr-count + .tr-head,.deco-debugger .tr-head{margin-top:22px}

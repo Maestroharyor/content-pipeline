@@ -114,4 +114,29 @@
     setFit(stage, scales[scales.length - 1]);
     return (window.FIT = { ok: false, scale: scales[scales.length - 1], degraded: summarize(degraded), reason: overflows() });
   };
+
+  /* The other direction. A card that fits at full size with room to spare used to keep that room as empty
+     sticky note: short copy in a tall cell, small type under a big gap. grow() spends the room on the
+     pictures first: icon tiles (--is) up to 2x (or the layout's fit.iconMax), in 10% steps. Only then the body type (--ts), up to 1.1x
+     in 5% steps; type blown up to fill a cell read as shouting (2026-10-12 review: "increase icons and
+     not text", then "font size is too big" at 1.3x). Each keeps its last step at which nothing overflows. It only runs on a clean fit (scale
+     1, nothing degraded), so it never undoes a shrink, and an explicit idea.ts is left alone. */
+  window.grow = function () {
+    const stage = document.getElementById('stage'), F = window.FIT;
+    if (!F || !F.ok || F.scale !== 1 || F.degraded.length) return;
+    const step = (prop, base, max, by) => {
+      let best = 1;
+      for (let t = 1 + by; t <= max + 0.0001; t += by) {
+        stage.style.setProperty(prop, String(base * t));
+        if (overflows()) break;
+        best = t;
+      }
+      stage.style.setProperty(prop, String(base * best));
+      return Math.round(best * 100) / 100;
+    };
+    const def = window.LAYOUTS[stage.dataset.layout] || {};
+    F.growIcons = step('--is', 1, (def.fit && def.fit.iconMax) || 2, 0.1);
+    if ((window.IDEA || {}).ts == null)
+      F.grow = step('--ts', parseFloat(stage.style.getPropertyValue('--ts')) || 1, 1.1, 0.05);
+  };
 })();

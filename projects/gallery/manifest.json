@@ -2,7 +2,7 @@
   "project": "gallery",
   "brand": "lifetechfacts",
   "scale": 1,
-  "generated": "2026-10-12",
+  "generated": "2026-12-18",
   "renders": [
     {
       "idea": "bento",
@@ -220,7 +220,6 @@
       "w": 1080,
       "h": 1350,
       "png": "projects/gallery/out/design/code--code--4x5.png",
-      "html": "projects/gallery/out/design/code--code--4x5.html",
       "fit": {
         "ok": true,
         "scale": 0.92,

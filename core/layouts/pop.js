@@ -8,6 +8,7 @@
      grid    items[] {title, sub, icon, body, do}, two by two
      steps   items[] {title, body}, a numbered zig-zag
      chain   items[] {title, sub, icon, body, missing?, logos[]}; a missing item is the dashed box with a "?"
+     stops   stops[] {title, body, logos[]}: a whole route, numbered, in two columns (backend-one-click)
      cover   pair {from, to: {icon, text, label}}, the carousel's opening claim drawn as two cards; swipe = the closing pill
      code    snippet (or code) {file, lang, body, highlight[]} in an outlined editor; items[] become pills under it,
              shot an inset screenshot, logos[] a row of marks
@@ -16,7 +17,9 @@
    Built for mcp-server-tutorial: cover, code, shot, cta, logos[] (on chain/steps items, versus sides and the spec;
    'brand:x' is an icon, any other string a file in the project's assets/), and spec.slide/slides, which draws the
    N / M tag and sends the render to out/carousel (renderer/batch.js).
-   spec.cast {src, name, bubble} adds the character row; spec.emoji the stickers (core/registry.js). */
+   spec.cast {src, name, bubble} adds the character row; spec.emoji the stickers (core/registry.js).
+   spec.big: larger cards and type, the body centred in the room the headline leaves (backend-one-click singles);
+   spec.source: a small line at the foot, e.g. the full video's link. */
 defineLayout({
   name: 'pop',
   families: {
@@ -73,6 +76,15 @@ defineLayout({
         + '<div class="pop-nx"><div class="pop-t">' + H.esc(it.title) + '</div>'
         + (it.body || it.sub ? '<div class="pop-d">' + H.rich(it.body || it.sub) + '</div>' : '') + '</div>'
         + logos(it.logos) + (it.missing ? '<span class="pop-tag">' + H.esc(it.sub || 'Missing') + '</span>' : '') + '</div>').join('') + '</div>';
+    } else if (kind === 'stops') {
+      /* a whole route as two columns of numbered rows: the stop, its job, its tools. Read from spec.stops, not items,
+         so the family's capacity (5) does not cap a 13-stop route */
+      const st = spec.stops || [], half = Math.ceil(st.length / 2);
+      const row = (r, i) => '<div class="pop-card pop-stop c' + (i % 4) + '"><b class="pop-n">' + (i + 1) + '</b>'
+        + '<div class="pop-sx"><div class="pop-t">' + H.esc(r.title) + '</div>' + (r.body ? '<div class="pop-d">' + H.rich(r.body) + '</div>' : '') + '</div>'
+        + logos(r.logos) + '</div>';
+      body = '<div class="pop-stops">' + [st.slice(0, half), st.slice(half)]
+        .map((l, k) => '<div class="pop-sc">' + l.map((r, j) => row(r, j + k * half)).join('') + '</div>').join('') + '</div>';
     } else if (kind === 'cover') {
       const p = spec.pair || {};
       const card = (r, hot) => '<div class="pop-card pop-pc' + (hot ? ' hot' : '') + '">' + (r.icon ? logo(r.icon) : '')
@@ -94,6 +106,8 @@ defineLayout({
       + (c.bubble ? '<div class="pop-bub">' + H.rich(c.bubble) + '</div>' : '') + '</div>' : '';
     const call = spec.callout ? '<div class="pop-call">' + H.rich(spec.callout.text) + '</div>'
       : spec.swipe ? '<div class="pop-call pop-swipe">' + H.esc(spec.swipe) + ' →</div>' : '';
-    return '<div class="pop">' + head + body + '<div class="pop-foot">' + cast + call + '</div></div>';
+    /* spec.source: one small line under the foot pointing at the full video */
+    const src = spec.source ? '<div class="pop-src">' + H.rich(spec.source) + '</div>' : '';
+    return '<div class="pop' + (spec.big ? ' big' : '') + '">' + head + body + '<div class="pop-foot">' + cast + call + '</div>' + src + '</div>';
   },
 });

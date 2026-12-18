@@ -230,3 +230,16 @@ test('the follow row fits inside the safe area on every brand', { timeout: 12000
     assert.deepEqual(bad, [], slug + ': follow row breaks its bounds — ' + bad.join(', '));
   }
 });
+
+/* Every font a run can choose is a family tokens.css actually declares, with its file on disk: a typo here
+   falls back to Inter silently and the probe's font check is the only thing that would notice. */
+test('every FONTS choice has an @font-face and a file', () => {
+  const { FONTS } = require('../renderer/project');
+  const css = fs.readFileSync(path.join(__dirname, '../core/styles/tokens.css'), 'utf8');
+  for (const [name, family] of Object.entries(FONTS)) {
+    if (!family) continue;
+    const faces = [...css.matchAll(/@font-face\{font-family:([^;]+);src:url\(\.\.\/\.\.\/([^)]+)\)/g)].filter(m => m[1] === family);
+    assert.ok(faces.length, name + ': no @font-face for ' + family);
+    for (const f of faces) assert.ok(fs.existsSync(path.join(__dirname, '..', f[2])), name + ': missing ' + f[2]);
+  }
+});

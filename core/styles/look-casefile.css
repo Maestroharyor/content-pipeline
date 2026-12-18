@@ -1,0 +1,124 @@
+/* casefile (core/layouts/trace.js + the `casefile` style): the php2shell video's case file (look B,
+   video-content-pipeline/projects/php2shell/looks.css) redrawn for a 4:5 post. A dark desk under a warm lamp, taped
+   paper clippings, manila cards and tags, red rubber stamps, the case tab as the topic chip and the exhibit label as
+   the eyebrow. It reuses trace's pieces (.tr-*) and only reskins them. Scoped to .deco-casefile. */
+.deco-casefile .c-r{--lc:#FF5A4E}.deco-casefile .c-a{--lc:#E8C77A}.deco-casefile .c-g{--lc:#7BC98A}
+.deco-casefile .c-b{--lc:#7FB2FF}.deco-casefile .c-v{--lc:#B79BFF}.deco-casefile .c-t{--lc:#5FD3C4}
+
+/* ground: the desk, a lamp pool upper centre, a fine grain */
+#stage.deco-casefile{background:#14110E}
+.deco-casefile .deco .desk{position:absolute;inset:0;background:radial-gradient(900px 760px at 58% 34%,#2C251D 0%,#1A1612 60%,#0E0C0A 100%)}
+.deco-casefile .deco .grain{position:absolute;inset:0;opacity:.35;
+  background:repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.deco-casefile .deco .vig{background:radial-gradient(120% 100% at 50% 40%,transparent 60%,rgba(0,0,0,.45))}
+
+/* chrome: the topic chip is the manila case tab, the footer a hairline */
+.deco-casefile .ftr{background:transparent !important;border-top:2px solid #2E2720}
+.deco-casefile .hdr .topic{background:#C9A86A !important;color:#3B2A12 !important;border-radius:8px 8px 0 0;font-family:JB !important;
+  font-weight:700;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+
+/* headline: Inter Display black on the desk, the key phrase in the stamp red; the eyebrow is the exhibit label */
+.deco-casefile .tr-eb{color:#E8C77A;font-family:JB;letter-spacing:.2em}
+.deco-casefile .tr-eb::before{display:none}
+.deco-casefile .tr-h{font-family:ID;font-weight:900;font-size:calc(80px * var(--fit));line-height:1.02;letter-spacing:-.035em;color:#F5EFE4;margin:0;text-wrap:balance}
+.deco-casefile .tr-h em{font-style:normal;color:#FF5A4E}
+.deco-casefile .tr-h code{font-family:JB;font-weight:700;font-size:.8em;letter-spacing:-.02em;color:#E8C77A}
+.deco-casefile .tr-k{color:#D9CDB8}
+.deco-casefile .tr-k b,.deco-casefile .tr-k em{color:#F5EFE4;font-style:normal}
+
+/* station: a manila card with a pin; the hot one gets a red ring */
+.deco-casefile .tr-st{background:linear-gradient(180deg,#D6B77A,#C9A86A);border:0;border-radius:12px;color:#2E2110;
+  box-shadow:0 22px 48px rgba(0,0,0,.55)}
+.deco-casefile .tr-st::after{content:"";position:absolute;top:-10px;right:28px;width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#FF7A6E,#B3241A);box-shadow:0 4px 8px rgba(0,0,0,.5)}
+.deco-casefile .tr-st.hot{box-shadow:0 0 0 6px #FF5A4E,0 22px 52px rgba(0,0,0,.6)}
+.deco-casefile .tr-tile{background:#FBFAF6;border:0;box-shadow:0 6px 14px rgba(0,0,0,.2);color:#2E2110}
+.deco-casefile .tr-tile .tr-g{color:#2E2110}
+.deco-casefile .tr-tile.who{background:#FBFAF6;border:0}
+.deco-casefile .tr-tile.who img{object-position:50% 50%}
+.deco-casefile .tr-st-t b{color:#221C14}
+.deco-casefile .tr-st-t span{color:#5A4526;font-size:23px}
+
+/* ticket: a typed evidence sheet, off-white paper, a strip of tape at the top */
+.deco-casefile .tr-tk{background:#FBFAF6;color:#2A2218;border-left:0;border-radius:3px;padding:30px 30px 26px;
+  box-shadow:0 24px 50px rgba(0,0,0,.55);overflow:visible}
+.deco-casefile .tr-tk::before{content:"";position:absolute;width:150px;height:36px;top:-16px;left:calc(50% - 75px);background:rgba(240,228,190,.8);rotate:-2deg}
+.deco-casefile .tr-tk-h{font:700 24px JB;letter-spacing:.16em;color:#8A2A20;border-bottom:2px dashed rgba(42,34,24,.3)}
+.deco-casefile .tr-tk-h span+span{color:#6B5E4B}
+.deco-casefile .tr-tk-l{color:#2A2218;font:600 27px/1.3 JB}
+.deco-casefile .tr-tk-l b{font-family:ID;font-weight:800;font-size:1.15em;letter-spacing:-.015em}
+.deco-casefile .tr-tk-l.hl span{background:rgba(232,199,122,.6);padding:2px 8px;margin-left:-8px;border-radius:3px}
+.deco-casefile .tr-tk-l.strike span{text-decoration-color:#E0352B;color:#6B5E4B}
+.deco-casefile .tr-tk-l i.ok{background:#E3F1DF;color:#2E7D46;box-shadow:inset 0 0 0 3px #2E7D46}
+.deco-casefile .tr-tk-l i.no{background:#FBE3E0;color:#C0392B;box-shadow:inset 0 0 0 3px #C0392B}
+.deco-casefile .tr-tk-l code{background:none;padding:0;border:0;color:#8A2A20;font:inherit;font-weight:800}
+
+/* pills: chips are manila tags, badges outlined in their colour */
+.deco-casefile .tr-chip{border-radius:8px;background:#C9A86A;border:0;color:#2E2110;font:700 25px JB;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.deco-casefile .tr-chip .tr-g{color:#2E2110 !important}
+.deco-casefile .tr-chip.c-r{background:#E0352B;color:#fff}
+.deco-casefile .tr-chip.c-r .tr-g{color:#fff !important}
+.deco-casefile .tr-badge{border-radius:8px;border-width:3px;font:800 25px JB;background:rgba(20,17,14,.7)}
+.deco-casefile .tr-ride{font-size:24px;background:#14110E;color:#F5EFE4;border-width:2px;border-radius:8px}
+.deco-casefile .tr-edges .edge{stroke-width:7}
+
+/* stamp: the video's Anton rubber stamp, red on the desk */
+.deco-casefile .tr-stamp{font:400 84px/1 Anton;letter-spacing:.06em;color:#E0352B;border:8px solid #E0352B;border-radius:8px;
+  padding:10px 26px 4px;background:transparent;text-transform:uppercase}
+.deco-casefile .tr-stamp.c-g{color:#7BC98A;border-color:#7BC98A}
+.deco-casefile .tr-bub{background:#FBFAF6;color:#2A2218}
+.deco-casefile .tr-bub::before{border-right-color:#FBFAF6}
+.deco-casefile .tr-bub em{color:#C0392B}
+
+/* number: the exhibit figure in Anton */
+.deco-casefile .tr-big b{font:400 230px/.86 Anton;letter-spacing:0;color:#F5EFE4}
+.deco-casefile .tr-big b em{color:#FF5A4E}
+.deco-casefile .tr-big span{font:700 24px JB;letter-spacing:.16em;color:#E8C77A}
+
+/* the clipping: off-white paper round the crop, tape across the top, the source under it */
+.deco-casefile .tr-clip{background:#FBFAF6;padding:18px 18px 16px;box-shadow:0 24px 50px rgba(0,0,0,.55);z-index:2;box-sizing:border-box}
+.deco-casefile .tr-clip img{display:block;width:100%;height:auto}
+.deco-casefile .tr-clip .tape{position:absolute;width:150px;height:38px;background:rgba(240,228,190,.78);top:-16px;left:calc(50% - 75px);rotate:-3deg}
+.deco-casefile .tr-clip .cap{font:700 24px/1 JB;color:#6B5E4B;letter-spacing:.12em;margin-top:14px;text-transform:uppercase}
+
+/* the memory tray: a dark tray of cells; f filled paper, h half-built (hatched amber), x corrupted (red), s stale (dashed) */
+.deco-casefile .tr-tray{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:14px;background:#221D17;border:2px solid #3A3229;
+  box-shadow:0 22px 48px rgba(0,0,0,.5);box-sizing:border-box}
+.deco-casefile .tr-tray-h{font:700 24px JB;letter-spacing:.16em;text-transform:uppercase;color:#E8C77A}
+.deco-casefile .tr-tray-g{display:grid;gap:10px;flex:1}
+.deco-casefile .tr-tray-g i{aspect-ratio:1;border-radius:8px;background:#2E2720;border:2px solid #3A3229}
+.deco-casefile .tr-tray-g i.f{background:#F5EFE4;border-color:#F5EFE4}
+.deco-casefile .tr-tray-g i.h{background:repeating-linear-gradient(45deg,#E8C77A 0 8px,#B8964E 8px 16px);border-color:#E8C77A}
+.deco-casefile .tr-tray-g i.x{background:#E0352B;border-color:#FF5A4E;box-shadow:0 0 18px rgba(224,53,43,.55)}
+.deco-casefile .tr-tray-g i.s{background:transparent;border:3px dashed #A8987F}
+.deco-casefile .tr-tray-l{font:600 23px/1.3 Inter;color:#D9CDB8}
+.deco-casefile .tr-tray-l b{color:#F5EFE4}
+.deco-casefile .tr-tray-l em{font-style:normal;color:#FF5A4E;font-weight:700}
+
+/* the line under the scene, the swipe and next chips */
+.deco-casefile .tr-note{color:#D9CDB8}
+.deco-casefile .tr-note b{color:#F5EFE4}
+.deco-casefile .tr-note em{color:#FF5A4E}
+.deco-casefile .tr-note code{color:#E8C77A}
+.deco-casefile .tr-next{background:#221D17;border-color:#3A3229;border-radius:8px}
+.deco-casefile .tr-next span{color:#A8987F}
+.deco-casefile .tr-next b{color:#F5EFE4}
+.deco-casefile .tr-next i{color:#E8C77A}
+.deco-casefile .tr-next.swipe{background:#C9A86A;border-color:#C9A86A}
+.deco-casefile .tr-next.swipe b,.deco-casefile .tr-next.swipe i{color:#2E2110}
+
+/* the video card that closes the set: a print on the desk */
+.deco-casefile .tr-img{border-radius:6px;box-shadow:0 0 0 14px #FBFAF6,0 30px 60px rgba(0,0,0,.6)}
+
+/* a brand mark keeps its own colour on a paper tile; the brand chip in the header on paper too */
+.deco-casefile .hdr .topic.own{background:#FBFAF6 !important}
+
+/* a tall card fills with its mark, not its type (house rule: bigger icons, not bigger text) */
+.deco-casefile .tr-st.big .tr-tile{width:170px;height:170px;border-radius:30px}
+.deco-casefile .tr-st.big .tr-st-t b{font-size:38px}
+/* an evidence sheet spreads its lines over the height it is given, a dashed rule between them, so a tall sheet
+   has no blank paper at the foot */
+.deco-casefile .tr-tk-l{flex:1;border-bottom:2px dashed rgba(42,34,24,.14)}
+.deco-casefile .tr-tk-l:last-child{border-bottom:0}
+.deco-casefile .tr-tk-l i{width:46px;height:46px;border-radius:10px}
+.deco-casefile .tr-tk-l i svg{width:30px;height:30px}

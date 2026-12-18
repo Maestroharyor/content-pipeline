@@ -100,6 +100,12 @@ function projectRefs(idea) {
   files(idea.logos);
   (idea.items || []).forEach(it => it && (files(it.logos), it.logo && files([it.logo])));
   if (idea.compare) [idea.compare.left, idea.compare.right].forEach(s => s && files(s.logos));
+  (idea.stops || []).forEach(s => s && files(s.logos));
+  // trace: a scene item's character or picture
+  [idea.trace, ...(idea.parts || []).map(p => p.trace)].filter(Boolean)
+    .forEach(t => (t.items || []).forEach(it => { if (it.who) refs.push(it.who); if (it.img) refs.push(it.img); if (it.product && it.product.img) refs.push(it.product.img);
+      if (it.icon && !/^[a-z]+:/.test(it.icon)) refs.push(it.icon);
+      (it.stops || []).forEach(r => (r.logos || []).filter(l => !/^[a-z]+:/.test(l)).forEach(l => refs.push(l))); }));
   return refs;
 }
 function projectImages(projectDir, idea) {

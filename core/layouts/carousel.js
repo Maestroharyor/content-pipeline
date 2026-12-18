@@ -54,8 +54,13 @@ defineLayout({
     /* Every role below is one centred group. #body is space-between, and a card or .stack left to
        flex:1 stretches to the footer, so a slide with three short items used to read as three cards
        floating in a void, and a recap or CTA as one line in an empty panel. */
-    const group = inner => '<div style="flex:1;display:flex;flex-direction:column;justify-content:' + just + ';' + lead + 'gap:calc(26px * var(--fit))">' + inner + '</div>';
-    const heading = (size) => '<div style="display:flex;flex-direction:column;gap:calc(18px * var(--fit))">' + seq
+    /* spec.size 'lg': a slide with two to four short points sets them larger (bigger headline and icon
+       tiles, more air) instead of leaving them small in the middle of an empty board. The fit pass still shrinks
+       it back if the copy turns out not to be short. */
+    const lg = spec.size === 'lg';
+    const group = inner => '<div' + (lg ? ' class="car-lg"' : '') + ' style="flex:1;display:flex;flex-direction:column;justify-content:' + just + ';' + lead + 'gap:calc(' + (lg ? 34 : 26) + 'px * var(--fit))">' + inner + '</div>';
+    /* margin-bottom: the heading stands apart from the slide's content, like #body>.head on a single card */
+    const heading = (size) => '<div style="display:flex;flex-direction:column;gap:calc(18px * var(--fit));margin-bottom:calc(14px * var(--fit))">' + seq
       + '<h1 class="h1"' + (size ? ' style="font-size:calc(var(--h-size) * ' + size + ' * var(--hfit,var(--fit)))"' : '') + '>' + H.rich(spec.headline) + '</h1>'
       + (spec.kicker ? '<div class="kicker">' + H.rich(spec.kicker) + '</div>' : '') + '</div>';
 
@@ -96,6 +101,15 @@ defineLayout({
        the gallery fixture gives every idea a `code` for the code layout, and a carousel slide that picked
        it up would stop testing the point slide. Same budget rule as the code layout: a snippet over the
        family's lines fails the render, it is never trimmed. Shape: { file, lang, body, highlight[] }. */
+    /* A screenshot from the source in the console's browser frame (the same file pop's `shot` takes): the real
+       tool on screen is the slide's picture. shot: {src, caption}; a snippet, when given, sits above it. */
+    const shot = sh => {
+      const src = sh && sh.src && window.ASSETS && window.ASSETS['img:' + sh.src];
+      return src ? '<div class="console car-shot"><div class="cshell"><div class="bar"><u></u><u></u><u></u>'
+        + (sh.caption ? '<div class="url">' + H.esc(sh.caption) + '</div>' : '<div class="grow"></div>') + '</div>'
+        + '<img alt="" src="' + src + '" style="display:block;width:100%"></div></div>' : '';
+    };
+    if (spec.shot) return group(heading() + (spec.snippet ? H.codeBlock(spec.snippet, ctx.cfg.lines) : '') + shot(spec.shot) + lines() + H.callout(spec.callout, ctx));
     if (spec.snippet) return group(heading() + H.codeBlock(spec.snippet, ctx.cfg.lines) + lines() + H.callout(spec.callout, ctx));
     if (role === 'recap') {
       return group(heading()
@@ -111,7 +125,7 @@ defineLayout({
     return group(heading()
       + '<div class="' + (ctx.cfg.cols ? 'grid" style="--cols:' + ctx.cfg.cols : 'stack" style="flex:none') + '">'
       + ctx.items.map(it => '<div class="card" data-trim style="display:flex;gap:calc(20px * var(--fit));align-items:flex-start">'
-        + H.tile(it, ctx)
+        + H.tile(lg ? Object.assign({}, it, { size: 'lg' }) : it, ctx)
         + '<div style="min-width:0;flex:1"><div class="t sm">' + H.esc(it.title) + '</div>'
         + (it.body || it.sub ? '<div class="d" style="margin-top:calc(8px * var(--fit))">' + H.rich(it.body || it.sub) + '</div>' : '')
         + '</div></div>').join('')

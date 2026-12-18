@@ -329,7 +329,44 @@
      stage px. A layer of its own (pointer-free, above #body) so no layout has to make room for them. */
   function stickers(list) {
     return '<div class="stk">' + (list || []).map(m => '<img class="stk-i" alt="" src="' + asset('emoji/' + m.e + '.png') + '"'
-      + ' style="left:' + m.x + '%;top:' + m.y + '%;width:' + (m.size || 120) + 'px;transform:translate(-50%,-50%) rotate(' + (m.tilt || 0) + 'deg)">').join('') + '</div>';
+      + (m.at ? ' data-at="' + esc(m.at) + '"' : '')
+      + ' style="left:' + (m.x == null ? 86 : m.x) + '%;top:' + (m.y == null ? 17 : m.y) + '%;width:' + (m.size || 120) + 'px;transform:translate(-50%,-50%) rotate(' + (m.tilt || 0) + 'deg)">').join('') + '</div>';
+  }
+
+  /* emoji[].at: 'headline' places the sticker from the headline as it finally rendered, after the fit
+     pass: beside its widest line when the space to the right holds it, otherwise above its top-right
+     corner. Fixed x/y went stale every time the type size or the copy changed, and the sticker landed on
+     the words. x/y stay the fallback when neither spot has room. Runs after window.fit(). */
+  function placeStickers() {
+    const st = document.getElementById('stage'), h1 = st && st.querySelector('#body .h1, #body .tr-h');
+    if (!h1) return;
+    const C = window.CANVAS, sr = st.getBoundingClientRect(), hb = h1.getBoundingClientRect();
+    const rg = document.createRange(); rg.selectNodeContents(h1);
+    const right = Math.max(...[...rg.getClientRects()].map(r => r.right - sr.left));
+    const top = hb.top - sr.top, bottom = hb.bottom - sr.top;
+    const hdr = st.querySelector('.hdr'), floor = hdr ? hdr.getBoundingClientRect().bottom - sr.top : C.hdr;
+    /* every line of text on the card, so a spot is taken only when the sticker clears all of them */
+    const words = [], walk = document.createTreeWalker(st.querySelector('#body') || st, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) {
+      if (!n.textContent.trim()) continue;
+      const r = document.createRange(); r.selectNodeContents(n);
+      for (const b of r.getClientRects()) words.push({ l: b.left - sr.left, r: b.right - sr.left, t: b.top - sr.top, b: b.bottom - sr.top });
+    }
+    const clear = (x, y, w, h) => words.every(b => b.r <= x - w / 2 || b.l >= x + w / 2 || b.b <= y - h / 2 || b.t >= y + h / 2);
+    for (const el of st.querySelectorAll('.stk-i[data-at="headline"]')) {
+      const box = el.getBoundingClientRect(), w = box.width, h = box.height, gap = 16;
+      const spots = [
+        [(right + C.safe.r) / 2, Math.max((top + bottom) / 2, floor + h / 2 + gap)],   // beside the headline
+        [C.safe.r - w / 2 - 8, top - gap - h / 2],                                     // above its right end
+      ].filter(([x, y]) => x - w / 2 >= right - 1 || y + h / 2 <= top);
+      /* neither spot free (a full-width headline right under the header): walk down the right edge for the
+         first place that clears every word, usually the empty end of a card */
+      for (let y = floor + h / 2; y + h / 2 <= C.h - C.ftr; y += 12) spots.push([C.safe.r - w / 2 - 8, y]);
+      spots.splice(0, spots.length, ...spots.filter(([x, y]) => x + w / 2 <= C.safe.r + 1 && y - h / 2 >= floor && clear(x, y, w, h)));
+      if (!spots.length) continue;
+      const [x, y] = spots[0];
+      el.style.left = (x / C.w * 100) + '%'; el.style.top = (y / C.h * 100) + '%';
+    }
   }
 
   /* The character on a light sticker card (line art loses its outline on a dark ground), a name tag in
@@ -453,5 +490,5 @@
   }
 
   window.LH = { esc, rich, pad2, head, tile, callout, checks, codeBlock, hop, limits, budget, trio, ask, video,
-    stickers, cast, desk, cabinet, chat, scene, ftable };
+    stickers, placeStickers, cast, desk, cabinet, chat, scene, ftable };
 })();

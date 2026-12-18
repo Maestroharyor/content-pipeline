@@ -148,3 +148,8 @@
 .console .bar .lang{flex:none;font-family:var(--f-mono);font-size:calc(14px * var(--fit));
   color:var(--k-ink2);background:var(--k-chrome2);border-radius:calc(6px * var(--fit));
   margin-left:calc(10px * var(--fit));padding:calc(4px * var(--fit)) calc(11px * var(--fit))}
+
+/* utility (the tailwind-motion video): a class-name snippet IS the slide, so it reads at feed size, with the
+   highlighted line in Tailwind sky instead of AWS orange */
+[data-style=utility] .codeblock .ln{font-size:calc(27px * var(--ts) * var(--fit));padding:calc(5px * var(--fit)) calc(26px * var(--fit))}
+[data-style=utility] .codeblock .ln.on{background:rgba(56,189,248,.12);box-shadow:inset calc(4px * var(--fit)) 0 0 #38BDF8}

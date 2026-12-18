@@ -16,14 +16,28 @@ const LOOKS = {
   diagram: ['diagram'],
   glow: ['glow'],
   magazine: ['magazine'],
-  pop: ['pop-orange', 'pop-blue', 'pop-mint', 'pop-coral', 'pop-yellow'],
+  pop: ['pop-orange', 'pop-blue', 'pop-mint', 'pop-coral', 'pop-yellow', 'pop-violet'],
   poster: ['poster-cobalt', 'poster-red', 'poster-cream', 'poster-mint'],
   retro: ['retro'],
   swiss: ['swiss'],
   whiteboard: ['whiteboard'],
-  dark: ['terminal', 'blueprint', 'paper', 'eclipse', 'tape', 'mesh', 'wash', 'matrix'],
+  dark: ['terminal', 'blueprint', 'paper', 'eclipse', 'tape', 'mesh', 'wash', 'matrix', 'metro', 'trace', 'diner', 'cafe', 'bistro', 'studio', 'gitgraph', 'casefile', 'inspect', 'debugger', 'signed', 'twilight'],
 };
 const LOOK_NAMES = Object.keys(LOOKS).filter(k => k !== 'dark');
+
+/* The font a run sets its headlines and body in, to the @font-face family in core/styles/tokens.css. Asked on
+   every run like the looks (2026-10-12: six were compared on the Deno set and all kept). `inter` keeps each
+   style's own faces (Inter, or the style's Anton, Fraunces, Plex…); any other replaces display and body,
+   and the style's marker or mono accents stay. */
+const FONTS = {
+  inter: null,
+  jakarta: 'Jakarta',
+  nunito: 'Nunito',
+  'space-grotesk': 'SpaceGrotesk',
+  bricolage: 'Bricolage',
+  koho: 'KoHo',
+};
+const FONT_NAMES = Object.keys(FONTS);
 
 function projectDir(slug) {
   const base = path.join(ROOT, 'projects');
@@ -65,4 +79,4 @@ function loadSpec(dir) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
-module.exports = { ROOT, RATIOS, LOOKS, LOOK_NAMES, projectDir, loadProject, loadBrand, loadSpec };
+module.exports = { ROOT, RATIOS, LOOKS, LOOK_NAMES, FONTS, FONT_NAMES, projectDir, loadProject, loadBrand, loadSpec };

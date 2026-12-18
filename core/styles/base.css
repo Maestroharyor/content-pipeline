@@ -129,13 +129,13 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
   font-size:calc(22px * var(--fit));letter-spacing:.02em}
 
 /* icon tile */
-.tile{border-radius:calc(13px * var(--fit));display:grid;place-items:center;flex:none;
-  width:calc(56px * var(--fit));height:calc(56px * var(--fit));background:var(--tint,var(--c-brand))}
+.tile{border-radius:calc(13px * var(--is,1) * var(--fit));display:grid;place-items:center;flex:none;
+  width:calc(56px * var(--is,1) * var(--fit));height:calc(56px * var(--is,1) * var(--fit));background:var(--tint,var(--c-brand))}
 .tile svg,.tile img{width:62%;height:62%;display:block;color:#fff;fill:#fff}
 /* an AWS Architecture icon already is a coloured square: let it fill the tile, just round the corners */
 .tile.bleed{background:none;overflow:hidden}
 /* item.size 'lg': the logo is the card's picture, not a bullet */
-.tile.lg{width:calc(104px * var(--fit));height:calc(104px * var(--fit));border-radius:calc(24px * var(--fit))}
+.tile.lg{width:calc(104px * var(--is,1) * var(--fit));height:calc(104px * var(--is,1) * var(--fit));border-radius:calc(24px * var(--fit))}
 /* a soft tile carries a brand-coloured glyph rather than a white one */
 .tile.soft{background:color-mix(in srgb,var(--c-brand) 12%,transparent)}
 .tile.soft svg{fill:var(--c-brand);color:var(--c-brand)}
@@ -152,7 +152,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100vh}
 svg[fill="none"]{fill:none !important}
 .tile.own svg,.tile.own img{fill:var(--tint);color:var(--tint)}
 .tile.bleed svg{width:100%;height:100%}
-.tile.sm{width:calc(42px * var(--fit));height:calc(42px * var(--fit));border-radius:calc(10px * var(--fit))}
+.tile.sm{width:calc(42px * var(--is,1) * var(--fit));height:calc(42px * var(--is,1) * var(--fit));border-radius:calc(10px * var(--fit))}
 
 /* numbered pill */
 .pill{flex:none;display:grid;place-items:center;background:var(--c-brand);color:#fff;border-radius:calc(11px * var(--fit));
@@ -247,7 +247,15 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--c-page);border-r
 .sheet .cn{min-width:0;display:flex;flex-direction:column;gap:calc(2px * var(--fit))}
 /* a cell title is a name, and a name must not be hyphenated across two lines */
 .sheet .cn .t{font-size:calc(24px * var(--ts) * var(--fit));line-height:1.1;overflow-wrap:break-word}
-.sheet .cn .sub{font-size:calc(17px * var(--ts) * var(--fit));line-height:1.15}
+.sheet .cn .sub{font-size:calc(19px * var(--ts) * var(--fit));line-height:1.15}   /* 19, not 17: 17 rendered 20px, under the probe's 22px floor */
+/* carousel size 'lg' (core/layouts/carousel.js): short point and recap slides get a larger headline, 104px
+   tiles, more air and a step up in type: 34/27 base, between the default 28/23 and the 40/31 that, with grow()
+   on top, read as too big (2026-10-12 review). */
+.car-lg .t.sm{font-size:calc(34px * var(--ts) * var(--fit))}
+.car-lg .d{font-size:calc(27px * var(--ts) * var(--fit))}
+.car-lg .h1{font-size:calc(var(--h-size) * 1.28 * var(--hfit,var(--fit)))}
+.car-lg .stack{gap:calc(30px * var(--fit))}
+.car-lg .stack > .card{padding:calc(var(--pad) * 1.3 * var(--fit));align-items:center !important}
 .sheet .pts{list-style:none;display:flex;flex-direction:column;gap:calc(5px * var(--fit))}
 .sheet .pts li{position:relative;padding-left:calc(15px * var(--fit));font-weight:500;color:var(--c-ink2);
   font-size:calc(19px * var(--ts) * var(--fit));line-height:1.28;text-wrap:pretty}
@@ -527,7 +535,7 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--c-page);border-r
 /* the lab style (js-runtimes) reads on a phone: fragments a size up */
 [data-style=lab] .sheet .pts li{font-size:calc(21px * var(--ts) * var(--fit))}
 [data-style=lab] .sheet .cn .t{font-size:calc(27px * var(--ts) * var(--fit))}
-[data-style=lab] .sheet .cn .sub{font-size:calc(18px * var(--ts) * var(--fit));color:var(--c-ink2)}
+[data-style=lab] .sheet .cn .sub{font-size:calc(19px * var(--ts) * var(--fit));color:var(--c-ink2)}
 
 /* stat-hero: the panel grows into the free height and centres its number (see stat-hero.js) */
 .stat-card{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center}
@@ -581,4 +589,5 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--c-page);border-r
 [data-style=paper] .card .sub,[data-style=paper] .sheet .pts li{color:#E4DCCF}
 /* the heading block sat as close to the first content block as two cards sit to each other, so the kicker
    read as the first row of the grid; half a gap more sets the heading apart from what it introduces */
-#body>.head{margin-bottom:calc(var(--gap) * .55 * var(--fit))}
+/* 2026-10-12: still too tight on a full card ("space between the title and the main"), so a full gap more */
+#body>.head{margin-bottom:calc(var(--gap) * 1.4 * var(--fit))}

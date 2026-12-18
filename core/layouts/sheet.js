@@ -19,7 +19,7 @@ defineLayout({
      band of empty paper; the same six in two columns is three rows that fill the frame with wider
      cells and fewer broken lines. The family's `cols` is the ceiling, not a fixed grid. */
   colsFor(n, max) { return Math.min(max, n <= 4 ? 2 : n <= 6 ? 2 : n <= 8 ? 2 : 3); },
-  fit: { scales: [1, 0.95, 0.9, 0.85, 0.8], degrade: ['dropSub', 'tighten', 'trim'] },
+  fit: { scales: [1, 0.95, 0.9, 0.85, 0.8], degrade: ['dropSub', 'tighten', 'trim'], iconMax: 3 },
 
   html(spec, ctx) {
     const H = window.LH, cfg = ctx.cfg;

@@ -49,7 +49,11 @@
   const px = { sw: C.w, sh: C.h, gx: C.gx, hdr: C.hdr, ftr: C.ftr, gap: C.gap, pad: C.pad,
     cx: C.cx, cy: C.cy, cw: C.cw, ch: C.ch, 'h-size': C.hSize, 'k-size': C.kSize, 'safe-t': C.safeT };
   for (const k in px) stage.style.setProperty('--' + k, px[k] + 'px');
-  stage.style.setProperty('--ts', String(C.ts));
+  /* idea.ts multiplies the body type for one image: a card with little to say sets it larger rather than
+     leaving short lines in tall, empty notes. Bounded so a typo cannot blow the layout up; the fit pass
+     still shrinks it if the copy does not fit at that size. */
+  const its = Math.min(1.6, Math.max(0.8, Number((window.IDEA || {}).ts) || 1));
+  stage.style.setProperty('--ts', String(C.ts * its));
   stage.style.setProperty('--tsc', String(C.tsc));
   stage.style.setProperty('--fit', '1');            // set by core/fit.js
   stage.classList.add('family-' + C.family, 'ratio-' + ratio.replace(':', '-'));
