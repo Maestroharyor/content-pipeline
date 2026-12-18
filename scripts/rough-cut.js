@@ -347,7 +347,7 @@ function cutVoice() {
   const audioOnly = has('--audio-only') || !hasVideo(E.raw);
   // the verbatim words (renderer/disfluency.js): voice edges on words, runs said twice out, no edge inside a word
   const VW = E.pace ? verbatimOf(I, E) : null;
-  if (VW && E.voiceOnWords !== false) tightenVoice(I, VW);   // voiceOnWords: false keeps a reviewed cut's pauses
+  if (VW && E.voiceOnWords !== false) tightenVoice(I, VW, E);   // voiceOnWords: false keeps a reviewed cut's pauses
   if (E.pace) fixRepeats(I, E, scriptOf(E));
   if (VW) verbatimRepeats(I, E, scriptOf(E), VW);
   // E as written stays in source/edit.json; the plan reads P, whose hand edges hug the words (below)
@@ -463,7 +463,7 @@ function verbatimOf(I, E) {
 /* Voice edges on the words: a voiced span with no word in it is a breath or a click and goes; a span's ends come in to its
    first word's onset (- voiceLead) and last word's release (+ voiceTail). A breath against a word no longer pads the pause
    planned there (his review 2 asked to shorten four pauses: each was a breath at the join). In memory only. */
-function tightenVoice(I, VW) {
+function tightenVoice(I, VW, E = {}) {
   let dropped = 0, clamped = 0, holds = 0;
   for (const o of I) {
     const ws = VW.get(o.i) || [];
@@ -474,7 +474,12 @@ function tightenVoice(I, VW) {
       if (!inside.length) { dropped++; return; }
       // the plan's voice edge (planLead/planTail) sits closer to the word than the guard's (voiceLead/voiceTail): pauses are
       // planned word edge to word edge as his edits were measured; the guard still lets an edge reach out through a release
-      const a2 = Math.max(a, inside[0].s - VCFG.planLead), b2 = Math.min(b, inside[inside.length - 1].e + VCFG.planTail);
+      // an exact hand trim was set by ear: the CTC reading can miss a soft onset (the "W" of "WSL" read from its "s",
+      // why-learn-linux review 1), so the clamp never pulls a span edge past it
+      const t = (E.trim || {})[o.i] || {};
+      let a2 = Math.max(a, inside[0].s - VCFG.planLead), b2 = Math.min(b, inside[inside.length - 1].e + VCFG.planTail);
+      if (t.exact && t.a != null && k === 0 && t.a < a2) a2 = Math.max(a, t.a);
+      if (t.exact && t.b != null && k === o.v.length - 1 && t.b > b2) b2 = Math.min(b, t.b);
       if (a2 > a + 0.01 || b2 < b - 0.01) clamped++;
       keepIdx.push(k); nv.push([r3(a2), r3(b2)]);
     });
