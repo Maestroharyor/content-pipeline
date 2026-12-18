@@ -97,6 +97,8 @@ test/        timeline (pure) · pipeline (gallery, both canvases) · projects (e
              grade (notes → sliders, looks, file names; the colour maths when the grade venv exists) ·
              pace (rank mapping, voiced spans, join kinds, the paced plan, pacing stats and verdicts) ·
              disfluency (restarts, script skips, clipped edges, join pauses, his review notes replayed from fixtures/cut-eval) · voice (script check, chunks, pause plan)
+brands/      one folder per account (brand.json + assets: lifetechfacts, personal, braandly, fovero, convertquestion). The image
+             pipeline renders with them; a video's social copy reads the one project.js → social.brand names (renderer/brand.js)
 shared/      Node code both pipelines run: platforms.js (every network: caps, targets, per-network shape strings) · social.js (the
              social.json → social.md render and gates; each pipeline's scripts/social.js passes its own loadTarget and deliver)
 image/       the image pipeline (social graphics, carousels; was image-content-pipeline, history kept by git subtree): its own

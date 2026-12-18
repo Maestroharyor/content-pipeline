@@ -2,11 +2,11 @@
 /* Scaffold brands/<slug>/ so a fourth account is a config file, not a code change. */
 const fs = require('fs'), path = require('path');
 const { parse } = require('../renderer/args');
-const { ROOT } = require('../renderer/project');
+const { BRANDS } = require('../renderer/project');
 
 const a = parse(process.argv.slice(2), ['slug', 'name', 'tagline', 'brand-color', 'handles'], ['force']);
 if (!a.slug || !a.name) { console.error('--slug and --name are required'); process.exit(1); }
-const dir = path.join(ROOT, 'brands', a.slug);
+const dir = path.join(BRANDS, a.slug);
 if (fs.existsSync(dir) && !a.force) { console.error('brands/' + a.slug + ' exists (use --force)'); process.exit(1); }
 fs.mkdirSync(path.join(dir, 'assets'), { recursive: true });
 

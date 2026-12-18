@@ -152,7 +152,7 @@ test('every style carries the follow row on a standalone design', { timeout: 300
      covered the dark half of the table, and `editorial` slipped through it: chrome `mark` dropped
      the whole footer, so every editorial card shipped with no handles at all. Count the network
      glyphs the browser actually drew instead of trusting the declaration. */
-  const want = (require('../brands/lifetechfacts/brand.json').handles || []).length;
+  const want = (require('../../brands/lifetechfacts/brand.json').handles || []).length;
   for (const name of Object.keys(STYLES)) {
     const { seen } = await probe(name, 'statement');
     assert.equal(seen.handles, want,
@@ -165,7 +165,7 @@ test('networks that share a handle share one pill', { timeout: 120000 }, async (
      Printing the same handle once per network spent a third of the band repeating itself and pushed
      the row towards the glyph-only fallback. Counted off brand.json rather than hardcoded, so the
      rule is what is tested and a future handle split changes the expectation on its own. */
-  const hs = require('../brands/lifetechfacts/brand.json').handles || [];
+  const hs = require('../../brands/lifetechfacts/brand.json').handles || [];
   const distinct = new Set(hs.map(h => String(h.handle || '').replace(/^@/, '').toLowerCase())).size;
   const { seen } = await probe('wash', 'statement');
   assert.equal(seen.handles, hs.length, 'every network is still shown');
@@ -208,9 +208,9 @@ test('the follow row fits inside the safe area on every brand', { timeout: 12000
      lifetechfacts' to `@lifetechfactsofficial` once pushed the row 17px past the safe edge, which
      also dragged every body fit down a rung. The band is checked per brand, not assumed, because the
      next rename can be longer than the last. */
-  const { ROOT } = require('../renderer/project');
-  const slugs = fs.readdirSync(path.join(ROOT, 'brands'))
-    .filter(b => fs.existsSync(path.join(ROOT, 'brands', b, 'brand.json')));
+  const { ROOT, BRANDS } = require('../renderer/project');
+  const slugs = fs.readdirSync(BRANDS)
+    .filter(b => fs.existsSync(path.join(BRANDS, b, 'brand.json')));
   for (const slug of slugs) {
     const cfg = resolve({ project: 'gallery', brand: slug, style: 'terminal' });
     const f = path.join(tmp, 'ftr-' + slug + '.html');

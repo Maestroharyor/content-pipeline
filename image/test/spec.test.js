@@ -1,12 +1,12 @@
 const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs'), path = require('path');
-const { ROOT, RATIOS, loadBrand } = require('../renderer/project');
+const { ROOT, BRANDS, RATIOS, loadBrand } = require('../renderer/project');
 const { icons, brandAssets, clean, hasOwnBackground } = require('../renderer/assets');
 
 test('every brand config parses and carries what the chrome needs', () => {
-  const brands = fs.readdirSync(path.join(ROOT, 'brands'))
-    .filter(b => fs.existsSync(path.join(ROOT, 'brands', b, 'brand.json')));
+  const brands = fs.readdirSync(BRANDS)
+    .filter(b => fs.existsSync(path.join(BRANDS, b, 'brand.json')));
   assert.ok(brands.length >= 3, 'expected at least lifetechfacts, personal, braandly');
   for (const slug of brands) {
     const b = loadBrand(slug);
@@ -105,8 +105,8 @@ test("personal uses its own site's mark", () => {
 
 test('every handle names an icon the renderer can actually draw', () => {
   const { icons: map } = icons();
-  for (const slug of fs.readdirSync(path.join(ROOT, 'brands'))
-    .filter(b => fs.existsSync(path.join(ROOT, 'brands', b, 'brand.json')))) {
+  for (const slug of fs.readdirSync(BRANDS)
+    .filter(b => fs.existsSync(path.join(BRANDS, b, 'brand.json')))) {
     for (const h of loadBrand(slug).handles) {
       // LinkedIn is the documented exception: simple-icons ships no mark, so it renders as an "in" tile
       if (h.net === 'linkedin' || h.icon === 'linkedin') continue;
@@ -132,8 +132,8 @@ test('no brand drops a handle it was given', () => {
      the extras vanish from every render — so the cap must not be lower than any brand's handle count. */
   const CAP = { portrait: 5, square: 5, 'portrait-tall': 5, landscape: 6 };
   const tightest = Math.min(...Object.values(CAP));
-  for (const slug of fs.readdirSync(path.join(ROOT, 'brands'))
-    .filter(b => fs.existsSync(path.join(ROOT, 'brands', b, 'brand.json')))) {
+  for (const slug of fs.readdirSync(BRANDS)
+    .filter(b => fs.existsSync(path.join(BRANDS, b, 'brand.json')))) {
     const n = loadBrand(slug).handles.length;
     assert.ok(n <= tightest,
       slug + ' lists ' + n + ' handles but the narrowest family shows ' + tightest);

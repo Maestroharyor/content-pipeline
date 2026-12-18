@@ -29,7 +29,7 @@ renderer/    engine (Node side): project.js (discovery) · config.js (layering) 
 scripts/     image.js (the one command) · new-project · new-brand · ingest · transcribe · fetch-assets ·
              probe · review · contact-sheet · preview · copy · social (social.json → social.md, counts + gates) ·
              post (prepares drafts, sends nothing) · setup
-brands/      five, each with brand.json + assets. Palettes come from the product that owns them:
+../brands/   (repo root, shared with the video pipeline's social copy) five, each with brand.json + assets. Palettes come from the product that owns them:
              lifetechfacts (#3B5A9B, sampled from the reference PNGs) · personal (#42489E, ayomideodewale.com;
              mark available but off by choice) · braandly (#1266F1, braandly-app) ·
              fovero (#1E2350, fovero-web; no handles yet) · convertquestion (placeholder, unusable)

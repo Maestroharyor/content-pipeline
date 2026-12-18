@@ -4,7 +4,7 @@ const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs'), path = require('path'), os = require('os');
 const { execFileSync } = require('child_process');
-const { ROOT } = require('../renderer/project');
+const { ROOT, BRANDS } = require('../renderer/project');
 
 function runCopy(platforms) {
   execFileSync(process.execPath, [path.join(ROOT, 'scripts/copy.js'),
@@ -46,7 +46,7 @@ test('a caption is signed with the handle of the network it is written for', () 
   /* A brand's handle is not the same on every network. Signing every caption with handles[0] sent
      Instagram readers to a YouTube handle that does not exist there. */
   const md = fs.readFileSync(path.join(ROOT, 'projects/oltp-vs-olap/copy.md'), 'utf8');
-  const brand = JSON.parse(fs.readFileSync(path.join(ROOT, 'brands/lifetechfacts/brand.json'), 'utf8'));
+  const brand = JSON.parse(fs.readFileSync(path.join(BRANDS, 'lifetechfacts/brand.json'), 'utf8'));
   const want = net => (brand.handles.find(h => h.net === net) || {}).handle;
   const sections = md.split(/^### /m).slice(1);
   for (const s of sections) {

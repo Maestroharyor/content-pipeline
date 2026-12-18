@@ -5,6 +5,7 @@
 const fs = require('fs'), path = require('path'), os = require('os');
 const { execFileSync, execSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
+const BRANDS = path.resolve(ROOT, '..', 'brands');   // shared with the video pipeline, at the repo root
 const check = process.argv.includes('--check');
 const noInstall = process.argv.includes('--no-install') || check;
 
@@ -67,8 +68,8 @@ say(models.length ? 'ok' : 'note', 'whisper model',
   models.length ? models.join(', ') : 'none yet — downloaded on the first transcription (~1.5 GB for medium.en)');
 
 /* --- brands --- */
-const brands = fs.existsSync(path.join(ROOT, 'brands')) ? fs.readdirSync(path.join(ROOT, 'brands'))
-  .filter(b => fs.existsSync(path.join(ROOT, 'brands', b, 'brand.json'))) : [];
+const brands = fs.existsSync(BRANDS) ? fs.readdirSync(BRANDS)
+  .filter(b => fs.existsSync(path.join(BRANDS, b, 'brand.json'))) : [];
 say(brands.length ? 'ok' : 'MISSING', 'brands', brands.join(', ') || 'none');
 
 /* skill links: made by the repo root's npm run setup (skills/ and image/skills/) */

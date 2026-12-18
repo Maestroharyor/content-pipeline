@@ -178,7 +178,8 @@ test('the image pipeline renders the same file from the same json', () => {
   assert.equal(fs.readFileSync(path.join(dir, 'fix.md'), 'utf8'), a.md);
 });
 
-/* Video-specific: this pipeline has one brand, read out of core/brand.js. */
+/* Video-specific: the brand is core/brand.js, under brands/<slug>/brand.json when project.js names one, under
+   project.js → social itself. */
 test('the brand comes from core/brand.js, and project.js overrides it', () => {
   const { loadBrand } = require('../renderer/brand');
   const base = loadBrand({});
@@ -191,4 +192,16 @@ test('the brand comes from core/brand.js, and project.js overrides it', () => {
   assert.equal(over.slug, 'lifetechfacts');
   assert.equal(over.name, 'LifeTech Facts');
   assert.equal(over.links.bio, 'x.test');
+});
+
+test('a named brand reads the shared brands/<slug>/brand.json, and project.js still wins', () => {
+  const { loadBrand } = require('../renderer/brand');
+  const J = require('../brands/lifetechfacts/brand.json');
+  const named = loadBrand({ social: { brand: 'lifetechfacts' } });
+  assert.equal(named.name, J.name);
+  assert.equal(named.voice, J.voice);
+  assert.deepEqual(named.handles.map(h => h.handle), J.handles.map(h => h.handle));
+  assert.ok(named.links.bio, 'the link-in-bio box still comes from core/brand.js');
+  assert.equal(loadBrand({ social: { brand: 'lifetechfacts', voice: 'Mine.' } }).voice, 'Mine.');
+  assert.equal(loadBrand({ social: { brand: 'no-such-brand' } }).voice, loadBrand({}).voice, 'an unknown slug falls back');
 });

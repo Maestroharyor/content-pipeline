@@ -5,8 +5,8 @@ description: Turn a video, an audio file, a URL, a document or pasted text into 
 
 # /new-image
 
-Source in, posted-ready images out. The engine lives in this repository (`core/`, `renderer/`, `brands/`,
-`assets/`); every run is a folder under `projects/<slug>/` with its own source, spec, renders and copy.
+Source in, posted-ready images out. The engine lives in `image/` (`core/`, `renderer/`,
+`assets/`; brands in the repo root's `brands/`); every run is a folder under `projects/<slug>/` with its own source, spec, renders and copy.
 Nothing here works outside the repo, so locate it first: the checkout that contains this skill
 (`git rev-parse --show-toplevel` when invoked inside it, otherwise
 `cd "$(dirname "$(readlink -f ~/.claude/skills/new-image)")/../.."`) and `cd` there before running anything.
