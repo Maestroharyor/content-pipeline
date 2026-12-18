@@ -11,7 +11,7 @@ const ICONS = path.join(ROOT, 'assets/icons');
 /* The vendor page, not the file. AWS rotates the package URL (a hardcoded one from Q1 2024 now
    returns 403), so the current link is read off the official page at fetch time. */
 const AWS_ICONS_PAGE = 'https://aws.amazon.com/architecture/icons/';
-const AWS_ZIP = path.join(ROOT, 'assets/.cache/aws-icons.zip');
+const AWS_ZIP = path.join(ROOT, '..', 'assets/.cache/aws-icons.zip');   // one cached zip for both pipelines, at the repo root
 
 const a = parse(process.argv.slice(2), ['project', 'aws', 'brands', 'lucide', 'url'], ['list', 'force']);
 const sources = [];
