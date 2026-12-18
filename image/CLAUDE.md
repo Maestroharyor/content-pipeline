@@ -24,8 +24,8 @@ core/        engine (browser side): canvas.js (ratio presets + families → CSS 
              components/ (console), layouts/ (14), skeleton/
 renderer/    engine (Node side): project.js (discovery) · config.js (layering) · args.js · assets.js (SVG inlining) ·
              page.js (builds the standalone HTML) · browser.js · capture.js · batch.js (the matrix) ·
-             platforms.js (every network: caps, targets, per-network shape strings) ·
-             transcribe.js (whisper.cpp) · cache.js · cli.js
+             transcribe.js (whisper.cpp) · cli.js. Shared with the video pipeline, at the repo root: ../shared/platforms.js
+             (every network: caps, targets, per-network shape strings) and ../shared/social.js (the social render and gates)
 scripts/     image.js (the one command) · new-project · new-brand · ingest · transcribe · fetch-assets ·
              probe · review · contact-sheet · preview · copy · social (social.json → social.md, counts + gates) ·
              post (prepares drafts, sends nothing) · setup
