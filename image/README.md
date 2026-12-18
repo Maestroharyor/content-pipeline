@@ -206,7 +206,7 @@ layout, not to raise the capacity.
 
 ## Brands
 
-One folder per account, in `brands/`: `lifetechfacts`, `personal`, `braandly`, `convertquestion` and `fovero`.
+One folder per account, in `brands/` at the repo root (the video pipeline's social copy reads the same files): `lifetechfacts`, `personal`, `braandly`, `convertquestion` and `fovero`.
 `lifetechfacts` ships complete; the others carry their real handles, and `convertquestion` and `fovero` still have
 a `TODO` for parts of the palette and marks.
 

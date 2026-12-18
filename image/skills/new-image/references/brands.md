@@ -1,6 +1,6 @@
 # Brands
 
-One folder per account. The brand is **always chosen explicitly** — the pipeline never infers which
+One folder per account, in the repo root's `brands/` (shared with the video pipeline). The brand is **always chosen explicitly** — the pipeline never infers which
 account a post belongs to.
 
 ```

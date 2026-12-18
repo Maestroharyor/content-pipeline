@@ -33,7 +33,7 @@ Parse the whole invocation before doing anything else. Flags pre-answer the ques
 | `--file` | path to a finished mp4, png, jpg or pdf | — |
 | `--text` | pasted text, or a path to a text file | — |
 | `--url` | a web page to read | — |
-| `--brand` | any folder in `brands/` (image repo); a video project uses `project.js → social` | **always asked** for a new item, never guessed |
+| `--brand` | any folder in the repo root's `brands/`; a video project names one in `project.js → social.brand` (its `brand.json` fills what `social` leaves out) | **always asked** for a new item, never guessed |
 | `--platforms` | comma list of keys from the table | the default eight |
 | `--link` | the public URL the copy points at | asked |
 | `--id` | which idea, for an image project with several | the only one |
