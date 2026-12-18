@@ -1,4 +1,4 @@
-# video-content-pipeline (vid): script-to-slides video pipeline
+# content-pipeline (vid): script-to-slides video pipeline
 
 Data-driven slides and overlays written in plain HTML/CSS/JS, rendered frame-by-frame with Puppeteer (headless Chrome)
 and encoded with FFmpeg into GIF previews, H.264 MP4s and, on request, transparent WebM/ProRes.
@@ -11,7 +11,7 @@ The image pipeline (social graphics and carousels, the **`/new-image`** skill) l
 shares this repo's dependencies and setup.
 
 ```
-video-content-pipeline/
+content-pipeline/
 ├── CLAUDE.md                 how Claude should work in this repo (the most complete map of every folder and command)
 ├── skills/new-video/         the skill (SKILL.md + references/); linked into .claude/skills, .agents/skills, .opencode/skills
 ├── core/                     engine: styles, grid.js, timeline.js, anim.js, registry.js, brand.js, captions.js,
@@ -54,13 +54,13 @@ The image pipeline lives in this repo under `image/` (its own README and CLAUDE.
 
 ```bash
 mkdir -p ~/Documents/content-pipeline && cd ~/Documents/content-pipeline
-git clone https://github.com/Maestroharyor/video-content-pipeline.git
+git clone https://github.com/Maestroharyor/content-pipeline.git
 ```
 
 ### 3. Run setup
 
 ```bash
-cd video-content-pipeline
+cd content-pipeline                                 # an older checkout may still be called video-content-pipeline; both work
 ./setup.sh                                          # macOS (Homebrew) and Linux (apt/dnf/pacman + nvm; builds whisper.cpp)
 powershell -ExecutionPolicy Bypass -File setup.ps1  # Windows (winget: Node 22, ffmpeg, whisper.cpp prebuilt)
 ```
