@@ -70,3 +70,7 @@ projects/*/code/*/dist/
 # Python bytecode (scripts/*.py imported by each other)
 __pycache__/
 *.pyc
+
+# secrets: the ElevenLabs key for npm run voice (and any other local keys)
+.env
+.env.*

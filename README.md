@@ -296,6 +296,7 @@ about 5 frames/s for single-slide clips; encoding is a few seconds.
 | `npm run photos -- --project <slug> --subject "server rack"` | openly licensed photos plus provenance |
 | `npm run beat-frames -- --project <slug>` | frames at short-lived beats, as a review sheet |
 | `npm run yt-research -- --out <dir>` | scrapes YouTube search and channels, scores thumbnails and titles against each channel's median |
+| `npm run voice -- --script <file> [--project <slug> \| --out <dir>] [--dry] [--audio <file>]` | the script read in the cloned voice (ElevenLabs API, settings in `assets/voice/profile.json`): every request read back by whisper and re-generated on a misread, pauses cut to the house pacing band, levelled to -14 LUFS. Key in the git-ignored `.env` (`ELEVENLABS_API_KEY=…`) or `~/.config/vid/elevenlabs.env`. `--audio` checks and paces a reading made on the ElevenLabs site |
 | `npm run timeline:finish -- --project <slug> [--end S]` | after `timeline`: clamps the last slide to the footage runtime and cross-fades joins between same-template slides |
 
 CLAUDE.md documents every flag of these.
