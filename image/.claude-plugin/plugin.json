@@ -1,0 +1,7 @@
+{
+  "name": "new-image",
+  "version": "1.0.0",
+  "description": "Turn a video, audio file, URL or pasted text into branded social-media graphics: HTML/CSS layouts rendered to PNG across configurable aspect ratios, with per-platform post copy.",
+  "author": { "name": "Ayomide Odewale" },
+  "skills": ["./skills/new-image"]
+}

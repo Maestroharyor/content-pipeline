@@ -1,0 +1,144 @@
+/* The decoration layer. One out-of-flow div, first child of #stage, behind everything.
+   It can never affect layout, so core/fit.js stays an honest gate.
+
+   The ambient recipe is the sibling repo's: a faint grid, one or two large radial blobs, and a
+   vignette to stop the corners floating. video-content-pipeline/core/styles/base.css:7-13. */
+/* z-index 0 and first in the DOM is enough: .hdr, .ftr and #body are all positioned and come after,
+   so they paint above it. A blanket `#stage>*{position:relative}` would out-specify #body's own
+   `position:absolute` and drop the whole content box into normal flow. */
+.deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+
+.deco i{position:absolute;display:block}
+.deco .vig{inset:0;background:radial-gradient(120% 100% at 50% 42%,transparent 58%,rgba(0,0,0,.22))}
+/* A mid-tone stock has further to fall to the frame edge, so it needs a heavier vignette or the card
+   floats. The old `#stage.ground-light` rule that lived here died when the last light style went. */
+#stage.tone-mid .deco .vig{background:radial-gradient(120% 100% at 50% 42%,transparent 56%,rgba(0,0,0,.34))}
+/* A light ground needs no vignette: dark corners on white stock read as a dirty scan. */
+#stage.ground-light .deco .vig{display:none}
+
+/* ---- beam: a soft diagonal sweep of light. Replaces the old drafting grid, which read as
+     lines across the artwork rather than as texture. ---- */
+.deco-beam .b1{inset:-30%;background:linear-gradient(118deg,transparent 30%,
+  color-mix(in srgb,var(--d-accent) 20%,transparent) 48%,transparent 66%)}
+.deco-beam .b2{inset:-30%;background:radial-gradient(46% 40% at 78% 8%,
+  color-mix(in srgb,var(--d-accent) 26%,transparent),transparent 72%)}
+
+/* ---- ember: a broad rise of light off the bottom edge.
+     Replaces `dotgrid`, which tiled a dot directly behind body copy. A repeating pattern under text
+     costs contrast on every glyph it sits behind, and it was reported as hard to read on a real card.
+     Nothing in this file may tile: every device is a gradient that varies across the frame. ---- */
+.deco-ember .e1{inset:-20%;background:radial-gradient(72% 44% at 50% 112%,
+  color-mix(in srgb,var(--d-accent) 28%,transparent),transparent 70%)}
+.deco-ember .e2{inset:-20%;background:radial-gradient(34% 28% at 88% -6%,
+  color-mix(in srgb,var(--d-accent) 15%,transparent),transparent 72%)}
+
+/* ---- bloom: the CRT glow with the scanlines taken out. The repeating gradient laid visible
+     horizontal lines over the whole card, so only the light is left. ---- */
+.deco-bloom .crt{inset:-20%;background:radial-gradient(52% 46% at 18% 8%,
+  color-mix(in srgb,var(--d-accent) 30%,transparent),transparent 72%)}
+.deco-bloom .crt2{inset:-20%;background:radial-gradient(40% 36% at 92% 96%,
+  color-mix(in srgb,var(--d-accent) 16%,transparent),transparent 72%)}
+
+/* ---- glow: one big offset lamp behind the content ---- */
+.deco-glow .g1{inset:-25%;background:radial-gradient(42% 38% at 76% 18%,
+  color-mix(in srgb,var(--d-accent) 34%,transparent),transparent 70%)}
+.deco-glow .g2{inset:-25%;background:radial-gradient(54% 44% at 18% 104%,
+  color-mix(in srgb,var(--d-accent) 18%,transparent),transparent 72%)}
+
+/* ---- sky: the tailwind-motion video's sky glow top-left and violet one bottom-right. Its 40px grid is left out:
+   a tiled pattern behind text is banned here (test/style.test.js) ---- */
+.deco-sky .g1{inset:-25%;background:radial-gradient(40% 34% at 22% 14%,
+  color-mix(in srgb,var(--d-accent) 26%,transparent),transparent 70%)}
+.deco-sky .g2{inset:-25%;background:radial-gradient(44% 38% at 84% 96%,
+  color-mix(in srgb,#A78BFA 20%,transparent),transparent 72%)}
+
+/* ---- mesh: several overlapping radials at different positions and opacities ---- */
+.deco-mesh .m1{inset:-30%;background:radial-gradient(38% 34% at 20% 16%,color-mix(in srgb,var(--d-accent) 40%,transparent),transparent 70%)}
+.deco-mesh .m2{inset:-30%;background:radial-gradient(44% 38% at 84% 30%,color-mix(in srgb,#8B5CF6 34%,transparent),transparent 72%)}
+.deco-mesh .m3{inset:-30%;background:radial-gradient(50% 44% at 52% 100%,color-mix(in srgb,#2DD4BF 22%,transparent),transparent 70%)}
+.deco-mesh .vig{background:radial-gradient(120% 100% at 50% 45%,transparent 45%,rgba(0,0,0,.45))}
+
+/* ---- grain: generated turbulence, no bitmap asset. `multiply` darkened paper; on dark stock the
+     only way grain reads is `screen`, lifting the noise rather than sinking it. ---- */
+.deco .grain{position:absolute;inset:0;width:100%;height:100%;opacity:.09;mix-blend-mode:screen}
+
+/* ---- rules: editorial keylines top and bottom ---- */
+/* Two editorial keylines. Full-bleed at the frame edge they read as an editorial rule on paper and as
+   a stray line on dark stock, and the bottom one landed on top of the footer band. Inset to the
+   gutter, thinner, softer: a hairline that belongs to the composition rather than to the crop. */
+.deco-rules .deco::before,.deco-rules .deco::after{content:'';position:absolute;
+  left:var(--gx);right:var(--gx);height:calc(5px * var(--fit));border-radius:999px;
+  background:color-mix(in srgb,var(--d-accent) 52%,transparent)}
+.deco-rules .deco::before{top:calc(var(--gx) * .5)}
+.deco-rules .deco::after{bottom:calc(var(--ftr) + var(--gx) * .42)}
+
+/* ---- panels: bento tint blocks ---- */
+/* A flat fill with a hard rounded edge read as four misaligned grey boxes sitting behind the text,
+   which looks like a rendering fault rather than texture — most visible on light stock, where the
+   panels have nowhere to hide. Each panel is a radial fade now, so it varies across its own area and
+   has no edge to notice, which is what the no-tiling rule is really asking for. */
+.deco-panels .pn{background:radial-gradient(60% 60% at 50% 50%,
+  color-mix(in srgb,var(--d-accent) 13%,transparent),transparent 72%)}
+
+/* ---- tape: a diagonal accent band bleeding off two edges ---- */
+/* Hard stops at 38% and 62% drew a band with two visible edges. On white stock that was a pale tint;
+   on dark it rendered as a muddy wedge lying across the card, which is exactly the "looks like a
+   rendering fault" failure the bento panels already had. Softened to a gradient with no edge, and
+   dropped to a third of the strength. */
+.deco-tape .deco{background:linear-gradient(115deg,transparent 30%,
+  color-mix(in srgb,var(--d-accent) 8%,transparent) 44%,
+  color-mix(in srgb,var(--d-accent) 8%,transparent) 56%,transparent 70%)}
+
+/* ---- wash: a corner wash. It followed --c-brand, which is the wrong token on dark: the brand gets
+     lifted toward white so that TEXT in it stays readable, and a near-white wash is a grey smear.
+     It follows the style's accent now, like every other device in this file. ---- */
+.deco-wash .deco{background:radial-gradient(48% 34% at 88% 6%,
+  color-mix(in srgb,var(--d-accent) 20%,transparent),transparent 64%)}
+
+/* ---- dark grounds need depth, or every card reads as a flat rectangle ---- */
+#stage.ground-dark .card,#stage.ground-dark .console,#stage.ground-dark .note{
+  border:1px solid var(--c-line);
+  box-shadow:0 calc(22px * var(--fit)) calc(60px * var(--fit)) rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05)}
+#stage.ground-dark .tile.soft{background:color-mix(in srgb,var(--c-brand) 18%,transparent)}
+/* Every icon tile is a soft well on dark stock, the same treatment `.hdr .topic` already uses.
+   A solid `--tint` fill with a white glyph is wrong here twice over: the tint was lifted to 3:1 to be
+   read as a GLYPH, not as a background, so Socket.IO's near-black and Pusher's deep purple came back
+   as dim grey squares with a white mark barely visible on them. Tinted well, tinted glyph: the mark
+   keeps its own colour and the contrast is between the glyph and the card, where it belongs.
+   `.bleed` is exempt — an AWS Architecture icon already is a coloured square — and so is `.el`, the element tile,
+   whose solid group colour is the point (its mark sits on its own white badge). */
+#stage.ground-dark .tile:not(.bleed):not(.el):not(.badge){background:color-mix(in srgb,var(--tint,var(--c-accent)) 17%,transparent)}
+#stage.ground-dark .tile:not(.bleed):not(.el):not(.badge) svg,#stage.ground-dark .tile:not(.bleed):not(.el):not(.badge) img{
+  fill:var(--tint,var(--c-accent));color:var(--tint,var(--c-accent))}
+/* A neutral tick is `--c-brand` filled with a white glyph. On dark, --c-brand has been lifted toward
+   white to keep text in it legible, so white-on-pale-blue is the one combination that disappears.
+   The good/bad ticks keep their own saturated fill and are left alone. */
+#stage.ground-dark .check:not(.good):not(.bad) i{background:color-mix(in srgb,var(--c-accent) 26%,transparent)}
+#stage.ground-dark .check:not(.good):not(.bad) i svg{fill:var(--c-ink)}
+#stage.ground-dark .pill{background:color-mix(in srgb,var(--c-brand) 24%,transparent);color:var(--c-ink)}
+#stage.ground-dark .callout{background:color-mix(in srgb,var(--c-warnDot) 12%,var(--c-card))}
+#stage.ground-dark .callout.tip{background:var(--c-card)}
+
+/* ---- chrome modes ---- */
+/* 64px matches MARK in core/style.js, which reserves the band height around it.
+   Named `corner-mark` rather than `chrome-mark` because #stage carries `chrome-<mode>` as a class:
+   with both spelled the same, `.chrome-mark svg` matched every svg on any mark-chrome card and blew
+   each tile glyph up to fill its box. Two meanings, one class name, and only one of them visible. */
+.corner-mark{position:absolute;top:var(--gx);left:var(--gx);
+  width:64px;height:64px;opacity:.95;z-index:2}
+.corner-mark>svg{width:100%;height:100%;display:block}
+
+/* Without the bands there is far more height than a sparse layout needs, and space-between turns
+   that into a void down the middle. Centre the group instead so the composition reads as intended. */
+#stage.chrome-mark #body,#stage.chrome-none #body{
+  justify-content:center;gap:calc(var(--gap) * 1.9 * var(--fit))}
+
+/* .card.invert floods with var(--c-brand). On a dark ground --c-brand has been lifted toward white
+   so that TEXT painted in it stays readable, which makes it a terrible fill: the closing carousel
+   slide came out as a glaring cyan block. On dark, invert means a raised panel, not a flood. */
+#stage.ground-dark .card.invert{
+  background:color-mix(in srgb,var(--c-accent) 14%,var(--c-card));
+  color:var(--c-ink);border:1px solid color-mix(in srgb,var(--c-accent) 38%,transparent)}
+#stage.ground-dark .card.invert .h1{color:color-mix(in srgb,var(--c-ink) 78%,transparent)}
+#stage.ground-dark .card.invert .h1 em,#stage.ground-dark .card.invert .sub{color:var(--c-accent)}
+#stage.ground-dark .card.invert .check i{background:color-mix(in srgb,var(--c-accent) 30%,transparent)}

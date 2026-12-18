@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "source": "input.mp4",
+  "model": "ggml-medium.en.bin",
+  "duration": 196.82,
+  "language": "en",
+  "segments": [
+    {
+      "s": 0,
+      "e": 4.14,
+      "text": "your hub database and your analytics database should not be the same."
+    },
+    {
+      "s": 4.14,
+      "e": 11.96,
+      "text": "And this is how big companies actually use that power of separation to power their analytics, their AI and machine learning system."
+    },
+    {
+      "s": 11.96,
+      "e": 17.1,
+      "text": "And most developers and founders don't realize this until it's too late and causing problems."
+    },
+    {
+      "s": 17.1,
+      "e": 23.94,
+      "text": "Before this video ends, I'm going to break down different data engineering things that you need to know about so that this finally makes sense."
+    },
+    {
+      "s": 23.94,
+      "e": 25.96,
+      "text": "So let's explain what's happening behind the scenes."
+    },
+    {
+      "s": 25.96,
+      "e": 36.66,
+      "text": "The database handling your application, that is handling your user signup, transfers, every transaction that is taking place, or every order, every changes the users make."
+    },
+    {
+      "s": 36.66,
+      "e": 38.42,
+      "text": "That is called OLTP."
+    },
+    {
+      "s": 38.42,
+      "e": 41.34,
+      "text": "And that stands for online transaction processing."
+    },
+    {
+      "s": 41.34,
+      "e": 45.98,
+      "text": "It is built for speeds, real-time operations, fast writes, and reads."
+    },
+    {
+      "s": 45.98,
+      "e": 53.3,
+      "text": "A couple of examples are typical databases that you know and use, like MongoDB, PostgreSQL, MySQL, and the likes."
+    },
+    {
+      "s": 53.3,
+      "e": 56.46,
+      "text": "Now let's say your business needs some answers."
+    },
+    {
+      "s": 56.46,
+      "e": 62.18,
+      "text": "They want to see the user retention, the revenue growth, or they want to study customer behaviors."
+    },
+    {
+      "s": 62.18,
+      "e": 66.58,
+      "text": "Or maybe you want to feed data into machine learning models or build your own AI systems."
+    },
+    {
+      "s": 66.58,
+      "e": 70.62,
+      "text": "Those type of queries scan millions of rows and they are very expensive."
+    },
+    {
+      "s": 70.62,
+      "e": 79.32,
+      "text": "Remember that OLTP databases are built for multiple short, fast queries, but analytical queries, on the other hand, they are the opposite."
+    },
+    {
+      "s": 79.32,
+      "e": 81.26,
+      "text": "They take longer amounts of time."
+    },
+    {
+      "s": 81.26,
+      "e": 85.18,
+      "text": "They are massive, very slow, and resource intensive."
+    },
+    {
+      "s": 85.18,
+      "e": 93.22,
+      "text": "If you try to run them on your production database, your hub's database, there is a chance that you are risking your database performance."
+    },
+    {
+      "s": 93.22,
+      "e": 94.58,
+      "text": "Modern companies do something."
+    },
+    {
+      "s": 94.58,
+      "e": 100.06,
+      "text": "They move those data into a separate system, which is called a data warehouse."
+    },
+    {
+      "s": 100.06,
+      "e": 106.1,
+      "text": "Snowflake, BigQuery, Redshift, they are built for analysis, not transactions."
+    },
+    {
+      "s": 106.1,
+      "e": 113.54,
+      "text": "And this is especially useful for business intelligence, data analysis, data science, machine learning, data engineering, and the likes."
+    },
+    {
+      "s": 113.54,
+      "e": 115.14,
+      "text": "So this is how the flow looks like."
+    },
+    {
+      "s": 115.14,
+      "e": 122.26,
+      "text": "Your hub generates or gets the original data, which is called the source data, which is raw and unprocessed."
+    },
+    {
+      "s": 122.26,
+      "e": 128.64,
+      "text": "The pipeline moves to the data warehouse using a technique called ETL, extract, transform, load."
+    },
+    {
+      "s": 128.64,
+      "e": 133.14,
+      "text": "And at this point, the raw source data becomes what we called derived data."
+    },
+    {
+      "s": 133.14,
+      "e": 138.32,
+      "text": "In this case, it is clean, transformed, and ready for analysis or whatever you need data for."
+    },
+    {
+      "s": 138.32,
+      "e": 143.1,
+      "text": "And this is an important distinction between OLTP and OLTP databases."
+    },
+    {
+      "s": 143.1,
+      "e": 147.82,
+      "text": "OLTP data was designed to be created, updated, and deleted."
+    },
+    {
+      "s": 147.82,
+      "e": 156.26,
+      "text": "But in most cases, OLTP data and systems are built for reading and analyzing, not modifying transactional records."
+    },
+    {
+      "s": 156.26,
+      "e": 161.48,
+      "text": "Then BI tools query that derived data and not the app data directly."
+    },
+    {
+      "s": 161.48,
+      "e": 171.7,
+      "text": "If you're wondering all of this is too complicated and big, and you have a smaller company code-based team, you can still benefit from these and don't need a massive stack to do all of your business analysis."
+    },
+    {
+      "s": 171.7,
+      "e": 182.26,
+      "text": "There are tools such as rebase, meta-base, power behind, Tableau, and the likes, which help you connect your existing data into them so that you can start making business decisions and analysis."
+    },
+    {
+      "s": 182.26,
+      "e": 189.78,
+      "text": "But at the end of it, one thing you need to know at the back of your mind is production databases, OLTP databases, they're wrong, the business."
+    },
+    {
+      "s": 189.78,
+      "e": 194.32,
+      "text": "While analytical databases, OLAP, they help you understand the business."
+    },
+    {
+      "s": 194.32,
+      "e": 196.82,
+      "text": "Two different jobs, two different systems."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+node_modules/
+.DS_Store
+
+# whisper models and the AWS icon zip — re-downloaded on demand
+assets/.cache/
+
+# the raw source recording stays out; the transcript is committed
+projects/*/source/input.*
+projects/*/source/audio.wav
+projects/*/.whisper/
+projects/*/.probe/
+
+# the per-render HTML is regenerated from content.json
+projects/*/out/**/*.html
+
+# the gallery is a test fixture: its 48 renders are rebuilt by `npm test`
+projects/gallery/out/
+
+# Project folders are per-post work (source recordings linked from ~/Downloads, copy, renders): kept out of git.
+# The exceptions are the test fixtures: test/render builds gallery, test/copy reads oltp-vs-olap, test/icons and
+# scripts/check-leads read oltp-vs-olap, validation-layers and aws-forgotten.
+projects/*
+!projects/gallery/
+!projects/oltp-vs-olap/
+!projects/validation-layers/
+!projects/aws-forgotten/
+
+# written by `npm run post` on every run; carries absolute paths from this machine
+projects/*/post-payload.json

@@ -1,0 +1,103 @@
+{
+  "slug": "personal",
+  "name": "Ayomide Odewale",
+  "tagline": "Building, breaking, writing it down",
+  "footerTagline": "ayomideodewale.com",
+  "commonHandle": "@maestroharyor \u00b7 braandly.bio/ayomideodewale",
+  "tokens": {
+    "brand": "#42489E",
+    "page": "#F4F5FA",
+    "card": "#FFFFFF",
+    "ink": "#20234D",
+    "ink2": "#5A5D78",
+    "ink3": "#9B9DB5",
+    "accent": "#0C56D0",
+    "ok": "#00B74A",
+    "bad": "#DC2626",
+    "line": "#E3E4F0",
+    "band": "#42489E",
+    "bandInk": "#FFFFFF",
+    "warnInk": "#8C5C00",
+    "warnBg": "#FFF6E6",
+    "warnDot": "#FFA900"
+  },
+  "fonts": {
+    "display": "ID",
+    "body": "Inter",
+    "mono": "JB"
+  },
+  "handles": [
+    {
+      "net": "instagram",
+      "icon": "instagram",
+      "handle": "@maestroharyor"
+    },
+    {
+      "net": "x",
+      "icon": "x",
+      "handle": "@MaestroHaryor"
+    },
+    {
+      "net": "linkedin",
+      "icon": "linkedin",
+      "handle": "ayomide-odewale"
+    },
+    {
+      "net": "tiktok",
+      "icon": "tiktok",
+      "handle": "@maestroharyor"
+    }
+  ],
+  "links": {
+    "bio": "braandly.bio/ayomideodewale",
+    "site": "ayomideodewale.com",
+    "github": "github.com/MaestroHaryor"
+  },
+  "excluded": {
+    "facebook": "ayomide.odewale.125 \u2014 personal profile, deliberately not on end cards"
+  },
+  "chrome": {
+    "footerTitle": "Follow for more"
+  },
+  "defaults": {
+    "ratios": [
+      "4:5"
+    ],
+    "variants": 1,
+    "style": "terminal"
+  },
+  "platforms": [
+    "instagram",
+    "x",
+    "linkedin"
+  ],
+  "voice": "First person, practical, opinionated. What I actually did and what it cost me.",
+  "source": "Palette from ayomideodewale.com/src/app.css (primary-500 #42489E, secondary-500 #0C56D0). Marks from static/logos/. mark.svg is static/logos/light_logo.svg: a 76x76 rounded square in the brand indigo.",
+  "socialpilot": {
+    "accounts": [
+      {
+        "platform": "instagram",
+        "loginId": 2609798,
+        "account": "@maestroharyor"
+      },
+      {
+        "platform": "x",
+        "loginId": 2612572,
+        "account": "@MaestroHaryor"
+      },
+      {
+        "platform": "linkedin",
+        "loginId": 2609787,
+        "account": "ayomide-odewale"
+      },
+      {
+        "platform": "tiktok",
+        "loginId": 2609799,
+        "account": "Ayomide Odewale (Maestro)"
+      }
+    ],
+    "note": "loginIds come from SocialPilot's AccountList. Re-check them if an account is reconnected."
+  },
+  "mark": "assets/mark.svg",
+  "markAlt": "assets/mark-alt.svg"
+}

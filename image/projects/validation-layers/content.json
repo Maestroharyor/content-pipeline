@@ -1,0 +1,286 @@
+{
+  "brand": "lifetechfacts",
+  "ideas": [
+    {
+      "id": "frameworks",
+      "topic": "API design",
+      "mark": "brand:express",
+      "style": "paper",
+      "count": 6,
+      "headline": "Where to validate a request in every major framework",
+      "kicker": "6 frameworks, 6 hooks that run before your handler. <b>None of them is your controller.</b>",
+      "items": [
+        {
+          "title": "Express",
+          "sub": "Middleware",
+          "icon": "brand:express",
+          "bullets": [
+            "Runs before the route handler.",
+            "Zod, Joi or express-validator.",
+            "<em>422</em> before the handler is reached."
+          ]
+        },
+        {
+          "title": "NestJS",
+          "sub": "Pipes",
+          "icon": "brand:nestjs",
+          "bullets": [
+            "<em>ValidationPipe</em>, wired globally.",
+            "The handler never sees a bad body.",
+            "Whitelist strips unknown keys."
+          ]
+        },
+        {
+          "title": "Laravel",
+          "sub": "Form requests",
+          "icon": "brand:laravel",
+          "bullets": [
+            "Resolved before the action.",
+            "Rules live in their own class.",
+            "<em>$request->validated()</em> is clean."
+          ]
+        },
+        {
+          "title": "Django",
+          "sub": "Serializers",
+          "icon": "brand:django",
+          "bullets": [
+            "<em>is_valid()</em> before the view body.",
+            "Forms do the same for HTML.",
+            "Errors come back per field."
+          ]
+        },
+        {
+          "title": "Spring Boot",
+          "sub": "Bean validation",
+          "icon": "brand:springboot",
+          "bullets": [
+            "<em>@Valid</em> on the argument.",
+            "Rejected before the method runs.",
+            "<em>MethodArgumentNotValidException</em>."
+          ]
+        },
+        {
+          "title": "AdonisJS",
+          "sub": "Validators",
+          "icon": "brand:adonisjs",
+          "bullets": [
+            "In the controller by design.",
+            "Middleware is the way out.",
+            "Move it to a middleware class."
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Validation inside the controller is not wrong. It is <em>late</em>."
+      },
+      "variants": [
+        "sheet"
+      ],
+      "ratios": [
+        "4:5"
+      ]
+    },
+    {
+      "id": "lifecycle",
+      "topic": "Request flow",
+      "mark": "brand:nodedotjs",
+      "style": "wash",
+      "count": 4,
+      "headline": "The 4 stops a request makes before your handler",
+      "kicker": "4 stops a request makes, and <em>the one where the check is still cheap</em>.",
+      "items": [
+        {
+          "title": "The request arrives",
+          "sub": "Untrusted",
+          "icon": "brand:nginx",
+          "body": "A body you did not write, from a client you do not control."
+        },
+        {
+          "title": "The validation layer",
+          "sub": "Reject here",
+          "icon": "brand:zod",
+          "body": "Parse it. Reject it with a 422. Nothing past this point is unchecked."
+        },
+        {
+          "title": "The controller",
+          "sub": "Work only",
+          "icon": "brand:express",
+          "body": "Three lines. It never inspects the body, because it cannot be wrong."
+        },
+        {
+          "title": "The database",
+          "sub": "Last resort",
+          "icon": "brand:postgresql",
+          "body": "Constraints catch what slipped. A 500 is not an error message."
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "The further down this list a bad request gets, <b>the more it costs to reject</b>."
+      },
+      "variants": [
+        "steps"
+      ],
+      "ratios": [
+        "4:5"
+      ]
+    },
+    {
+      "id": "middleware-code",
+      "topic": "Express",
+      "mark": "brand:express",
+      "style": "matrix",
+      "headline": "How to validate a request in one line of middleware",
+      "kicker": "The same route, with the check moved to the door. <em>The handler drops to three lines.</em>",
+      "blocks": [
+        {
+          "kind": "code",
+          "lang": "js",
+          "skin": "dark",
+          "file": "routes/users.js · POST /signup",
+          "body": "import { z } from 'zod'\nimport { validate } from './validate.js'\n\nconst signup = z.object({\n  email: z.string().email(),\n  password: z.string().min(12),\n})\n\nrouter.post('/signup', validate(signup), createUser)",
+          "highlight": [
+            9
+          ]
+        },
+        {
+          "kind": "list",
+          "title": "What the handler no longer does",
+          "icon": "brand:nodedotjs",
+          "items": [
+            {
+              "text": "Check that email is a string",
+              "kind": "bad"
+            },
+            {
+              "text": "Check that password is long enough",
+              "kind": "bad"
+            },
+            {
+              "text": "Build its own 400 response",
+              "kind": "bad"
+            },
+            {
+              "text": "Write the row and return 201",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "By the time <em>createUser</em> runs, <b>req.body cannot be wrong</b>. That is the whole point."
+        },
+        {
+          "kind": "code",
+          "lang": "js",
+          "skin": "dark",
+          "file": "controllers/users.js · all of it",
+          "body": "export async function createUser(req, res) {\n  const user = await db.users.create(req.body)\n  res.status(201).json(user)\n}"
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "One <em>validate(schema)</em> helper covers every route you will ever write."
+      },
+      "variants": [
+        "bento"
+      ],
+      "ratios": [
+        "4:5"
+      ]
+    },
+    {
+      "id": "gatekeeper",
+      "topic": "Architecture",
+      "mark": "brand:nestjs",
+      "style": "bento",
+      "count": 3,
+      "headline": "3 rules for where validation should live",
+      "kicker": "<b>Your controller breaks all three.</b>",
+      "items": [
+        {
+          "title": "It runs <b>before</b> the handler is called"
+        },
+        {
+          "title": "Anything that reaches your code is <b>already trusted</b>"
+        },
+        {
+          "title": "Handlers stay short, because <b>all they do is work</b>"
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Middleware, a pipe, a form request. Whatever your framework calls it, <em>it runs first</em>."
+      },
+      "variants": [
+        "statement"
+      ],
+      "ratios": [
+        "4:5"
+      ]
+    },
+    {
+      "id": "validators",
+      "topic": "Libraries",
+      "mark": "brand:zod",
+      "style": "blueprint",
+      "count": 6,
+      "headline": "Validation libraries worth knowing, and when to use each",
+      "kicker": "6 of them. Pick one, put it in middleware, <em>stop hand-rolling checks per route</em>.",
+      "items": [
+        {
+          "title": "Zod",
+          "icon": "brand:zod",
+          "body": "TypeScript types inferred from the schema."
+        },
+        {
+          "title": "Joi",
+          "icon": "brand:nodedotjs",
+          "body": "Mature, framework-agnostic, no TypeScript needed."
+        },
+        {
+          "title": "class-validator",
+          "icon": "brand:nestjs",
+          "body": "Decorators on a DTO. The NestJS default."
+        },
+        {
+          "title": "Pydantic",
+          "icon": "brand:python",
+          "body": "Parsing and validation in one model. FastAPI uses it."
+        },
+        {
+          "title": "Form requests",
+          "icon": "brand:laravel",
+          "body": "Rules, authorisation and messages in one class."
+        },
+        {
+          "title": "Bean validation",
+          "icon": "brand:springboot",
+          "body": "Annotations on the type, enforced by @Valid."
+        }
+      ],
+      "action": {
+        "title": "Move it to the door",
+        "items": [
+          "Validate before the controller runs",
+          "Let the framework reject it for you",
+          "Keep handlers short and readable",
+          "Stop repeating the same checks"
+        ]
+      },
+      "callout": {
+        "kind": "tip",
+        "text": "The library matters far less than <em>where you call it</em>."
+      },
+      "variants": [
+        "dense-list"
+      ],
+      "ratios": [
+        "4:5"
+      ]
+    }
+  ]
+}

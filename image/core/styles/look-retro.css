@@ -1,0 +1,22 @@
+/* retro: the Windows 95 desktop. Every card is a dialog: bevelled silver, a navy title bar, black ink.
+   The desktop's ink is white (core/style.js); inside a dialog the ramp is re-declared, and custom
+   properties inherit, so every rule that paints with --c-ink picks up black without being touched. */
+.style-retro .card:not(.invert),.style-retro .sheet .cell,.style-retro .callout{
+  --c-ink:#000000;--c-ink2:#1C1C1C;--c-ink3:#333333;--c-accent:#000080;--c-accent2:#800000;--c-line:#808080;
+  --c-brand:#000080;--c-ok:#006400;--c-warnInk:#7A1F00;--c-card:#C0C0C0;
+  background:#C0C0C0;color:#000;border-radius:0;border:calc(3px * var(--fit)) solid;border-color:#FFFFFF #404040 #404040 #FFFFFF;
+  box-shadow:calc(3px * var(--fit)) calc(3px * var(--fit)) 0 #000;padding-top:calc(var(--pad) * var(--fit) + 40px * var(--fit))}
+.style-retro :is(.card:not(.invert),.sheet .cell,.callout)::before{content:"";position:absolute;left:calc(4px * var(--fit));right:calc(4px * var(--fit));
+  top:calc(4px * var(--fit));height:calc(30px * var(--fit));background:linear-gradient(90deg,#000080,#1084D0)}
+.style-retro :is(.card:not(.invert),.sheet .cell,.callout)::after{content:"✕";position:absolute;right:calc(8px * var(--fit));top:calc(7px * var(--fit));
+  width:calc(24px * var(--fit));height:calc(24px * var(--fit));display:grid;place-items:center;background:#C0C0C0;color:#000;
+  font:700 calc(15px * var(--fit))/1 system-ui;border:2px solid;border-color:#fff #404040 #404040 #fff}
+.style-retro .callout,.style-retro .sheet .cell{position:relative}
+.style-retro .callout{align-items:center}
+/* the inverted card is the one dialog in the brand's colour: navy, white type, like a selected window */
+#stage.style-retro .card.invert{background:#000080;color:#fff;border-radius:0;border:calc(3px * var(--fit)) solid;border-color:#FFFFFF #404040 #404040 #FFFFFF;
+  --c-ink:#FFFFFF;--c-ink2:#DDE3FF;--c-accent:#FFFF66;--c-brand:#FFFF66}
+.style-retro .h1{font-weight:400;letter-spacing:0;line-height:.92;font-size:calc(var(--h-size) * 1.3 * var(--hfit,var(--fit)));
+  text-shadow:calc(4px * var(--fit)) calc(4px * var(--fit)) 0 #003838}
+.style-retro .t{font-weight:700}
+.style-retro .pill{background:#000080;color:#fff;border-radius:0}

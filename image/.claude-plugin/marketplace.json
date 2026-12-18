@@ -1,0 +1,12 @@
+{
+  "name": "img",
+  "owner": { "name": "Ayomide Odewale" },
+  "plugins": [
+    {
+      "name": "new-image",
+      "source": "./",
+      "description": "Source → branded social graphics (Puppeteer) + per-platform post copy.",
+      "version": "1.0.0"
+    }
+  ]
+}

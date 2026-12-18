@@ -19,9 +19,8 @@ const ROOT = path.resolve(__dirname, '..');
 const CHECK = process.argv.includes('--check');
 const INSTALL = !CHECK && !process.argv.includes('--no-install');
 const REPO_LINKS = ['.claude/skills', '.agents/skills', '.opencode/skills'];
-/* social-copy lives in the image pipeline (one copy, both pipelines use it). Link it here too when
-   the sibling is checked out, so /social-copy works from inside this repo as well. */
-const SIBLING_SKILL = path.resolve(ROOT, '..', 'image-content-pipeline', 'skills', 'social-copy');
+/* skills live in skills/ (video) and image/skills/ (the image pipeline: new-image, social-copy) */
+const SKILL_DIRS = [path.join(ROOT, 'skills'), path.join(ROOT, 'image', 'skills')];
 const WHISPER_MODELS = path.join(ROOT, 'assets', '.cache', 'whisper');
 
 let failed = false;
@@ -135,11 +134,10 @@ function link(target, from, kind) {
     warn(`${kind} copied instead of linked (${e.code}); re-run npm run setup after editing the skill`);
   }
 }
-/* every skill folder in skills/ (new-video, new-thumbnail, ...): a new skill is linked by being added there */
-const SKILLS = fs.readdirSync(path.join(ROOT, 'skills')).filter(n => fs.existsSync(path.join(ROOT, 'skills', n, 'SKILL.md'))).sort()
-  .map(name => ({ name, dir: path.join(ROOT, 'skills', name) }));
-if (fs.existsSync(SIBLING_SKILL)) SKILLS.push({ name: 'social-copy', dir: SIBLING_SKILL });
-else warn('social-copy not linked: ../image-content-pipeline is not checked out');
+/* every skill folder in skills/ and image/skills/ (new-video, new-image, social-copy, ...): a new skill is linked by
+   being added there */
+const SKILLS = SKILL_DIRS.flatMap(base => fs.readdirSync(base).filter(n => fs.existsSync(path.join(base, n, 'SKILL.md')))
+  .map(name => ({ name, dir: path.join(base, name) }))).sort((a, b) => a.name.localeCompare(b.name));
 for (const s of SKILLS) {
   for (const d of REPO_LINKS) link(s.dir, path.join(ROOT, d, s.name), 'repo');
   link(s.dir, path.join(os.homedir(), '.claude', 'skills', s.name), 'home');

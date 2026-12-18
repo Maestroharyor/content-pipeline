@@ -1,0 +1,175 @@
+/* The trace layout's pieces (core/layouts/trace.js): route strip, headline, scene, stations, tickets. Unscoped on
+   purpose: every look drawn with trace starts from these and reskins them in its own look-<name>.css under
+   .deco-<name>. Loaded before the look files by renderer/page.js. */
+
+/* the route strip */
+.tr-route{display:block;flex:none;overflow:visible;width:calc(960px * var(--fit));height:calc(92px * var(--fit))}
+.tr-route .seg{stroke:var(--lc);stroke-width:10;stroke-linecap:round}
+.tr-route .fut{stroke:#2F353F;stroke-width:8;stroke-linecap:round;stroke-dasharray:2 18}
+.tr-route .stn{r:9;fill:#101317;stroke:#3A414C;stroke-width:4}
+.tr-route .stn.done{r:10;fill:#fff;stroke:var(--lc);stroke-width:6}
+.tr-route .stn.now{r:16;fill:#fff;stroke:var(--lc);stroke-width:8}
+.tr-route .halo{fill:#FFC23D;fill-opacity:.18}
+.tr-route .train{fill:#FFC23D;stroke:#101317;stroke-width:4}
+.tr-route .lab{font:700 23px JB;letter-spacing:.16em;text-transform:uppercase;fill:#8A93A1}
+
+/* headline */
+.tr-head{display:flex;flex-direction:column;gap:calc(14px * var(--fit));flex:none}
+.tr-eb{font:700 calc(23px * var(--fit)) JB;letter-spacing:.2em;text-transform:uppercase;color:#8A93A1;display:flex;align-items:center;gap:14px}
+.tr-eb::before{content:"";flex:none;width:calc(14px * var(--fit));height:calc(14px * var(--fit));border-radius:50%;background:#fff;
+  border:calc(5px * var(--fit)) solid var(--lc)}
+.tr-k{font:500 calc(30px * var(--fit)) Inter;color:#AEB6C2;line-height:1.3}
+.tr-k b,.tr-k em{font-style:normal;color:#F3F5F8;font-weight:700}
+
+/* the scene: a fixed box on the column, scaled as one piece by the fit pass */
+.tr-wrap{flex:none;width:calc(960px * var(--fit));position:relative}
+.tr-scene{position:absolute;left:0;top:0;width:960px;transform:scale(var(--fit));transform-origin:0 0}
+.tr-edges{position:absolute;left:0;top:0;overflow:visible}
+.tr-edges .edge{fill:none;stroke:var(--lc);stroke-width:10;stroke-linecap:round}
+.tr-edges .edge.dash{stroke-dasharray:18 16}
+.tr-edges marker path{fill:var(--lc)}
+.tr-scene>div{position:absolute;box-sizing:border-box}
+
+/* station card: dark enamel, the line's colour along the top */
+.tr-st{background:linear-gradient(180deg,#1E242C,#161A20);border:2px solid #2A3039;border-radius:22px;
+  box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 7px 0 var(--lc);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;padding:22px 16px 18px;text-align:center}
+.tr-st.hot{border-color:var(--lc);box-shadow:0 0 0 4px color-mix(in srgb,var(--lc) 22%,transparent),0 18px 40px rgba(0,0,0,.45),inset 0 7px 0 var(--lc)}
+.tr-st.row{flex-direction:row;justify-content:flex-start;text-align:left;gap:20px;padding:18px 22px 16px}
+.tr-tile{flex:none;width:92px;height:92px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 4px var(--lc)}
+.tr-st.row .tr-tile{width:72px;height:72px;border-radius:18px}
+.tr-tile.who{background:#F6F1E4;overflow:hidden;width:118px;height:118px;border-radius:26px}
+.tr-tile.who img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.tr-g{display:flex;width:56%;height:56%}
+.tr-tile img.lg{width:62%;height:62%;object-fit:contain}
+.tr-g svg{width:100%;height:100%}
+.tr-st-t{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tr-st-t b{font:800 32px ID;letter-spacing:-.015em;color:#F3F5F8;line-height:1.05}
+.tr-st-t span{font:500 19px JB;color:#8A93A1;line-height:1.3}
+.tr-st.row .tr-st-t b{font-size:30px}
+
+/* cream ticket */
+.tr-tk{background:linear-gradient(180deg,#F6F1E4,#ECE5D3);color:#1D2027;border-radius:16px;padding:22px 26px 22px 30px;
+  border-left:12px solid var(--lc);box-shadow:0 20px 44px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:12px}
+.tr-tk-h{display:flex;justify-content:space-between;gap:16px;font:700 19px JB;letter-spacing:.14em;text-transform:uppercase;color:#7D828C;
+  padding-bottom:12px;border-bottom:2px dashed #C9C0AA}
+.tr-tk-l{display:flex;align-items:center;gap:14px;font:700 27px JB;letter-spacing:-.01em;color:#1D2027;line-height:1.25}
+.tr-tk-l.hl span{background:color-mix(in srgb,var(--lc) 30%,#F6F1E4);padding:2px 10px;margin-left:-10px;border-radius:6px}
+.tr-tk-l.strike span{text-decoration:line-through;text-decoration-color:#FF4D6D;text-decoration-thickness:4px;color:#8A8F99}
+.tr-tk-l i{flex:none;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.tr-tk-l i svg{width:24px;height:24px}
+.tr-tk-l i.ok{background:#2FBF71;color:#fff}.tr-tk-l i.no{background:#FF4D6D;color:#fff}
+.tr-tk-l code{font:inherit;color:#C2410C}
+
+/* pills */
+.tr-chip{display:flex;align-items:center;gap:12px;padding:14px 24px;border-radius:999px;background:#1E242C;border:2px solid #333B46;
+  font:700 23px JB;color:#F3F5F8;white-space:nowrap;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.tr-chip .tr-g{width:28px;height:28px}
+.tr-badge{padding:12px 24px;border-radius:999px;border:3px solid var(--lc);color:var(--lc);font:700 24px JB;white-space:nowrap;
+  background:color-mix(in srgb,var(--lc) 14%,#101317)}
+.tr-ride{position:absolute;transform:translate(-50%,-50%);padding:9px 18px;border-radius:999px;background:#101317;border:3px solid var(--lc);
+  color:#F3F5F8;font:700 21px JB;white-space:nowrap;z-index:3}
+
+/* stamp, bubble, number */
+.tr-stamp{font:900 52px ID;letter-spacing:.03em;text-transform:uppercase;color:var(--lc);border:7px solid var(--lc);border-radius:14px;
+  padding:6px 26px 4px;white-space:nowrap;background:rgba(16,19,23,.82);z-index:4;transform-origin:50% 50%}
+.tr-bub em{font-style:normal;color:#C2410C}
+.tr-bub{background:#fff;color:#1D2027;font:800 30px ID;letter-spacing:-.01em;padding:18px 26px;border-radius:22px;white-space:nowrap;
+  box-shadow:0 14px 30px rgba(0,0,0,.4);z-index:4}
+.tr-bub::before{content:"";position:absolute;left:-16px;top:50%;margin-top:-14px;border:14px solid transparent;border-right:18px solid #fff;border-left:0}
+.tr-big{display:flex;flex-direction:column;gap:6px}
+.tr-big b{font:900 150px ID;letter-spacing:-.05em;line-height:.9;color:var(--lc)}
+.tr-big span{font:700 22px JB;letter-spacing:.14em;text-transform:uppercase;color:#8A93A1}
+
+/* the click: the checkout button, the pointer, the station it is heading for */
+.tr-btn{background:#FFC23D;color:#1B1F25;font:800 50px ID;letter-spacing:-.02em;border-radius:999px;display:flex;align-items:center;
+  justify-content:center;box-shadow:0 0 0 12px rgba(255,194,61,.16),0 26px 50px rgba(0,0,0,.5)}
+.tr-cur{z-index:5}
+.tr-cur svg{width:100%;height:100%;overflow:visible}
+.tr-cur path{fill:#fff;stroke:#101317;stroke-width:5;stroke-linejoin:round}
+.tr-cur .burst line{stroke:#FFC23D;stroke-width:7;stroke-linecap:round}
+.tr-ring{border-radius:50%;border:12px dashed var(--lc);display:flex;align-items:center;justify-content:center;background:rgba(16,19,23,.6)}
+.tr-ring b{font:900 92px ID;color:var(--lc)}
+
+/* the line under the scene, and the next stop */
+.tr-foot{display:flex;flex-direction:column;gap:calc(18px * var(--fit));flex:none}
+.tr-note{font:500 calc(30px * var(--fit)) Inter;line-height:1.32;color:#AEB6C2;text-wrap:pretty}
+.tr-note b{color:#F3F5F8;font-weight:700}
+.tr-note em{font-style:normal;color:var(--lc);font-weight:700}
+.tr-note code{font-family:JB;font-size:.92em;color:#F3F5F8}
+.tr-next{align-self:flex-start;display:flex;align-items:center;gap:14px;padding:calc(13px * var(--fit)) calc(24px * var(--fit));border-radius:999px;
+  background:#1E242C;border:2px solid #333B46;font:700 calc(22px * var(--fit)) JB}
+.tr-next span{letter-spacing:.14em;text-transform:uppercase;color:#8A93A1}
+.tr-next b{color:#F3F5F8}
+.tr-next i{font-style:normal;color:#FFC23D;font-size:1.2em}
+.tr-next.swipe{background:#FFC23D;border-color:#FFC23D}
+.tr-next.swipe b,.tr-next.swipe i{color:#1B1F25}
+
+/* the video card that closes the set */
+.tr-img{border-radius:24px;overflow:hidden;box-shadow:0 0 0 3px #333B46,0 30px 60px rgba(0,0,0,.55)}
+.tr-img img{display:block;width:100%;height:100%;object-fit:cover}
+.tr-play{position:absolute;right:26px;bottom:26px;width:132px;height:92px;border-radius:24px;background:#FF0033}
+.tr-play::after{content:"";position:absolute;left:52px;top:24px;border-left:40px solid #fff;border-top:22px solid transparent;border-bottom:22px solid transparent}
+
+/* the whole route as a list */
+.tr-rt{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.tr-rt-c{display:flex;flex-direction:column;position:relative}
+.tr-rt-c::before{content:"";position:absolute;left:15px;top:30px;bottom:30px;width:6px;border-radius:3px;background:#2A3039}
+.tr-rt-r{display:grid;grid-template-columns:36px 1fr;column-gap:14px;align-items:center;padding:7px 0;position:relative}
+.tr-rt-r>i{grid-row:1 / span 2;width:18px;height:18px;border-radius:50%;background:#fff;border:6px solid var(--lc);z-index:1;justify-self:center}
+.tr-rt-r b{font:800 31px ID;letter-spacing:-.015em;color:#F3F5F8;white-space:nowrap}
+.tr-rt-r span{font:500 21px JB;color:#8A93A1;white-space:nowrap}
+
+/* parts: two stops sharing one slide, each a smaller headline over its scene, a hairline between them */
+.tr-part{display:flex;flex-direction:column;gap:calc(16px * var(--fit));flex:none}
+.tr-part .tr-wrap{align-self:center}
+.tr-part .tr-eb{font-size:calc(20px * var(--fit))}
+.tr-part .tr-note{font-size:calc(26px * var(--fit))}
+.tr-sep{flex:none;height:2px;background:#232932}
+/* a part's scene is drawn at ~60%, so its small type is set larger to stay legible at feed size */
+.tr-part .tr-st-t span{font-size:22px}
+.tr-part .tr-st-t b{font-size:36px}
+.tr-part .tr-ride{font-size:25px;padding:7px 14px}
+.tr-part .tr-chip{font-size:24px;padding:12px 20px}
+.tr-part .tr-chip .tr-g{width:30px;height:30px}
+.tr-part .tr-badge{font-size:26px}
+.tr-part .tr-tk-h{font-size:21px}
+.tr-part .tr-tk-l{font-size:27px}
+.tr-part .tr-big span{font-size:28px}
+.tr-part .tr-rt-r span{font-size:26px}
+
+/* the route list, numbered, with each stop's tools: the all-stops single */
+.tr-rt-r em{grid-column:3;grid-row:1 / span 2;display:flex;gap:8px;margin-left:12px}
+.tr-rt-r em u{display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:13px;background:#fff;
+  box-shadow:0 0 0 3px #2A3039}
+.tr-rt-r em .tr-g{width:62%;height:62%}
+.tr-rt-r em img{width:64%;height:64%;object-fit:contain}
+.tr-rt.num .tr-rt-r{grid-template-columns:52px 1fr auto;column-gap:16px;padding:13px 0}
+.tr-rt.num .tr-rt-c::before{left:23px}
+.tr-rt.num .tr-rt-r>i{width:48px;height:48px;border-width:5px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  font:800 21px ID;font-style:normal;color:#101317}
+.tr-rt.num .tr-rt-r b{font-size:33px}
+.tr-rt.num .tr-rt-r span{font-size:21px;white-space:normal}
+.tr-rt-r>b,.tr-rt-r>span{grid-column:2}
+/* box: each stop on its own enamel card, its line's colour down the left edge; the joining line goes */
+.tr-rt.box .tr-rt-c{gap:14px}
+.tr-rt.box .tr-rt-c::before{display:none}
+.tr-rt.box .tr-rt-r{background:linear-gradient(180deg,#1E242C,#161A20);border:2px solid #2A3039;border-radius:20px;
+  box-shadow:0 14px 30px rgba(0,0,0,.4),inset 7px 0 0 var(--lc);padding:12px 14px 12px 20px;min-height:104px;box-sizing:border-box}
+.tr-rt.box .tr-rt-r b{font-size:32px;line-height:1.1}
+.tr-rt.box .tr-rt-r span{font:500 22px Inter;color:#AEB6C2;line-height:1.25;margin-top:4px}
+.tr-rt.box .tr-rt-r em u{width:44px;height:44px;border-radius:12px;box-shadow:none}
+.tr-rt.box .tr-rt-r em{gap:7px;margin-left:8px}
+.tr-rt.box.num .tr-rt-r{column-gap:14px}
+/* no route strip: the headline needs its own room under the header */
+.tr-head:first-child{margin-top:calc(34px * var(--fit))}
+.tr-part>.tr-head:first-child{margin-top:0}
+/* box looks. top: the line's colour along the top, as the carousel's station cards. outline: a thin border in the
+   line's colour, no bar. tile: no bar, the number on a solid square in the line's colour */
+.tr-rt.box.look-top .tr-rt-r{box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 6px 0 var(--lc);padding:16px 14px 12px 16px}
+.tr-rt.box.look-outline .tr-rt-r{border-color:color-mix(in srgb,var(--lc) 55%,#2A3039);
+  box-shadow:0 14px 30px rgba(0,0,0,.4);background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 9%,#1E242C),#161A20);padding-left:16px}
+.tr-rt.box.look-tile .tr-rt-r{box-shadow:0 14px 30px rgba(0,0,0,.4);padding-left:14px}
+.tr-rt.box.look-tile .tr-rt-r>i{width:56px;height:56px;border-radius:14px;border:0;background:var(--lc);color:#101317;font-size:24px}
+.tr-rt.box.look-tile.num .tr-rt-r{grid-template-columns:56px 1fr auto}

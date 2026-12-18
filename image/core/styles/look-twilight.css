@@ -1,0 +1,145 @@
+/* twilight (core/layouts/trace.js + the `twilight` style): the localhost-vs-0000 video's theme
+   (video-content-pipeline/core/styles/twilight.css) redrawn for a 4:5 post. A dusk sky (deep violet into plum), stars,
+   two drifting clouds and a lit city skyline low; chunky inked cards on the video's #1E1846 with a 3px #3A3270 rim and a
+   hard drop shadow; mono eyebrows in peach, the key phrase in mint. Roles: b blue, r rose, g mint, a peach, v violet, t teal.
+   Reuses trace's pieces (.tr-*), reskinned from look-signed.css; scoped to .deco-twilight. */
+.deco-twilight .c-b{--lc:#6EC1FF;--pc:#6EC1FF}.deco-twilight .c-r{--lc:#FF6B81;--pc:#FF6B81}.deco-twilight .c-g{--lc:#7CF2B8;--pc:#7CF2B8}
+.deco-twilight .c-a{--lc:#FFC98B;--pc:#FFC98B}.deco-twilight .c-v{--lc:#B896FF;--pc:#B896FF}.deco-twilight .c-t{--lc:#5FE0EA;--pc:#5FE0EA}
+
+/* ground: the video's dusk gradient, aurora, stars, clouds, skyline */
+#stage.deco-twilight{background:#140F2E}
+.deco-twilight .deco{background:linear-gradient(180deg,#110C28 0%,#1C1442 42%,#33215E 76%,#5A3474 100%)}
+.deco-twilight .deco .aur{position:absolute;inset:0;background:radial-gradient(40% 22% at 22% 8%,rgba(124,242,184,.13),transparent 70%),radial-gradient(45% 24% at 80% 4%,rgba(184,150,255,.16),transparent 70%)}
+.deco-twilight .deco .stars{position:absolute;inset:0;background:
+  radial-gradient(1.6px 1.6px at 6% 9%,#FFF4DC 60%,transparent),radial-gradient(1.3px 1.3px at 18% 22%,#FFF4DC 60%,transparent),
+  radial-gradient(2px 2px at 31% 6%,#FFF4DC 60%,transparent),radial-gradient(1.3px 1.3px at 44% 17%,#FFF4DC 60%,transparent),
+  radial-gradient(1.6px 1.6px at 57% 4%,#FFF4DC 60%,transparent),radial-gradient(1.3px 1.3px at 69% 14%,#FFF4DC 60%,transparent),
+  radial-gradient(2px 2px at 83% 8%,#FFF4DC 60%,transparent),radial-gradient(1.3px 1.3px at 94% 21%,#FFF4DC 60%,transparent),
+  radial-gradient(1.3px 1.3px at 4% 38%,#FFF4DC 60%,transparent),radial-gradient(1.6px 1.6px at 97% 44%,#FFF4DC 60%,transparent),
+  radial-gradient(1.3px 1.3px at 3% 62%,#FFF4DC 60%,transparent),radial-gradient(1.3px 1.3px at 96% 66%,#FFF4DC 60%,transparent);opacity:.75}
+.deco-twilight .deco .cloud{position:absolute;height:54px;border-radius:40px;background:#2A2058;opacity:.55}
+.deco-twilight .deco .cloud::before,.deco-twilight .deco .cloud::after{content:"";position:absolute;bottom:20px;border-radius:50%;background:inherit}
+.deco-twilight .deco .cloud::before{left:22%;width:42%;height:70px}.deco-twilight .deco .cloud::after{left:50%;width:32%;height:52px}
+.deco-twilight .deco .sky{position:absolute;left:0;right:0;bottom:0;height:260px;opacity:.6}
+.deco-twilight .deco .sky rect{fill:#2B1E55}.deco-twilight .deco .sky rect.w{fill:#FFC98B;opacity:.55}
+.deco-twilight .deco .vig{background:radial-gradient(130% 100% at 50% 40%,transparent 55%,rgba(8,4,22,.55))}
+
+/* chrome */
+.deco-twilight .ftr{background:#0F0B24 !important;border-top:1px solid rgba(255,244,220,.08)}
+.deco-twilight .hdr .topic{background:#272056;box-shadow:inset 0 0 0 2px #3A3270}
+
+/* headline: peach mono eyebrow with a glowing dot in the role colour, cream headline, the key phrase in mint (the video's h1 em) */
+.deco-twilight .tr-eb{font:700 calc(26px * var(--fit)) JB;letter-spacing:.2em;text-transform:uppercase;color:#FFC98B}
+.deco-twilight .tr-eb::before{content:"";display:inline-block;vertical-align:.12em;margin-right:14px;width:12px;height:12px;border-radius:50%;background:var(--lc);box-shadow:0 0 14px var(--lc)}
+.deco-twilight .tr-h{font-family:var(--f-display);font-weight:800;font-size:calc(84px * var(--fit));line-height:1.04;letter-spacing:-.03em;color:#FFF4DC;margin:0;text-wrap:balance}
+.deco-twilight .tr-h em{font-style:normal;color:var(--lc);text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
+.deco-twilight .tr-h code{font-family:JB;font-weight:700;font-size:.78em;letter-spacing:-.02em;color:var(--lc)}
+.deco-twilight .tr-k{font-family:var(--f-body);font-weight:600;color:#D6CDF2}
+.deco-twilight .tr-k b,.deco-twilight .tr-k em{color:#FFF4DC;font-style:normal}
+
+/* station: dark glass, the role colour along the top */
+.deco-twilight .tr-st{background:linear-gradient(180deg,rgba(39,32,86,.97),rgba(30,24,70,.98));border:1.5px solid rgba(255,255,255,.1);border-radius:20px;
+  box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 6px 0 var(--pc)}
+.deco-twilight .tr-st.hot{box-shadow:0 0 0 4px var(--lc),0 0 44px color-mix(in srgb,var(--lc) 45%,transparent),0 24px 60px rgba(0,0,0,.5),inset 0 6px 0 var(--pc)}
+.deco-twilight .tr-st.dim{background:rgba(255,255,255,.03);box-shadow:none;border:3px dashed rgba(255,255,255,.28)}
+.deco-twilight .tr-st.dim .tr-tile{opacity:.55}
+.deco-twilight .tr-tile{background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.2);color:#1E1846}
+.deco-twilight .tr-tile.who{background:#FFF4DC;box-shadow:0 0 0 4px var(--pc)}
+.deco-twilight .tr-tile.who img{object-position:50% 20%}
+.deco-twilight .tr-tile:has(img.lg){background:#fff}
+.deco-twilight .tr-st-t b{font-family:var(--f-display);font-weight:800;font-size:34px;color:#FFF4DC}
+.deco-twilight .tr-st-t span{font:600 24px var(--f-body);color:#D6CDF2}
+.deco-twilight .tr-st.row .tr-st-t b{font-size:32px}
+
+/* ticket: a dark glass order slip, the colour along the top, mono lines */
+.deco-twilight .tr-tk{background:linear-gradient(180deg,#272056,#1E1846);color:#FFF4DC;border:1.5px solid rgba(255,255,255,.12);border-top:6px solid var(--pc);
+  border-radius:14px;padding:24px 30px 28px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.deco-twilight .tr-tk-h{font:700 23px JB;letter-spacing:.1em;color:var(--lc);border-bottom:2px dashed rgba(255,255,255,.18)}
+.deco-twilight .tr-tk-h span+span{color:#A79ED4}
+.deco-twilight .tr-tk-l{color:#FFF4DC;font:600 27px/1.32 JB}
+.deco-twilight .tr-tk-l.hl span{background:color-mix(in srgb,var(--lc) 26%,transparent);padding:2px 8px;margin-left:-8px;border-radius:4px;color:#fff}
+.deco-twilight .tr-tk-l.strike span{text-decoration-color:#FF6B81;color:#A79ED4}
+.deco-twilight .tr-tk-l i.ok{background:rgba(124,242,184,.15);color:#7CF2B8;box-shadow:inset 0 0 0 3px #7CF2B8}
+.deco-twilight .tr-tk-l i.no{background:rgba(255,107,87,.15);color:#FF6B81;box-shadow:inset 0 0 0 3px #FF6B81}
+.deco-twilight .tr-tk-l code{background:none;padding:0;border:0;color:var(--lc);font:inherit}
+.deco-twilight .tr-tk-l b{font-family:var(--f-display);font-weight:800;font-size:1.16em;letter-spacing:-.01em;color:#fff}
+
+/* pills, badges, arrows */
+.deco-twilight .tr-chip{border-radius:999px;background:#272056;border:2px solid var(--lc);color:#FFF4DC;font:700 27px var(--f-body);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.deco-twilight .tr-chip .tr-g{color:var(--lc) !important}
+.deco-twilight .tr-badge{border-radius:999px;border-width:3px;font:700 26px var(--f-body);background:color-mix(in srgb,var(--lc) 14%,#140F2E)}
+.deco-twilight .tr-ride{background:#140F2E;color:#FFF4DC;border-width:3px;font:700 23px JB}
+.deco-twilight .tr-edges .edge{stroke-width:6;filter:drop-shadow(0 0 8px currentColor)}
+
+/* stamp, bubble, numbers */
+.deco-twilight .tr-stamp{font:900 46px var(--f-display);letter-spacing:.04em;color:var(--lc);border:6px solid var(--lc);background:rgba(13,12,20,.85)}
+.deco-twilight .tr-bub{background:#FFF4DC;color:#1E1846;font:700 30px var(--f-body)}
+.deco-twilight .tr-bub::before{border-right-color:#FFF4DC}
+.deco-twilight .tr-bub em{color:#C2410C;font-style:normal}
+.deco-twilight .tr-big b{font-family:var(--f-display);font-weight:800}
+.deco-twilight .tr-big span{font:700 26px var(--f-body);letter-spacing:.02em;text-transform:none;color:#D6CDF2}
+
+/* the line under the scene, the swipe and next chips */
+.deco-twilight .tr-note{font-family:var(--f-body);font-weight:600;color:#D6CDF2}
+.deco-twilight .tr-note b,.deco-twilight .tr-note code{color:#FFF4DC}
+.deco-twilight .tr-next{background:#1E1846;border-color:rgba(255,255,255,.16);font-family:var(--f-body)}
+.deco-twilight .tr-next span{color:#A79ED4}
+.deco-twilight .tr-next b{color:#FFF4DC}
+.deco-twilight .tr-next i{color:#FFC98B}
+.deco-twilight .tr-next.swipe{background:#FF6B81;border-color:#FF6B81}
+.deco-twilight .tr-next.swipe b,.deco-twilight .tr-next.swipe i{color:#140F2E}
+
+/* the video card that closes the set */
+.deco-twilight .tr-img{border-radius:18px;box-shadow:0 0 0 2px rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.6)}
+
+/* the recap rows: dark glass with the colour down the top */
+.deco-twilight .tr-rt.box .tr-rt-r{background:#1E1846;border-color:rgba(255,255,255,.12)}
+.deco-twilight .tr-rt-r b{color:#FFF4DC;font-family:var(--f-display)}
+.deco-twilight .tr-rt-r span,.deco-twilight .tr-rt.box .tr-rt-r span{color:#D6CDF2;font-family:var(--f-body)}
+
+/* the video's chunky inked cards: a 3px rim and a hard drop shadow instead of glass */
+.deco-twilight .tr-h em{text-decoration:none;color:#7CF2B8}
+.deco-twilight .tr-st{background:#1E1846;border:3px solid #3A3270;border-radius:22px;box-shadow:0 10px 0 rgba(10,5,30,.55),inset 0 6px 0 var(--pc)}
+.deco-twilight .tr-tk{background:#1E1846;border:3px solid #3A3270;border-top:6px solid var(--pc);border-radius:22px;box-shadow:0 10px 0 rgba(10,5,30,.55)}
+.deco-twilight .tr-tk.code{background:#0F0B24}
+.deco-twilight .tr-chip{background:#1E1846;border:3px solid var(--lc);box-shadow:0 7px 0 rgba(10,5,30,.55)}
+.deco-twilight .tr-img{border-radius:22px;box-shadow:0 0 0 3px #3A3270,0 10px 0 rgba(10,5,30,.55);overflow:hidden}
+.deco-twilight .tr-img img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* the browser window: real Chrome chrome (light), from look-inspect.css, on the dusk ground */
+.deco-twilight .tr-win{background:#fff;border-radius:16px;border:1px solid rgba(0,0,0,.14);overflow:hidden;
+  box-shadow:0 18px 40px rgba(60,64,67,.2),0 2px 6px rgba(60,64,67,.12);display:flex;flex-direction:column}
+.deco-twilight .tr-win.hot{box-shadow:0 0 0 5px rgba(26,115,232,.3),0 18px 40px rgba(60,64,67,.2)}
+.deco-twilight .tr-win-tb{height:52px;flex:none;background:#dee1e6;display:flex;align-items:flex-end;gap:9px;padding:0 0 0 18px;position:relative}
+.deco-twilight .tr-win-tb i{width:14px;height:14px;border-radius:50%;margin-bottom:19px;flex:none}
+.deco-twilight .tr-win-tb i:nth-child(1){background:#ff5f57}.deco-twilight .tr-win-tb i:nth-child(2){background:#febc2e}.deco-twilight .tr-win-tb i:nth-child(3){background:#28c840}
+.deco-twilight .tr-win-tb span{margin-left:18px;background:#fff;border-radius:12px 12px 0 0;padding:0 26px;height:40px;display:flex;align-items:center;
+  font:500 21px Inter;color:#202124;white-space:nowrap;max-width:60%;overflow:hidden}
+.deco-twilight .tr-win-url{height:56px;flex:none;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid #dadce0}
+.deco-twilight .tr-win-url span{flex:1;height:38px;border-radius:19px;background:#f1f3f4;display:flex;align-items:center;padding:0 20px;font:400 21px Inter;color:#202124;white-space:nowrap;overflow:hidden}
+.deco-twilight .tr-win-url b{position:relative;width:40px;height:40px;color:#202124;display:flex}
+.deco-twilight .tr-win-url b svg{width:34px;height:34px}
+.deco-twilight .tr-win-url b em{position:absolute;right:-6px;top:-6px;min-width:24px;height:24px;border-radius:12px;background:#d93025;color:#fff;
+  font:800 15px Inter;font-style:normal;display:grid;place-items:center}
+.deco-twilight .tr-win-b{flex:1;position:relative;padding:22px 26px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.deco-twilight .tr-prod{display:flex;gap:24px;align-items:center}
+.deco-twilight .tr-prod img{width:44%;flex:none;object-fit:contain;border:1px solid #e8eaed;border-radius:8px;padding:8px;background:#fff}
+.deco-twilight .tr-prod>div{display:flex;flex-direction:column;gap:10px;min-width:0}
+.deco-twilight .tr-prod b{font:800 34px ID;letter-spacing:-.02em;color:#0f1111;line-height:1.05}
+.deco-twilight .tr-prod span{font:500 21px Inter;color:#565959}
+.deco-twilight .tr-prod u{align-self:flex-start;text-decoration:none;background:#ffd814;border-radius:999px;padding:12px 28px;font:600 23px Inter;color:#0f1111;
+  white-space:nowrap;box-shadow:0 2px 5px rgba(213,217,217,.6)}
+.deco-twilight .tr-win-l{font:500 23px Inter;color:#202124;line-height:1.3}
+.deco-twilight .tr-win-l b{font-weight:700}.deco-twilight .tr-win-l code{font:600 .9em JB;color:#1a73e8}
+.deco-twilight .tr-win-dim{position:absolute;inset:0;background:rgba(232,234,237,.72);display:flex;align-items:center;justify-content:center}
+.deco-twilight .tr-win-dim span{background:#202124;color:#fff;font:700 22px JB;padding:12px 22px;border-radius:999px;white-space:nowrap}
+
+/* review 1 (own pass): type up a step so the cards fill, the big value line, a quieter skyline behind the note */
+.deco-twilight .tr-tk-l{font-size:31px;line-height:1.3}
+.deco-twilight .tr-tk-h{font-size:25px}
+.deco-twilight .tr-tk.big .tr-tk-l b{font:800 112px/1.05 var(--f-display);letter-spacing:-.03em;color:var(--lc)}
+.deco-twilight :is(.tr-tk.big,.tr-tk.lg) .tr-tk-l{font:700 40px/1.25 var(--f-body);color:#FFF4DC}
+.deco-twilight .tr-tk.lg .tr-tk-l code{font:700 .9em JB}
+.deco-twilight .tr-chip{font-size:31px;padding:18px 26px}
+.deco-twilight .deco .sky{height:190px;opacity:.32}
+.deco-twilight .tr-win-tb span{font-size:24px} .deco-twilight .tr-win-url span{font-size:24px}

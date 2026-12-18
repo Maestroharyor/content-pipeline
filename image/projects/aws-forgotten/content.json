@@ -1,0 +1,161 @@
+{
+  "brand": "lifetechfacts",
+  "ideas": [
+    {
+      "id": "forgotten-resources",
+      "topic": "AWS",
+      "headline": "AWS resources you forget to turn off",
+      "count": 3,
+      "kicker": "The project is finished. <em>These are still on the clock.</em>",
+      "items": [
+        {
+          "title": "EC2",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em> The volume bills for as long as it exists."
+          },
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate the instance and delete the volume."
+        },
+        {
+          "title": "RDS",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "fields": {
+            "Bills you for": "Instance hours while it sits available, even with zero connections.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          },
+          "do": "Stop it, or delete it with a final snapshot."
+        },
+        {
+          "title": "NAT gateway",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          },
+          "do": "Delete it, or use VPC endpoints instead."
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check <em>every region you have used</em>, not just your default one."
+      },
+      "variants": [
+        "list-blocks",
+        "console-hero",
+        "quad-grid",
+        "dense-list"
+      ],
+      "ratios": [
+        "4:5"
+      ],
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (4)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em> in this region."
+        }
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "EC2 instances and their volumes",
+          "RDS databases",
+          "NAT gateways",
+          "Every region you have used"
+        ]
+      }
+    },
+    {
+      "id": "find-them",
+      "topic": "AWS CLI",
+      "mark": "aws:ec2",
+      "style": "terminal",
+      "headline": "How to find what AWS is still charging you for",
+      "kicker": "Three commands. <em>Run them in every region you have ever used.</em>",
+      "code": {
+        "lang": "sh",
+        "skin": "dark",
+        "file": "still-running.sh",
+        "body": "# EC2 instances that are still on\naws ec2 describe-instances \\\n  --filters Name=instance-state-name,Values=running \\\n  --query 'Reservations[].Instances[].InstanceId'\n\n# RDS databases, billed even when idle\naws rds describe-db-instances \\\n  --query 'DBInstances[].DBInstanceIdentifier'\n\n# NAT gateways: note --filter, not --filters\naws ec2 describe-nat-gateways \\\n  --filter Name=state,Values=available \\\n  --query 'NatGateways[].NatGatewayId'",
+        "highlight": [
+          10
+        ]
+      },
+      "items": [
+        {
+          "title": "<em>describe-nat-gateways</em> takes <em>--filter</em>, singular. The plural form is rejected"
+        },
+        {
+          "title": "Every command is per-region. <em>--region</em> or loop over them"
+        },
+        {
+          "title": "An empty list is the answer you want",
+          "kind": "good"
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "A stopped EC2 instance still bills for its volume. <b>Check describe-volumes too.</b>"
+      },
+      "variants": [
+        "code"
+      ],
+      "ratios": [
+        "4:5"
+      ]
+    }
+  ]
+}

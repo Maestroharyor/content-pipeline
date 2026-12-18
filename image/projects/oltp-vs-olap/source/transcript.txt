@@ -1,0 +1,36 @@
+(0:00.0) your hub database and your analytics database should not be the same.
+(0:04.1) And this is how big companies actually use that power of separation to power their analytics, their AI and machine learning system.
+(0:12.0) And most developers and founders don't realize this until it's too late and causing problems.
+(0:17.1) Before this video ends, I'm going to break down different data engineering things that you need to know about so that this finally makes sense.
+(0:23.9) So let's explain what's happening behind the scenes.
+(0:26.0) The database handling your application, that is handling your user signup, transfers, every transaction that is taking place, or every order, every changes the users make.
+(0:36.7) That is called OLTP.
+(0:38.4) And that stands for online transaction processing.
+(0:41.3) It is built for speeds, real-time operations, fast writes, and reads.
+(0:46.0) A couple of examples are typical databases that you know and use, like MongoDB, PostgreSQL, MySQL, and the likes.
+(0:53.3) Now let's say your business needs some answers.
+(0:56.5) They want to see the user retention, the revenue growth, or they want to study customer behaviors.
+(1:02.2) Or maybe you want to feed data into machine learning models or build your own AI systems.
+(1:06.6) Those type of queries scan millions of rows and they are very expensive.
+(1:10.6) Remember that OLTP databases are built for multiple short, fast queries, but analytical queries, on the other hand, they are the opposite.
+(1:19.3) They take longer amounts of time.
+(1:21.3) They are massive, very slow, and resource intensive.
+(1:25.2) If you try to run them on your production database, your hub's database, there is a chance that you are risking your database performance.
+(1:33.2) Modern companies do something.
+(1:34.6) They move those data into a separate system, which is called a data warehouse.
+(1:40.1) Snowflake, BigQuery, Redshift, they are built for analysis, not transactions.
+(1:46.1) And this is especially useful for business intelligence, data analysis, data science, machine learning, data engineering, and the likes.
+(1:53.5) So this is how the flow looks like.
+(1:55.1) Your hub generates or gets the original data, which is called the source data, which is raw and unprocessed.
+(2:02.3) The pipeline moves to the data warehouse using a technique called ETL, extract, transform, load.
+(2:08.6) And at this point, the raw source data becomes what we called derived data.
+(2:13.1) In this case, it is clean, transformed, and ready for analysis or whatever you need data for.
+(2:18.3) And this is an important distinction between OLTP and OLTP databases.
+(2:23.1) OLTP data was designed to be created, updated, and deleted.
+(2:27.8) But in most cases, OLTP data and systems are built for reading and analyzing, not modifying transactional records.
+(2:36.3) Then BI tools query that derived data and not the app data directly.
+(2:41.5) If you're wondering all of this is too complicated and big, and you have a smaller company code-based team, you can still benefit from these and don't need a massive stack to do all of your business analysis.
+(2:51.7) There are tools such as rebase, meta-base, power behind, Tableau, and the likes, which help you connect your existing data into them so that you can start making business decisions and analysis.
+(3:02.3) But at the end of it, one thing you need to know at the back of your mind is production databases, OLTP databases, they're wrong, the business.
+(3:09.8) While analytical databases, OLAP, they help you understand the business.
+(3:14.3) Two different jobs, two different systems.

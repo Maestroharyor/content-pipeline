@@ -49,7 +49,14 @@
     "cut-eval": "node scripts/cut-eval.js",
     "shots": "node scripts/shots.js",
     "tidy": "node scripts/tidy.js",
-    "voice": "node scripts/voice.js"
+    "voice": "node scripts/voice.js",
+    "image": "npm --prefix image run image --",
+    "image:new": "npm --prefix image run new --",
+    "image:render": "npm --prefix image run render --",
+    "image:review": "npm --prefix image run review --",
+    "image:social": "npm --prefix image run social --",
+    "image:doctor": "npm --prefix image run doctor",
+    "test:image": "npm --prefix image test"
   },
   "devDependencies": {
     "puppeteer": "^25.11.0",

@@ -1,0 +1,5665 @@
+{
+  "brand": "lifetechfacts",
+  "ideas": [
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "list-blocks",
+      "variants": [
+        "list-blocks"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "console-hero",
+      "variants": [
+        "console-hero"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "quad-grid",
+      "variants": [
+        "quad-grid"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "dense-list",
+      "variants": [
+        "dense-list"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "statement",
+      "variants": [
+        "statement"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "quote",
+      "variants": [
+        "quote"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "stat-hero",
+      "variants": [
+        "stat-hero"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "comparison",
+      "variants": [
+        "comparison"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "steps",
+      "variants": [
+        "steps"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "code",
+      "variants": [
+        "code"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "diagram",
+      "variants": [
+        "diagram"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "hop",
+      "variants": [
+        "hop"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "limits",
+      "variants": [
+        "limits"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "budget",
+      "variants": [
+        "budget"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing",
+      "budget": {
+        "lit": "all"
+      }
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "carousel",
+      "variants": [
+        "carousel"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "sheet",
+      "variants": [
+        "sheet"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        },
+        {
+          "title": "Load balancers",
+          "sub": "Traffic distribution",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Per hour, even with no healthy targets behind it."
+          }
+        },
+        {
+          "title": "CloudWatch logs",
+          "sub": "Observability",
+          "icon": "aws:cost-explorer",
+          "fields": {
+            "Bills you for": "Ingesting and storing logs nobody reads."
+          }
+        },
+        {
+          "title": "EKS clusters",
+          "sub": "Kubernetes",
+          "icon": "aws:ec2",
+          "fields": {
+            "Bills you for": "A control plane fee per cluster hour, empty or not."
+          }
+        },
+        {
+          "title": "S3 buckets",
+          "sub": "Object storage",
+          "icon": "aws:s3",
+          "fields": {
+            "Bills you for": "Storage, old versions and abandoned multipart uploads."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "bento",
+      "variants": [
+        "bento"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing"
+    },
+    {
+      "topic": "AWS",
+      "headline": "6 AWS resources <em>quietly billing you</em> right now",
+      "kicker": "Nobody is using them. Every one of them is still on the invoice.",
+      "items": [
+        {
+          "title": "EC2 instances",
+          "sub": "Virtual servers",
+          "icon": "aws:ec2",
+          "icons": [
+            "aws:ec2",
+            "aws:ebs-volume"
+          ],
+          "do": "Terminate it and delete the attached volume.",
+          "fields": {
+            "Bills you for": "Every hour the instance is running, busy or completely idle.",
+            "Do this": "Stop it, or terminate it once the test is done."
+          },
+          "note": {
+            "icon": "aws:ebs-volume",
+            "text": "Attached EBS volume: <em>stopping the instance does not stop this charge.</em>"
+          }
+        },
+        {
+          "title": "EBS volumes",
+          "sub": "Block storage",
+          "icon": "aws:ebs-volume",
+          "do": "Delete it with the instance.",
+          "fields": {
+            "Bills you for": "Storage for as long as the volume exists, even when the instance is stopped.",
+            "Do this": "Delete it with the instance."
+          }
+        },
+        {
+          "title": "RDS databases",
+          "sub": "Managed databases",
+          "icon": "aws:rds",
+          "do": "Stop it, or delete it with a final snapshot.",
+          "fields": {
+            "Bills you for": "Instance hours accrue while the database sits available, with zero connections open and nobody using it.",
+            "Do this": "Stop it temporarily, or delete it and keep a final snapshot."
+          }
+        },
+        {
+          "title": "NAT gateways",
+          "sub": "Internet for private subnets",
+          "icon": "aws:nat-gateway",
+          "do": "Use VPC endpoints instead.",
+          "fields": {
+            "Bills you for": "Every hour it exists, plus every GB it processes.",
+            "Do this": "Delete it with the project, or route to VPC endpoints instead."
+          }
+        },
+        {
+          "title": "Public IPv4",
+          "sub": "Elastic addresses",
+          "icon": "aws:vpc",
+          "fields": {
+            "Bills you for": "Every address you hold, attached or not."
+          }
+        },
+        {
+          "title": "EBS snapshots",
+          "sub": "Backups",
+          "icon": "aws:ebs",
+          "fields": {
+            "Bills you for": "The backup you took months ago and never deleted."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Check all of them in <em>every region you have used</em>, not just your default one."
+      },
+      "action": {
+        "title": "Before you close the console",
+        "items": [
+          "Sweep every region you have ever used",
+          "Set a budget alert on day one",
+          "Check what is running, not what you are using",
+          "Put server setup in a <code>user data</code> script"
+        ]
+      },
+      "console": {
+        "url": "console.aws.amazon.com/ec2/home?region=us-east-1",
+        "flag": "Still billing",
+        "cols": [
+          "Resource",
+          "Type",
+          "State"
+        ],
+        "rows": [
+          [
+            "i-0f3a9c2e71b4d5a6e",
+            "EC2",
+            "Running"
+          ],
+          [
+            "vol-0a1b2c3d4e5f678",
+            "EBS",
+            "In-use"
+          ],
+          [
+            "dev-postgres",
+            "RDS",
+            "Available"
+          ],
+          [
+            "nat-0c4e81b2f9a3d7e",
+            "VPC",
+            "Available"
+          ],
+          [
+            "eks-sandbox",
+            "EKS",
+            "Active"
+          ]
+        ],
+        "skin": "aws",
+        "chrome": "browser",
+        "crumb": [
+          "EC2",
+          "Instances"
+        ],
+        "title": "Running resources (5)",
+        "info": true,
+        "buttons": [
+          "Connect",
+          "Instance state ▾"
+        ],
+        "primary": "Launch instances",
+        "product": "EC2",
+        "nav": [
+          "Instances",
+          "Volumes",
+          "Snapshots",
+          "Security groups"
+        ],
+        "flash": {
+          "kind": "warn",
+          "text": "These resources are <em>still incurring charges</em>."
+        }
+      },
+      "stat": {
+        "value": "$1,240",
+        "label": "The average forgotten dev account, <em>per year</em>",
+        "note": "Four idle resources, four regions, nobody watching."
+      },
+      "quote": "We were not running anything. The invoice disagreed, every month, for eleven months.",
+      "attribution": {
+        "name": "Every team, eventually",
+        "role": "Post-mortem",
+        "icon": "aws:billing"
+      },
+      "compare": {
+        "left": {
+          "title": "Stop the instance",
+          "sub": "What most people do",
+          "icon": "aws:ec2",
+          "items": [
+            "Compute stops billing",
+            "The attached volume keeps billing",
+            "The address keeps billing"
+          ]
+        },
+        "right": {
+          "title": "Terminate and sweep",
+          "sub": "What actually ends the charge",
+          "icon": "aws:billing",
+          "invert": true,
+          "items": [
+            "Compute stops",
+            "Volume deleted with it",
+            "Address released",
+            "Checked in every region"
+          ]
+        },
+        "leftIsBad": true,
+        "table": {
+          "label": "What it costs you while nobody is using it at all",
+          "rows": [
+            {
+              "label": "Billed per hour while it exists, busy or completely idle",
+              "left": true,
+              "right": false
+            },
+            {
+              "label": "Stopping it stops the charge",
+              "left": false,
+              "right": true
+            },
+            {
+              "label": "Typical monthly bill for one forgotten resource",
+              "left": "$31",
+              "right": "$3.20"
+            }
+          ]
+        }
+      },
+      "code": {
+        "file": "teardown.sh",
+        "highlight": [
+          4,
+          7,
+          8
+        ],
+        "body": "#!/usr/bin/env bash\nset -euo pipefail\n\naws ec2 terminate-instances --instance-ids \"$ID\"\naws ec2 wait instance-terminated --instance-ids \"$ID\"\n\naws ec2 delete-volume --volume-id \"$VOL\"\naws ec2 release-address --allocation-id \"$EIP\"\n\necho \"swept $REGION\""
+      },
+      "role": "point",
+      "slide": 2,
+      "slides": 6,
+      "swipe": "Swipe for the list",
+      "id": "counted",
+      "variants": [
+        "sheet"
+      ],
+      "ratios": [
+        "4:5",
+        "1:1",
+        "9:16",
+        "16:9"
+      ],
+      "eyebrow": "Cloud costs",
+      "blocks": [
+        {
+          "kind": "list",
+          "title": "What the instance keeps billing you for while it sits there idle",
+          "icon": "aws:ec2",
+          "items": [
+            {
+              "text": "Every hour the instance is running, whether it is busy or completely idle",
+              "kind": "bad"
+            },
+            {
+              "text": "The attached EBS volume, which stopping the instance does not stop",
+              "kind": "bad"
+            },
+            {
+              "text": "Terminate it and delete the volume with it",
+              "kind": "good"
+            }
+          ]
+        },
+        {
+          "kind": "code",
+          "lang": "sh",
+          "skin": "dark",
+          "file": "aws-cli · what is still costing you",
+          "body": "# every volume nobody has attached to anything\naws ec2 describe-volumes \\\n  --filters Name=status,Values=available\n\n# elastic IPs reserved but pointing nowhere\naws ec2 describe-addresses",
+          "highlight": [
+            2
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "Where an idle resource actually costs you money",
+          "steps": [
+            {
+              "title": "EC2 instance nobody stopped",
+              "icon": "aws:ec2"
+            },
+            {
+              "title": "EBS volume still attached",
+              "icon": "aws:ebs-volume"
+            },
+            {
+              "title": "The invoice at the end of the month",
+              "icon": "aws:billing"
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "icon": "ui:bulb",
+          "text": "Stopping an instance stops the compute charge and <em>nothing else at all</em>, which is the part that catches almost everybody out."
+        },
+        {
+          "kind": "stat",
+          "value": "$0",
+          "label": "what a terminated instance with its volume deleted costs you every month from then on"
+        }
+      ],
+      "mark": "aws:billing",
+      "count": 6
+    }
+  ]
+}

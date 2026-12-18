@@ -1,0 +1,108 @@
+{
+  "project": "oltp-vs-olap",
+  "brand": "lifetechfacts",
+  "scale": 2,
+  "generated": "2026-09-21",
+  "renders": [
+    {
+      "idea": "query-shapes",
+      "layout": "bento",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/oltp-vs-olap/out/design/query-shapes--bento--4x5.png",
+      "html": "projects/oltp-vs-olap/out/design/query-shapes--bento--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 4,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "small-stack",
+      "layout": "dense-list",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/oltp-vs-olap/out/design/small-stack--dense-list--4x5.png",
+      "html": "projects/oltp-vs-olap/out/design/small-stack--dense-list--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 0.9,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 6,
+      "total": 6,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "the-flow",
+      "layout": "diagram",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/oltp-vs-olap/out/design/the-flow--diagram--4x5.png",
+      "html": "projects/oltp-vs-olap/out/design/the-flow--diagram--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 4,
+      "total": 4,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "two-databases",
+      "layout": "sheet",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/oltp-vs-olap/out/design/two-databases--sheet--4x5.png",
+      "html": "projects/oltp-vs-olap/out/design/two-databases--sheet--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 6,
+      "total": 6,
+      "dropped": 0,
+      "ok": true
+    },
+    {
+      "idea": "why-it-breaks",
+      "layout": "list-blocks",
+      "ratio": "4:5",
+      "w": 2160,
+      "h": 2700,
+      "png": "projects/oltp-vs-olap/out/design/why-it-breaks--list-blocks--4x5.png",
+      "html": "projects/oltp-vs-olap/out/design/why-it-breaks--list-blocks--4x5.html",
+      "fit": {
+        "ok": true,
+        "scale": 1,
+        "degraded": [],
+        "reason": null
+      },
+      "errors": [],
+      "shown": 3,
+      "total": 3,
+      "dropped": 0,
+      "ok": true
+    }
+  ]
+}

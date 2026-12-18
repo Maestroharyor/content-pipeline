@@ -1,0 +1,45 @@
+/* Fonts and the neutral token floor. Brand tokens (core/brand.js) override the --c-* set on #stage. */
+@font-face{font-family:Inter;src:url(../../assets/fonts/InterVariable.woff2)format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:ID;src:url(../../assets/fonts/InterDisplay-Medium.woff2)format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:ID;src:url(../../assets/fonts/InterDisplay-SemiBold.woff2)format('woff2');font-weight:600;font-display:block}
+@font-face{font-family:ID;src:url(../../assets/fonts/InterDisplay-Bold.woff2)format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:ID;src:url(../../assets/fonts/InterDisplay-ExtraBold.woff2)format('woff2');font-weight:800;font-display:block}
+@font-face{font-family:ID;src:url(../../assets/fonts/InterDisplay-Black.woff2)format('woff2');font-weight:900;font-display:block}
+@font-face{font-family:JB;src:url(../../assets/fonts/JetBrainsMono-Regular.woff2)format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:JB;src:url(../../assets/fonts/JetBrainsMono-Bold.woff2)format('woff2');font-weight:700;font-display:block}
+/* the light design directions (core/styles/look-*.css); a style names its faces in core/style.js */
+@font-face{font-family:Anton;src:url(../../assets/fonts/Anton-Regular.woff2)format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:ArchivoBlack;src:url(../../assets/fonts/ArchivoBlack-Regular.woff2)format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:Caveat;src:url(../../assets/fonts/Caveat-Bold.woff2)format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:Fraunces;src:url(../../assets/fonts/Fraunces-Variable.woff2)format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:Plex;src:url(../../assets/fonts/IBMPlexSans-Variable.woff2)format('woff2');font-weight:100 700;font-display:block}
+@font-face{font-family:PlexMono;src:url(../../assets/fonts/IBMPlexMono-Medium.woff2)format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:Jakarta;src:url(../../assets/fonts/PlusJakartaSans-Variable.woff2)format('woff2');font-weight:200 800;font-display:block}
+@font-face{font-family:VT323;src:url(../../assets/fonts/VT323-Regular.woff2)format('woff2');font-weight:400;font-display:block}
+/* the font choices a run can pick (renderer/project.js FONTS, asked on every run) */
+@font-face{font-family:Nunito;src:url(../../assets/fonts/Nunito-Variable.woff2)format('woff2');font-weight:200 1000;font-display:block}
+@font-face{font-family:SpaceGrotesk;src:url(../../assets/fonts/SpaceGrotesk-Variable.woff2)format('woff2');font-weight:300 700;font-display:block}
+@font-face{font-family:Bricolage;src:url(../../assets/fonts/BricolageGrotesque-Variable.woff2)format('woff2');font-weight:200 800;font-display:block}
+@font-face{font-family:KoHo;src:url(../../assets/fonts/KoHo-SemiBold.ttf)format('truetype');font-weight:400 600;font-display:block}
+@font-face{font-family:KoHo;src:url(../../assets/fonts/KoHo-Bold.ttf)format('truetype');font-weight:700 900;font-display:block}
+
+:root{
+  /* Neutral fallbacks; every one is overwritten by the brand on #stage, then by core/style.js.
+     They are the DARK ramp because every style is dark now: if something ever fails before
+     style.js runs, the card degrades to a dark frame rather than flashing white stock. */
+  --c-brand:#8FA8DC; --c-page:#0A0E18; --c-card:#111A2B;
+  --c-ink:#F2F6FF; --c-ink2:#A8B6D1; --c-ink3:#6E7F9E;
+  --c-accent:#5B8CFF; --c-ok:#34D399; --c-line:#23304A;
+  --c-warnInk:#F59E0B; --c-warnBg:#1E1705; --c-warnDot:#F59E0B;
+  --c-band:#3B5A9B; --c-bandInk:#FFFFFF;
+  --f-display:ID; --f-body:Inter; --f-mono:JB;
+
+  /* AWS console (Cloudscape) — used by the console-hero layout */
+  --aws-nav:#0F1B2A; --aws-nav2:#192534; --aws-nav-bd:#414D5C; --aws-orange:#FF9900; --aws-orange2:#EC7211;
+  --aws-blue:#0972D3; --aws-ink:#000716; --aws-ink2:#414D5C; --aws-ink3:#5F6B7A; --aws-line:#E9EBED; --aws-page:#F2F3F3;
+  --aws-ok:#037F0C; --aws-warn:#8D6605; --aws-err:#D91515; --aws-sel:#F2F8FD;
+
+  /* AWS service icon tints, so an icon tile always matches the real console */
+  --aws-compute:#ED7100; --aws-storage:#7AA116; --aws-database:#C925D1; --aws-network:#8C4FFF;
+  --aws-mgmt:#E7157B; --aws-container:#ED7100; --aws-security:#DD344C; --aws-analytics:#8C4FFF;
+}

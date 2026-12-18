@@ -1,0 +1,80 @@
+{
+  "slug": "lifetechfacts",
+  "name": "LifeTech Facts",
+  "tagline": "Cloud, code and the cost of both",
+  "footerTagline": "Tech, explained simply",
+  "mark": "assets/lf-mark.svg",
+  "markLight": "assets/lf-mark-flat.svg",
+  "wordmark": "assets/lf-wordmark.svg",
+  "tokens": {
+    "brand": "#3B5A9B",
+    "page": "#F2F5FC",
+    "card": "#FFFFFF",
+    "ink": "#121826",
+    "ink2": "#5A6780",
+    "ink3": "#98A2B8",
+    "accent": "#3B5A9B",
+    "ok": "#1E7F4F",
+    "bad": "#C0322B",
+    "line": "#E5E9F0",
+    "warnInk": "#9A5B00",
+    "warnBg": "#FFF8ED",
+    "warnDot": "#F0A020",
+    "band": "#3B5A9B",
+    "bandInk": "#FFFFFF"
+  },
+  "fonts": {
+    "display": "ID",
+    "body": "Inter",
+    "mono": "JB"
+  },
+  "handles": [
+    {
+      "net": "youtube",
+      "icon": "youtube",
+      "handle": "@lifetechfacts"
+    },
+    {
+      "net": "instagram",
+      "icon": "instagram",
+      "handle": "@lifetechfacts"
+    },
+    {
+      "net": "facebook",
+      "icon": "facebook",
+      "handle": "lifetechfacts"
+    }
+  ],
+  "chrome": {
+    "footerTitle": "Follow for more"
+  },
+  "defaults": {
+    "ratios": [
+      "4:5"
+    ],
+    "variants": 1,
+    "style": "terminal"
+  },
+  "platforms": [
+    "instagram",
+    "facebook",
+    "youtube-community"
+  ],
+  "voice": "Direct and concrete. No hype, no filler. Sentence case. Second person. Name the real service and the real cost.",
+  "socialpilot": {
+    "accounts": [],
+    "note": "No LifeTech Facts account is connected to SocialPilot. Connect one there, then add it here with its loginId from AccountList."
+  },
+  "commonHandle": "@lifetechfacts \u00b7 thelifetechfacts.com",
+  "links": {
+    "site": "thelifetechfacts.com",
+    "youtube": "youtube.com/@lifetechfacts",
+    "instagram": "instagram.com/lifetechfacts",
+    "facebook": "facebook.com/lifetechfacts"
+  },
+  "audience": {
+    "youtube": "~3K subscribers",
+    "facebook": "~35K page (34,766)",
+    "instagram": "776 followers"
+  }
+}
