@@ -35,6 +35,7 @@ Parse the whole invocation before doing anything else. Flags pre-answer the ques
 | `--res` | horizontal: `4k` (3840×2160) · `1440p` · `1080p` — vertical: `2k` (1440×2560) · `1080p` (1080×1920) | **asked**; `4k` horizontal, `2k` vertical |
 | `--audio` | path to the voiceover recording (wav/m4a/mp3/flac/ogg) or talking-head video | asked ("do you have the recording?") |
 | `--raw` | the recording is **uncut** (retakes, false starts, long pauses): Step 1a cuts it against the script first | asked whenever a recording is given |
+| `--trim` / `--no-trim` | audio-only recording: trim its pauses to the house cut (`npm run voice -- --audio`) before transcribing | asked whenever an audio-only file is given |
 | `--no-script` | with `--raw`: cut on the transcript alone (no script to match against) | asked |
 | `--script` | path to a text file (`(m:ss)` markers, SRT/VTT, whisper JSON or prose) | script pasted in chat |
 | `--captions` | `on` · `off` — burned-in word-highlight captions (needs the recording) | `on` for vertical, `off` for horizontal |
@@ -65,6 +66,9 @@ Parse the whole invocation before doing anything else. Flags pre-answer the ques
    itself still being asked, put both resolution lists in this question's options and keep the one that matches.
 3. **Voiceover** — do they have the recording (path) or only text? With a recording the video is timed to it and captions are
    possible; with text only, the timing comes from `(m:ss)` markers or is estimated.
+   **Whenever an audio-only file is given** (wav/mp3/m4a/flac/ogg/aac, no picture: an ElevenLabs reading or a voice memo),
+   ask in the same call: "Trim the pauses to the house cut first?" Yes (Recommended: pauses shortened to his edits, sentence
+   ~0.31 s, never over 0.6 s; the voice is never sped up) / No. With a script, the trim also checks every word.
    **Whenever camera footage is given, the first two questions of the first call are, in this order (never skipped):**
    a. **Colour grade first**: grade this footage? House grade (natural, temp -20 / tint +7, skin capped; recommended),
       another look (neutral, warm, clean-bright, cinematic, moody, a reference), or no grade; any notes in his words.
@@ -160,7 +164,9 @@ take list, then picked a pacing in the review. Never run `--stage cut` before th
 
 **Read:** [references/step-1-script.md](references/step-1-script.md)
 
-With a recording: copy it to `projects/<slug>/vo.<ext>` and run `npm run transcribe -- --project <slug>` → `vo.json` +
+With an audio-only recording he chose to trim: `npm run voice -- --audio <file> [--script <file>] --project <slug> --force`
+(the /voice skill's "Trimming a reading": misreads, second opinion, report) writes the trimmed `vo.wav` (do not
+copy the original in as well: one `vo.*` per project); then transcribe it. Otherwise, with a recording: copy it to `projects/<slug>/vo.<ext>` and run `npm run transcribe -- --project <slug>` → `vo.json` +
 `transcript.txt`. Then `npm run storyboard -- <transcript> --md` for VO windows and answer the 8-question rubric.
 
 **Gate:** rubric answered in your notes; VO windows table produced (transcribed, marked, or estimated).
