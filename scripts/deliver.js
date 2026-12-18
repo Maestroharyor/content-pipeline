@@ -3,7 +3,7 @@
    for a video (masters, thumbnail, vertical cuts + captions, image posts, all post copy). The finishing commands
    (dual, social-cut, social, and the image pipeline's review and social) call this themselves; run it by hand
    after moving files around. Accepts a nested or sibling project too: mcp-vs-api/social and mcp-vs-api-thumbs
-   both deliver into mcp-vs-api. --img <root> points at a checkout of image-content-pipeline elsewhere. */
+   both deliver into mcp-vs-api. --img <root> points at another image pipeline root (default: image/). */
 const path = require('path');
 const { run } = require('../renderer/deliver');
 

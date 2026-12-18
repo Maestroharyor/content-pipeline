@@ -1,6 +1,6 @@
 /* One folder per video, projects/<slug>/deliver/, holding every finished file the user posts, in two flat
    subfolders: video/ (the masters, the thumbnail, the vertical cuts with their captions, the video's copy) and
-   posts/ (the image posts from ../image-content-pipeline, the carousel and their copy). The renders stay where each
+   posts/ (the image posts from image/, the carousel and their copy). The renders stay where each
    pipeline writes them; this hard-links them in under names that say what they are, so a 4K master costs no extra
    disk. Previews and drafts never land here.
    plan() is pure path maths over what exists; apply() links, writes the generated files and removes whatever an
@@ -18,7 +18,7 @@ const isDir = d => exists(d) && fs.statSync(d).isDirectory();
 
 function roots(o = {}) {
   const vid = o.vid || VID_ROOT;
-  return { vid, img: o.img || process.env.IMG_ROOT || path.resolve(vid, '..', 'image-content-pipeline') };
+  return { vid, img: o.img || process.env.IMG_ROOT || path.join(vid, 'image') };
 }
 
 /* projects/x/social → x, projects/x-thumbs → x, a bare slug → itself. In either repo. */
