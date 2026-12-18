@@ -1,4 +1,4 @@
-# image-content-pipeline
+# image pipeline (content-pipeline/image)
 
 Hand it a video, an audio file, a link or a block of text. Get back branded social-media graphics —
 the same idea rendered in several layouts, exported at several aspect ratios, with the post copy written
@@ -49,13 +49,13 @@ This pipeline lives in `image/` of the content pipeline repo (the video pipeline
 
 ```bash
 mkdir -p ~/Documents/content-pipeline && cd ~/Documents/content-pipeline
-git clone https://github.com/Maestroharyor/video-content-pipeline.git
+git clone https://github.com/Maestroharyor/content-pipeline.git
 ```
 
 ### 3. Run setup
 
 ```bash
-cd video-content-pipeline/image
+cd content-pipeline/image
 ./setup.sh                                          # macOS (Homebrew) and Linux (apt/dnf/pacman + nvm; builds whisper.cpp)
 powershell -ExecutionPolicy Bypass -File setup.ps1  # Windows (winget: Node, ffmpeg)
 npm run doctor                                      # every line should read ok
