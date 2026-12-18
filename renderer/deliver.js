@@ -80,9 +80,11 @@ function plan(slug, R = roots()) {
     for (const cut of ls(cutsDir).filter(c => isDir(path.join(cutsDir, c)))) {
       for (const f of ls(path.join(cutsDir, cut))) {
         /* the cut's video only: never an .srt for social (the user, 2026-11-30), so no transcript from one either */
-        const m = f.match(new RegExp('-' + cut.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\.mp4)$'));
+        /* every cut lives in the first cut's folder (the user, 2026-12-18), so the cut name comes from the file, not the folder */
+        const m = f.match(new RegExp('-' + cut.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\.mp4)$')) || f.match(/-social-([a-z0-9-]+?)()(\.mp4)$/);
         if (!m || DRAFT.test(f)) continue;
-        add(V(`${slug}-vertical-${cut}${m[1]}`), path.join(cutsDir, cut, f));
+        const name = m.length > 2 ? m[1] : cut;
+        add(V(`${slug}-vertical-${name}${m[m.length - 1]}`), path.join(cutsDir, cut, f));
       }
     }
     const md = copyFiles(sp);
