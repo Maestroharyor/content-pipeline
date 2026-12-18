@@ -5,15 +5,15 @@ const fs = require('fs'), path = require('path');
 const readline = require('readline/promises');
 const { execFileSync, spawnSync } = require('child_process');
 const { parse } = require('../renderer/args');
-const { ROOT, RATIOS, LOOKS, LOOK_NAMES, FONTS, FONT_NAMES } = require('../renderer/project');
+const { ROOT, BRANDS, RATIOS, LOOKS, LOOK_NAMES, FONTS, FONT_NAMES } = require('../renderer/project');
 
 const a = parse(process.argv.slice(2), ['project', 'slug', 'title', 'brand', 'input', 'text', 'url', 'ratios', 'model', 'looks', 'font'],
   ['no-claude', 'yes']);
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 const node = (script, args) => spawnSync(process.execPath, [path.join(__dirname, script), ...args], { stdio: 'inherit' });
 
-const brands = fs.readdirSync(path.join(ROOT, 'brands'))
-  .filter(b => fs.existsSync(path.join(ROOT, 'brands', b, 'brand.json')));
+const brands = fs.readdirSync(BRANDS)
+  .filter(b => fs.existsSync(path.join(BRANDS, b, 'brand.json')));
 
 (async () => {
   const projects = fs.existsSync(path.join(ROOT, 'projects'))

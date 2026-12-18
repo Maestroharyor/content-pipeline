@@ -1,6 +1,8 @@
-/* Project + brand discovery. A project is a folder under projects/; a brand a folder under brands/. */
+/* Project + brand discovery. A project is a folder under projects/; a brand a folder under the repo root's brands/,
+   shared with the video pipeline (its social copy reads the same brand.json files). */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
+const BRANDS = path.resolve(ROOT, '..', 'brands');
 
 const RATIOS = {
   '4:5':  { w: 1080, h: 1350, family: 'portrait' },
@@ -62,10 +64,10 @@ function loadProject(slug) {
 }
 
 function loadBrand(slug) {
-  const dir = path.join(ROOT, 'brands', slug);
+  const dir = path.join(BRANDS, slug);
   const file = path.join(dir, 'brand.json');
   if (!fs.existsSync(file)) {
-    const have = fs.existsSync(path.join(ROOT, 'brands')) ? fs.readdirSync(path.join(ROOT, 'brands')).join(', ') : 'none';
+    const have = fs.existsSync(BRANDS) ? fs.readdirSync(BRANDS).join(', ') : 'none';
     throw new Error('unknown brand ' + slug + ' (have: ' + have + ')');
   }
   const brand = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -79,4 +81,4 @@ function loadSpec(dir) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
-module.exports = { ROOT, RATIOS, LOOKS, LOOK_NAMES, FONTS, FONT_NAMES, projectDir, loadProject, loadBrand, loadSpec };
+module.exports = { ROOT, BRANDS, RATIOS, LOOKS, LOOK_NAMES, FONTS, FONT_NAMES, projectDir, loadProject, loadBrand, loadSpec };
