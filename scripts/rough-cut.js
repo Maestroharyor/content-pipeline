@@ -30,6 +30,7 @@ const { loadProject, ROOT } = require('../renderer/project');
 const T = require('../renderer/transcribe');
 const RC = require('../renderer/roughcut');
 const PACE = require('../renderer/pace');
+const { arollEncoder } = require('../renderer/video');
 const HOUSE = PACE.loadHouse();
 
 const a = process.argv.slice(2), val = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; }, has = k => a.includes(k);
@@ -397,7 +398,7 @@ function cutPicture({ E, I, segs, edl, length }) {
   const spans = [];
   for (const g of segs) { const l = spans[spans.length - 1]; if (l && Math.abs(l.e - g.s) < 1e-6) l.e = g.e; else spans.push({ s: g.s, e: g.e }); }
   const fr = x => Math.round(x * E.fps) / E.fps, h = 0.5 / E.fps, parts = [];
-  const venc = process.platform === 'darwin' ? ['-c:v', 'hevc_videotoolbox', '-b:v', '40M', '-tag:v', 'hvc1'] : ['-c:v', 'libx264', '-crf', '16', '-preset', 'medium'];
+  const venc = arollEncoder('40M', 16);
   const chunks = RC.pictureChunks(spans, 40);
   for (let c = 0; c < chunks.length; c++) {
     const chunk = chunks[c], ss = Math.max(0, fr(chunk[0].s - 1));

@@ -31,6 +31,7 @@ const path = require('path');
 const { execFileSync, spawnSync } = require('child_process');
 const { ROOT, projectDir, loadProject } = require('../renderer/project');
 const G = require('../renderer/grade');
+const { arollEncoder } = require('../renderer/video');
 
 const PY = path.join(ROOT, 'assets', '.cache', 'grade-venv', 'bin', 'python');
 const CORE = path.join(ROOT, 'scripts', 'grade', 'grade.py');
@@ -111,7 +112,7 @@ function encode(input, cube, output, restore = null) {
   const p = probe(input);
   // at least the source's own bitrate (a grade must not cost detail), 20 M floor
   const rate = Math.max(20e6, Math.round(p.bitrate * 1.1));
-  const venc = process.platform === 'darwin' ? ['-c:v', 'hevc_videotoolbox', '-b:v', String(rate), '-tag:v', 'hvc1'] : ['-c:v', 'libx264', '-crf', '14', '-preset', 'medium'];
+  const venc = arollEncoder(rate, 14);
   const tmp = output.replace(/\.mp4$/, '.part.mp4');
   execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-stats', '-y', '-i', input,
     '-filter_complex', ENCODE(cube, restore, p.height), '-map', '[v]', ...(p.audio ? ['-map', '0:a:0', '-c:a', 'copy'] : []),

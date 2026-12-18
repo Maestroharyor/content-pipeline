@@ -10,7 +10,7 @@ const { execFileSync, spawnSync } = require('child_process');
 const { resolve } = require('../renderer/config');
 const { openDeck } = require('../renderer/browser');
 const { captureTimeline } = require('../renderer/assemble');
-const { assembleMp4 } = require('../renderer/video');
+const { assembleMp4, arollEncoder } = require('../renderer/video');
 const TL = require('../core/timeline');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -113,4 +113,11 @@ test('parallel capture produces identical frames per browser, and the one-pass e
     const pm = /average:(inf|[\d.]+)/.exec(pr.stderr.toString());
     assert.ok(pm && (pm[1] === 'inf' || +pm[1] >= 30), 'first frame of the cut is not the frame at --from (psnr ' + (pm && pm[1]) + ')');
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test('arollEncoder: the A-roll steps share one encoder, hardware HEVC on macOS, libx264 elsewhere', () => {
+  assert.deepStrictEqual(arollEncoder('40M', 16, 'darwin'), ['-c:v', 'hevc_videotoolbox', '-b:v', '40M', '-tag:v', 'hvc1']);
+  assert.deepStrictEqual(arollEncoder(22e6, 14, 'darwin'), ['-c:v', 'hevc_videotoolbox', '-b:v', '22000000', '-tag:v', 'hvc1']);
+  assert.deepStrictEqual(arollEncoder('40M', 16, 'linux'), ['-c:v', 'libx264', '-crf', '16', '-preset', 'medium']);
+  assert.deepStrictEqual(arollEncoder(22e6, 14, 'win32'), ['-c:v', 'libx264', '-crf', '14', '-preset', 'medium']);
 });
