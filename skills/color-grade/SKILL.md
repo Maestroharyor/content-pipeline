@@ -11,7 +11,8 @@ and `cd` there before any command.
 
 **Read [../new-video/references/color-grading.md](../new-video/references/color-grading.md)** (the process, what is measured,
 what was learned from his edits) and the colour lines of
-[../new-video/references/house-rules.md](../new-video/references/house-rules.md) before the first question.
+[../new-video/references/house-rules.md](../new-video/references/house-rules.md) (Colour grade section) before the first
+question; house-rules-log.md beside it is history, not read by default.
 
 ## Invocation dispatch
 

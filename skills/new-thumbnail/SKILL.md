@@ -11,7 +11,8 @@ Locate the repo first (`git rev-parse --show-toplevel` inside it, otherwise
 `cd "$(dirname "$(readlink -f ~/.claude/skills/new-thumbnail)")/../.."`) and `cd` there before any command.
 
 **Read [../new-video/references/house-rules.md](../new-video/references/house-rules.md) before the first question** (the
-Thumbnails section and the deletion rule). They override anything here.
+Thumbnails section and the deletion rule). They override anything here; house-rules-log.md beside it is history, not
+read by default.
 
 ## Invocation dispatch
 
