@@ -34,7 +34,11 @@ for (const layout of LAYOUTS) {
       const ratio = Object.assign({ slug }, r);
       const file = path.join(tmp, layout + '-' + slug.replace(':', 'x') + '.html');
       fs.writeFileSync(file, build(cfg, idea, layout, slug));
-      const { page, fit, errors } = await openPage(browser, 'file://' + file, ratio, 1);
+      /* renderSpec throws for a family the layout does not list (trace is 4:5 only): that is an honest decline */
+      let opened;
+      try { opened = await openPage(browser, 'file://' + file, ratio, 1); }
+      catch (e) { if (e.message.startsWith(layout + ' does not support ' + r.family + ' ')) continue; throw e; }
+      const { page, fit, errors } = opened;
       const supports = await page.evaluate(l => window.layoutSupports(l, window.CANVAS.family), layout);
       const size = await page.evaluate(() => {
         const s = document.getElementById('stage');
