@@ -91,6 +91,7 @@ npm run grade -- --project <slug> --review | --pick <n> | (full)   # A-roll colo
 npm run denoise -- --project <slug> [--atten 24] [--lufs -14|match]   # DeepFilterNet voice clean-up (skills/new-video/references/denoise-process.md)
 npm run pauses -- --project <slug> [--suggest | --dry]  # silent holds for reading code: PROJECT.pauses → paused A-roll + vo
 npm run voice -- --script <file> [--project <slug> | --out <dir>] [--dry]   # the script in his cloned voice (/voice); key in .env
+npm run voice -- --audio <reading> [--script <file>] [--check]   # an ElevenLabs-site reading trimmed to the house cut → <stem>-trimmed/ beside it
 npm run sfx -- --project <slug> [--dry]                 # sound effects from timeline beats → assets/sfx.wav; re-run after every timeline
 npm run beat-frames -- --project <slug>                 # frames at short-lived beats → renders/beats/sheet.png
 npm run check-code -- --project <slug>                  # every code file the video shows, checked with the real tool → code.js
