@@ -6,7 +6,7 @@ const { ROOT } = require('./project');
 
 const MODELS = { 'tiny.en': '75MB', 'base.en': '148MB', 'small.en': '488MB', 'medium.en': '1.5GB', 'large-v3-turbo': '1.6GB' };
 const DEFAULT_MODEL = 'medium.en';
-const CACHE = path.join(ROOT, 'assets/.cache/whisper');
+const CACHE = path.join(ROOT, '..', 'assets/.cache/whisper');   // one model folder for both pipelines, at the repo root
 const AUDIO_EXT = ['wav', 'm4a', 'mp3', 'flac', 'ogg', 'aac', 'opus'];
 const VIDEO_EXT = ['mp4', 'mov', 'mkv', 'webm', 'avi', 'm4v'];
 

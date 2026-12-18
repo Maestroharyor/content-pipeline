@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Health check and installer. `npm run doctor` = --check (report only, exit 1 on MISSING);
-   `npm run setup` also installs what it can and links the skill into every agent runtime. */
+   `npm run setup` also installs what it can. Dependencies and skill links belong to the repo root (../): its
+   `npm run setup` installs puppeteer once for both pipelines and links new-image and social-copy. */
 const fs = require('fs'), path = require('path'), os = require('os');
 const { execFileSync, execSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
@@ -33,11 +34,11 @@ for (const [bin, why, brew] of [
   say(has(bin) ? 'ok' : 'MISSING', bin, has(bin) ? why : 'install: brew install ' + brew);
 }
 
-/* --- npm deps + browser --- */
-if (!fs.existsSync(path.join(ROOT, 'node_modules/puppeteer'))) {
-  if (!noInstall) { console.log('        npm install …'); execSync('npm install', { cwd: ROOT, stdio: 'inherit' }); }
-}
-say(fs.existsSync(path.join(ROOT, 'node_modules/puppeteer')) ? 'ok' : 'MISSING', 'puppeteer', 'npm install');
+/* --- npm deps + browser (installed at the repo root; Node resolves them from there) --- */
+const REPO = path.resolve(ROOT, '..');
+const hasPuppeteer = () => { try { require.resolve('puppeteer', { paths: [ROOT] }); return true; } catch { return false; } };
+if (!hasPuppeteer() && !noInstall) { console.log('        npm install (repo root) …'); execSync('npm install', { cwd: REPO, stdio: 'inherit' }); }
+say(hasPuppeteer() ? 'ok' : 'MISSING', 'puppeteer', 'npm install (repo root)');
 const shellDir = path.join(os.homedir(), '.cache/puppeteer/chrome-headless-shell');
 const shells = fs.existsSync(shellDir) ? fs.readdirSync(shellDir) : [];
 if (!shells.length && !noInstall) {
@@ -60,8 +61,8 @@ for (const [dir, why] of [['assets/icons/aws', 'AWS service icons'], ['assets/ic
 }
 
 /* --- whisper model --- */
-const models = fs.existsSync(path.join(ROOT, 'assets/.cache/whisper'))
-  ? fs.readdirSync(path.join(ROOT, 'assets/.cache/whisper')).filter(f => f.endsWith('.bin')) : [];
+const models = fs.existsSync(path.join(ROOT, '..', 'assets/.cache/whisper'))
+  ? fs.readdirSync(path.join(ROOT, '..', 'assets/.cache/whisper')).filter(f => f.endsWith('.bin')) : [];
 say(models.length ? 'ok' : 'note', 'whisper model',
   models.length ? models.join(', ') : 'none yet — downloaded on the first transcription (~1.5 GB for medium.en)');
 
@@ -70,33 +71,7 @@ const brands = fs.existsSync(path.join(ROOT, 'brands')) ? fs.readdirSync(path.jo
   .filter(b => fs.existsSync(path.join(ROOT, 'brands', b, 'brand.json'))) : [];
 say(brands.length ? 'ok' : 'MISSING', 'brands', brands.join(', ') || 'none');
 
-/* --- skill links ---
-   social-copy is written for finished work from either pipeline, so it is linked into the sibling
-   video checkout too when that exists. */
-const RUNTIMES = ['.claude/skills/', '.agents/skills/', '.opencode/skills/'];
-const SIBLING = path.resolve(ROOT, '..', 'video-content-pipeline');
-const linkJobs = [];
-for (const name of ['new-image', 'social-copy']) {
-  const target = path.join(ROOT, 'skills', name);
-  const where = RUNTIMES.map(r => path.join(ROOT, r + name)).concat([path.join(os.homedir(), '.claude/skills/' + name)]);
-  if (name === 'social-copy' && fs.existsSync(SIBLING)) where.push(...RUNTIMES.map(r => path.join(SIBLING, r + name)));
-  for (const link of where) linkJobs.push({ name, target, link });
-}
-for (const { name, target, link } of linkJobs) {
-  const rel = name + ' ' + (link.startsWith(ROOT) ? path.relative(ROOT, link) : link.replace(os.homedir(), '~'));
-  let live = false;
-  try { live = fs.realpathSync(link) === fs.realpathSync(target); } catch {}
-  if (live) { say('ok', 'skill link', rel); continue; }
-  // --no-install only skips package managers (setup.sh/ps1 already ran them); links are still made
-  if (check) { say('MISSING', 'skill link', rel); continue; }
-  try {
-    fs.mkdirSync(path.dirname(link), { recursive: true });
-    fs.rmSync(link, { recursive: true, force: true });
-    try { fs.symlinkSync(path.relative(path.dirname(link), target), link, 'dir'); }
-    catch { fs.cpSync(target, link, { recursive: true }); }   // Windows without developer mode
-    say('ok', 'skill link', rel);
-  } catch (e) { say('MISSING', 'skill link', rel + ' — ' + e.message); }
-}
+/* skill links: made by the repo root's npm run setup (skills/ and image/skills/) */
 
 console.log('\n' + (missing ? missing + ' missing — run `npm run setup`' : 'all good'));
 process.exit(missing ? 1 : 0);
