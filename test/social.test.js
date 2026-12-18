@@ -2,9 +2,11 @@ const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs'), os = require('os'), path = require('path');
 const { spawnSync } = require('child_process');
-const { PLATFORMS, DEFAULTS, fieldsOf, count, normTags } = require('../renderer/platforms');
+const { PLATFORMS, DEFAULTS, fieldsOf, count, normTags } = require('../shared/platforms');
 
+/* The video pipeline's entry; it and image/scripts/social.js both run shared/social.js, which these cases exercise. */
 const SCRIPT = path.join(__dirname, '..', 'scripts', 'social.js');
+const IMAGE_SCRIPT = path.join(__dirname, '..', 'image', 'scripts', 'social.js');
 
 /* post.js parses copy.md with this literal. social.md keeps the same heading contract, so it is copied
    here verbatim: if the format ever drifts, it fails in this test and not silently at posting time. */
@@ -165,7 +167,18 @@ test('an unknown platform or field is refused, not silently dropped', () => {
   assert.match(typo.stderr, /unknown field "descripton"/);
 });
 
-/* Repo-specific: this pipeline has one brand, read out of core/brand.js. */
+test('the image pipeline renders the same file from the same json', () => {
+  const d = doc({ x: { body: 'One post, one link: https://example.com/x', hashtags: ['aws'] } });
+  const a = run(d);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'social-img-'));
+  const file = path.join(dir, 'fix.json');
+  fs.writeFileSync(file, JSON.stringify(d, null, 2));
+  const r = spawnSync('node', [IMAGE_SCRIPT, '--in', file, '--out', dir], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(fs.readFileSync(path.join(dir, 'fix.md'), 'utf8'), a.md);
+});
+
+/* Video-specific: this pipeline has one brand, read out of core/brand.js. */
 test('the brand comes from core/brand.js, and project.js overrides it', () => {
   const { loadBrand } = require('../renderer/brand');
   const base = loadBrand({});

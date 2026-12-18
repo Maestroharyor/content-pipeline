@@ -1,6 +1,6 @@
 # The platform table
 
-A snapshot of `renderer/platforms.js`, for reading. The runtime source of truth is the table itself:
+A snapshot of `shared/platforms.js` (repo root), for reading. The runtime source of truth is the table itself:
 
 ```bash
 npm run social -- --project <slug> --rules              # the selected platforms

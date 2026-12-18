@@ -1,7 +1,7 @@
 # Writing the copy
 
-Canonical copy: `image-content-pipeline/skills/social-copy/references/writing-rules.md`.
-The two pipeline skills carry a duplicate as `references/social-writing.md`; change this one and copy it over.
+The one copy: `image/skills/social-copy/references/writing-rules.md`. The new-video and new-image skills read it
+through a symlink, `references/social-writing.md`, so an edit here reaches both.
 
 ## 1. The job
 
