@@ -45,6 +45,8 @@ projects/**/aroll.*
 # The exceptions are what the engine, the tests and the skill depend on. The build-product rules above still apply
 # inside them.
 projects/*
+# the notes on individual projects (moved out of CLAUDE.md)
+!projects/INDEX.md
 # test fixtures (test/pipeline + test/projects load template-gallery; test/dual plans ai-in-every-app-reveal,
 # whose slides/assets/vo are symlinks into ai-in-every-app and ai-in-every-app-overlay)
 !projects/template-gallery/
