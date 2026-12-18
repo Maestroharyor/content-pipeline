@@ -1,0 +1,10 @@
+/* glow: off-white with three blurred colour fields and frosted cards. The quiet modern-product look. */
+.deco-blobs .bl1{width:72%;aspect-ratio:1;left:-18%;top:-12%;border-radius:50%;background:#C4B5FD;filter:blur(110px);opacity:.85}
+.deco-blobs .bl2{width:60%;aspect-ratio:1;right:-16%;top:30%;border-radius:50%;background:#F9A8D4;filter:blur(110px);opacity:.7}
+.deco-blobs .bl3{width:66%;aspect-ratio:1;left:10%;bottom:-20%;border-radius:50%;background:#93C5FD;filter:blur(120px);opacity:.7}
+.style-glow .card:not(.invert),.style-glow .sheet .cell{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1.5px solid rgba(255,255,255,.9);border-radius:calc(28px * var(--fit));box-shadow:0 calc(22px * var(--fit)) calc(44px * var(--fit)) rgba(76,55,160,.14)}
+.style-glow .h1{letter-spacing:-.035em}
+.style-glow .h1 em{background:linear-gradient(90deg,var(--c-accent),var(--c-accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.style-glow .pill{background:linear-gradient(135deg,var(--c-accent),var(--c-accent2));color:#fff;border-radius:50%}
+.style-glow .callout{background:rgba(255,255,255,.7);border:1.5px solid rgba(255,255,255,.9);border-radius:calc(24px * var(--fit))}

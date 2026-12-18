@@ -1,0 +1,155 @@
+/* Console mock. Structure is skin-independent; a skin only redefines the --k-* variables below,
+   so a new vendor look is a handful of colours, not a new stylesheet. */
+.console{
+  /* plain: a neutral product console that borrows the brand's own tokens */
+  --k-chrome:#1E2733; --k-chrome2:#2A3543; --k-url:#8494A8;
+  --k-page:#FFFFFF;   --k-line:#E7EAEF;  --k-ink:#111823;  --k-ink2:#5A6780; --k-ink3:#8894AB;
+  --k-link:var(--c-brand); --k-ok:#1E7F4F; --k-warn:#8D6605; --k-err:#D91515;
+  --k-btn:#FFFFFF; --k-btn-bd:#C6CDD8; --k-pri:var(--c-brand); --k-pri-ink:#FFFFFF;
+  --k-rail:#F6F8FB; --k-flag:var(--c-warnDot); --k-flag-ink:#3A2400;
+  position:relative;   /* the flag tab overhangs the top edge, so this box must not clip */
+}
+.console .cshell{border-radius:calc(16px * var(--fit));overflow:hidden;background:var(--k-chrome);
+  box-shadow:0 8px 30px rgba(0,0,0,.34)}
+/* AWS Cloudscape */
+.console.skin-aws{
+  --k-chrome:var(--aws-nav); --k-chrome2:var(--aws-nav2); --k-url:#7C8AA0;
+  --k-page:#FFFFFF; --k-line:var(--aws-line); --k-ink:var(--aws-ink); --k-ink2:var(--aws-ink2); --k-ink3:var(--aws-ink3);
+  --k-link:var(--aws-blue); --k-ok:var(--aws-ok); --k-warn:var(--aws-warn); --k-err:var(--aws-err);
+  --k-btn:#FFFFFF; --k-btn-bd:#7D8998; --k-pri:var(--aws-orange2); --k-pri-ink:#FFFFFF;
+  --k-rail:var(--aws-page); --k-flag:var(--aws-orange); --k-flag-ink:#3A2400
+}
+/* a dark product UI — for brands whose product is dark */
+.console.skin-dark{
+  --k-chrome:#0B0E14; --k-chrome2:#151A23; --k-url:#6C7A90;
+  --k-page:#12171F; --k-line:#242C39; --k-ink:#E8EEF8; --k-ink2:#A2B0C6; --k-ink3:#6C7A90;
+  --k-btn:#1B222D; --k-btn-bd:#2E3846; --k-rail:#0E131A
+}
+
+/* ---- chrome ---- */
+.console .bar{height:calc(46px * var(--fit));display:flex;align-items:center;gap:calc(9px * var(--fit));
+  padding:0 calc(18px * var(--fit));background:var(--k-chrome)}
+.console .bar u{width:calc(13px * var(--fit));height:calc(13px * var(--fit));border-radius:50%;display:block}
+.console .bar u:nth-child(1){background:#FF5F57}
+.console .bar u:nth-child(2){background:#FEBC2E}
+.console .bar u:nth-child(3){background:#28C840}
+.console .bar .url{flex:1;height:calc(24px * var(--fit));border-radius:calc(6px * var(--fit));
+  background:rgba(0,0,0,.45);margin-left:calc(12px * var(--fit));display:flex;align-items:center;overflow:hidden;
+  padding:0 calc(12px * var(--fit));font-family:var(--f-mono);font-size:calc(13px * var(--fit));
+  color:var(--k-url);white-space:nowrap}
+.console .bar.app{gap:calc(14px * var(--fit))}
+.console .bar .prod{font-family:var(--f-display);font-weight:800;color:#fff;
+  font-size:calc(20px * var(--ts) * var(--fit))}
+.console .bar .dd{color:#C8D3E2;font-size:calc(16px * var(--ts) * var(--fit));
+  background:var(--k-chrome2);border-radius:calc(6px * var(--fit));padding:calc(5px * var(--fit)) calc(11px * var(--fit))}
+.console .grow{flex:1}
+
+.console .crumb{background:var(--k-page);border-bottom:1px solid var(--k-line);
+  padding:calc(11px * var(--fit)) calc(22px * var(--fit));display:flex;align-items:center;gap:calc(7px * var(--fit));
+  font-size:calc(17px * var(--ts) * var(--fit));color:var(--k-ink3)}
+.console .crumb b{color:var(--k-ink);font-weight:700}
+.console .crumb i{font-style:normal;opacity:.5}
+
+/* ---- rail + body ---- */
+.console .cwrap{display:flex;background:var(--k-page)}
+.console .crail{flex:none;width:calc(210px * var(--fit));background:var(--k-rail);
+  border-right:1px solid var(--k-line);padding:calc(14px * var(--fit)) 0}
+.console .crail .rh{font-family:var(--f-display);font-weight:800;color:var(--k-ink);
+  font-size:calc(19px * var(--ts) * var(--fit));padding:0 calc(18px * var(--fit)) calc(10px * var(--fit))}
+.console .crail a{display:block;padding:calc(8px * var(--fit)) calc(18px * var(--fit));
+  font-size:calc(17px * var(--ts) * var(--fit));color:var(--k-ink2)}
+.console .crail a.on{color:var(--k-link);font-weight:700;background:var(--k-page);
+  box-shadow:inset calc(3px * var(--fit)) 0 0 var(--k-link)}
+.console .cbody{flex:1;background:var(--k-page);min-width:0}
+
+.console .chead{display:flex;align-items:center;gap:calc(12px * var(--fit));
+  padding:calc(16px * var(--fit)) calc(22px * var(--fit));border-bottom:1px solid var(--k-line)}
+.console .chead b{font-family:var(--f-display);font-weight:800;color:var(--k-ink);
+  font-size:calc(23px * var(--ts) * var(--fit))}
+.console .chead i{font-style:normal;color:var(--k-link);font-size:calc(16px * var(--ts) * var(--fit))}
+.console .btn{border:1px solid var(--k-btn-bd);background:var(--k-btn);color:var(--k-ink);
+  border-radius:calc(8px * var(--fit));padding:calc(7px * var(--fit)) calc(15px * var(--fit));
+  font-weight:600;font-size:calc(16px * var(--ts) * var(--fit));white-space:nowrap}
+.console .btn.dd::after{content:' ▾';opacity:.6}
+.console .btn.pri{background:var(--k-pri);border-color:var(--k-pri);color:var(--k-pri-ink);font-weight:700}
+
+/* ---- table ---- */
+.console table{width:100%;border-collapse:collapse;background:var(--k-page)}
+.console th,.console td{text-align:left;padding:calc(15px * var(--fit)) calc(22px * var(--fit));
+  border-bottom:1px solid var(--k-line);font-size:calc(21px * var(--ts) * var(--fit))}
+.console th{font-weight:600;color:var(--k-ink3);font-size:calc(18px * var(--ts) * var(--fit))}
+.console td{font-weight:600;color:var(--k-ink)}
+.console tr:last-child td{border-bottom:0}
+.console td.id,.console td.mono{font-family:var(--f-mono);font-weight:700}
+.console td.id{color:var(--k-link)}
+.console td.mono{color:var(--k-ink2);font-weight:400}
+.console td.state{white-space:nowrap}
+.console td.state i{display:inline-block;width:calc(10px * var(--fit));height:calc(10px * var(--fit));
+  border-radius:50%;margin-right:calc(9px * var(--fit));background:var(--k-ok)}
+.console td.state i.warn{background:var(--k-warn)}
+.console td.state i.err{background:var(--k-err)}
+.console td.state b{font-weight:700;color:var(--k-ok)}
+.console td.state b.warn{color:var(--k-warn)}
+.console td.state b.err{color:var(--k-err)}
+
+/* ---- cost / usage bars ---- */
+.console .bars{background:var(--k-page);padding:calc(18px * var(--fit)) calc(22px * var(--fit));
+  display:flex;flex-direction:column;gap:calc(11px * var(--fit))}
+/* a cost row, not the window chrome — these were both `.bar` and the later rule silently
+   flattened the traffic lights in every console that also had bars */
+.console .bars .brow{display:flex;align-items:center;gap:calc(14px * var(--fit))}
+.console .bars .bl{flex:none;width:calc(150px * var(--fit));color:var(--k-ink);font-weight:600;
+  font-size:calc(19px * var(--ts) * var(--fit))}
+.console .bars .bt{flex:1;height:calc(16px * var(--fit));border-radius:999px;background:var(--k-line);overflow:hidden}
+.console .bars .bt i{display:block;height:100%;border-radius:999px;background:var(--k-pri)}
+.console .bars .bt i.warn{background:var(--k-warn)}
+.console .bars .bt i.err{background:var(--k-err)}
+.console .bars .bv{flex:none;font-family:var(--f-mono);font-weight:700;color:var(--k-ink);
+  font-size:calc(19px * var(--fit));min-width:calc(90px * var(--fit));text-align:right}
+
+/* ---- flash + flag ---- */
+.console .flash{padding:calc(13px * var(--fit)) calc(22px * var(--fit));font-weight:600;
+  font-size:calc(19px * var(--ts) * var(--fit));
+  background:color-mix(in srgb,var(--k-link) 10%,var(--k-page));color:var(--k-ink);
+  border-bottom:1px solid var(--k-line)}
+.console .flash.warn{background:color-mix(in srgb,var(--k-warn) 14%,var(--k-page))}
+.console .flash.err{background:color-mix(in srgb,var(--k-err) 12%,var(--k-page))}
+.console .flash em{font-style:normal;font-weight:800}
+.console .flag{position:absolute;right:calc(10px * var(--fit));top:calc(-16px * var(--fit));
+  background:var(--k-flag);color:var(--k-flag-ink);border-radius:999px;
+  padding:calc(9px * var(--fit)) calc(20px * var(--fit));
+  font-family:var(--f-display);font-weight:800;font-size:calc(20px * var(--ts) * var(--fit));
+  box-shadow:0 4px 14px rgba(18,24,38,.2)}
+
+/* ---- code block (shares the console shell) ---- */
+/* Ligatures off. The mono face draws `===` as a single `≡` glyph and `=>` as `⇒`, which is pleasant
+   in an editor and wrong on a card whose entire job is to show the exact characters you would type.
+   A reader learning the syntax should not have to know that the identity operator is three keys. */
+.codeblock{background:var(--k-chrome,#0F1B2A);padding:calc(14px * var(--fit)) 0;font-family:var(--f-mono);
+  font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.codeblock .ln{display:flex;gap:calc(18px * var(--fit));padding:calc(3px * var(--fit)) calc(22px * var(--fit));
+  font-size:calc(20px * var(--ts) * var(--fit));line-height:1.5;white-space:pre}
+.codeblock .ln.on{background:rgba(255,153,0,.13);box-shadow:inset calc(3px * var(--fit)) 0 0 var(--aws-orange)}
+.codeblock .no{color:#4A5871;min-width:calc(30px * var(--fit));text-align:right;flex:none;user-select:none}
+.codeblock .tx{color:#D7E0F0}
+
+/* Syntax colours, emitted by core/highlight.js. Every one is checked against the block's own
+   background rather than the page's, because the code block sets its own dark surface. The comment
+   colour is lifted above the usual muted grey: a comment here is carrying the point of the card
+   (`-- 40,000,000 rows scanned`), not annotating it. */
+.codeblock .t-c{color:#7C8CA8;font-style:italic}   /* comment  */
+.codeblock .t-k{color:#C792EA}                     /* keyword  */
+.codeblock .t-s{color:#C3E88D}                     /* string   */
+.codeblock .t-n{color:#F78C6C}                     /* number   */
+.codeblock .t-f{color:#82AAFF}                     /* call     */
+.codeblock .t-o{color:#89DDFF}                     /* operator */
+.codeblock .t-p{color:#93A3BC}                     /* bracket  */
+.codeblock .t-v{color:#E3EAF6}                     /* plain    */
+.console .bar .lang{flex:none;font-family:var(--f-mono);font-size:calc(14px * var(--fit));
+  color:var(--k-ink2);background:var(--k-chrome2);border-radius:calc(6px * var(--fit));
+  margin-left:calc(10px * var(--fit));padding:calc(4px * var(--fit)) calc(11px * var(--fit))}
+
+/* utility (the tailwind-motion video): a class-name snippet IS the slide, so it reads at feed size, with the
+   highlighted line in Tailwind sky instead of AWS orange */
+[data-style=utility] .codeblock .ln{font-size:calc(27px * var(--ts) * var(--fit));padding:calc(5px * var(--fit)) calc(26px * var(--fit))}
+[data-style=utility] .codeblock .ln.on{background:rgba(56,189,248,.12);box-shadow:inset calc(4px * var(--fit)) 0 0 #38BDF8}

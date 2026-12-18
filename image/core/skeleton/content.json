@@ -1,0 +1,17 @@
+{
+  "brand": "__BRAND__",
+  "ideas": [
+    {
+      "id": "replace-me",
+      "topic": "",
+      "headline": "",
+      "kicker": "",
+      "items": [
+        { "title": "", "sub": "", "icon": "", "fields": { "": "" } }
+      ],
+      "callout": { "kind": "warn", "text": "" },
+      "variants": ["list-blocks"],
+      "ratios": [__RATIOS__]
+    }
+  ]
+}

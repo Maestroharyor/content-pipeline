@@ -1,0 +1,103 @@
+{
+  "slug": "braandly",
+  "name": "Braandly",
+  "tagline": "Everything in one place",
+  "footerTagline": "braandly.com",
+  "mark": "assets/mark.svg",
+  "tokens": {
+    "brand": "#1266F1",
+    "page": "#F5F8FE",
+    "card": "#FFFFFF",
+    "ink": "#18181B",
+    "ink2": "#52525B",
+    "ink3": "#A1A1AA",
+    "accent": "#1266F1",
+    "ok": "#00B74A",
+    "bad": "#DC2626",
+    "line": "#E4E4E7",
+    "warnInk": "#8C5C00",
+    "warnBg": "#FFF6E6",
+    "warnDot": "#FFA900",
+    "band": "#1266F1",
+    "bandInk": "#FFFFFF"
+  },
+  "fonts": {
+    "display": "ID",
+    "body": "Inter",
+    "mono": "JB"
+  },
+  "handles": [
+    {
+      "net": "instagram",
+      "icon": "instagram",
+      "handle": "@braandlyofficial"
+    },
+    {
+      "net": "x",
+      "icon": "x",
+      "handle": "@wearebraandly"
+    },
+    {
+      "net": "linkedin",
+      "icon": "linkedin",
+      "handle": "braandly"
+    },
+    {
+      "net": "tiktok",
+      "icon": "tiktok",
+      "handle": "@braandly"
+    },
+    {
+      "net": "facebook",
+      "icon": "facebook",
+      "handle": "braandly"
+    }
+  ],
+  "chrome": {
+    "footerTitle": "Try it free"
+  },
+  "defaults": {
+    "ratios": [
+      "4:5"
+    ],
+    "variants": 1,
+    "style": "terminal"
+  },
+  "platforms": [
+    "instagram",
+    "x",
+    "linkedin",
+    "facebook"
+  ],
+  "voice": "Product-led. Show the outcome, not the feature list.",
+  "socialpilot": {
+    "accounts": [
+      {
+        "platform": "linkedin",
+        "loginId": 2609788,
+        "account": "Braandly (company page)"
+      },
+      {
+        "platform": "x",
+        "loginId": 2612571,
+        "account": "@wearebraandly"
+      },
+      {
+        "platform": "tiktok",
+        "loginId": 2612567,
+        "account": "Braandly"
+      }
+    ],
+    "note": "loginIds come from SocialPilot's AccountList. Re-check them if an account is reconnected."
+  },
+  "markLight": "assets/mark-white.svg",
+  "wordmark": "assets/wordmark.svg",
+  "source": "Palette and marks taken from the product itself: braandly-app/tailwind.config.js (primary #1266F1, secondary/warning #FFA900, success #00B74A) and public/img/logo/. X is @wearebraandly, matching the connected SocialPilot account (loginId 2612571); x.com/braandly is not the live handle.",
+  "commonHandle": "braandly.com \u00b7 braandly.bio",
+  "links": {
+    "site": "braandly.com",
+    "bio": "braandly.bio",
+    "blog": "blogs.braandly.com",
+    "mcp": "mcp.braandly.com"
+  }
+}

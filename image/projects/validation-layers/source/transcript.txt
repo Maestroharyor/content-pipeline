@@ -1,0 +1,29 @@
+(0:00.0) most developers actually have validation in the wrong place, and they don't even know it.
+(0:04.6) Here's the thing, whenever any request comes through a particular route, there should be various layers of security.
+(0:11.0) For example, you could ask or set up or only allow from specific origin.
+(0:16.3) You could set up various checks just to detect whether this is real traffic or whether it's coming from bots.
+(0:22.9) You could also set things like rate limiting.
+(0:24.8) Now, when the request finally makes its way through all of this, and go straight to your controller and then you're having to do all of the necessary checks and validation inside the controller, this is a very bad pattern and it's very messy.
+(0:38.8) Different frameworks have different ways they handle it, but it typically goes something like this.
+(0:44.2) When a request comes in, there is going to be a way to validate before it actually gets to the controller.
+(0:50.1) For example, ExpressJS does this using middleware.
+(0:53.4) You can use Express validator in combination with any library like Sword or Joy.
+(0:58.3) ExpressJS uses pipes, Lavel uses form requests, even Django and Spring Boot validate before the method body runs.
+(1:06.4) So when I still see developers putting their validation logic inside the controller, it feels clunky and out of place.
+(1:13.6) And this is one of the main issues I had with AdonisJS.
+(1:16.5) As great as AdonisJS is, you validate the request inside of the controller.
+(1:21.6) Now, this is by design and whenever it fails, it automatically throws an error.
+(1:26.4) So the rest of the code in your controller do not throw.
+(1:28.8) Still, this is not a pattern that I'm very okay with.
+(1:31.6) And I was so glad when AdonisJS created a way that you could verify using middleware.
+(1:37.7) So even before it gets to your controller logic, you're already performing your validation.
+(1:43.0) Now, here's one thing you need to remember.
+(1:44.8) Think of your validation as something necessary.
+(1:47.4) It's like a bouncer in a club.
+(1:49.5) The bouncer should be at the door before anyone comes in, not inside of the VIP room.
+(1:54.6) And by the time any request should get to your controller, it should be clean, verified, and trusted.
+(2:00.8) Your controller is a processor, not your gatekeeper.
+(2:03.8) Keep your validation at the door and your pattern architecture is going to thank you.
+(2:07.8) But what pattern do you use and what framework do you use?
+(2:10.4) I'm very curious.
+(2:11.5) You can drop in the comment section.

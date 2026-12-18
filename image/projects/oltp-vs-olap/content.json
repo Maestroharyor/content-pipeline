@@ -1,0 +1,268 @@
+{
+  "brand": "lifetechfacts",
+  "ideas": [
+    {
+      "id": "two-databases",
+      "topic": "Data",
+      "mark": "brand:postgresql",
+      "style": "tape",
+      "count": 6,
+      "headline": "OLTP vs OLAP: what each database is actually for",
+      "kicker": "6 differences between the one that <em>runs</em> your app and the one that <b>explains</b> it.",
+      "items": [
+        {
+          "title": "Shape of the query",
+          "bullets": [
+            "OLTP: thousands of short reads and writes.",
+            "OLAP: a few queries, millions of rows each."
+          ]
+        },
+        {
+          "title": "Storage layout",
+          "bullets": [
+            "OLTP: row oriented, find one row fast.",
+            "OLAP: column oriented, tuned to aggregate."
+          ]
+        },
+        {
+          "title": "Answer time",
+          "bullets": [
+            "OLTP: milliseconds, every time.",
+            "OLAP: minutes is normal and fine."
+          ]
+        },
+        {
+          "title": "What the data does",
+          "bullets": [
+            "OLTP: created, updated, deleted all day.",
+            "OLAP: read and analysed, never modified."
+          ]
+        },
+        {
+          "title": "Who is asking",
+          "bullets": [
+            "OLTP: your users, right now.",
+            "OLAP: your business, once a day."
+          ]
+        },
+        {
+          "title": "What you run",
+          "bullets": [
+            "OLTP: Postgres, MySQL, MongoDB.",
+            "OLAP: Snowflake, BigQuery, Redshift."
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Run the second kind of query on the first kind of database and <em>your users feel it</em>."
+      },
+      "variants": [
+        "sheet"
+      ],
+      "ratios": [
+        "4:5"
+      ]
+    },
+    {
+      "id": "the-flow",
+      "topic": "Pipelines",
+      "mark": "brand:snowflake",
+      "style": "mesh",
+      "count": 4,
+      "headline": "How analytics data gets out of your app database",
+      "kicker": "4 hops, and <em>the last one never touches production</em>.",
+      "items": [
+        {
+          "title": "App database",
+          "sub": "OLTP",
+          "icon": "brand:postgresql",
+          "body": "Raw data, written by real users."
+        },
+        {
+          "title": "ETL pipeline",
+          "sub": "Extract, transform, load",
+          "icon": "ui:arrow-right",
+          "body": "Copies it out, cleans it, loads it elsewhere."
+        },
+        {
+          "title": "Data warehouse",
+          "sub": "OLAP",
+          "icon": "brand:snowflake",
+          "body": "Derived data, built to be scanned."
+        },
+        {
+          "title": "BI tools",
+          "sub": "The answers",
+          "icon": "brand:metabase",
+          "body": "Dashboards query the copy, never the app."
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "Point a dashboard straight at production and you have skipped <b>every step that made this safe</b>."
+      },
+      "variants": [
+        "diagram"
+      ],
+      "ratios": [
+        "4:5"
+      ]
+    },
+    {
+      "id": "why-it-breaks",
+      "topic": "Performance",
+      "mark": "aws:rds",
+      "style": "paper",
+      "count": 3,
+      "headline": "Why one dashboard query can take production down",
+      "kicker": "3 reasons. An analytical query is the opposite of what an OLTP database was tuned for.",
+      "items": [
+        {
+          "title": "They scan everything",
+          "sub": "millions of rows per answer",
+          "fields": {
+            "Analytics": "Reads millions of rows to answer one question.",
+            "Your database": "Was tuned to find one row in milliseconds."
+          }
+        },
+        {
+          "title": "They hold on",
+          "sub": "minutes, not milliseconds",
+          "fields": {
+            "Duration": "A report runs for minutes while it aggregates.",
+            "Meanwhile": "Every short transaction behind it is queued."
+          }
+        },
+        {
+          "title": "They eat the machine",
+          "sub": "CPU, memory, disk",
+          "fields": {
+            "Cost": "The same CPU and I/O your users already paid for.",
+            "Result": "Signups and checkouts slow down for everyone."
+          }
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "The report finishes eventually. <em>Your users are the ones who paid for it.</em>"
+      },
+      "variants": [
+        "list-blocks"
+      ],
+      "ratios": [
+        "4:5"
+      ]
+    },
+    {
+      "id": "query-shapes",
+      "topic": "SQL",
+      "mark": "brand:postgresql",
+      "style": "matrix",
+      "headline": "One table, two completely different queries",
+      "kicker": "Same table, same machine. One finds a row; <em>the other reads the whole thing</em>.",
+      "blocks": [
+        {
+          "kind": "code",
+          "lang": "sql",
+          "skin": "dark",
+          "file": "OLTP · the app asks about one order",
+          "body": "SELECT id, status, total\nFROM orders\nWHERE id = $1;\n-- one row, straight off the index",
+          "highlight": [
+            4
+          ]
+        },
+        {
+          "kind": "stat",
+          "value": "1 row",
+          "label": "Found on an index. <em>This is what an OLTP database was built for.</em>"
+        },
+        {
+          "kind": "stat",
+          "value": "Millions",
+          "label": "of rows scanned, <b>on the same machine your users are on</b>."
+        },
+        {
+          "kind": "code",
+          "lang": "sql",
+          "skin": "dark",
+          "file": "OLAP · the business asks about all of them",
+          "body": "SELECT date_trunc('month', created_at) AS month,\n       country, count(*), sum(total)\nFROM orders\nGROUP BY 1, 2;\n-- scans millions of rows to answer once",
+          "highlight": [
+            5
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "warn",
+        "text": "The second one belongs in the warehouse. Run it here and <b>every user waits behind it</b>."
+      },
+      "variants": [
+        "bento"
+      ],
+      "ratios": [
+        "4:5"
+      ]
+    },
+    {
+      "id": "small-stack",
+      "topic": "Analytics",
+      "mark": "brand:metabase",
+      "style": "eclipse",
+      "count": 6,
+      "headline": "How to split analytics off production without a data team",
+      "kicker": "6 tools, and every one plugs into what you already run.",
+      "items": [
+        {
+          "title": "Read replica",
+          "icon": "brand:postgresql",
+          "body": "The cheapest split there is. Reports stop hitting the primary."
+        },
+        {
+          "title": "Metabase",
+          "icon": "brand:metabase",
+          "body": "Point it at the replica. Questions in a browser."
+        },
+        {
+          "title": "Redash",
+          "icon": "brand:redash",
+          "body": "SQL saved as dashboards your team can rerun."
+        },
+        {
+          "title": "BigQuery",
+          "icon": "brand:googlebigquery",
+          "body": "Serverless warehouse. Pay per scan, not per cluster."
+        },
+        {
+          "title": "Snowflake",
+          "icon": "brand:snowflake",
+          "body": "Storage and compute billed apart, so analysis is isolated."
+        },
+        {
+          "title": "Power BI",
+          "icon": "brand:powerbi",
+          "body": "Connects to the warehouse, not to the app database."
+        }
+      ],
+      "action": {
+        "title": "Start here",
+        "items": [
+          "Copy the data out on a schedule",
+          "Point every dashboard at the copy",
+          "Leave production to serve users",
+          "Move to a warehouse when scans hurt"
+        ]
+      },
+      "callout": {
+        "kind": "tip",
+        "text": "The split matters more than the stack. <em>A replica and Metabase already beats querying production.</em>"
+      },
+      "variants": [
+        "dense-list"
+      ],
+      "ratios": [
+        "4:5"
+      ]
+    }
+  ]
+}

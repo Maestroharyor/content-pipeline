@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "source": "input.mp4",
+  "model": "ggml-medium.en.bin",
+  "duration": 132.92,
+  "language": "en",
+  "segments": [
+    {
+      "s": 0,
+      "e": 4.62,
+      "text": "most developers actually have validation in the wrong place, and they don't even know it."
+    },
+    {
+      "s": 4.62,
+      "e": 11,
+      "text": "Here's the thing, whenever any request comes through a particular route, there should be various layers of security."
+    },
+    {
+      "s": 11,
+      "e": 16.26,
+      "text": "For example, you could ask or set up or only allow from specific origin."
+    },
+    {
+      "s": 16.26,
+      "e": 22.9,
+      "text": "You could set up various checks just to detect whether this is real traffic or whether it's coming from bots."
+    },
+    {
+      "s": 22.9,
+      "e": 24.82,
+      "text": "You could also set things like rate limiting."
+    },
+    {
+      "s": 24.82,
+      "e": 38.76,
+      "text": "Now, when the request finally makes its way through all of this, and go straight to your controller and then you're having to do all of the necessary checks and validation inside the controller, this is a very bad pattern and it's very messy."
+    },
+    {
+      "s": 38.76,
+      "e": 44.2,
+      "text": "Different frameworks have different ways they handle it, but it typically goes something like this."
+    },
+    {
+      "s": 44.2,
+      "e": 50.12,
+      "text": "When a request comes in, there is going to be a way to validate before it actually gets to the controller."
+    },
+    {
+      "s": 50.12,
+      "e": 53.4,
+      "text": "For example, ExpressJS does this using middleware."
+    },
+    {
+      "s": 53.4,
+      "e": 58.28,
+      "text": "You can use Express validator in combination with any library like Sword or Joy."
+    },
+    {
+      "s": 58.28,
+      "e": 66.36,
+      "text": "ExpressJS uses pipes, Lavel uses form requests, even Django and Spring Boot validate before the method body runs."
+    },
+    {
+      "s": 66.36,
+      "e": 73.56,
+      "text": "So when I still see developers putting their validation logic inside the controller, it feels clunky and out of place."
+    },
+    {
+      "s": 73.56,
+      "e": 76.52,
+      "text": "And this is one of the main issues I had with AdonisJS."
+    },
+    {
+      "s": 76.52,
+      "e": 81.64,
+      "text": "As great as AdonisJS is, you validate the request inside of the controller."
+    },
+    {
+      "s": 81.64,
+      "e": 86.36,
+      "text": "Now, this is by design and whenever it fails, it automatically throws an error."
+    },
+    {
+      "s": 86.36,
+      "e": 88.84,
+      "text": "So the rest of the code in your controller do not throw."
+    },
+    {
+      "s": 88.84,
+      "e": 91.64,
+      "text": "Still, this is not a pattern that I'm very okay with."
+    },
+    {
+      "s": 91.64,
+      "e": 97.72,
+      "text": "And I was so glad when AdonisJS created a way that you could verify using middleware."
+    },
+    {
+      "s": 97.72,
+      "e": 103,
+      "text": "So even before it gets to your controller logic, you're already performing your validation."
+    },
+    {
+      "s": 103,
+      "e": 104.84,
+      "text": "Now, here's one thing you need to remember."
+    },
+    {
+      "s": 104.84,
+      "e": 107.4,
+      "text": "Think of your validation as something necessary."
+    },
+    {
+      "s": 107.4,
+      "e": 109.48,
+      "text": "It's like a bouncer in a club."
+    },
+    {
+      "s": 109.48,
+      "e": 114.6,
+      "text": "The bouncer should be at the door before anyone comes in, not inside of the VIP room."
+    },
+    {
+      "s": 114.6,
+      "e": 120.76,
+      "text": "And by the time any request should get to your controller, it should be clean, verified, and trusted."
+    },
+    {
+      "s": 120.76,
+      "e": 123.8,
+      "text": "Your controller is a processor, not your gatekeeper."
+    },
+    {
+      "s": 123.8,
+      "e": 127.8,
+      "text": "Keep your validation at the door and your pattern architecture is going to thank you."
+    },
+    {
+      "s": 127.8,
+      "e": 130.44,
+      "text": "But what pattern do you use and what framework do you use?"
+    },
+    {
+      "s": 130.44,
+      "e": 131.48,
+      "text": "I'm very curious."
+    },
+    {
+      "s": 131.48,
+      "e": 132.92,
+      "text": "You can drop in the comment section."
+    }
+  ]
+}

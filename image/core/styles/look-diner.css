@@ -1,0 +1,115 @@
+/* diner (core/layouts/trace.js + the `diner` style): the mcp-vs-api video's kitchen pass
+   (video-content-pipeline/core/styles/diner.css) redrawn for a 4:5 post. Dark tiled backsplash under three heat lamps,
+   the chrome order rail, cream thermal-paper tickets with a torn edge, dark enamel stations, rubber stamps and the
+   course ticket. It reuses trace's pieces (.tr-*) and only reskins them. Scoped to .deco-diner. */
+.deco-diner .c-b{--lc:#6CB8FF}.deco-diner .c-r{--lc:#FF6B6B}.deco-diner .c-g{--lc:#7EDB8F}
+.deco-diner .c-a{--lc:#FFB547}.deco-diner .c-v{--lc:#B39BFF}.deco-diner .c-t{--lc:#4FD8C6}
+
+/* ground: the backsplash tiles fading out top and bottom, lamp glows, the rail along the top */
+#stage.deco-diner{background:#13100D}
+.deco-diner .deco{background:radial-gradient(80% 40% at 50% 100%,rgba(120,70,30,.22),transparent 70%),#13100D}
+.deco-diner .deco .bsp{position:absolute;inset:0;opacity:.6;
+  background-image:linear-gradient(rgba(255,240,215,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,240,215,.05) 2px,transparent 2px),
+    linear-gradient(90deg,rgba(255,240,215,.05) 2px,transparent 2px);
+  background-size:120px 60px,120px 120px,120px 120px;background-position:0 0,0 0,60px 60px;
+  -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 72%,transparent)}
+.deco-diner .deco .lamp{position:absolute;top:-300px;width:760px;height:760px;margin-left:-380px;border-radius:50%;
+  background:radial-gradient(circle at 50% 30%,rgba(255,176,90,.17),rgba(255,140,60,.06) 38%,rgba(255,140,60,0) 62%)}
+.deco-diner .deco .l1{left:12%}.deco-diner .deco .l2{left:50%}.deco-diner .deco .l3{left:88%}
+.deco-diner .deco .rail{position:absolute;left:0;right:0;top:18px;height:12px;border-radius:6px;
+  background:linear-gradient(180deg,#8D8478,#D7CFC3 35%,#6B6359 70%,#3E3832);box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.deco-diner .deco .rail b{position:absolute;top:-4px;width:26px;height:22px;margin-left:-13px;border-radius:4px;
+  background:linear-gradient(180deg,#B9B0A3,#6D655B);box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.deco-diner .deco .vig{background:radial-gradient(120% 100% at 50% 40%,transparent 60%,rgba(0,0,0,.5))}
+
+/* chrome: the footer a hairline on the ground, the topic chip in enamel */
+.deco-diner .ftr{background:transparent !important;border-top:2px solid #2E2620}
+.deco-diner .hdr .topic{background:#1E1915;box-shadow:inset 0 0 0 2px #3A3028}
+
+/* the course ticket: paper, the course number in amber-brown, one dot per course */
+.deco-diner .tr-course{flex:none;align-self:flex-start;display:flex;align-items:center;gap:calc(18px * var(--fit));
+  padding:calc(14px * var(--fit)) calc(22px * var(--fit));border-radius:8px;background:#FBF4E2;color:#2B2219;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.deco-diner .tr-course span{font:800 calc(23px * var(--fit)) JB;letter-spacing:.14em;text-transform:uppercase;color:#A86200}
+.deco-diner .tr-course b{font:800 calc(27px * var(--fit)) ID;letter-spacing:-.01em;white-space:nowrap}
+.deco-diner .tr-course em{display:flex;gap:calc(8px * var(--fit))}
+.deco-diner .tr-course i{width:calc(14px * var(--fit));height:calc(14px * var(--fit));border-radius:50%;border:3px solid rgba(43,34,25,.35);box-sizing:border-box}
+.deco-diner .tr-course i.done{background:rgba(43,34,25,.45);border-color:transparent}
+.deco-diner .tr-course i.on{background:#FFB547;border-color:#A86200;box-shadow:0 0 0 4px rgba(255,181,71,.35)}
+
+/* headline: Inter Display, the key phrase in amber with the video's thick underline */
+.deco-diner .tr-eb{color:#A8967F}
+.deco-diner .tr-eb::before{display:none}
+.deco-diner .tr-h{font-family:ID;font-weight:900;font-size:calc(80px * var(--fit));line-height:1.02;letter-spacing:-.035em;color:#FFF7EA;margin:0;text-wrap:balance}
+.deco-diner .tr-h em{font-style:normal;color:var(--lc);text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}
+.deco-diner .tr-h code{font-family:JB;font-weight:700;font-size:.8em;letter-spacing:-.02em;color:var(--lc)}
+.deco-diner .tr-k{color:#DCCDB8}
+.deco-diner .tr-k b,.deco-diner .tr-k em{color:#FFF7EA}
+
+/* station: dark enamel, a soft top light, the icon on a tile tinted with its colour */
+.deco-diner .tr-st{background:linear-gradient(180deg,rgba(255,240,215,.06),rgba(255,240,215,0) 45%),#1E1915;
+  border:2px solid color-mix(in srgb,var(--lc) 60%,#57493B);border-radius:20px;
+  box-shadow:0 24px 56px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,215,.08)}
+.deco-diner .tr-st.hot{border-width:3px;box-shadow:0 0 0 6px color-mix(in srgb,var(--lc) 14%,transparent),0 24px 60px rgba(0,0,0,.55),
+  0 0 90px color-mix(in srgb,var(--lc) 22%,transparent)}
+.deco-diner .tr-tile{background:color-mix(in srgb,var(--lc) 14%,#29221C);box-shadow:none;border:2px solid color-mix(in srgb,var(--lc) 55%,transparent);color:var(--lc)}
+.deco-diner .tr-tile:has(img.lg){background:#FBF4E2;border:0}
+.deco-diner .tr-tile.who{background:#FBF4E2;border:4px solid var(--lc)}
+.deco-diner .tr-tile.who img{object-position:50% 50%}
+.deco-diner .tr-st-t b{color:#FFF7EA}
+.deco-diner .tr-st-t span{color:#A8967F}
+
+/* ticket: cream thermal paper, the colour along the top, a clip, the torn bottom edge */
+.deco-diner .tr-tk{background:linear-gradient(180deg,#FBF4E2,#F1E7CD);color:#2B2219;border-left:0;border-top:8px solid var(--lc);
+  border-radius:4px 4px 0 0;padding:28px 28px 38px;box-shadow:0 24px 50px rgba(0,0,0,.55);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/24px 12px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/24px 12px repeat-x}
+.deco-diner .tr-tk-h{font:800 23px JB;letter-spacing:.06em;color:#2B2219;border-bottom:2px dashed rgba(43,34,25,.35)}
+.deco-diner .tr-tk-h span+span{color:#7A6A55}
+.deco-diner .tr-tk-l{color:#2B2219;font:600 26px/1.3 JB}
+.deco-diner .tr-tk-l.hl span{background:rgba(255,181,71,.55);padding:2px 8px;margin-left:-8px;border-radius:4px}
+.deco-diner .tr-tk-l.strike span{text-decoration-color:#E0352B;color:#7A6A55}
+.deco-diner .tr-tk-l i.ok{background:#E3F4E2;color:#2E7D46;box-shadow:inset 0 0 0 3px #2E7D46}
+.deco-diner .tr-tk-l i.no{background:#FBE3E0;color:#C0392B;box-shadow:inset 0 0 0 3px #C0392B}
+.deco-diner .tr-tk-l code{color:#2D6CDF}
+.deco-diner .tr-tk-l b{font-family:ID;font-weight:800;font-size:1.3em;letter-spacing:-.02em}
+
+/* pills: chips tinted with their colour, badges outlined */
+.deco-diner .tr-chip{border-radius:14px;background:color-mix(in srgb,var(--lc) 12%,#1A1511);border:2px solid color-mix(in srgb,var(--lc) 60%,transparent);
+  color:#FFF7EA;font:700 25px JB;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.deco-diner .tr-chip .tr-g{color:var(--lc) !important}
+.deco-diner .tr-badge{border-radius:12px;border-width:2px;font:800 25px JB;background:color-mix(in srgb,var(--lc) 16%,#15110D)}
+.deco-diner .tr-ride{background:#13100D;color:#FFF7EA;border-width:2px;border-radius:10px}
+.deco-diner .tr-edges .edge{stroke-width:7}
+
+/* stamp: the video's red rubber stamp; bubble: paper */
+.deco-diner .tr-stamp{font:900 50px ID;letter-spacing:.06em;color:var(--lc);border:7px solid var(--lc);background:rgba(19,16,13,.55)}
+.deco-diner .tr-bub{background:#FBF4E2;color:#2B2219}
+.deco-diner .tr-bub::before{border-right-color:#FBF4E2}
+.deco-diner .tr-bub em{color:#A86200}
+
+/* the line under the scene, the swipe and next chips */
+.deco-diner .tr-note{color:#DCCDB8}
+.deco-diner .tr-note b{color:#FFF7EA}
+.deco-diner .tr-note code{color:#FFF7EA}
+.deco-diner .tr-next{background:#1E1915;border-color:#3A3028;border-radius:12px}
+.deco-diner .tr-next span{color:#A8967F}
+.deco-diner .tr-next b{color:#FFF7EA}
+.deco-diner .tr-next i{color:#FFB547}
+.deco-diner .tr-next.swipe{background:#FFB547;border-color:#FFB547}
+.deco-diner .tr-next.swipe b,.deco-diner .tr-next.swipe i{color:#2B2219}
+
+/* the video card that closes the set */
+.deco-diner .tr-img{border-radius:20px;box-shadow:0 0 0 3px #57493B,0 30px 60px rgba(0,0,0,.55)}
+
+/* the recap rows: enamel cards with the colour down the left edge */
+.deco-diner .tr-rt.box .tr-rt-r{background:linear-gradient(180deg,rgba(255,240,215,.05),rgba(255,240,215,0) 45%),#1E1915;border-color:#3A3028}
+.deco-diner .tr-rt-r b{color:#FFF7EA}
+.deco-diner .tr-rt-r span,.deco-diner .tr-rt.box .tr-rt-r span{color:#DCCDB8}
+
+/* a brand mark keeps its own colour, so it sits on a paper tile as in the video (a black mark vanishes on enamel) */
+.deco-diner .hdr .topic.own{background:#FBF4E2}
+.deco-diner .tr-tile:has(> .tr-g:not([style*="var("])){background:#FBF4E2;border:0}
+/* code on a ticket is the video's blue mono on the paper, no dark pill */
+.deco-diner .tr-tk-l code{background:none;padding:0;border:0;color:#2D6CDF;font:inherit}
+/* the station's second line at feed size: the probe's 22px floor */
+.deco-diner .tr-st-t span{font-size:23px}

@@ -1,0 +1,105 @@
+/* signed (core/layouts/trace.js + the `signed` style): the sessions-vs-jwt video's theme
+   (video-content-pipeline/core/styles/signed.css) redrawn for a 4:5 post. A near-black ink ground with a faint dot grid,
+   the three colours of a token's parts as the palette: header rose (r), payload violet (v), signature cyan (b); sessions
+   green (g), the fixes amber (a). Mono eyebrows with a glowing dot, the key phrase in the role colour and underlined,
+   dark glass cards with the role colour along the top. Reuses trace's pieces (.tr-*), reskinned; scoped to .deco-signed. */
+.deco-signed .c-b{--lc:#3CC7F5;--pc:#3CC7F5}.deco-signed .c-r{--lc:#FF5C7A;--pc:#FF5C7A}.deco-signed .c-g{--lc:#34D399;--pc:#34D399}
+.deco-signed .c-a{--lc:#FFB547;--pc:#FFB547}.deco-signed .c-v{--lc:#C77DFF;--pc:#C77DFF}.deco-signed .c-t{--lc:#2DD4BF;--pc:#2DD4BF}
+
+/* ground */
+#stage.deco-signed{background:#0D0C14}
+.deco-signed .deco{background:#0D0C14}
+.deco-signed .deco .grid{position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.07) 1.4px,transparent 1.6px) 0 0/36px 36px;
+  -webkit-mask:radial-gradient(90% 80% at 50% 45%,#000 40%,transparent 92%);mask:radial-gradient(90% 80% at 50% 45%,#000 40%,transparent 92%)}
+.deco-signed .deco .rose{position:absolute;inset:0;background:radial-gradient(60% 40% at 96% -6%,rgba(251,75,126,.18),transparent 70%)}
+.deco-signed .deco .cyan{position:absolute;inset:0;background:radial-gradient(70% 36% at 30% 106%,rgba(60,199,245,.16),transparent 70%)}
+/* a JWT drifting in the margins: header . payload . signature, in the token's three colours, faint */
+.deco-signed .deco .tok{position:absolute;display:flex;align-items:center;gap:10px;opacity:.22}
+.deco-signed .deco .tok b{display:block;height:16px;border-radius:8px}
+.deco-signed .deco .tok b.h{width:70px;background:#FB4B7E}.deco-signed .deco .tok b.p{width:150px;background:#C77DFF}.deco-signed .deco .tok b.s{width:90px;background:#3CC7F5}
+.deco-signed .deco .tok u{width:8px;height:8px;border-radius:50%;background:#F3F1FA}
+.deco-signed .deco .vig{background:radial-gradient(120% 100% at 50% 45%,transparent 58%,rgba(0,0,0,.55))}
+
+/* chrome */
+.deco-signed .ftr{background:#09080F !important;border-top:1px solid rgba(255,255,255,.08)}
+.deco-signed .hdr .topic{background:#1C1929;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)}
+
+/* the ticket that numbers a carousel: a dark glass pill, mono label, one dot per ticket */
+.deco-signed .tr-course{flex:none;align-self:flex-start;display:flex;align-items:center;gap:calc(18px * var(--fit));
+  padding:calc(14px * var(--fit)) calc(22px * var(--fit));border-radius:12px;background:linear-gradient(180deg,#211D31,#101628);
+  color:#F3F1FA;border:1.5px solid rgba(255,255,255,.14);box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.deco-signed .tr-course span{font:800 calc(23px * var(--fit)) JB;letter-spacing:.14em;text-transform:uppercase;color:#FFB547}
+.deco-signed .tr-course b{font:800 calc(28px * var(--fit)) var(--f-display);letter-spacing:-.01em;white-space:nowrap}
+.deco-signed .tr-course em{display:flex;gap:calc(8px * var(--fit))}
+.deco-signed .tr-course i{width:calc(14px * var(--fit));height:calc(14px * var(--fit));border-radius:50%;border:3px solid rgba(255,255,255,.3);box-sizing:border-box}
+.deco-signed .tr-course i.done{background:rgba(255,255,255,.45);border-color:transparent}
+.deco-signed .tr-course i.on{background:#FFB547;border-color:#FFB547;box-shadow:0 0 12px #FFB547}
+
+/* headline: mono eyebrow with a glowing dot, white headline, the key phrase in the role colour and underlined */
+.deco-signed .tr-eb{font:700 calc(26px * var(--fit)) JB;letter-spacing:.2em;text-transform:uppercase;color:var(--lc)}
+.deco-signed .tr-eb::before{content:"";display:inline-block;vertical-align:.12em;margin-right:14px;width:12px;height:12px;border-radius:50%;background:currentColor;box-shadow:0 0 14px currentColor}
+.deco-signed .tr-h{font-family:var(--f-display);font-weight:800;font-size:calc(84px * var(--fit));line-height:1.04;letter-spacing:-.03em;color:#F3F1FA;margin:0;text-wrap:balance}
+.deco-signed .tr-h em{font-style:normal;color:var(--lc);text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
+.deco-signed .tr-h code{font-family:JB;font-weight:700;font-size:.78em;letter-spacing:-.02em;color:var(--lc)}
+.deco-signed .tr-k{font-family:var(--f-body);font-weight:600;color:#B4ADCF}
+.deco-signed .tr-k b,.deco-signed .tr-k em{color:#F3F1FA;font-style:normal}
+
+/* station: dark glass, the role colour along the top */
+.deco-signed .tr-st{background:linear-gradient(180deg,rgba(34,30,50,.96),rgba(21,19,31,.97));border:1.5px solid rgba(255,255,255,.1);border-radius:20px;
+  box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 6px 0 var(--pc)}
+.deco-signed .tr-st.hot{box-shadow:0 0 0 4px var(--lc),0 0 44px color-mix(in srgb,var(--lc) 45%,transparent),0 24px 60px rgba(0,0,0,.5),inset 0 6px 0 var(--pc)}
+.deco-signed .tr-st.dim{background:rgba(255,255,255,.03);box-shadow:none;border:3px dashed rgba(255,255,255,.28)}
+.deco-signed .tr-st.dim .tr-tile{opacity:.55}
+.deco-signed .tr-tile{background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.2);color:#15131F}
+.deco-signed .tr-tile.who{background:#EEEAF8;box-shadow:0 0 0 4px var(--pc)}
+.deco-signed .tr-tile.who img{object-position:50% 20%}
+.deco-signed .tr-tile:has(img.lg){background:#fff}
+.deco-signed .tr-st-t b{font-family:var(--f-display);font-weight:800;font-size:34px;color:#F3F1FA}
+.deco-signed .tr-st-t span{font:600 24px var(--f-body);color:#B4ADCF}
+.deco-signed .tr-st.row .tr-st-t b{font-size:32px}
+
+/* ticket: a dark glass order slip, the colour along the top, mono lines */
+.deco-signed .tr-tk{background:linear-gradient(180deg,#211D31,#15131F);color:#F3F1FA;border:1.5px solid rgba(255,255,255,.12);border-top:6px solid var(--pc);
+  border-radius:14px;padding:24px 30px 28px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.deco-signed .tr-tk-h{font:700 23px JB;letter-spacing:.1em;color:var(--lc);border-bottom:2px dashed rgba(255,255,255,.18)}
+.deco-signed .tr-tk-h span+span{color:#8A83A8}
+.deco-signed .tr-tk-l{color:#E6E1F5;font:600 27px/1.32 JB}
+.deco-signed .tr-tk-l.hl span{background:color-mix(in srgb,var(--lc) 26%,transparent);padding:2px 8px;margin-left:-8px;border-radius:4px;color:#fff}
+.deco-signed .tr-tk-l.strike span{text-decoration-color:#FF4D4D;color:#8A83A8}
+.deco-signed .tr-tk-l i.ok{background:rgba(52,211,153,.15);color:#34D399;box-shadow:inset 0 0 0 3px #34D399}
+.deco-signed .tr-tk-l i.no{background:rgba(255,107,87,.15);color:#FF5C7A;box-shadow:inset 0 0 0 3px #FF5C7A}
+.deco-signed .tr-tk-l code{background:none;padding:0;border:0;color:var(--lc);font:inherit}
+.deco-signed .tr-tk-l b{font-family:var(--f-display);font-weight:800;font-size:1.16em;letter-spacing:-.01em;color:#fff}
+
+/* pills, badges, arrows */
+.deco-signed .tr-chip{border-radius:999px;background:#1C1929;border:2px solid var(--lc);color:#F3F1FA;font:700 27px var(--f-body);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.deco-signed .tr-chip .tr-g{color:var(--lc) !important}
+.deco-signed .tr-badge{border-radius:999px;border-width:3px;font:700 26px var(--f-body);background:color-mix(in srgb,var(--lc) 14%,#0D0C14)}
+.deco-signed .tr-ride{background:#0D0C14;color:#F3F1FA;border-width:3px;font:700 23px JB}
+.deco-signed .tr-edges .edge{stroke-width:6;filter:drop-shadow(0 0 8px currentColor)}
+
+/* stamp, bubble, numbers */
+.deco-signed .tr-stamp{font:900 46px var(--f-display);letter-spacing:.04em;color:var(--lc);border:6px solid var(--lc);background:rgba(13,12,20,.85)}
+.deco-signed .tr-bub{background:#F3F1FA;color:#15131F;font:700 30px var(--f-body)}
+.deco-signed .tr-bub::before{border-right-color:#F3F1FA}
+.deco-signed .tr-bub em{color:#C2410C;font-style:normal}
+.deco-signed .tr-big b{font-family:var(--f-display);font-weight:800}
+.deco-signed .tr-big span{font:700 26px var(--f-body);letter-spacing:.02em;text-transform:none;color:#B4ADCF}
+
+/* the line under the scene, the swipe and next chips */
+.deco-signed .tr-note{font-family:var(--f-body);font-weight:600;color:#B4ADCF}
+.deco-signed .tr-note b,.deco-signed .tr-note code{color:#F3F1FA}
+.deco-signed .tr-next{background:#15131F;border-color:rgba(255,255,255,.16);font-family:var(--f-body)}
+.deco-signed .tr-next span{color:#8A83A8}
+.deco-signed .tr-next b{color:#F3F1FA}
+.deco-signed .tr-next i{color:#FFB547}
+.deco-signed .tr-next.swipe{background:#FF5C7A;border-color:#FF5C7A}
+.deco-signed .tr-next.swipe b,.deco-signed .tr-next.swipe i{color:#0D0C14}
+
+/* the video card that closes the set */
+.deco-signed .tr-img{border-radius:18px;box-shadow:0 0 0 2px rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.6)}
+
+/* the recap rows: dark glass with the colour down the top */
+.deco-signed .tr-rt.box .tr-rt-r{background:#15131F;border-color:rgba(255,255,255,.12)}
+.deco-signed .tr-rt-r b{color:#F3F1FA;font-family:var(--f-display)}
+.deco-signed .tr-rt-r span,.deco-signed .tr-rt.box .tr-rt-r span{color:#B4ADCF;font-family:var(--f-body)}

@@ -1,0 +1,113 @@
+/* studio (core/layouts/trace.js + the `studio` style): the how-llms-are-trained video's mixing desk
+   (video-content-pipeline/core/styles/studio.css) redrawn for a 4:5 post. Charcoal brushed-metal ground, rack ears with
+   screws down both edges, faint knobs and LED ladders, the desk lamp's amber glow up top. Role colours as in the video:
+   data green (g), tokens blue (b), pre-training violet (v), RLHF amber (a), failures red (r). Eyebrows are mono capitals
+   with the desk's red "on air" lamp, cards are brushed panels with the role colour along the top. Reskins trace's
+   pieces (.tr-*). Scoped to .deco-studio. */
+/* ground */
+.deco-studio .deco .brush{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 6px)}
+.deco-studio .deco .lamp{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% -4%,rgba(242,163,58,.14),transparent 70%),radial-gradient(55% 35% at 50% 108%,rgba(92,184,255,.07),transparent 70%)}
+.deco-studio .deco .ear{position:absolute;top:0;bottom:0;width:40px;background:linear-gradient(90deg,#1A1B1F,#222429 50%,#1A1B1F);box-shadow:inset -1px 0 0 rgba(255,255,255,.05)}
+.deco-studio .deco .ear.l{left:0} .deco-studio .deco .ear.r{right:0;box-shadow:inset 1px 0 0 rgba(255,255,255,.05)}
+.deco-studio .deco .ear i{position:absolute;left:12px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5a5d63,#232428 70%);box-shadow:inset 0 0 0 1px #111}
+.deco-studio .deco .ear i::after{content:"";position:absolute;left:3px;right:3px;top:7px;height:2px;background:#151618}
+.deco-studio .deco .gk{position:absolute;width:var(--s);height:var(--s);border-radius:50%;opacity:.12;background:radial-gradient(circle at 40% 35%,#6a6d73,#1e2024 70%)}
+.deco-studio .deco .gk b{position:absolute;left:calc(50% - 2px);top:8%;width:4px;height:34%;border-radius:2px;background:#F2A33A;transform-origin:2px calc(var(--s) * .42)}
+.deco-studio .deco .gl{position:absolute;display:flex;flex-direction:column-reverse;gap:4px;opacity:.16}
+.deco-studio .deco .gl i{width:20px;height:7px;border-radius:2px;background:#3a3c40}
+.deco-studio .deco .gl i.on{background:#7BD88F} .deco-studio .deco .gl i.w{background:#F2A33A} .deco-studio .deco .gl i.r{background:#FF5F56}
+/* the red on-air lamp on every eyebrow (the video's) */
+.deco-studio .tr-eb::before{border-radius:3px !important;background:#FF5F56 !important;box-shadow:0 0 12px #FF5F56 !important}
+.deco-studio .c-v{--lc:#B39DFF;--pc:#B39DFF}
+/* no .c-b override: a stray comment fragment kept one from ever applying, and the approved cards were drawn without it */
+.deco-studio .c-r{--lc:#FF6B6B;--pc:#FF6B6B}.deco-studio .c-g{--lc:#7BD88F;--pc:#7BD88F}
+.deco-studio .c-a{--lc:#F2A33A;--pc:#F2A33A}.deco-studio .c-v{--lc:#B39DFF;--pc:#B39DFF}.deco-studio .c-t{--lc:#2DD4BF;--pc:#2DD4BF}
+
+/* ground */
+#stage.deco-studio{background:#141518}
+.deco-studio .deco{background:#141518}
+.deco-studio .deco .vig{background:radial-gradient(120% 100% at 50% 45%,transparent 58%,rgba(0,0,0,.55))}
+
+/* chrome */
+.deco-studio .ftr{background:#0F1012 !important;border-top:1px solid rgba(255,255,255,.08)}
+.deco-studio .hdr .topic{background:#25272C;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)}
+
+/* the ticket that numbers a carousel: a dark glass pill, mono label, one dot per ticket */
+.deco-studio .tr-course{flex:none;align-self:flex-start;display:flex;align-items:center;gap:calc(18px * var(--fit));
+  padding:calc(14px * var(--fit)) calc(22px * var(--fit));border-radius:12px;background:linear-gradient(180deg,#2A2C31,#1B1C20);
+  color:#EEE9DE;border:1.5px solid rgba(255,255,255,.14);box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.deco-studio .tr-course span{font:800 calc(23px * var(--fit)) JB;letter-spacing:.14em;text-transform:uppercase;color:#F2A33A}
+.deco-studio .tr-course b{font:800 calc(28px * var(--fit)) var(--f-display);letter-spacing:-.01em;white-space:nowrap}
+.deco-studio .tr-course em{display:flex;gap:calc(8px * var(--fit))}
+.deco-studio .tr-course i{width:calc(14px * var(--fit));height:calc(14px * var(--fit));border-radius:50%;border:3px solid rgba(255,255,255,.3);box-sizing:border-box}
+.deco-studio .tr-course i.done{background:rgba(255,255,255,.45);border-color:transparent}
+.deco-studio .tr-course i.on{background:#F2A33A;border-color:#F2A33A;box-shadow:0 0 12px #F2A33A}
+
+/* headline: mono eyebrow with a glowing dot, white headline, the key phrase in the role colour and underlined */
+.deco-studio .tr-eb{font:700 calc(26px * var(--fit)) JB;letter-spacing:.2em;text-transform:uppercase;color:var(--lc)}
+.deco-studio .tr-eb::before{content:"";display:inline-block;vertical-align:.12em;margin-right:14px;width:12px;height:12px;border-radius:50%;background:currentColor;box-shadow:0 0 14px currentColor}
+.deco-studio .tr-h{font-family:var(--f-display);font-weight:800;font-size:calc(84px * var(--fit));line-height:1.04;letter-spacing:-.03em;color:#EEE9DE;margin:0;text-wrap:balance}
+.deco-studio .tr-h em{font-style:normal;color:var(--lc);text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
+.deco-studio .tr-h code{font-family:JB;font-weight:700;font-size:.78em;letter-spacing:-.02em;color:var(--lc)}
+.deco-studio .tr-k{font-family:var(--f-body);font-weight:600;color:#BDB6A8}
+.deco-studio .tr-k b,.deco-studio .tr-k em{color:#EEE9DE;font-style:normal}
+
+/* station: dark glass, the role colour along the top */
+.deco-studio .tr-st{background:linear-gradient(180deg,rgba(40,42,47,.96),rgba(27,28,32,.97));border:1.5px solid rgba(255,255,255,.1);border-radius:20px;
+  box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 6px 0 var(--pc)}
+.deco-studio .tr-st.hot{box-shadow:0 0 0 4px var(--lc),0 0 44px color-mix(in srgb,var(--lc) 45%,transparent),0 24px 60px rgba(0,0,0,.5),inset 0 6px 0 var(--pc)}
+.deco-studio .tr-st.dim{background:rgba(255,255,255,.03);box-shadow:none;border:3px dashed rgba(255,255,255,.28)}
+.deco-studio .tr-st.dim .tr-tile{opacity:.55}
+.deco-studio .tr-tile{background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.2);color:#1C1D21}
+.deco-studio .tr-tile.who{background:#EEE9DE;box-shadow:0 0 0 4px var(--pc)}
+.deco-studio .tr-tile.who img{object-position:50% 20%}
+.deco-studio .tr-tile:has(img.lg){background:#fff}
+.deco-studio .tr-st-t b{font-family:var(--f-display);font-weight:800;font-size:34px;color:#EEE9DE}
+.deco-studio .tr-st-t span{font:600 24px var(--f-body);color:#BDB6A8}
+.deco-studio .tr-st.row .tr-st-t b{font-size:32px}
+
+/* ticket: a dark glass order slip, the colour along the top, mono lines */
+.deco-studio .tr-tk{background:linear-gradient(180deg,#2A2C31,#1C1D21);color:#EEE9DE;border:1.5px solid rgba(255,255,255,.12);border-top:6px solid var(--pc);
+  border-radius:14px;padding:24px 30px 28px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.deco-studio .tr-tk-h{font:700 23px JB;letter-spacing:.1em;color:var(--lc);border-bottom:2px dashed rgba(255,255,255,.18)}
+.deco-studio .tr-tk-h span+span{color:#948E82}
+.deco-studio .tr-tk-l{color:#E6E0D3;font:600 27px/1.32 JB}
+.deco-studio .tr-tk-l.hl span{background:color-mix(in srgb,var(--lc) 26%,transparent);padding:2px 8px;margin-left:-8px;border-radius:4px;color:#fff}
+.deco-studio .tr-tk-l.strike span{text-decoration-color:#FF4D4D;color:#948E82}
+.deco-studio .tr-tk-l i.ok{background:rgba(52,211,153,.15);color:#7BD88F;box-shadow:inset 0 0 0 3px #7BD88F}
+.deco-studio .tr-tk-l i.no{background:rgba(255,107,87,.15);color:#FF6B6B;box-shadow:inset 0 0 0 3px #FF6B6B}
+.deco-studio .tr-tk-l code{background:none;padding:0;border:0;color:var(--lc);font:inherit}
+.deco-studio .tr-tk-l b{font-family:var(--f-display);font-weight:800;font-size:1.16em;letter-spacing:-.01em;color:#fff}
+
+/* pills, badges, arrows */
+.deco-studio .tr-chip{border-radius:999px;background:#25272C;border:2px solid var(--lc);color:#EEE9DE;font:700 27px var(--f-body);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.deco-studio .tr-chip .tr-g{color:var(--lc) !important}
+.deco-studio .tr-badge{border-radius:999px;border-width:3px;font:700 26px var(--f-body);background:color-mix(in srgb,var(--lc) 14%,#141518)}
+.deco-studio .tr-ride{background:#141518;color:#EEE9DE;border-width:3px;font:700 23px JB}
+.deco-studio .tr-edges .edge{stroke-width:6;filter:drop-shadow(0 0 8px currentColor)}
+
+/* stamp, bubble, numbers */
+.deco-studio .tr-stamp{font:900 46px var(--f-display);letter-spacing:.04em;color:var(--lc);border:6px solid var(--lc);background:rgba(9,13,24,.85)}
+.deco-studio .tr-bub{background:#EEE9DE;color:#1C1D21;font:700 30px var(--f-body)}
+.deco-studio .tr-bub::before{border-right-color:#EEE9DE}
+.deco-studio .tr-bub em{color:#C2410C;font-style:normal}
+.deco-studio .tr-big b{font-family:var(--f-display);font-weight:800}
+.deco-studio .tr-big span{font:700 26px var(--f-body);letter-spacing:.02em;text-transform:none;color:#BDB6A8}
+
+/* the line under the scene, the swipe and next chips */
+.deco-studio .tr-note{font-family:var(--f-body);font-weight:600;color:#BDB6A8}
+.deco-studio .tr-note b,.deco-studio .tr-note code{color:#EEE9DE}
+.deco-studio .tr-next{background:#1C1D21;border-color:rgba(255,255,255,.16);font-family:var(--f-body)}
+.deco-studio .tr-next span{color:#948E82}
+.deco-studio .tr-next b{color:#EEE9DE}
+.deco-studio .tr-next i{color:#F2A33A}
+.deco-studio .tr-next.swipe{background:#FF6B6B;border-color:#FF6B6B}
+.deco-studio .tr-next.swipe b,.deco-studio .tr-next.swipe i{color:#141518}
+
+/* the video card that closes the set */
+.deco-studio .tr-img{border-radius:18px;box-shadow:0 0 0 2px rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.6)}
+
+/* the recap rows: dark glass with the colour down the top */
+.deco-studio .tr-rt.box .tr-rt-r{background:#1C1D21;border-color:rgba(255,255,255,.12)}
+.deco-studio .tr-rt-r b{color:#EEE9DE;font-family:var(--f-display)}
+.deco-studio .tr-rt-r span,.deco-studio .tr-rt.box .tr-rt-r span{color:#BDB6A8;font-family:var(--f-body)}

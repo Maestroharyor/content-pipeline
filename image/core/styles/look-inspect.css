@@ -1,0 +1,213 @@
+/* inspect (core/layouts/trace.js + the `inspect` style): the frontend-one-click video's Inspect look
+   (video-content-pipeline/projects/frontend-one-click/looks/inspect.css + kit.css) redrawn for a 4:5 post. Chrome's
+   light grey ground, Google blue, station cards as small browser windows, tickets as dark VS Code panes, the DevTools
+   inspector's translucent blue box as the highlight. look-trace.css draws the shared geometry; every rule here is
+   scoped to .deco-inspect so it wins over trace's unscoped ones. */
+.deco-inspect .c-b{--lc:#1a73e8}.deco-inspect .c-r{--lc:#d93025}.deco-inspect .c-g{--lc:#188038}
+.deco-inspect .c-a{--lc:#b06000}.deco-inspect .c-v{--lc:#8430ce}.deco-inspect .c-t{--lc:#007b83}
+
+/* ground: the video's radial wash and its ghosts (kit.js FE_GHOSTS): a window outline, </>, { }, a dashed component,
+   swatches, the button's hex, a cursor, two dashed routes with their dots. A few percent opacity, at the edges */
+#stage.deco-inspect{background:#e8eaed}
+.deco-inspect .deco{background:#e8eaed}
+.deco-inspect .deco .wash{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 34%,#f8f9fa 0,#e8eaed 72%)}
+.deco-inspect .deco .rt{position:absolute;inset:0;width:100%;height:100%}
+.deco-inspect .deco .rt path{fill:none;stroke:#1a73e8;stroke-width:2.5;stroke-dasharray:3 12;stroke-linecap:round;opacity:.22}
+.deco-inspect .deco .rt circle{fill:#1a73e8;opacity:.3}
+.deco-inspect .deco .gh{position:absolute;color:#202124;opacity:.07;display:block}
+.deco-inspect .deco .gh.win{width:250px;height:165px;border:3px solid currentColor;border-radius:14px}
+.deco-inspect .deco .gh.win i{position:absolute;left:0;right:0;top:30px;border-top:3px solid currentColor}
+.deco-inspect .deco .gh.tx{font:700 120px JB;line-height:1}
+.deco-inspect .deco .gh.tx.sm{font-size:44px}
+.deco-inspect .deco .gh.comp{width:220px;height:120px;border:3px dashed currentColor;border-radius:12px}
+.deco-inspect .deco .gh.comp span{position:absolute;left:-3px;top:-30px;font:700 20px JB}
+.deco-inspect .deco .gh.sw{display:flex;gap:10px}
+.deco-inspect .deco .gh.sw i{width:42px;height:42px;border-radius:10px;background:currentColor}
+.deco-inspect .deco .gh.cur{width:90px;height:90px;fill:currentColor}
+.deco-inspect .deco .vig{background:none}
+
+/* chrome */
+.deco-inspect .ftr{background:transparent !important;border-top:2px solid #dadce0}
+.deco-inspect .hdr .topic{background:#fff;box-shadow:inset 0 0 0 2px #dadce0;color:#202124}
+
+/* the route strip: done stops solid in their colour, the current one the amber cursor dot, the rest dotted */
+.deco-inspect .tr-route .fut{stroke:#c4c7cc}
+.deco-inspect .tr-route .stn{fill:#e8eaed;stroke:#bdc1c6}
+.deco-inspect .tr-route .halo{fill:#f9ab00;fill-opacity:.22}
+.deco-inspect .tr-route .train{fill:#f9ab00;stroke:#fff}
+.deco-inspect .tr-route .lab{fill:#5f6368}
+
+/* headline */
+.deco-inspect .tr-eb{color:#5f6368}
+.deco-inspect .tr-eb::before{background:#fff}
+.deco-inspect .tr-h{font-family:ID;font-weight:900;font-size:calc(84px * var(--fit));line-height:1;letter-spacing:-.035em;color:#202124;margin:0;text-wrap:balance}
+.deco-inspect .tr-h em{font-style:normal;color:var(--lc);text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
+.deco-inspect .tr-h code{font-family:JB;font-weight:700;font-size:.8em;letter-spacing:-.02em;color:var(--lc)}
+.deco-inspect .tr-k{color:#5f6368}
+.deco-inspect .tr-k b,.deco-inspect .tr-k em{color:#202124}
+.deco-inspect .tr-part .tr-h{font-size:calc(58px * var(--fit))}
+.deco-inspect .tr-sep{background:#dadce0}
+
+/* station card: a small Chrome window, its title bar with the three dots, the line's colour as the tab underline */
+.deco-inspect .tr-st{background:#fff;border:2px solid #dadce0;border-radius:16px;padding:52px 16px 18px;
+  box-shadow:0 14px 30px rgba(60,64,67,.16),0 2px 6px rgba(60,64,67,.12)}
+.deco-inspect .tr-st::before{content:"";position:absolute;left:0;right:0;top:0;height:34px;border-radius:14px 14px 0 0;
+  background:radial-gradient(circle at 18px 17px,#ff5f57 5px,transparent 6px),radial-gradient(circle at 36px 17px,#febc2e 5px,transparent 6px),
+  radial-gradient(circle at 54px 17px,#28c840 5px,transparent 6px),#f1f3f4;border-bottom:3px solid var(--lc)}
+.deco-inspect .tr-st.row{padding:46px 20px 12px}
+.deco-inspect .tr-st.row::before{height:28px;background:radial-gradient(circle at 16px 14px,#ff5f57 4px,transparent 5px),
+  radial-gradient(circle at 31px 14px,#febc2e 4px,transparent 5px),radial-gradient(circle at 46px 14px,#28c840 4px,transparent 5px),#f1f3f4}
+/* the hot one: the inspector's box, translucent blue with its size tag */
+.deco-inspect .tr-st.hot{border-color:#1a73e8;box-shadow:0 0 0 5px rgba(26,115,232,.28),0 14px 30px rgba(60,64,67,.16)}
+.deco-inspect .tr-st.hot::after{content:"";position:absolute;inset:34px 0 0;border-radius:0 0 14px 14px;background:rgba(26,115,232,.08);pointer-events:none}
+.deco-inspect .tr-tile{background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--lc) 70%,#fff);border-radius:20px}
+.deco-inspect .tr-tile.who{background:#f1f3f4}
+.deco-inspect .tr-st-t b{color:#202124}
+.deco-inspect .tr-st-t span{color:#5f6368}
+
+/* ticket: a VS Code pane, the file as its tab, code in the editor's own colours */
+.deco-inspect .tr-tk{background:#1f1f1f;color:#d4d4d4;border:0;border-radius:14px;padding:0 0 18px;gap:8px;
+  box-shadow:0 18px 40px rgba(32,33,36,.32);overflow:hidden}
+.deco-inspect .tr-tk-h{background:#181818;border-bottom:1px solid #2b2b2b;padding:0 18px 0 0;height:50px;align-items:stretch;
+  font:500 21px Inter;letter-spacing:0;text-transform:none;color:#9d9d9d;justify-content:space-between}
+.deco-inspect .tr-tk-h span:first-child{display:flex;align-items:center;padding:0 22px;background:#1f1f1f;color:#fff;border-top:3px solid var(--lc);
+  border-right:1px solid #2b2b2b}
+.deco-inspect .tr-tk-h span+span{display:flex;align-items:center;font:600 18px JB;color:#9d9d9d}
+.deco-inspect .tr-tk-l{color:#d4d4d4;font:500 26px JB;padding:0 22px;line-height:1.3}
+.deco-inspect .tr-tk-l:nth-child(2){margin-top:10px}
+.deco-inspect .tr-tk-l.hl{background:#264f78}
+.deco-inspect .tr-tk-l.hl span{background:none;padding:0;margin:0}
+.deco-inspect .tr-tk-l.strike span{text-decoration-color:#f14c4c;color:#8b8b8b}
+.deco-inspect .tr-tk-l i.ok{background:#2ea043}.deco-inspect .tr-tk-l i.no{background:#f14c4c}
+.deco-inspect .tr-tk-l code{color:#ce9178}
+.deco-inspect .tr-tk-l b{color:#569cd6;font-weight:600}
+.deco-inspect .tr-tk-l em{font-style:normal;color:#dcdcaa}
+.deco-inspect .tr-tk-l u{text-decoration:none;color:#b5cea8}
+.deco-inspect .tr-tk-l s{text-decoration:none;color:#6a9955}
+
+/* pills: the DevTools chip, an outlined badge, the edge label */
+.deco-inspect .tr-chip{background:#fff;border:2px solid #dadce0;color:#202124;box-shadow:0 8px 18px rgba(60,64,67,.14)}
+.deco-inspect .tr-badge{background:color-mix(in srgb,var(--lc) 10%,#fff)}
+.deco-inspect .tr-ride{background:#fff;color:#202124;box-shadow:0 4px 10px rgba(60,64,67,.14)}
+
+/* stamp, bubble, number */
+.deco-inspect .tr-stamp{background:rgba(255,255,255,.92)}
+.deco-inspect .tr-bub{background:#fff;color:#202124;border:2px solid #dadce0;box-shadow:0 10px 24px rgba(60,64,67,.18)}
+.deco-inspect .tr-bub::before{left:-18px;border-right-color:#dadce0}
+.deco-inspect .tr-bub em{color:#1a73e8}
+.deco-inspect .tr-big span{color:#5f6368}
+
+/* the click: the store's Add to Cart button, the pointer on it */
+.deco-inspect .tr-btn{background:#ffd814;color:#0f1111;font:700 46px Inter;letter-spacing:-.01em;
+  box-shadow:0 0 0 2px #f2c200,0 0 0 12px rgba(249,171,0,.18),0 18px 34px rgba(60,64,67,.25)}
+.deco-inspect .tr-cur path{fill:#fff;stroke:#202124}
+.deco-inspect .tr-cur .burst line{stroke:#1a73e8}
+.deco-inspect .tr-ring{background:rgba(255,255,255,.7)}
+
+/* the line under the scene, and the next stop */
+.deco-inspect .tr-note{color:#5f6368}
+.deco-inspect .tr-note b{color:#202124}
+.deco-inspect .tr-note code{color:#202124;background:#fff;border:1px solid #dadce0;border-radius:6px;padding:0 6px}
+.deco-inspect .tr-next{background:#fff;border:2px solid #dadce0}
+.deco-inspect .tr-next span{color:#5f6368}
+.deco-inspect .tr-next b{color:#202124}
+.deco-inspect .tr-next i{color:#1a73e8}
+.deco-inspect .tr-next.swipe{background:#1a73e8;border-color:#1a73e8}
+.deco-inspect .tr-next.swipe b,.deco-inspect .tr-next.swipe i{color:#fff}
+
+/* the video card */
+.deco-inspect .tr-img{box-shadow:0 0 0 2px #dadce0,0 24px 50px rgba(60,64,67,.28)}
+
+/* the whole route as a list */
+.deco-inspect .tr-rt-c::before{background:#dadce0}
+.deco-inspect .tr-rt-r>i{background:#fff}
+.deco-inspect .tr-rt-r b{color:#202124}
+.deco-inspect .tr-rt-r span{color:#5f6368}
+.deco-inspect .tr-rt-r em u{background:#fff;box-shadow:0 0 0 2px #dadce0}
+.deco-inspect .tr-rt.num .tr-rt-r>i{color:#202124}
+.deco-inspect .tr-rt.box .tr-rt-r{background:#fff;border:2px solid #dadce0;box-shadow:0 8px 20px rgba(60,64,67,.12),inset 7px 0 0 var(--lc)}
+.deco-inspect .tr-rt.box .tr-rt-r span{color:#5f6368}
+.deco-inspect .tr-rt.box.look-outline .tr-rt-r{border-color:color-mix(in srgb,var(--lc) 45%,#dadce0);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 6%,#fff),#fff);box-shadow:0 8px 20px rgba(60,64,67,.12)}
+.deco-inspect .tr-rt.box .tr-rt-r em u{box-shadow:0 0 0 2px #e8eaed}
+
+/* the cover (carousel layout): the pair rows as Chrome cards, the swipe pill in blue */
+.deco-inspect .card{background:#fff;border:2px solid #dadce0;box-shadow:0 12px 28px rgba(60,64,67,.14)}
+
+/* the footer sits on the light ground: dark ink, the network pills as white chips */
+.deco-inspect .ftr{color:#202124}
+.deco-inspect .ftr .net{background:#fff;box-shadow:inset 0 0 0 2px #dadce0}
+.deco-inspect .ftr .net svg{fill:#202124}
+/* code inside a ticket line or a note is coloured, not boxed */
+.deco-inspect .tr-tk-l code{background:none;border:0;padding:0}
+
+/* code panes: numbered lines in the editor's gutter, like the video's VS Code */
+.deco-inspect .tr-tk.code{counter-reset:ln}
+.deco-inspect .tr-tk.code .tr-tk-l{counter-increment:ln;padding-left:0}
+.deco-inspect .tr-tk.code .tr-tk-l::before{content:counter(ln);flex:none;width:58px;text-align:right;padding-right:22px;color:#6e7681;font-weight:400}
+.deco-inspect .tr-tk.code .tr-tk-l.hl::before{color:#c6c6c6}
+
+/* the browser window: the video's Chrome, a tab, the URL bar (with the cart count), the store page */
+.deco-inspect .tr-win{background:#fff;border-radius:16px;border:1px solid rgba(0,0,0,.14);overflow:hidden;
+  box-shadow:0 18px 40px rgba(60,64,67,.2),0 2px 6px rgba(60,64,67,.12);display:flex;flex-direction:column}
+.deco-inspect .tr-win.hot{box-shadow:0 0 0 5px rgba(26,115,232,.3),0 18px 40px rgba(60,64,67,.2)}
+.deco-inspect .tr-win-tb{height:52px;flex:none;background:#dee1e6;display:flex;align-items:flex-end;gap:9px;padding:0 0 0 18px;position:relative}
+.deco-inspect .tr-win-tb i{width:14px;height:14px;border-radius:50%;margin-bottom:19px;flex:none}
+.deco-inspect .tr-win-tb i:nth-child(1){background:#ff5f57}.deco-inspect .tr-win-tb i:nth-child(2){background:#febc2e}.deco-inspect .tr-win-tb i:nth-child(3){background:#28c840}
+.deco-inspect .tr-win-tb span{margin-left:18px;background:#fff;border-radius:12px 12px 0 0;padding:0 26px;height:40px;display:flex;align-items:center;
+  font:500 21px Inter;color:#202124;white-space:nowrap;max-width:60%;overflow:hidden}
+.deco-inspect .tr-win-url{height:56px;flex:none;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid #dadce0}
+.deco-inspect .tr-win-url span{flex:1;height:38px;border-radius:19px;background:#f1f3f4;display:flex;align-items:center;padding:0 20px;font:400 21px Inter;color:#202124;white-space:nowrap;overflow:hidden}
+.deco-inspect .tr-win-url b{position:relative;width:40px;height:40px;color:#202124;display:flex}
+.deco-inspect .tr-win-url b svg{width:34px;height:34px}
+.deco-inspect .tr-win-url b em{position:absolute;right:-6px;top:-6px;min-width:24px;height:24px;border-radius:12px;background:#d93025;color:#fff;
+  font:800 15px Inter;font-style:normal;display:grid;place-items:center}
+.deco-inspect .tr-win-b{flex:1;position:relative;padding:22px 26px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.deco-inspect .tr-prod{display:flex;gap:24px;align-items:center}
+.deco-inspect .tr-prod img{width:44%;flex:none;object-fit:contain;border:1px solid #e8eaed;border-radius:8px;padding:8px;background:#fff}
+.deco-inspect .tr-prod>div{display:flex;flex-direction:column;gap:10px;min-width:0}
+.deco-inspect .tr-prod b{font:800 34px ID;letter-spacing:-.02em;color:#0f1111;line-height:1.05}
+.deco-inspect .tr-prod span{font:500 21px Inter;color:#565959}
+.deco-inspect .tr-prod u{align-self:flex-start;text-decoration:none;background:#ffd814;border-radius:999px;padding:12px 28px;font:600 23px Inter;color:#0f1111;
+  white-space:nowrap;box-shadow:0 2px 5px rgba(213,217,217,.6)}
+.deco-inspect .tr-win-l{font:500 23px Inter;color:#202124;line-height:1.3}
+.deco-inspect .tr-win-l b{font-weight:700}.deco-inspect .tr-win-l code{font:600 .9em JB;color:#1a73e8}
+.deco-inspect .tr-win-dim{position:absolute;inset:0;background:rgba(232,234,237,.72);display:flex;align-items:center;justify-content:center}
+.deco-inspect .tr-win-dim span{background:#202124;color:#fff;font:700 22px JB;padding:12px 22px;border-radius:999px;white-space:nowrap}
+
+/* the scene sits centred in the column, so a narrower scale never leaves a gutter on one side */
+.deco-inspect .tr-wrap{align-self:center}
+.deco-inspect .tr-foot{margin-top:calc(10px * var(--fit))}
+/* a single with no route strip is one group, centred, so a short scene doesn't leave a hole above the note */
+.deco-inspect #body:not(:has(.tr-route)):has(.tr-wrap){justify-content:center;gap:calc(var(--gap) * 1.3 * var(--fit))}
+
+/* the route strip is one size on every slide: the fit pass scales the scene, never the progress */
+.deco-inspect .tr-route{width:960px;height:92px}
+.deco-inspect .tr-route .lab{font-size:23px}
+/* a part's scene is drawn at ~75%: its small type is set large enough to survive that and a feed-size preview */
+.deco-inspect .tr-part .tr-st-t b{font-size:42px}
+.deco-inspect .tr-part .tr-st-t span{font-size:30px}
+.deco-inspect .tr-part .tr-tile{width:104px;height:104px}
+.deco-inspect .tr-part .tr-chip{font-size:32px;padding:14px 26px}
+.deco-inspect .tr-part .tr-chip .tr-g{width:38px;height:38px}
+.deco-inspect .tr-part .tr-badge{font-size:32px}
+.deco-inspect .tr-part .tr-ride{font-size:30px}
+.deco-inspect .tr-part .tr-tk-h{font-size:28px;height:60px}
+.deco-inspect .tr-part .tr-tk-h span+span{font-size:24px}
+.deco-inspect .tr-part .tr-tk-l{font-size:34px}
+.deco-inspect .tr-tk.code .tr-tk-l::before{font-size:.95em}
+.deco-inspect .tr-part .tr-btn{font-size:54px}
+/* a full-size scene's small type, raised for the same reason (the parts' rules above stay larger) */
+.deco-inspect .tr-st-t span{font-size:23px}
+.deco-inspect .tr-chip{font-size:27px}
+.deco-inspect .tr-chip .tr-g{width:32px;height:32px}
+.deco-inspect .tr-badge{font-size:27px}
+.deco-inspect .tr-tk-l{font-size:29px}
+.deco-inspect .tr-tk-h{font-size:23px}
+/* the slide's chrome is one size on every card, whatever the fit pass does to the content: the header topic,
+   the route's label, the eyebrow and the next-stop pill */
+.deco-inspect .hdr.slim > b{font-family:ID;font-weight:800;font-size:30px;letter-spacing:-.01em;color:#5f6368}
+.deco-inspect .tr-route .lab{font:700 19px JB;letter-spacing:.14em}
+.deco-inspect .tr-eb{font-size:21px}
+.deco-inspect .tr-eb::before{width:13px;height:13px;border-width:5px}
+.deco-inspect .tr-next{font-size:22px;padding:13px 24px}

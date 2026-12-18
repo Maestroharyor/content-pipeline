@@ -1,0 +1,50 @@
+{
+  "slug": "fovero",
+  "name": "Fovero Technologies",
+  "tagline": "",
+  "footerTagline": "foverotechnologies.com",
+  "tokens": {
+    "brand": "#1E2350",
+    "page": "#F4F5F8",
+    "card": "#FFFFFF",
+    "ink": "#0B0D1E",
+    "ink2": "#454C7B",
+    "ink3": "#A9AECB",
+    "accent": "#C9352C",
+    "ok": "#00B74A",
+    "bad": "#C9352C",
+    "line": "#D3D5E3",
+    "band": "#1E2350",
+    "bandInk": "#FFFFFF",
+    "warnInk": "#8C5C00",
+    "warnBg": "#FFF6E6",
+    "warnDot": "#FFA900"
+  },
+  "fonts": {
+    "display": "ID",
+    "body": "Inter",
+    "mono": "JB"
+  },
+  "handles": [],
+  "links": {
+    "site": "foverotechnologies.com"
+  },
+  "chrome": {
+    "footerTitle": "Follow for more"
+  },
+  "defaults": {
+    "ratios": [
+      "4:5"
+    ],
+    "variants": 1,
+    "style": "terminal"
+  },
+  "platforms": [],
+  "voice": "",
+  "socialpilot": {
+    "accounts": [],
+    "note": "No Fovero account is connected to SocialPilot."
+  },
+  "source": "Palette from fovero-web/app/globals.css (brand-500 #1E2350, accent-500 #C9352C, success #00B74A, warning #FFA900).",
+  "TODO": "NEEDS HANDLES. Accounts exist on Facebook, X, Instagram, LinkedIn and WhatsApp but no handles are recorded, so the footer renders with none. Also needs: a tagline, a voice line, and an SVG mark \u2014 the repo only ships PNGs (assets/logo-dark.png is copied here for reference)."
+}
