@@ -25,7 +25,7 @@ test('renders a PNG at the exact ratio, scaled by deviceScaleFactor', async () =
   assert.ok(r.ok, 'render failed: ' + r.reason);
   const file = path.join(cfg.root, r.png);
   assert.deepEqual(pngSize(file), { w: 2160, h: 2700 }, '4:5 at scale 2 is 2160x2700');
-  assert.ok(fs.existsSync(path.join(cfg.root, r.html)), 'the editable HTML should be kept beside the PNG');
+  assert.ok(!fs.existsSync(file.replace(/\.png$/, '.html')), 'out/ holds PNGs only unless --html is passed');
   assert.ok(r.fit && r.fit.ok, 'the manifest record should carry the fit result');
 }, { timeout: 120000 });
 
@@ -79,7 +79,7 @@ test('comparison counts its feature table, not spec.items', async () => {
    under the snippet. It is easy to break by touching ctx.items, and a silently missing row just looks
    like a design that did not fill. */
 test('a code card draws its supporting row when the spec has items', async () => {
-  const cfg = resolve({ project: 'gallery', outDir: path.join(outDir, 'codesup'), scale: 1 });
+  const cfg = resolve({ project: 'gallery', outDir: path.join(outDir, 'codesup'), scale: 1, keepHtml: true });
   const res = await run(cfg, { idea: 'code', layout: 'code', ratio: '4:5' });
   const r = res[0];
   assert.ok(r.ok, r.reason);

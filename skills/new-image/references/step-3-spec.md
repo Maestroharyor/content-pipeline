@@ -53,6 +53,7 @@ writing.
 | `items[].icons` | `quad-grid` | Two icons on one card, for a pairing like EC2 + EBS. |
 | `items[].size` | any layout drawing a tile | `"lg"` draws the item's logo at 104px instead of 56: the card's picture, not a bullet. Counts as a visual anchor. |
 | `emoji` | all | Stickers: `[{ e, x, y, size, tilt }]`, x/y in % of the stage. Fetch them with `npm run kit -- --emoji "rocket, light bulb"`. Put them in empty space; the probe warns on one over the words. |
+| `ts` | all | Multiplies the body type for this image (0.8 to 1.6). A card cut to its word budget often leaves tall, half-empty notes: raise `ts` (1.2 to 1.4) until the content fills them. The fit pass shrinks it back if it overflows. |
 | `cast` | `carousel`, `pop` | A character from `npm run kit -- --character <name> --seed <seed>`: `{ src: 'cast/<name>-<gesture>.svg', name, bubble }`. |
 | `items[].note` | `list-blocks`, `console-hero` | The inset caveat under an item. |
 | `callout` | all | `kind: "warn"` (amber) or `"tip"` (neutral). The closing caveat. |
@@ -72,6 +73,7 @@ writing.
 | `snippet` | `carousel` | A build-step slide: `{ file, lang, body, highlight[] }`, drawn above the slide's items. 12 lines at 4:5; over budget fails the render. Separate from `code` so a spec's `code` never leaks onto a slide. |
 | `image.play` | `carousel` cta, `video` card | `"corner"` moves the play badge off the middle of the thumbnail, for one whose headline sits there. |
 | `align` | `carousel` | `"top"` pins the slide's content under the header instead of centring it. Use it when slides carry little. |
+| `size` | `carousel` | `"lg"` sets a short point or recap slide large: headline x1.28, 104px tiles, 34px titles and 27px body (x the canvas scale), more space between items. Use it on slides with two to four short items. |
 | `variants[]` | — | Which layouts to render. |
 | `ratios[]` | — | Overrides the project's default ratios for this idea. |
 

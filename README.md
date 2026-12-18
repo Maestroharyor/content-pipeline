@@ -136,9 +136,9 @@ projects/aws-costs/
 ├── content.json       the approved words — gate 2
 ├── out/                                             exactly two folders, never more
 │   ├── design/forgotten-resources--list-blocks--4x5.png   standalone designs
-│   ├── design/forgotten-resources--list-blocks--4x5.html  the editable source, kept
 │   ├── carousel/01--cover--4x5.png                        slides, zero-padded so they sort in order
 │   └── contact-sheet.png                                  every render, at feed size
+│                      (PNGs only; npm run render -- --html also keeps each page's HTML)
 ├── copy.md            per-platform post copy + alt text
 └── manifest.json      every render, its fit result, its path
 ```

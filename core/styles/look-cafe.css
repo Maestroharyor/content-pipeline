@@ -1,0 +1,114 @@
+/* cafe (core/layouts/trace.js + the `cafe` style): the kafka-vs-rabbitmq video's coffee shop
+   (video-content-pipeline/core/styles/cafe.css) redrawn for a 4:5 post. Behind the counter: an espresso-brown wall with
+   a faint chalkboard grain, a warm pendant-light pool, the wooden counter edge along the bottom. The eyebrow is chalk
+   (Caveat), stations are oat-cream menu cards, tickets are the register's thermal receipt (mono, torn edge), stamps are
+   the video's rubber stamps. Headline and card faces follow --f-display / --f-body, so the run's font (KoHo) applies.
+   It reuses trace's pieces (.tr-*) and only reskins them. Scoped to .deco-cafe. */
+.deco-cafe .c-b{--lc:#6CC0FF;--pc:#1F6FB8}.deco-cafe .c-r{--lc:#FF7A70;--pc:#C0392B}.deco-cafe .c-g{--lc:#7EDB8F;--pc:#2E7D46}
+.deco-cafe .c-a{--lc:#FFC061;--pc:#A86200}.deco-cafe .c-v{--lc:#C3A6FF;--pc:#6A47C8}.deco-cafe .c-t{--lc:#FF9A4D;--pc:#C2410C}
+
+/* ground: board grain, the pendant pool, the counter edge just above the footer */
+#stage.deco-cafe{background:#1F1510}
+.deco-cafe .deco{background:radial-gradient(80% 40% at 50% 100%,rgba(150,90,45,.22),transparent 70%),#1F1510}
+.deco-cafe .deco .grain{position:absolute;inset:0;opacity:.55;
+  background-image:radial-gradient(rgba(255,240,220,.06) 1px,transparent 1.4px),radial-gradient(rgba(255,240,220,.04) 1px,transparent 1.4px);
+  background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
+.deco-cafe .deco .pend{position:absolute;left:50%;top:-420px;width:1300px;height:1000px;margin-left:-650px;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,rgba(255,190,120,.17),rgba(255,170,100,.05) 42%,rgba(255,170,100,0) 64%)}
+.deco-cafe .deco .counter{position:absolute;left:0;right:0;bottom:var(--ftr);height:22px;
+  background:linear-gradient(180deg,#8A5E3C,#6E472C 30%,#4F321F 70%,#3A2416);border-top:3px solid #A6774F;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.deco-cafe .deco .vig{background:radial-gradient(120% 100% at 50% 40%,transparent 60%,rgba(0,0,0,.45))}
+
+/* chrome: the footer is the counter's front, the topic chip a dark menu card */
+.deco-cafe .ftr{background:#3A2416 !important;border-top:0}
+.deco-cafe .hdr .topic{background:#2B1D16;box-shadow:inset 0 0 0 2px #4A3528}
+.deco-cafe .hdr .topic.own{background:#F3E7D3}
+
+/* the order ticket that numbers a carousel (trace's course ticket): oat paper, the number in the colour, one dot per order */
+.deco-cafe .tr-course{flex:none;align-self:flex-start;display:flex;align-items:center;gap:calc(18px * var(--fit));
+  padding:calc(14px * var(--fit)) calc(22px * var(--fit));border-radius:8px;background:#F3E7D3;color:#2B1D16;box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.deco-cafe .tr-course span{font:800 calc(23px * var(--fit)) JB;letter-spacing:.12em;text-transform:uppercase;color:#1F6FB8}
+.deco-cafe .tr-course b{font:800 calc(28px * var(--fit)) var(--f-display);letter-spacing:-.01em;white-space:nowrap}
+.deco-cafe .tr-course em{display:flex;gap:calc(8px * var(--fit))}
+.deco-cafe .tr-course i{width:calc(14px * var(--fit));height:calc(14px * var(--fit));border-radius:50%;border:3px solid rgba(43,29,22,.35);box-sizing:border-box}
+.deco-cafe .tr-course i.done{background:rgba(43,29,22,.45);border-color:transparent}
+.deco-cafe .tr-course i.on{background:#6CC0FF;border-color:#1F6FB8;box-shadow:0 0 0 4px rgba(108,192,255,.35)}
+
+/* headline: chalk eyebrow, cream headline, the key phrase in the slide's colour */
+.deco-cafe .tr-eb{font:700 calc(46px * var(--fit)) Caveat;letter-spacing:.01em;text-transform:none;color:var(--lc)}
+.deco-cafe .tr-eb::before{display:none}
+.deco-cafe .tr-h{font-family:var(--f-display);font-weight:800;font-size:calc(84px * var(--fit));line-height:1.02;letter-spacing:-.02em;color:#FFF6E9;margin:0;text-wrap:balance}
+.deco-cafe .tr-h em{font-style:normal;color:var(--lc)}
+.deco-cafe .tr-h code{font-family:JB;font-weight:700;font-size:.78em;letter-spacing:-.02em;color:var(--lc)}
+.deco-cafe .tr-k{font-family:var(--f-body);font-weight:600;color:#E9D9C4}
+.deco-cafe .tr-k b,.deco-cafe .tr-k em{color:#FFF6E9}
+
+/* station: an oat menu card, the colour along the top */
+.deco-cafe .tr-st{background:#F3E7D3;border:0;border-radius:20px;
+  box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 8px 0 var(--pc),inset 0 -6px 0 rgba(43,29,22,.08)}
+.deco-cafe .tr-st.hot{box-shadow:0 0 0 5px var(--lc),0 22px 56px rgba(0,0,0,.5),inset 0 8px 0 var(--pc)}
+/* dim: an empty seat at the counter, a dashed outline on the board instead of a menu card */
+.deco-cafe .tr-st.dim{background:rgba(255,246,233,.05);box-shadow:none;border:4px dashed #BCA58C}
+.deco-cafe .tr-st.dim .tr-tile{background:transparent;box-shadow:none}
+.deco-cafe .tr-st.dim .tr-st-t b{color:#FFF6E9}
+.deco-cafe .tr-st.dim .tr-st-t span{color:#E9D9C4}
+.deco-cafe .tr-tile{background:#fff;box-shadow:0 0 0 3px rgba(43,29,22,.12);color:var(--pc)}
+.deco-cafe .tr-tile.who{background:#FFFDF8;box-shadow:0 0 0 4px var(--pc)}
+.deco-cafe .tr-tile.who img{object-position:50% 20%}
+.deco-cafe .tr-tile:has(img.lg){background:transparent;box-shadow:none}
+.deco-cafe .tr-tile img.lg{width:88%;height:88%}
+.deco-cafe .tr-st-t b{font-family:var(--f-display);font-weight:800;font-size:34px;color:#2B1D16}
+.deco-cafe .tr-st-t span{font:600 24px var(--f-body);color:#6E5442}
+.deco-cafe .tr-st.row .tr-st-t b{font-size:32px}
+
+/* ticket: the register's thermal receipt, the colour along the top, the torn bottom edge */
+.deco-cafe .tr-tk{background:#FFFDF8;color:#2B1D16;border-left:0;border-top:8px solid var(--pc);
+  border-radius:3px 3px 0 0;padding:26px 30px 40px;box-shadow:0 24px 50px rgba(0,0,0,.5);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 14px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/28px 14px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 14px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/28px 14px repeat-x}
+.deco-cafe .tr-tk-h{font:700 23px JB;letter-spacing:.08em;color:#2B1D16;border-bottom:2px dashed rgba(43,29,22,.35)}
+.deco-cafe .tr-tk-h span+span{color:#6E5442}
+.deco-cafe .tr-tk-l{color:#2B1D16;font:600 27px/1.3 JB}
+.deco-cafe .tr-tk-l.hl span{background:color-mix(in srgb,var(--lc) 45%,#FFFDF8);padding:2px 8px;margin-left:-8px;border-radius:4px}
+.deco-cafe .tr-tk-l.strike span{text-decoration-color:#E0352B;color:#6E5442}
+.deco-cafe .tr-tk-l i.ok{background:#E3F4E2;color:#2E7D46;box-shadow:inset 0 0 0 3px #2E7D46}
+.deco-cafe .tr-tk-l i.no{background:#FBE3E0;color:#C0392B;box-shadow:inset 0 0 0 3px #C0392B}
+.deco-cafe .tr-tk-l code{background:none;padding:0;border:0;color:#1F6FB8;font:inherit}
+.deco-cafe .tr-tk-l b{font-family:var(--f-display);font-weight:800;font-size:1.2em;letter-spacing:-.01em}
+
+/* pills: dark menu chips outlined in their colour; badges as chalk-coloured outlines */
+.deco-cafe .tr-chip{border-radius:999px;background:#38271E;border:2px solid var(--lc);color:#FFF6E9;font:700 27px var(--f-body);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.deco-cafe .tr-chip .tr-g{color:var(--lc) !important}
+.deco-cafe .tr-badge{border-radius:999px;border-width:3px;font:700 26px var(--f-body);background:color-mix(in srgb,var(--lc) 14%,#1F1510)}
+.deco-cafe .tr-ride{background:#1F1510;color:#FFF6E9;border-width:3px;font:700 23px var(--f-body)}
+.deco-cafe .tr-edges .edge{stroke-width:6}
+
+/* stamp: the video's rubber stamp; bubble: receipt paper; numbers in chalk colour */
+.deco-cafe .tr-stamp{font:900 48px var(--f-display);letter-spacing:.04em;color:var(--lc);border:6px solid var(--lc);background:rgba(31,21,16,.82)}
+.deco-cafe .tr-bub{background:#FFFDF8;color:#2B1D16;font:700 30px var(--f-body)}
+.deco-cafe .tr-bub::before{border-right-color:#FFFDF8}
+.deco-cafe .tr-bub em{color:#1F6FB8}
+.deco-cafe .tr-big b{font-family:var(--f-display);font-weight:800}
+.deco-cafe .tr-big span{font:700 26px var(--f-body);letter-spacing:.02em;text-transform:none;color:#E9D9C4}
+
+/* the line under the scene, the swipe and next chips */
+.deco-cafe .tr-note{font-family:var(--f-body);font-weight:600;color:#E9D9C4}
+.deco-cafe .tr-note b,.deco-cafe .tr-note code{color:#FFF6E9}
+.deco-cafe .tr-next{background:#2B1D16;border-color:#4A3528;font-family:var(--f-body)}
+.deco-cafe .tr-next span{color:#BCA58C}
+.deco-cafe .tr-next b{color:#FFF6E9}
+.deco-cafe .tr-next i{color:#6CC0FF}
+.deco-cafe .tr-next.swipe{background:#6CC0FF;border-color:#6CC0FF}
+.deco-cafe .tr-next.swipe b,.deco-cafe .tr-next.swipe i{color:#1F1510}
+
+/* the video card that closes the set, and a photo pinned like a print */
+.deco-cafe .tr-img{border-radius:18px;box-shadow:0 0 0 3px #6B5040,0 30px 60px rgba(0,0,0,.55)}
+.deco-cafe .tr-clip{background:#fff;padding:12px 12px 0;border-radius:6px;box-shadow:0 24px 50px rgba(0,0,0,.5);display:flex;flex-direction:column;z-index:2}
+.deco-cafe .tr-clip img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;border-radius:2px}
+.deco-cafe .tr-clip .tape{position:absolute;width:120px;height:32px;background:rgba(240,225,200,.6);top:-14px;left:calc(50% - 60px);rotate:-3deg}
+.deco-cafe .tr-clip .cap{flex:none;font:700 36px/1 Caveat;color:#2B1D16;text-align:center;padding:12px 0 14px}
+
+/* the recap rows: menu cards with the colour down the left edge */
+.deco-cafe .tr-rt.box .tr-rt-r{background:#F3E7D3;border-color:#E6D5BA}
+.deco-cafe .tr-rt-r b{color:#2B1D16;font-family:var(--f-display)}
+.deco-cafe .tr-rt-r span,.deco-cafe .tr-rt.box .tr-rt-r span{color:#6E5442;font-family:var(--f-body)}

@@ -1,0 +1,106 @@
+/* gitgraph (core/layouts/trace.js + the `gitgraph` style): the undo-git-mistakes video's dark Git client
+   (video-content-pipeline/core/styles/gitgraph.css) redrawn for a 4:5 post. GitHub-dark ground (#0D1117) with a faint
+   grid and commit-graph lanes down the margins, as in the video's `lanes` ground. Colours as the video uses them: HEAD and
+   the accent orange (a), destructive red (r), safe green (g), branches blue (b), the remote violet (v). Mono eyebrows with
+   a glowing dot, the key phrase in the role colour and underlined, cards are the client's dark panels with the colour along
+   the top. It reuses trace's pieces (.tr-*) and only reskins them. Scoped to .deco-gitgraph. */
+.deco-gitgraph .c-b{--lc:#58A6FF;--pc:#58A6FF}.deco-gitgraph .c-r{--lc:#F85149;--pc:#F85149}.deco-gitgraph .c-g{--lc:#3FB950;--pc:#3FB950}
+.deco-gitgraph .c-a{--lc:#FF8A3D;--pc:#FF8A3D}.deco-gitgraph .c-v{--lc:#BC8CFF;--pc:#BC8CFF}.deco-gitgraph .c-t{--lc:#39C5CF;--pc:#39C5CF}
+
+/* ground: GitHub-dark, a faint square grid, and the video's `lanes` ground: commit-graph lanes down both margins with
+   rings on them and one branch out and back (style.js draws them as an SVG), the content box darkened so no word sits on a lane */
+#stage.deco-gitgraph{background:#0D1117}
+.deco-gitgraph .deco{background:#0D1117}
+.deco-gitgraph .deco .grid{position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px;
+  -webkit-mask:radial-gradient(90% 80% at 50% 45%,#000 40%,transparent 92%);mask:radial-gradient(90% 80% at 50% 45%,#000 40%,transparent 92%)}
+.deco-gitgraph .deco svg.lanes{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.deco-gitgraph .deco svg.lanes path{fill:none;stroke-width:4;stroke-linecap:round}
+.deco-gitgraph .deco svg.lanes circle{fill:#0D1117;stroke-width:4}
+.deco-gitgraph .deco .dim{position:absolute;inset:0;background:radial-gradient(64% 58% at 50% 50%,rgba(13,17,23,.9) 0%,rgba(13,17,23,.6) 60%,rgba(13,17,23,0) 100%)}
+.deco-gitgraph .deco .head{position:absolute;inset:0;background:radial-gradient(60% 34% at 50% -6%,rgba(255,138,61,.12),transparent 70%)}
+.deco-gitgraph .deco .vig{background:radial-gradient(120% 100% at 50% 45%,transparent 58%,rgba(0,0,0,.55))}
+
+/* chrome */
+.deco-gitgraph .ftr{background:#090C10 !important;border-top:1px solid rgba(255,255,255,.08)}
+.deco-gitgraph .hdr .topic{background:#161B22;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)}
+
+/* the ticket that numbers a carousel: a dark glass pill, mono label, one dot per ticket */
+.deco-gitgraph .tr-course{flex:none;align-self:flex-start;display:flex;align-items:center;gap:calc(18px * var(--fit));
+  padding:calc(14px * var(--fit)) calc(22px * var(--fit));border-radius:12px;background:linear-gradient(180deg,#1C2128,#12161D);
+  color:#F3F5FA;border:1.5px solid rgba(255,255,255,.14);box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.deco-gitgraph .tr-course span{font:800 calc(23px * var(--fit)) JB;letter-spacing:.14em;text-transform:uppercase;color:#FF8A3D}
+.deco-gitgraph .tr-course b{font:800 calc(28px * var(--fit)) var(--f-display);letter-spacing:-.01em;white-space:nowrap}
+.deco-gitgraph .tr-course em{display:flex;gap:calc(8px * var(--fit))}
+.deco-gitgraph .tr-course i{width:calc(14px * var(--fit));height:calc(14px * var(--fit));border-radius:50%;border:3px solid rgba(255,255,255,.3);box-sizing:border-box}
+.deco-gitgraph .tr-course i.done{background:rgba(255,255,255,.45);border-color:transparent}
+.deco-gitgraph .tr-course i.on{background:#FF8A3D;border-color:#FF8A3D;box-shadow:0 0 12px #FF8A3D}
+
+/* headline: mono eyebrow with a glowing dot, white headline, the key phrase in the role colour and underlined */
+.deco-gitgraph .tr-eb{font:700 calc(26px * var(--fit)) JB;letter-spacing:.2em;text-transform:uppercase;color:var(--lc)}
+.deco-gitgraph .tr-eb::before{content:"";display:inline-block;vertical-align:.12em;margin-right:14px;width:12px;height:12px;border-radius:50%;background:currentColor;box-shadow:0 0 14px currentColor}
+.deco-gitgraph .tr-h{font-family:var(--f-display);font-weight:800;font-size:calc(84px * var(--fit));line-height:1.04;letter-spacing:-.03em;color:#F3F5FA;margin:0;text-wrap:balance}
+.deco-gitgraph .tr-h em{font-style:normal;color:var(--lc);text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
+.deco-gitgraph .tr-h code{font-family:JB;font-weight:700;font-size:.78em;letter-spacing:-.02em;color:var(--lc)}
+.deco-gitgraph .tr-k{font-family:var(--f-body);font-weight:600;color:#9EA7B3}
+.deco-gitgraph .tr-k b,.deco-gitgraph .tr-k em{color:#F3F5FA;font-style:normal}
+
+/* station: dark glass, the role colour along the top */
+.deco-gitgraph .tr-st{background:linear-gradient(180deg,rgba(28,33,40,.96),rgba(18,22,29,.97));border:1.5px solid rgba(255,255,255,.1);border-radius:20px;
+  box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 6px 0 var(--pc)}
+.deco-gitgraph .tr-st.hot{box-shadow:0 0 0 4px var(--lc),0 0 44px color-mix(in srgb,var(--lc) 45%,transparent),0 24px 60px rgba(0,0,0,.5),inset 0 6px 0 var(--pc)}
+.deco-gitgraph .tr-st.dim{background:rgba(255,255,255,.03);box-shadow:none;border:3px dashed rgba(255,255,255,.28)}
+.deco-gitgraph .tr-st.dim .tr-tile{opacity:.55}
+.deco-gitgraph .tr-tile{background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.2);color:#161B22}
+.deco-gitgraph .tr-tile.who{background:#E9EEF8;box-shadow:0 0 0 4px var(--pc)}
+.deco-gitgraph .tr-tile.who img{object-position:50% 20%}
+.deco-gitgraph .tr-tile:has(img.lg){background:#fff}
+.deco-gitgraph .tr-st-t b{font-family:var(--f-display);font-weight:800;font-size:34px;color:#F3F5FA}
+.deco-gitgraph .tr-st-t span{font:600 24px var(--f-body);color:#9EA7B3}
+.deco-gitgraph .tr-st.row .tr-st-t b{font-size:32px}
+
+/* ticket: a dark glass order slip, the colour along the top, mono lines */
+.deco-gitgraph .tr-tk{background:linear-gradient(180deg,#1C2128,#161B22);color:#F3F5FA;border:1.5px solid rgba(255,255,255,.12);border-top:6px solid var(--pc);
+  border-radius:14px;padding:24px 30px 28px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.deco-gitgraph .tr-tk-h{font:700 23px JB;letter-spacing:.1em;color:var(--lc);border-bottom:2px dashed rgba(255,255,255,.18)}
+.deco-gitgraph .tr-tk-h span+span{color:#7D8590}
+.deco-gitgraph .tr-tk-l{color:#E3E8F2;font:600 27px/1.32 JB}
+.deco-gitgraph .tr-tk-l.hl span{background:color-mix(in srgb,var(--lc) 26%,transparent);padding:2px 8px;margin-left:-8px;border-radius:4px;color:#fff}
+.deco-gitgraph .tr-tk-l.strike span{text-decoration-color:#F85149;color:#7D8590}
+.deco-gitgraph .tr-tk-l i.ok{background:rgba(63,185,80,.15);color:#3FB950;box-shadow:inset 0 0 0 3px #3FB950}
+.deco-gitgraph .tr-tk-l i.no{background:rgba(248,81,73,.15);color:#F85149;box-shadow:inset 0 0 0 3px #F85149}
+.deco-gitgraph .tr-tk-l code{background:none;padding:0;border:0;color:var(--lc);font:inherit}
+.deco-gitgraph .tr-tk-l b{font-family:var(--f-display);font-weight:800;font-size:1.16em;letter-spacing:-.01em;color:#fff}
+
+/* pills, badges, arrows */
+.deco-gitgraph .tr-chip{border-radius:999px;background:#161B22;border:2px solid var(--lc);color:#F3F5FA;font:700 27px var(--f-body);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.deco-gitgraph .tr-chip .tr-g{color:var(--lc) !important}
+.deco-gitgraph .tr-badge{border-radius:999px;border-width:3px;font:700 26px var(--f-body);background:color-mix(in srgb,var(--lc) 14%,#0D1117)}
+.deco-gitgraph .tr-ride{background:#0D1117;color:#F3F5FA;border-width:3px;font:700 23px JB}
+.deco-gitgraph .tr-edges .edge{stroke-width:6;filter:drop-shadow(0 0 8px currentColor)}
+
+/* stamp, bubble, numbers */
+.deco-gitgraph .tr-stamp{font:900 46px var(--f-display);letter-spacing:.04em;color:var(--lc);border:6px solid var(--lc);background:rgba(13,17,23,.85)}
+.deco-gitgraph .tr-bub{background:#F3F5FA;color:#161B22;font:700 30px var(--f-body)}
+.deco-gitgraph .tr-bub::before{border-right-color:#F3F5FA}
+.deco-gitgraph .tr-bub em{color:#C93C33;font-style:normal}
+.deco-gitgraph .tr-big b{font-family:var(--f-display);font-weight:800}
+.deco-gitgraph .tr-big span{font:700 26px var(--f-body);letter-spacing:.02em;text-transform:none;color:#9EA7B3}
+
+/* the line under the scene, the swipe and next chips */
+.deco-gitgraph .tr-note{font-family:var(--f-body);font-weight:600;color:#9EA7B3}
+.deco-gitgraph .tr-note b,.deco-gitgraph .tr-note code{color:#F3F5FA}
+.deco-gitgraph .tr-next{background:#161B22;border-color:rgba(255,255,255,.16);font-family:var(--f-body)}
+.deco-gitgraph .tr-next span{color:#7D8590}
+.deco-gitgraph .tr-next b{color:#F3F5FA}
+.deco-gitgraph .tr-next i{color:#FF8A3D}
+.deco-gitgraph .tr-next.swipe{background:#F85149;border-color:#F85149}
+.deco-gitgraph .tr-next.swipe b,.deco-gitgraph .tr-next.swipe i{color:#0D1117}
+
+/* the video card that closes the set */
+.deco-gitgraph .tr-img{border-radius:18px;box-shadow:0 0 0 2px rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.6)}
+
+/* the recap rows: dark glass with the colour down the top */
+.deco-gitgraph .tr-rt.box .tr-rt-r{background:#161B22;border-color:rgba(255,255,255,.12)}
+.deco-gitgraph .tr-rt-r b{color:#F3F5FA;font-family:var(--f-display)}
+.deco-gitgraph .tr-rt-r span,.deco-gitgraph .tr-rt.box .tr-rt-r span{color:#9EA7B3;font-family:var(--f-body)}

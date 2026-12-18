@@ -1,19 +1,19 @@
 #!/usr/bin/env node
-/* npm run render -- --project <slug> [--idea id] [--layout name] [--ratio 4:5] [--all] [--dry] */
+/* npm run render -- --project <slug> [--idea id] [--layout name] [--ratio 4:5] [--all] [--dry] [--html] */
 const fs = require('fs'), path = require('path');
 const { parse } = require('./args');
 const { resolve } = require('./config');
 const { run, plan } = require('./batch');
 
 const FLAGS = ['project', 'brand', 'idea', 'layout', 'ratio', 'ratios', 'scale', 'jobs', 'style', 'out', 'var'];
-const BOOLS = ['all', 'dry', 'force', 'no-html', 'quiet'];
+const BOOLS = ['all', 'dry', 'force', 'html', 'quiet'];
 
 (async () => {
   const a = parse(process.argv.slice(2), FLAGS, BOOLS);
   const cfg = resolve({
     project: a.project, brand: a.brand, scale: a.scale, jobs: a.jobs, style: a.style,
     ratios: a.ratios ? String(a.ratios).split(',').map(s => s.trim()) : null,
-    outDir: a.out, force: a.force, keepHtml: !a['no-html'],
+    outDir: a.out, force: a.force, keepHtml: !!a.html,
     vars: a.var ? [].concat(a.var) : [],
   });
   const filter = { idea: a.idea, layout: a.layout, ratio: a.ratio };

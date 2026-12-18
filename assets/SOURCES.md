@@ -182,3 +182,162 @@ Latin subset woff2 files served by Google Fonts, all under the SIL Open Font Lic
 | `fonts/IBMPlexMono-Medium.woff2` | IBM Plex Mono 500 | `diagram` | https://fonts.google.com/specimen/IBM+Plex+Mono |
 | `fonts/PlusJakartaSans-Variable.woff2` | Plus Jakarta Sans (variable) | `glow` | https://fonts.google.com/specimen/Plus+Jakarta+Sans |
 | `fonts/VT323-Regular.woff2` | VT323 | `retro` | https://fonts.google.com/specimen/VT323 |
+| `fonts/Nunito-Variable.woff2` | Nunito (variable) | font choice `nunito` | https://fonts.google.com/specimen/Nunito |
+| `fonts/SpaceGrotesk-Variable.woff2` | Space Grotesk (variable) | font choice `space-grotesk` | https://fonts.google.com/specimen/Space+Grotesk |
+| `fonts/BricolageGrotesque-Variable.woff2` | Bricolage Grotesque (variable, default optical size) | font choice `bricolage` | https://fonts.google.com/specimen/Bricolage+Grotesque |
+| `fonts/KoHo-SemiBold.ttf`, `fonts/KoHo-Bold.ttf` | KoHo 600 and 700 (Cadson Demak), copied from video-content-pipeline/assets/fonts | font choice `koho` | https://github.com/google/fonts/tree/main/ofl/koho |
+| `brands/kotlin.svg` | simple-icons npm package (Kotlin) | https://www.jetbrains.com/company/brand/logos/ |
+| `brands/jetpackcompose.svg` | simple-icons npm package (Jetpack Compose) | https://developer.android.com/jetpack/compose/ |
+| `brands/dotnet.svg` | simple-icons npm package (.NET) | https://github.com/dotnet/brand/blob/c7d0f51b8ec59531332d05fb27a5b758a7a3d689/logo/dotnet-logo.svg |
+| `brands/ionic.svg` | simple-icons npm package (Ionic) | https://ionicframework.com/press |
+| `brands/capacitor.svg` | simple-icons npm package (Capacitor) | https://github.com/ionic-team/ionicons-site/blob/b0c97018d737b763301154231b34e1b882c0c84d/docs/ionicons/svg/logo-capacitor.svg |
+| `brands/nativescript.svg` | simple-icons npm package (NativeScript) | https://docs.nativescript.org |
+| `brands/tauri.svg` | simple-icons npm package (Tauri) | https://github.com/tauri-apps/tauri-docs/blob/b1cdfa9d7c6d0b17dae60a90266ddced40a7b384/static/img/tauri.svg |
+| `brands/swift.svg` | simple-icons npm package (Swift) | https://developer.apple.com/swift/resources/ |
+| `brands/jetbrains.svg` | simple-icons npm package (JetBrains) | https://www.jetbrains.com/company/brand/logos/ |
+| `brands/linuxfoundation.svg` | simple-icons npm package (Linux Foundation) | https://www.linuxfoundation.org/brand-guidelines |
+| `brands/apachecordova.svg` | simple-icons npm package (Apache Cordova) | https://cordova.apache.org/artwork |
+| `brands/android.svg` | simple-icons npm package (Android) | https://partnermarketinghub.withgoogle.com/brands/android/visual-identity/visual-identity/logo-lock-ups |
+| `brands/kotlinmultiplatform.svg` | copied from video-content-pipeline mobile-frameworks-2026 assets/logos/kmp.svg | https://raw.githubusercontent.com/JetBrains/kotlin-web-site/master/public/images/case-studies/kotlin-multiplatform.svg |
+| `brands/composemultiplatform.svg` | copied from video-content-pipeline mobile-frameworks-2026 assets/logos/compose-multiplatform.svg | https://raw.githubusercontent.com/JetBrains/compose-multiplatform/master/artwork/compose-logo.svg |
+| `brands/skiptools.svg` | copied from video-content-pipeline mobile-frameworks-2026 assets/logos/skip.svg | https://raw.githubusercontent.com/skiptools/skip.dev/main/src/assets/skipicon.svg |
+| `brands/lynx.svg` | copied from video-content-pipeline mobile-frameworks-2026 assets/logos/lynx.svg | https://raw.githubusercontent.com/lynx-family/lynx/develop/explorer/homepage/assets/images/lynx-dark-logo.svg |
+| `brands/phonegap.svg` | copied from video-content-pipeline mobile-frameworks-2026 assets/logos/phonegap.svg | https://raw.githubusercontent.com/phonegap/phonegap.github.io/master/_includes/images/phonegap-logo.svg |
+| `brands/xamarin.svg` | video-content-pipeline mobile-frameworks-2026 assets/logos/xamarin.png wrapped in an SVG <image>, unmodified pixels | https://github.com/xamarin.png?size=460 |
+| `lucide/code.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/code.svg |
+| `lucide/landmark.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/landmark.svg |
+| `brands/greensock.svg` | simple-icons npm package (GreenSock) | https://greensock.com |
+| `lucide/sparkles.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/sparkles.svg |
+| `brands/framer.svg` | simple-icons npm package (Framer) | https://framer.com |
+| `brands/jsonwebtokens.svg` | simple-icons npm package (JSON Web Tokens) | https://jwt.io |
+| `brands/openid.svg` | simple-icons npm package (OpenID) | https://openid.net/add-openid/logos/ |
+| `brands/stripe.svg` | simple-icons npm package (Stripe) | https://stripe.com/newsroom/information |
+| `brands/podman.svg` | simple-icons npm package (Podman) | https://podman.io |
+| `brands/googlecloud.svg` | simple-icons npm package (Google Cloud) | https://cloud.google.com |
+| `brands/githubactions.svg` | simple-icons npm package (GitHub Actions) | https://github.com/features/actions |
+| `brands/gitlab.svg` | simple-icons npm package (GitLab) | https://about.gitlab.com/press/press-kit/ |
+| `brands/jenkins.svg` | simple-icons npm package (Jenkins) | https://get.jenkins.io/art/ |
+| `brands/prometheus.svg` | simple-icons npm package (Prometheus) | https://prometheus.io |
+| `brands/grafana.svg` | simple-icons npm package (Grafana) | https://grafana.com |
+| `brands/opentelemetry.svg` | simple-icons npm package (OpenTelemetry) | https://cncf-branding.netlify.app/projects/opentelemetry/ |
+| `lucide/key-round.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/key-round.svg |
+| `lucide/webhook.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/webhook.svg |
+| `lucide/laptop.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/laptop.svg |
+| `lucide/braces.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/braces.svg |
+| `lucide/split.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/split.svg |
+| `lucide/scroll-text.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/scroll-text.svg |
+| `lucide/mouse-pointer-click.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/mouse-pointer-click.svg |
+| `lucide/truck.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/truck.svg |
+| `lucide/chart-line.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/chart-line.svg |
+| `lucide/hard-drive.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/hard-drive.svg |
+| `lucide/repeat.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/repeat.svg |
+| `lucide/image.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/image.svg |
+| `lucide/flask-conical.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/flask-conical.svg |
+| `lucide/chart-column.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/chart-column.svg |
+| `lucide/box.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/box.svg |
+| `lucide/boxes.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/boxes.svg |
+| `lucide/activity.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/activity.svg |
+| `lucide/user.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/user.svg |
+| `lucide/hammer.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/hammer.svg |
+| `lucide/map.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/map.svg |
+| `lucide/route.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/route.svg |
+| `lucide/shopping-bag.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/shopping-bag.svg |
+| `lucide/circle-x.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/circle-x.svg |
+| `brands/php.svg` | simple-icons npm package (PHP) | https://php.net/download-logos.php |
+| `brands/wordpress.svg` | simple-icons npm package (WordPress) | https://wordpress.org/about/logos |
+| `brands/woocommerce.svg` | simple-icons npm package (WooCommerce) | https://woocommerce.com/style-guide |
+| `brands/drupal.svg` | simple-icons npm package (Drupal) | https://www.drupal.org/about/media-kit/logos |
+| `brands/html5.svg` | simple-icons npm package (HTML5) | https://www.w3.org/html/logo/ |
+| `brands/css.svg` | simple-icons npm package (CSS) | https://github.com/CSS-Next/logo.css/blob/bacc20878227204b283c68a6b935f8279e06b0cd/css.svg |
+| `brands/angular.svg` | simple-icons npm package (Angular) | https://angular.dev/press-kit |
+| `brands/nextdotjs.svg` | simple-icons npm package (Next.js) | https://vercel.com/design/brands#next-js |
+| `brands/nuxt.svg` | simple-icons npm package (Nuxt) | https://nuxt.com/design-kit |
+| `brands/pinia.svg` | simple-icons npm package (Pinia) | https://www.figma.com/design/0GQLuLctSsqYOVJZGEf7WR/Pinia-tests |
+| `brands/vite.svg` | simple-icons npm package (Vite) | https://github.com/voidzero-dev/community-design-resources/blob/55902097229cf01cf2a4ceb376f992f5cf306756/brand-assets/vite/vite-icon-color-bracketless.svg |
+| `brands/webpack.svg` | simple-icons npm package (Webpack) | https://webpack.js.org/branding |
+| `brands/jest.svg` | simple-icons npm package (Jest) | https://jestjs.io |
+| `brands/reactrouter.svg` | simple-icons npm package (React Router) | https://github.com/ReactTraining/react-router/blob/c94bcd8cef0c811f80b02777ec26fee3618f8e86/website/static/safari-pinned-tab.svg |
+| `brands/eslint.svg` | simple-icons npm package (ESLint) | https://eslint.org |
+| `brands/prettier.svg` | simple-icons npm package (Prettier) | https://github.com/prettier/prettier-logo/blob/06997b307e0608ebee2044dafa0b9429d6b5a103/images/prettier-icon-clean-centred.svg |
+| `brands/vitest.svg` | simple-icons npm package (Vitest) | https://github.com/voidzero-dev/community-design-resources/blob/55902097229cf01cf2a4ceb376f992f5cf306756/brand-assets/vitest/vitest-icon-color-bracketless.svg |
+| `brands/testinglibrary.svg` | simple-icons npm package (Testing Library) | https://testing-library.com |
+| `brands/vercel.svg` | simple-icons npm package (Vercel) | https://vercel.com/geist/brands |
+| `brands/sentry.svg` | simple-icons npm package (Sentry) | https://sentry.io/branding/ |
+| `brands/lighthouse.svg` | simple-icons npm package (Lighthouse) | https://github.com/GoogleChrome/lighthouse/blob/80d2e6c1948f232ec4f1bdeabc8bc632fc5d0bfd/assets/lh_favicon.svg |
+| `brands/googlechrome.svg` | simple-icons npm package (Google Chrome) | https://www.google.com/chrome |
+| `brands/biome.svg` | simple-icons npm package (Biome) | https://github.com/biomejs/resources/blob/551f36498dfe34b24bc7755fcdd0fa501b757cf4/svg/icon-light-mono.svg |
+| `brands/oxc.svg` | simple-icons npm package (Oxc) | https://github.com/voidzero-dev/community-design-resources/blob/55902097229cf01cf2a4ceb376f992f5cf306756/brand-assets/oxc/oxc-icon-color-bracketless.svg |
+| `lucide/cookie.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/cookie.svg |
+| `lucide/keyboard.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/keyboard.svg |
+| `lucide/accessibility.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/accessibility.svg |
+| `lucide/ear.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/ear.svg |
+| `lucide/eye-off.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/eye-off.svg |
+| `lucide/bug.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/bug.svg |
+| `lucide/list-checks.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/list-checks.svg |
+| `lucide/file-code.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/file-code.svg |
+| `lucide/mouse-pointer.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/mouse-pointer.svg |
+| `lucide/refresh-ccw.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/refresh-ccw.svg |
+| `lucide/undo-2.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/undo-2.svg |
+| `lucide/loader.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/loader.svg |
+| `lucide/radio.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/radio.svg |
+| `lucide/component.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/component.svg |
+| `lucide/layout-grid.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/layout-grid.svg |
+| `lucide/type.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/type.svg |
+| `lucide/link-2.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/link-2.svg |
+| `lucide/monitor-smartphone.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/monitor-smartphone.svg |
+| `lucide/triangle-alert.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/triangle-alert.svg |
+| `lucide/shield-alert.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/shield-alert.svg |
+| `lucide/lock-keyhole.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/lock-keyhole.svg |
+| `lucide/scissors.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/scissors.svg |
+| `lucide/image-down.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/image-down.svg |
+| `lucide/languages.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/languages.svg |
+| `lucide/focus.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/focus.svg |
+| `lucide/tag.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/tag.svg |
+| `lucide/pointer.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/pointer.svg |
+| `lucide/move-horizontal.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/move-horizontal.svg |
+| `lucide/store.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/store.svg |
+| `lucide/code-xml.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/code-xml.svg |
+| `lucide/hand.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/hand.svg |
+| `lucide/user-round.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/user-round.svg |
+| `lucide/circle-check.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/circle-check.svg |
+| `lucide/file-json.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/file-json.svg |
+| `lucide/package-check.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/package-check.svg |
+| `lucide/cloud-upload.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/cloud-upload.svg |
+| `lucide/binary.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/binary.svg |
+| `lucide/calendar-x.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/calendar-x.svg |
+| `lucide/clipboard-check.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/clipboard-check.svg |
+| `lucide/file-input.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/file-input.svg |
+| `lucide/file-pen.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/file-pen.svg |
+| `lucide/folder-search.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/folder-search.svg |
+| `lucide/lightbulb.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/lightbulb.svg |
+| `lucide/settings.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/settings.svg |
+| `lucide/sliders-horizontal.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/sliders-horizontal.svg |
+| `lucide/thermometer.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/thermometer.svg |
+| `lucide/thumbs-up.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/thumbs-up.svg |
+| `lucide/puzzle.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/puzzle.svg |
+| `lucide/panel-top.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/panel-top.svg |
+| `lucide/syringe.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/syringe.svg |
+| `lucide/save.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/save.svg |
+| `lucide/arrow-left-right.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/arrow-left-right.svg |
+| `lucide/coins.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/coins.svg |
+| `lucide/folder.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/folder.svg |
+| `brands/kong.svg` | simple-icons npm package (Kong) | https://konghq.com/brand-assets/ |
+| `brands/traefikproxy.svg` | simple-icons npm package (Traefik Proxy) | https://traefik.io/traefik |
+| `lucide/receipt.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/receipt.svg |
+| `lucide/door-open.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/door-open.svg |
+| `aws/api-gateway.svg` | AWS Architecture Icons — Arch_Amazon-API-Gateway_64.svg | https://aws.amazon.com/architecture/icons/ |
+| `lucide/weight.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/weight.svg |
+| `lucide/fingerprint.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/fingerprint.svg |
+| `lucide/hash.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/hash.svg |
+| `lucide/shuffle.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/shuffle.svg |
+| `lucide/history.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/history.svg |
+| `lucide/pencil.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/pencil.svg |
+| `lucide/audio-waveform.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/audio-waveform.svg |
+| `lucide/dices.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/dices.svg |
+| `lucide/list-ordered.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/list-ordered.svg |
+| `lucide/rotate-cw.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/rotate-cw.svg |
+| `lucide/space.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/space.svg |
+| `lucide/target.svg` | Lucide (ISC), via jsDelivr | https://cdn.jsdelivr.net/npm/lucide-static/icons/target.svg |
+| `brands/auth0.svg` | simple-icons npm package (Auth0) | https://auth0.com |
+| `aws/cognito.svg` | AWS Architecture Icons — Arch_Amazon-Cognito_64.svg | https://aws.amazon.com/architecture/icons/ |
+| `brands/firefoxbrowser.svg` | simple-icons npm package (Firefox Browser) | https://mozilla.design/firefox/logos-usage/ |

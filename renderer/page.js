@@ -1,7 +1,7 @@
 /* Builds the standalone HTML for one (idea × layout × ratio). Everything is inlined, so the file
    opens on its own in a browser and is the "editable source kept" alongside the PNG. */
 const fs = require('fs'), path = require('path');
-const { ROOT } = require('./project');
+const { ROOT, FONTS } = require('./project');
 const { icons, brandAssets, projectImages } = require('./assets');
 
 /* style.js sits after brand.js so its setProperty calls win for a dark ground, and before chrome.js,
@@ -24,8 +24,12 @@ function layoutFiles() {
 }
 
 function styles() {
-  /* look-*.css: one file per light design direction, each scoped to its own .style-<name> */
-  const looks = fs.readdirSync(path.join(ROOT, 'core/styles')).filter(f => /^look-.*\.css$/.test(f)).sort();
+  /* look-*.css: one file per design direction, each scoped to its own .style-<name> or .deco-<name>.
+     trace.css: the trace layout's own pieces (.tr-*), shared by every look drawn with it. It loads in the slot it
+     held when it lived inside look-trace.css (after the looks that sort before it), because those looks were tuned
+     against that cascade: loading it first shifts the debugger and diner cards. */
+  const looks = fs.readdirSync(path.join(ROOT, 'core/styles')).filter(f => /^look-.*\.css$/.test(f)).sort()
+    .flatMap(f => f === 'look-trace.css' ? ['trace.css', f] : [f]);
   return ['tokens.css', 'base.css', 'console.css', 'deco.css', 'pop.css'].concat(looks)
     .filter(f => fs.existsSync(path.join(ROOT, 'core/styles', f)))
     .map(f => read('core/styles/' + f))
@@ -41,7 +45,9 @@ function build(cfg, idea, layout, ratio) {
   setFontBase('file://' + ROOT + '/');
   const ico = icons();
   const payload = {
-    PROJECT: Object.assign({}, cfg.project, { style: (idea && idea.style) || cfg.style }),
+    PROJECT: Object.assign({}, cfg.project, { style: (idea && idea.style) || cfg.style,
+      /* idea.font, else project.js font: resolved to its @font-face family here so the page needs no table */
+      fontFamily: FONTS[(idea && idea.font) || (cfg.project || {}).font] || null }),
     /* The footer's second line says what the account is about, and the brand's default cannot be
        right for every project on a general tech channel — "Cloud costs, explained simply" is true
        of the AWS post and wrong on a queue, a keyboard review and forty others. A project (or a
@@ -85,7 +91,10 @@ window.LAYOUT=${JSON.stringify(layout)};
 window.__render=async function(){
   window.renderSpec(window.IDEA, window.LAYOUT);
   await document.fonts.ready;
-  return window.fit();
+  const res = window.fit();
+  if (window.grow) window.grow();   // short copy: body type up to 1.5x, while nothing overflows
+  if (window.LH && window.LH.placeStickers) window.LH.placeStickers();   // emoji[].at, from the fitted headline
+  return res;
 };
 </script></body></html>`;
 }

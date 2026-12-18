@@ -25,7 +25,7 @@ function resolve(o = {}) {
     deck: path.join(dir, 'index.html'),
     outDir: o.outDir || path.join(dir, 'out'),
     force: !!o.force,
-    keepHtml: o.keepHtml !== false,
+    keepHtml: o.keepHtml === true,   // out/ holds PNGs only; --html keeps each page's source beside it
   };
   if (!(cfg.scale > 0 && cfg.scale <= 4)) throw new Error('--scale must be between 0 and 4');
 

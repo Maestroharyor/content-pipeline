@@ -75,7 +75,7 @@ const LOOKS = ['diagram', 'poster-cobalt', 'poster-red', 'poster-cream', 'poster
 
 test('every style sits in the tonal family its label claims', () => {
   const all = Object.keys(STYLES), names = all.filter(n => !isPop(n));
-  assert.deepEqual(all.filter(isPop), ['pop-blue', 'pop-yellow', 'pop-mint', 'pop-coral', 'pop-orange']);
+  assert.deepEqual(all.filter(isPop), ['pop-blue', 'pop-yellow', 'pop-mint', 'pop-coral', 'pop-orange', 'pop-violet']);
   for (const l of LOOKS) assert.ok(STYLES[l], 'missing design direction ' + l);
   /* A style with no `page` of its own inherits the near-black ramp in core/style.js. */
   const lum = n => LUM(STYLES[n].page || '#0A0E18');
@@ -228,5 +228,18 @@ test('the follow row fits inside the safe area on every brand', { timeout: 12000
     });
     await page.close();
     assert.deepEqual(bad, [], slug + ': follow row breaks its bounds — ' + bad.join(', '));
+  }
+});
+
+/* Every font a run can choose is a family tokens.css actually declares, with its file on disk: a typo here
+   falls back to Inter silently and the probe's font check is the only thing that would notice. */
+test('every FONTS choice has an @font-face and a file', () => {
+  const { FONTS } = require('../renderer/project');
+  const css = fs.readFileSync(path.join(__dirname, '../core/styles/tokens.css'), 'utf8');
+  for (const [name, family] of Object.entries(FONTS)) {
+    if (!family) continue;
+    const faces = [...css.matchAll(/@font-face\{font-family:([^;]+);src:url\(\.\.\/\.\.\/([^)]+)\)/g)].filter(m => m[1] === family);
+    assert.ok(faces.length, name + ': no @font-face for ' + family);
+    for (const f of faces) assert.ok(fs.existsSync(path.join(__dirname, '..', f[2])), name + ': missing ' + f[2]);
   }
 });

@@ -1,0 +1,24 @@
+/* trace (core/layouts/trace.js + the `trace` style): the backend-one-click video's transit map
+   (video-content-pipeline/core/styles/metro.css) redrawn for a 4:5 post. Charcoal ground, line colours, white
+   stations, dark enamel cards with a coloured line along the top, cream tickets, stamps. Scoped to .deco-trace. */
+.deco-trace .c-b{--lc:#2F80FF}.deco-trace .c-r{--lc:#FF4D6D}.deco-trace .c-g{--lc:#2FBF71}
+.deco-trace .c-a{--lc:#FFC23D}.deco-trace .c-v{--lc:#9B6BFF}.deco-trace .c-t{--lc:#22C7C7}
+
+/* ground: charcoal, a warm glow where the train is, the map's own faint dashed lines and roundels */
+#stage.deco-trace{background:#101317}
+.deco-trace .deco{background:
+  radial-gradient(55% 32% at 82% 4%,rgba(255,194,61,.13),transparent 70%),
+  radial-gradient(50% 36% at 4% 100%,rgba(155,107,255,.10),transparent 70%),#101317}
+.deco-trace .deco .map{position:absolute;inset:0;width:100%;height:100%}
+.deco-trace .deco .map path{fill:none;stroke:#fff;stroke-opacity:.05;stroke-width:3;stroke-dasharray:14 16}
+.deco-trace .deco .map circle{fill:none;stroke:#fff;stroke-opacity:.035;stroke-width:24}
+.deco-trace .deco .map rect{fill:#fff;fill-opacity:.035}
+.deco-trace .deco .vig{background:none}
+
+/* chrome: the footer is a hairline row on the ground, not a band */
+.deco-trace .ftr{background:transparent !important;border-top:2px solid #232932}
+.deco-trace .hdr .topic{background:#1B2029;box-shadow:inset 0 0 0 2px #2A3039}
+.deco-trace .tr-h{font-family:ID;font-weight:900;font-size:calc(84px * var(--fit));line-height:1;letter-spacing:-.035em;color:#F3F5F8;margin:0;text-wrap:balance}
+.deco-trace .tr-h em{font-style:normal;color:var(--lc);text-decoration:underline;text-decoration-thickness:.075em;text-underline-offset:.12em}
+.deco-trace .tr-h code{font-family:JB;font-weight:700;font-size:.8em;letter-spacing:-.02em;color:var(--lc)}
+.deco-trace .tr-part .tr-h{font-size:calc(58px * var(--fit))}
