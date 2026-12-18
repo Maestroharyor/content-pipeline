@@ -51,12 +51,16 @@ ok   forgotten-resources  dense-list    4:5   fit 0.8 [dropSub, trim×2]
 projects/<slug>/
   out/design/<idea>--<layout>--<ratio>.png    standalone designs
   out/carousel/NN--<slug>--<ratio>.png        carousel slides, zero-padded so they sort in order
-  out/<same name>.html                        the editable source — tweak and re-render without regenerating copy
   out/contact-sheet.png                       the review sheet
+  (PNGs only. `npm run render -- --html` keeps each page's HTML beside its PNG, for debugging a layout.)
   copy.md                             per-platform post copy + alt text
   manifest.json                       every render, its fit result and its path
   content.json · ideas.md · source/   the audit trail
 ```
+
+The folder the user gets is `../video-content-pipeline/projects/<slug>/deliver/` (or `projects/<slug>/deliver/` here when
+there is no video): `review` and `social` hard-link the cards, carousel, contact sheet and a combined
+`<slug>-copy-posts.md` into its `posts/` folder, next to the video's own finals in `video/`. Give the user that path.
 
 ## Summarise for the user
 

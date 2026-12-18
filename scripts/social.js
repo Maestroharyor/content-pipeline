@@ -14,6 +14,7 @@
 const fs = require('fs'), path = require('path');
 const { parse } = require('../renderer/args');
 const { ROOT, loadProject, loadBrand } = require('../renderer/project');
+const { deliver } = require('../renderer/deliver');
 
 const a = parse(process.argv.slice(2), ['project', 'brand', 'platforms', 'id', 'in', 'out'],
   ['init', 'rules', 'check', 'force', 'no-hashtags']);
@@ -96,6 +97,7 @@ fs.mkdirSync(outDir, { recursive: true });
 const mdFile = path.join(outDir, slug + '.md');
 fs.writeFileSync(mdFile, result.md);
 console.log('\n→ ' + rel(mdFile) + '  (' + result.blocks + ' blocks' + (result.warns ? ', ' + result.warns + ' warning(s) above' : '') + ')');
+if (!opt.in) deliver(path.dirname(outDir));
 
 /* ---------------------------------------------------------------- */
 
