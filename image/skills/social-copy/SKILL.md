@@ -11,9 +11,10 @@ network's real character limit. It writes a markdown file and stops: nothing is 
 The engine lives in these repositories, so locate one first: the checkout that contains this skill
 (`git rev-parse --show-toplevel` when invoked inside it, otherwise
 `cd "$(dirname "$(readlink -f ~/.claude/skills/social-copy)")/../.."`), and `cd` there before running anything.
-The skill is linked from both pipelines and the file itself lives in `image-content-pipeline`. A video project
-lives in the sibling `video-content-pipeline`, which has its own copy of the script: **`cd` into whichever
-repo owns the item and run that repo's `npm run social`.** Never read one repo's projects from the other.
+Both pipelines live in one repo: the video pipeline at the root (`projects/`), the image pipeline in `image/`
+(`image/projects/`). Each has its own copy of the script: **`cd` into whichever pipeline owns the item (the repo root
+for a video, `image/` for image posts) and run that pipeline's `npm run social`.** Never read one pipeline's projects
+from the other.
 
 ## Invocation dispatch (must happen first)
 

@@ -425,7 +425,7 @@ step references. Each says what to do and why it was decided, so an edge case ca
   folder's path to the clipboard (`printf '%s' <dir> | pbcopy`) and say so; never `open` it in Finder unless asked
   (what-makes-computer-faster, 2026-11-02: "Always copy dir when done").
 - **Finished files in `projects/<slug>/deliver/`.** Every final for a video (masters, thumbnail, vertical cuts + `.srt` +
-  transcript, the image posts and carousel from ../image-content-pipeline, all post copy) is hard-linked into that one
+  transcript, the image posts and carousel from image/, all post copy) is hard-linked into that one
   folder, split into `video/` and `posts/` (user, 2026-10-21: "Video should be separate and posts separate"), by `npm run deliver`, which `dual`, `social-cut`, `social` and the image pipeline's `review`/`social` run
   after every final write. Previews never land there. Hand the user that folder, not the render folders.
 

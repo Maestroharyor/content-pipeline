@@ -4,9 +4,14 @@ HTML/CSS slides, animated deterministically, rendered with Puppeteer + FFmpeg in
 (plus per-slide GIF/MP4 clips). Every video is a project folder; the engine is shared.
 
 ## When the user asks for captions or post copy for something already finished
-Run the **`/social-copy`** skill (lives in `../image-content-pipeline/skills/social-copy`, linked into this repo by `npm run setup`).
+Run the **`/social-copy`** skill (lives in `image/skills/social-copy`, linked by `npm run setup`).
 It asks the brand, the networks and the link, then writes one body per network into `projects/<slug>/social/<slug>.md`. Markdown
 only: nothing is posted. Inside `/new-video` this is Step 5 and uses the same script.
+
+## When the user wants image posts, a carousel or social graphics (from a video, audio, a link or text)
+Run the **`/new-image`** skill (`image/skills/new-image/SKILL.md`). The image pipeline lives in `image/` with its own
+`image/CLAUDE.md` (read it first; its rules hold inside `image/`) and runs from there: `cd image && npm run …`, or
+`npm run image:<cmd>` from the root. Its posts land in the video's `projects/<slug>/deliver/posts/`.
 
 ## When the user asks to colour grade footage, or to cut raw footage / fix its pacing
 Run the **`/color-grade`** skill (`skills/color-grade/SKILL.md`: ask first, `npm run grade --review` on a clip where he looks
@@ -86,12 +91,14 @@ renderer/    project.js (discovery, syncIndex) · brand.js (core/brand.js in a s
              video.js (mp4/webm/mov/assembleMp4) · verbatim.js + disfluency.js (the rough cut's verbatim reading: restarts, clipped edges, join pauses; pure, tested) · gif.js · cache.js · timeline.js · transcribe.js · voice.js (npm run voice: the script check and the pause plan; pure, tested) · captions.js · storyboard.js · cli.js
 scripts/     thumb-export.js (npm run thumb: a thumbnail probed for YouTube's crops and overlays, exported as a PNG under 2 MB) · social.js (social.json → social.md, counts + gates) · social-cut.js (cuts.json → vertical social cuts: the cut's audio, a deck built for it, the master's face; maths in renderer/socialcut.js) · grade.js (npm run grade: the A-roll colour grade by measurement; colour maths in scripts/grade/core.py + grade.py, in the private venv assets/.cache/grade-venv: numpy, scipy, opencv, mediapipe, colour-science; looks in assets/grade/looks, the studio profile learned from his raw/CapCut pairs in assets/grade/profiles; renderer/grade.js = notes → sliders, looks, file names) · verbatim.py (verbatim CTC reading in the align venv: what was said, restarts included, 20 ms word times; the rough cut's repeat checks) · cut-eval.js (npm run cut-eval: his review notes in source/review-notes.json replayed against those checks) · align.py (forced alignment of a vo.json with torchaudio MMS_FA, in the private venv assets/.cache/align-venv: torch/torchaudio 2.8, ~1.2 GB model in ~/.cache/torch) · dual-render.js (one capture → two masters, chunked, with optional intro/end-screen splicing and a CTA overlay) · splice-srt.js (captions.srt → the spliced master's .srt) · cutout.swift (macOS: person or object cutout PNG for thumbnails, Apple Vision; --mode subject works on hardware, not just people) · yt-research.js (Puppeteer: scrapes YouTube search + channel tabs, scores each video against its own channel's median, downloads a winner set, a matched control set and the topic's own shelf (topic.txt + topic-480.png), measures at 168x94; --queries required) · thumb-new.js (scaffold a -thumbs project) · thumb-check.js (screen-size + overlay + shelf sheets) · fetch-photos.js (CC0/PD/CC-BY object photos from Openverse + Wikimedia into a project's assets/photos, provenance straight into its SOURCES.md) · new-project · transcribe · script-to-storyboard · timeline · captions · fetch-assets · probe · strip · review · contact-sheet · preview · setup
 skills/      new-video/ + new-thumbnail/ + color-grade/ + cut-pacing/ (every skills/* folder symlinked into .claude/skills, .agents/skills, .opencode/skills and ~/.claude/skills by `npm run setup`;
-             setup also links social-copy from ../image-content-pipeline when that checkout exists)
+             setup also links image/skills/* (new-image, social-copy))
 test/        timeline (pure) · pipeline (gallery, both canvases) · projects (every project loads) · assemble (setTime, pool, encode) ·
              social (counts, caps, hashtag placement, the platform table) · socialcut (span snapping, splice mapping, face windows) ·
              grade (notes → sliders, looks, file names; the colour maths when the grade venv exists) ·
              pace (rank mapping, voiced spans, join kinds, the paced plan, pacing stats and verdicts) ·
              disfluency (restarts, script skips, clipped edges, join pauses, his review notes replayed from fixtures/cut-eval) · voice (script check, chunks, pause plan)
+image/       the image pipeline (social graphics, carousels; was image-content-pipeline, history kept by git subtree): its own
+             core/ renderer/ scripts/ brands/ projects/ test/ and CLAUDE.md; no package deps of its own (Node resolves the root's)
 generated/   the original cursor-pagination deck. Reference only; never edit, never a build input.
 ```
 
@@ -136,6 +143,8 @@ npm run social-cut -- --project <slug> [--plan | --faces | --cut <name|all> [--p
 npm run assemble -- --project <slug> --variant vertical                  # the same deck on project.js's `vertical` block → renders/vertical/final/<slug>-vertical.mp4 (any command taking --project accepts --variant)
 assets/.cache/align-venv/bin/python scripts/align.py <vo.json> <out.json>   # force-align whisper's words (venv: python3 -m venv assets/.cache/align-venv && pip install torch==2.8.0 torchaudio==2.8.0)
 npm test                                                                # node:test; needs ffmpeg + puppeteer's Chrome (~2 min)
+npm run test:image                                                      # the image pipeline's suite (~20 s)
+npm run image [-- …] | image:new | image:render | image:review | image:social | image:doctor   # image/ commands from the root (see image/CLAUDE.md)
 ```
 `--project` may be omitted when `VID_PROJECT` is set or only one project exists. Slides can be given as slug, id (`s07`) or prefix (`07`).
 

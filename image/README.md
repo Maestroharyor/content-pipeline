@@ -45,28 +45,26 @@ There are no API keys or `.env` files. The only environment variable is `IMG_PRO
 
 ### 2. Clone both pipelines side by side
 
-This repo owns the `/social-copy` skill and links it into the video pipeline too. The two find each other by folder name, so
-clone them into the same parent folder **under these exact names**:
+This pipeline lives in `image/` of the content pipeline repo (the video pipeline is the root). One clone has both:
 
 ```bash
 mkdir -p ~/Documents/content-pipeline && cd ~/Documents/content-pipeline
-git clone https://github.com/Maestroharyor/image-content-pipeline.git
 git clone https://github.com/Maestroharyor/video-content-pipeline.git
 ```
 
 ### 3. Run setup
 
 ```bash
-cd image-content-pipeline
+cd video-content-pipeline/image
 ./setup.sh                                          # macOS (Homebrew) and Linux (apt/dnf/pacman + nvm; builds whisper.cpp)
 powershell -ExecutionPolicy Bypass -File setup.ps1  # Windows (winget: Node, ffmpeg)
 npm run doctor                                      # every line should read ok
 npm test                                            # brands, icons, every layout × ratio rendered to real PNGs
 ```
 
-Setup installs the tools, runs `npm install` (Puppeteer and simple-icons are the only npm dependencies), downloads
-chrome-headless-shell, and links `new-image` and `social-copy` into `.claude/skills`, `.agents/skills`, `.opencode/skills`,
-`~/.claude/skills` and, when it is cloned, `../video-content-pipeline`. Both scripts are safe to re-run. `npm run setup`
+Setup installs the tools, runs `npm install` at the repo root (Puppeteer and simple-icons are the only npm dependencies,
+shared with the video pipeline) and downloads chrome-headless-shell. The skills (`new-image`, `social-copy`) are linked by
+the root's `npm run setup`. Both scripts are safe to re-run. `npm run setup`
 re-does the Node-side part on its own. Open a new Claude Code session afterwards so it picks up the skills.
 
 ### 4. What a fresh clone does not have

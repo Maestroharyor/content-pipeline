@@ -7,6 +7,9 @@ Every video is a folder under `projects/`; the engine (`core/`), renderer and sh
 created with the **`/new-video`** skill: paste a script, answer a few questions (aspect ratio, clip length, outro, brand,
 UI to mock), approve a storyboard, and the skill builds and renders `projects/<slug>/`.
 
+The image pipeline (social graphics and carousels, the **`/new-image`** skill) lives in [`image/`](image/README.md) and
+shares this repo's dependencies and setup.
+
 ```
 video-content-pipeline/
 ├── CLAUDE.md                 how Claude should work in this repo (the most complete map of every folder and command)
@@ -47,17 +50,12 @@ Optional, only for the features that need them:
 
 ### 2. Clone both pipelines side by side
 
-The video and image pipelines share the `/social-copy` skill and find each other by folder name, so clone them into the same
-parent folder **under these exact names**:
+The image pipeline lives in this repo under `image/` (its own README and CLAUDE.md), so one clone has both:
 
 ```bash
 mkdir -p ~/Documents/content-pipeline && cd ~/Documents/content-pipeline
 git clone https://github.com/Maestroharyor/video-content-pipeline.git
-git clone https://github.com/Maestroharyor/image-content-pipeline.git
 ```
-
-Clone the image pipeline before running setup here (or re-run `npm run setup` after cloning it). Without it, setup prints
-`social-copy not linked` and the committed `.claude/skills/social-copy` links stay broken. Everything else still works.
 
 ### 3. Run setup
 
@@ -287,6 +285,7 @@ about 5 frames/s for single-slide clips; encoding is a few seconds.
 
 | Command | What it does |
 |---|---|
+| `npm run image:<cmd> [-- …]` / `npm run test:image` | the image pipeline's commands (`image`, `new`, `render`, `review`, `social`, `doctor`) run from the root; see `image/README.md` |
 | `npm run social -- --project <slug> [--rules \| --init \| --check]` | per-network post copy: you write `social/<slug>.json`, this counts and gates it into `.md` |
 | `npm run dual -- --project <slug> [--preview] [--reveals <set>]` | two masters from one capture: deck only, and deck composited over the talking-head footage, with intro/end-screen splices |
 | `npm run srt -- --project <slug>` | shifts `captions.srt` for the spliced master |
@@ -479,7 +478,6 @@ npm run doctor                      # toolchain + skill links
 - **`whisper-cli not on PATH`** — `./setup.sh` / `setup.ps1` install it (Homebrew, a source build into `~/.local/bin` on Linux, a prebuilt zip on Windows); on Linux open a new shell so `~/.profile` adds `~/.local/bin`; elsewhere build whisper.cpp and add `whisper-cli` to PATH. The model downloads on first `npm run transcribe` (≈1.5GB for the default medium.en) into `assets/.cache/whisper/`.
 - **Captions missing in the final video** — captions need `vo.json` (transcribe first) and `captions.on` in `project.js` (or `--captions on`).
 - **Assembly is slow** — check `--jobs` (default min(4, cores/2)); each worker is a Chrome process with ~300MB.
-- **`social-copy not linked`** in setup: `../image-content-pipeline` is not cloned next to this repo; clone it and run `npm run setup`.
 - **Skill folders are text files on Windows**: symlinks were off at clone time; see Windows notes above, then `npm run setup`.
 - More lessons: `skills/new-video/references/pitfalls.md`.
 

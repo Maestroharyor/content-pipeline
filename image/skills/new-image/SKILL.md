@@ -84,7 +84,7 @@ Do not ask anything else up front. Everything after this comes from the source.
 HTML beside it when you need to debug one), the post copy in `copy.md`, the per-network copy in `social/<id>.json` + `.md`
 and the run record in `manifest.json`. Those are the render's working folders. What the user gets is one folder:
 `review` and `social` link every card (`card-<idea>.png`), carousel slide (`carousel-NN-of-MM.png`), the contact sheet
-(`0-contact-sheet.png`) and all the post copy (`<slug>-copy-posts.md`) into `../video-content-pipeline/projects/<slug>/deliver/posts/`,
+(`0-contact-sheet.png`) and all the post copy (`<slug>-copy-posts.md`) into the repo root's `projects/<slug>/deliver/posts/`,
 beside the video's `deliver/video/`, or into this project's own `deliver/` when there is no video of that slug.
 Hand the user that folder.
 

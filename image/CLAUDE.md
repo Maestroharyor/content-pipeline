@@ -1,13 +1,15 @@
 # img — source-to-social-graphics pipeline
 
 HTML/CSS layouts rendered to PNG with Puppeteer, branded per account, exported across aspect ratios.
-Every run is a project folder; the engine is shared. Sibling of `../video-content-pipeline`, same shape.
+Every run is a project folder; the engine is shared. Lives in `image/` of the content pipeline repo, whose root is the
+video pipeline: run these commands from `image/` (or `npm run image:*` from the root). Dependencies and skill links are
+installed by the root `npm run setup`.
 
 ## When the user asks for captions or post copy for something already finished
-Run the **`/social-copy`** skill (`skills/social-copy/SKILL.md`, linked into both pipelines by `npm run setup`). It asks the
+Run the **`/social-copy`** skill (`skills/social-copy/SKILL.md`, linked by the root `npm run setup`). It asks the
 brand, the networks and the link, then writes one body per network into `projects/<slug>/social/<id>.md`. Markdown only:
 nothing is posted. Inside `/new-image` this is Step 5 and uses the same script. It works on video projects too, by running
-the sibling repo's own `npm run social`.
+the root's own `npm run social`.
 
 ## When the user hands over a video, audio, a link or pasted text and wants a post, a design, a carousel or variants
 Run the **`/new-image`** skill (`skills/new-image/SKILL.md`). It asks which brand, transcribes or reads the

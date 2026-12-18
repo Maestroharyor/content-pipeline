@@ -58,7 +58,7 @@ projects/<slug>/
   content.json · ideas.md · source/   the audit trail
 ```
 
-The folder the user gets is `../video-content-pipeline/projects/<slug>/deliver/` (or `projects/<slug>/deliver/` here when
+The folder the user gets is the repo root's `projects/<slug>/deliver/` (or `image/projects/<slug>/deliver/` when
 there is no video): `review` and `social` hard-link the cards, carousel, contact sheet and a combined
 `<slug>-copy-posts.md` into its `posts/` folder, next to the video's own finals in `video/`. Give the user that path.
 
