@@ -563,7 +563,11 @@
      overflow the border radius"); use it for the page's clip and its fill */
   const rb = (x, y, w, h, r, fill) => { const n = v => Math.round(v * 10) / 10; x = n(x); y = n(y); w = n(w); h = n(h); r = n(+r);   // r may arrive as an f1() string: "2" + "12.2" broke the path into a diagonal (review 8, s45)
     return `<path d="M${x} ${y}H${n(x + w)}V${n(y + h - r)}a${r} ${r} 0 0 1 ${-r} ${r}H${n(x + r)}a${r} ${r} 0 0 1 ${-r} ${-r}Z"${fill ? ` fill="${fill}"` : ''}/>`; };
-  window.MK = { rb, C, TONE, INK, RISO, ICONS, BRAND, f1, esc, rich, plus, g, ill, t, icon, logo, logoHtml, avatar, textW,
+  /* a slide's data.v for the 9:16 canvas (the social best-of): its portrait items in an 880-wide block, the block as tall
+     as its lowest item, so slate lays it out at that size and vfit scales it into the band (with data.w/h still the 16:9
+     block, slate shrank the portrait items to fit 1680 x 640 first) */
+  const vblock = (items, o) => Object.assign({ w: 880, h: Math.max(...items.map(i => i.y + i.h)), items }, o);
+  window.MK = { rb, vblock, C, TONE, INK, RISO, ICONS, BRAND, f1, esc, rich, plus, g, ill, t, icon, logo, logoHtml, avatar, textW,
     LOOK, LK, paint, repaint, mix, card: (w, h, o) => MK_CARD ? MK_CARD(w, h, o) : '',
     shopfront, terrace, awning, neonSign, signBox, litWindow, door, walker, street, lanterns,
     flyer, statCard, bigNum, stamp, tape, halftone, personCard, reasons, pill, takeaway, strike, arrow };

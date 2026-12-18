@@ -43,6 +43,8 @@
 #stage.theme-market .eyebrow.r{color:var(--rose)} #stage.theme-market .eyebrow.b{color:#8FB2FF} #stage.theme-market .eyebrow.v{color:var(--violet)}
 #stage.theme-market .eyebrow.o{color:var(--orange)} #stage.theme-market .eyebrow.p{color:var(--pink)}
 #stage.theme-market .h1{font-family:KoHo,ID,sans-serif;font-weight:700;color:var(--tx);letter-spacing:-.01em}
+/* 9:16 (the social best-of, 80 px heading): KoHo's ascenders run past base.css's 1.08 line box (probe OVERFLOW-Y 95>86) */
+#stage.theme-market.canvas-vertical .h1{line-height:1.2}
 #stage.theme-market .h1 em,#stage.theme-market .h1[style] em{font-style:normal;color:#FF7AA0;background:none;
   text-shadow:0 0 4px rgba(255,92,138,.45),0 0 14px rgba(255,92,138,.22)}
 #stage.theme-market .sub,#stage.theme-market .foot{color:#EDE4CF}
