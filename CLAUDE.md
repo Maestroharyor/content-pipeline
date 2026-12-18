@@ -140,7 +140,7 @@ npm test                                                 # needs Puppeteer's Chr
   (cream, Fraunces), `pop` (the `pop` layout + `pop-*` grounds), `poster-cobalt|red|cream|mint` (one solid
   ground, Anton, a highlighter block), `retro` (Win95 dialogs, VT323), `swiss` (white, black, signal orange)
   and `whiteboard` (sticky notes, Caveat). Each light one is a style row plus a scoped
-  `core/styles/look-<name>.css`. **`/new-image` always asks which directions a run uses**; never pick silently. A set alternates **tone**, at least
+  `core/styles/look-<name>.css`. **`/new-image` always asks which directions a run uses, and which font** (`renderer/project.js` `FONTS`: inter, jakarta, nunito, space-grotesk, bricolage, koho; `project.js → font`, overridable per idea); never pick silently. A set alternates **tone**, at least
   two cards in two families on a five-card set (`npm run check-leads` reads the families straight out of
   `core/style.js`). Names are looks, not materials — `paper` is warm graphite. A style may carry its own
   `page`, `card` and a `tokens` patch, applied before `--c-brand` is lifted, so the lift targets the page

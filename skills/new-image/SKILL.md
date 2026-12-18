@@ -35,6 +35,7 @@ Parse the whole invocation before doing anything else. Flags pre-answer the ques
 | `--layouts` | pin the layouts instead of letting the skill choose | chosen per idea |
 | `--ratios` | `4:5` `1:1` `9:16` `16:9`, comma separated | brand default (`4:5`) |
 | `--carousel` | render the idea as an N-slide carousel | off |
+| `--font` | `inter` `jakarta` `nunito` `space-grotesk` `bricolage` `koho` | **always asked** — never defaulted |
 | `--looks` | design directions, comma separated: `diagram` `glow` `magazine` `pop` `poster` `retro` `swiss` `whiteboard` (or `dark`, the original library) | **always asked** — never defaulted |
 | `--topic` | the chip in the header (e.g. `AWS`) | inferred |
 | `--scale` | Chrome deviceScaleFactor: 2 = 2160x2700 for a 4:5 | `2` |
@@ -44,7 +45,7 @@ Parse the whole invocation before doing anything else. Flags pre-answer the ques
 | `--social` | `off`, or a comma list of networks for `social/<id>.md` | asked; default the eight |
 | `--post` | after the review, prepare SocialPilot **drafts** (still asks before creating any) | off |
 
-## Questions (ask with AskUserQuestion, one call, only for what the flags did not answer)
+## Questions (ask with AskUserQuestion, as few calls as the four-question limit allows, only for what the flags did not answer)
 
 1. **Brand** — which account this is for. List the folders in `brands/` with their names and handles.
    **Never infer this from the content.** If the flag is absent, ask; if the user names a brand that has no
@@ -61,7 +62,13 @@ Parse the whole invocation before doing anything else. Flags pre-answer the ques
    options per question, so ask it as two questions of four, both multiSelect; `dark` comes through "Other".
    Pass the answer to `npm run new -- --looks a,b,c`. Every idea's `style` then comes from the chosen
    looks, rotating so no two cards in a set share one (`pop` also means the `pop` layout).
-5. **Social copy** — write per-network post copy for the finished images into `social/<id>.md`?
+5. **Font** — the headline and body face for the run. **Always ask, every run.** Single select from
+   renderer/project.js `FONTS`: *inter* (each style keeps its own faces) · *jakarta* (Plus Jakarta Sans) ·
+   *nunito* (rounded) · *space-grotesk* · *bricolage* (Bricolage Grotesque) · *koho* (the thumbnail font).
+   Four options per question: offer the four the user is most likely to want and let the rest come through
+   "Other". Pass it as `npm run new -- --font <name>`; it lands in `project.js → font`, and an idea may set
+   its own `font`. A style's marker or mono accents (Caveat, Plex Mono) stay.
+6. **Social copy** — write per-network post copy for the finished images into `social/<id>.md`?
    `multiSelect`, four groups, all ticked by default: *YouTube (title + description)* · *Instagram + TikTok* ·
    *X + LinkedIn* · *WhatsApp status + WhatsApp/Telegram post*. Anything else (Facebook, YouTube Community)
    comes through "Other" as a free-text list. `copy.md` is still written from the brand's own `platforms`;
@@ -73,9 +80,13 @@ Do not ask anything else up front. Everything after this comes from the source.
 
 `projects/<slug>/`. If it exists and the user did not ask to overwrite, `npm run new` falls back to
 `projects/<slug>-YYYYMMDD-HHmm/`. Deliverables land in exactly two folders, `out/design/<idea>--<layout>--<ratio>.png` and
-`out/carousel/NN--<slug>--<ratio>.png`, with the editable
-HTML beside each one, the post copy in `copy.md`, the per-network copy in `social/<id>.json` + `.md`
-and the run record in `manifest.json`.
+`out/carousel/NN--<slug>--<ratio>.png`, PNGs only (`npm run render -- --html` keeps each page's
+HTML beside it when you need to debug one), the post copy in `copy.md`, the per-network copy in `social/<id>.json` + `.md`
+and the run record in `manifest.json`. Those are the render's working folders. What the user gets is one folder:
+`review` and `social` link every card (`card-<idea>.png`), carousel slide (`carousel-NN-of-MM.png`), the contact sheet
+(`0-contact-sheet.png`) and all the post copy (`<slug>-copy-posts.md`) into `../video-content-pipeline/projects/<slug>/deliver/posts/`,
+beside the video's `deliver/video/`, or into this project's own `deliver/` when there is no video of that slug.
+Hand the user that folder.
 
 ---
 
@@ -84,7 +95,7 @@ and the run record in `manifest.json`.
 **Read:** [references/step-1-source.md](references/step-1-source.md)
 
 ```bash
-npm run new    -- --slug <slug> --brand <brand> --title "…" --looks <chosen,looks> [--ratios 4:5,1:1]
+npm run new    -- --slug <slug> --brand <brand> --title "…" --looks <chosen,looks> --font <font> [--ratios 4:5,1:1]
 npm run ingest -- --project <slug> --input <file|url>      # or --text "…"
 ```
 A video or audio file is transcribed with whisper.cpp into `source/transcript.txt` + `source/vo.json`;
