@@ -13,6 +13,10 @@ Run the **`/color-grade`** skill (`skills/color-grade/SKILL.md`: ask first, `npm
 at the lens, he picks, then the full grade) or the **`/cut-pacing`** skill (`skills/cut-pacing/SKILL.md`: take list, a
 house / tight / relaxed pacing review, he picks, the cut, `npm run pace` IN BAND). Inside `/new-video` they are Steps 1b and 1a.
 
+## When the user asks for a voiceover in his voice, or pastes a script to be read as audio
+Run the **`/voice`** skill (`skills/voice/SKILL.md`): `npm run voice` reads it in the cloned voice (ElevenLabs PVC), checks every
+request against the script, paces it to his band and hands back the folder. Key in the git-ignored `.env`.
+
 ## When the user asks for a thumbnail
 Run the **`/new-thumbnail`** skill (`skills/new-thumbnail/SKILL.md`): research (`npm run yt-research` + the topic's shelf + a
 web pass on YouTube's specs), directions approved before building, `npm run thumb-check` on every candidate, then `npm run
